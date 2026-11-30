@@ -32,4 +32,14 @@ export const disciplinasPagina = {
   "astroAutores.criticos": "CRITICS",
   "astroAutores.acuerdo": "I agree with the defence of responsibility: each person must bear the consequences of their actions. We cannot justify our actions by blaming the stars.",
   "astroArte.titulo": "ASTROLOGY IN ART",
+  // Self-knowledge page (/disciplina/psicologia).
+  "psicoPortada.frase": "Understanding your past is being able to find a solution to the difficulties of the present.",
+  "psicoPortada.p1": "The way you feel, act and relate to others today may have been, in the past, an **adaptive response** to the circumstances and the people around you.",
+  "psicoPortada.p2": "Understanding *neuroscience*, *trauma* and *attachment* lets us approach our story from a broader perspective.",
+  "psicoPortada.p3": "In the sessions we will explore the **meaning and function** of what holds you back today, as well as the possible *origins of the difficulties* you are experiencing now.",
+  "psicoPortada.p4": "Sometimes what we identify as a problem was a response that helped us cope with certain circumstances. The difficulty appears when those **defense mechanisms** persist, even after the circumstances that gave rise to them have changed.",
+  "psicoPortada.p5": "The past doesn't disappear just because we stop looking at it. We can't change our story, but we can **transform the way we relate to it.**",
+  "psicoPortada.p6": "*This is a space to* ***look at your story, understand yourself and build new ways of living.***",
+  "psicoPortada.origen": "The wounds that live in us",
+  "psicoPortada.llamada": "Book my first session",
 };

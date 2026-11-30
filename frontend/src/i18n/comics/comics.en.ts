@@ -32,49 +32,46 @@ export const COMICS_EN: Record<string, ComicEn> = {
     },
     {
       paragraphs: [
-        "Your story began to take shape inside that world.",
-        "Somewhere between the Love they were able to give you… and the pain they never learned to heal.",
+        "Your story began to take shape from your mother's pregnancy, out of her own story and your father's. They gave you the love they were able to give and the pain they never learned to heal.",
       ],
     },
     {
       paragraphs: [
-        "Your brain develops by adapting to whoever takes care of you.",
-        "Many of the connections that today run the way you feel, think and relate to others were formed when you still couldn't understand — or put into words — what you were living through.",
+        "A child's brain always develops by adapting to the people who take care of it. That is why many of the connections that today run the way you feel, think and relate to others were formed when you still couldn't understand — or put into words — what you were living through.",
       ],
     },
     {
       paragraphs: [
-        "As a child you would have done anything to keep the love of the people caring for you.",
-        "You wanted your parents to be happy; what you didn't know is that it was never in your hands.",
-        "If they hurt you, you thought the problem was in you, that there was something wrong with you and that was why they treated you that way.",
+        "As a way of bonding, children need to hold on to the love of their caregivers.",
+        "Children usually want their parents to be happy, so when they see their parents distressed, angry or sad, they blame themselves, thinking it is their fault that their parents treat them unfairly. This is where the belief takes root: it's not that they don't love me, it's that I don't deserve love.",
       ],
     },
     {
       paragraphs: [
-        "And so an impossible conflict appeared, one you are still carrying today.",
-        "The attachment system says: «Come closer, that's the person who protects you.»",
-        "The defense system answers: «Get away, that's also the person who hurts you.»",
+        "A very difficult conflict appeared...",
+        "The attachment system said: «Come closer, that's the person who protects you.»",
+        "The defense system answered: «Get away, that's also the person who hurts you.»",
         "To resolve that contradiction, many children reach a devastating conclusion: «I am the problem.»",
       ],
     },
     {
       paragraphs: [
-        "As the years pass, many experiences wake up those same wounds. Without noticing, you return again and again to the pain of your childhood and to the emptiness that formed inside you.",
+        "Even when we grow up, we can carry the wounds of childhood with us.",
+        "Wherever we go, we may keep thinking that we are not enough.",
       ],
     },
     {
       paragraphs: [
-        "That is how many people live: believing they are not enough, blaming themselves, repeating strategies that once helped them survive and today keep them trapped.",
+        "That is how many people live: believing they are insufficient, blaming themselves and repeating adaptations that once helped them survive and today keep them trapped.",
         "«If the people who were supposed to love me couldn't do it, it means I don't deserve love. Who could ever love me?»",
       ],
     },
     {
       paragraphs: [
         "But today you can start down another path.",
-        "Your parents, your grandparents and your ancestors were also unloved children in their own story. They gave you what they were able to give.",
+        "Your parents, your grandparents and your ancestors also felt unloved in their own story. That is why they gave you what they were able to give.",
         "Understanding doesn't mean excusing; it means stopping carrying a weight that was never your fault.",
-        "Look at them with compassion.",
-        "And look at yourself — treat yourself with the same Love you always needed. You deserve it.",
+        "Learn to look at yourself and treat yourself with the love you always needed.",
       ],
     },
   ],
