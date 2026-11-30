@@ -97,6 +97,9 @@ export default function LineaTiempoAstrologia({ activo }: { activo: boolean }) {
   const anterior = () => ir((n) => Math.max(0, n - 1));
   const siguiente = () => ir((n) => Math.min(total - 1, n + 1));
   const s = sentido.current;
+  // En escritorio, cuanto más corto el texto, más grande la letra (queda elegante y centrado en el box).
+  const largo = v.paragraphs.join("").length;
+  const tamano = largo < 300 ? "2xl" : largo < 900 ? "xl" : "lg";
 
   return (
     <Reveal activo={activo} direction="up" distance={30} scaleFrom={0.97} blur duration={1} delay={0.2} w="100%">
@@ -116,7 +119,7 @@ export default function LineaTiempoAstrologia({ activo }: { activo: boolean }) {
             {/* Texto, a la derecha: box transparente con el scroll vertical a la vista. */}
             <Box
               key={`t${i}`}
-              sx={entra(s, 0.08)}
+              sx={{ ...entra(s, 0.08), backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)" }}
               position="relative"
               border={`1.5px solid ${BEIGE}80`}
               borderRadius="2xl"
@@ -129,6 +132,8 @@ export default function LineaTiempoAstrologia({ activo }: { activo: boolean }) {
                 maxH={{ base: "300px", md: "none" }}
                 overflowY="scroll"
                 overscrollBehavior="contain"
+                display="flex"
+                flexDirection="column"
                 px={{ base: 5, md: 7 }}
                 py={{ base: 5, md: 6 }}
                 tabIndex={0}
@@ -140,17 +145,20 @@ export default function LineaTiempoAstrologia({ activo }: { activo: boolean }) {
                   "&::-webkit-scrollbar-thumb": { background: `${BEIGE}b3`, borderRadius: "8px" },
                 }}
               >
-                {v.eyebrow && (
-                  <Text fontWeight="700" fontSize={{ base: "sm", md: "md" }} letterSpacing="0.18em" textTransform="uppercase" mb={3} opacity={0.9}>
-                    <PalabrasVivas texto={v.eyebrow} total={0.7} retraso={0.35} />
-                  </Text>
-                )}
-                {/* El texto se enciende palabra a palabra, párrafo tras párrafo, y las que quedan más abajo esperan a que bajes. */}
-                {v.paragraphs.map((p, j) => (
-                  <Text key={j} fontSize={{ base: "md", md: "lg" }} lineHeight="1.65" mt={j === 0 ? 0 : 3}>
-                    <PalabrasVivas texto={p} cursivas total={1.3} retraso={0.5 + j * 0.25} />
-                  </Text>
-                ))}
+                {/* `my="auto"`: si el texto cabe, queda en el centro del box; si no, empieza arriba y se hace scroll. */}
+                <Box my="auto">
+                  {v.eyebrow && (
+                    <Text fontWeight="700" fontSize={{ base: "sm", md: "md" }} letterSpacing="0.18em" textTransform="uppercase" mb={3} opacity={0.9}>
+                      <PalabrasVivas texto={v.eyebrow} total={0.7} retraso={0.35} />
+                    </Text>
+                  )}
+                  {/* El texto se enciende palabra a palabra, párrafo tras párrafo, y las que quedan más abajo esperan a que bajes. */}
+                  {v.paragraphs.map((p, j) => (
+                    <Text key={j} fontSize={{ base: "md", md: tamano }} lineHeight="1.65" mt={j === 0 ? 0 : { base: 3, md: 4 }}>
+                      <PalabrasVivas texto={p} cursivas total={1.3} retraso={0.5 + j * 0.25} />
+                    </Text>
+                  ))}
+                </Box>
               </Box>
             </Box>
           </Grid>

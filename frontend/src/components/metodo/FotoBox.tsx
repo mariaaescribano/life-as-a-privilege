@@ -3,7 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { MarcaLeido } from "./MarcaLeido";
-import { culturaNom, fisiologiaNom, nutricionNom } from "../../GlobalVariables";
+import { culturaNom, fisiologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
 
 // Glow suave de la tarjeta, SOLO con el color de la disciplina (`c` = <disc>Txt).
 // Antes llevaba capas blancas + menta claro, pero sobre el turquesa del recorrido
@@ -47,7 +48,7 @@ export function FotoBox({
   foto,
   fotoReserva,
   nom,
-  tinta,
+  tinta: tintaProp,
   bg,
   onClick,
   visto = false,
@@ -101,6 +102,9 @@ export function FotoBox({
   /** La tarjeta ENTERA es un cuadrado 1:1 (foto + pie): la foto ocupa lo que sobra del pie. */
   cuadrada?: boolean;
 }) {
+  // En la portada del cuerpo humano (/disciplina/fisiologia) la tarjeta lleva el mármol y letra turquesa oscuro.
+  const marmol = useFisioMarmol() && nom === fisiologiaNom;
+  const tinta = marmol ? FONDO_PAGINA_TURQUESA : tintaProp;
   const [imgErr, setImgErr] = useState(false);
   // La foto se enciende con un fundido cuando llega (no aparece de golpe dentro
   // de la caja ya puesta). Con la foto en caché `complete` ya viene a true.
@@ -144,7 +148,7 @@ export function FotoBox({
       borderRadius="2xl"
       cursor="pointer"
       fontFamily="'EB Garamond', serif"
-      border={sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
+      border={marmol ? `1px solid ${tinta}55` : sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
       boxShadow={glow ?? (visto ? glowSuaveVisto(tinta) : glowSuave(tinta))}
       transition={vivo
         ? "transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease, border-color 0.22s ease"
@@ -162,7 +166,9 @@ export function FotoBox({
       _active={{ transform: vivo ? "translateY(-2px) scale(0.985)" : "translateY(-1px)" }}
     >
       {/* Fondo temático de la disciplina (se ve en el pie, bajo el título). */}
-      <DisciplinaBgLayer nom={nom} borderRadius="2xl" overlay={`${bg}55`} />
+      {marmol
+        ? <Box position="absolute" inset={0} borderRadius="2xl" bgImage={`url(${MARMOL_FISIO})`} bgSize="cover" bgPosition="center" pointerEvents="none" />
+        : <DisciplinaBgLayer nom={nom} borderRadius="2xl" overlay={`${bg}55`} />}
 
       {/* Marca de «ya leído / visto» (arriba a la derecha). Sale de MarcaLeido:
           es la MISMA marca en todas las tarjetas del recorrido. */}
@@ -180,7 +186,7 @@ export function FotoBox({
 
       {/* Imagen a sangre en la parte superior. */}
       <Box position="relative" zIndex={1} w="100%" aspectRatio={cuadrada ? undefined : aspect} overflow="hidden"
-           flexShrink={cuadrada ? 1 : 0} flex={cuadrada ? "1 1 0" : undefined} minH={cuadrada ? 0 : undefined} bg={colorTint ?? `${tinta}12`}
+           flexShrink={cuadrada ? 1 : 0} flex={cuadrada ? "1 1 0" : undefined} minH={cuadrada ? 0 : undefined} bg={marmol ? `${tinta}12` : (colorTint ?? `${tinta}12`)}
            display="flex" alignItems="center" justifyContent="center">
         {hayFoto ? (
           <Image ref={imgRef} src={srcFoto} alt={typeof titulo === "string" ? titulo : ""} w="100%" h="100%"
@@ -220,7 +226,7 @@ export function FotoBox({
             align={descripcion ? "stretch" : "center"} justify={descripcion ? "flex-start" : undefined} gap={descripcion ? 1.5 : 0}
             px={{ base: 3.5, md: 4 }} py={{ base: 3, md: 3.5 }}>
         <Text color={tinta} fontWeight="700" fontSize={descripcion ? { base: "md", md: "xl" } : { base: "sm", md: "md" }} lineHeight="1.25"
-              letterSpacing="0.02em" style={{ textShadow: `0 1px 4px ${bg}` }}
+              letterSpacing="0.02em" style={{ textShadow: marmol ? "none" : `0 1px 4px ${bg}` }}
               transition={vivo ? "transform 0.3s cubic-bezier(0.22,1,0.36,1)" : undefined}
               _groupHover={vivo ? { transform: "translateX(3px)" } : undefined}>
           {titulo}

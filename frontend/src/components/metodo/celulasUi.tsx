@@ -6,7 +6,8 @@ import { disciplinaBgImg } from "../global/DisciplinaBgLayer";
 import { FotoBox } from "./FotoBox";
 import { AvisoLeida } from "./MarcaLeido";
 import { ClavesRapidas } from "./ClavesRapidas";
-import { fisiologiaTxt, fisiologiaBg, fisiologiaNom } from "../../GlobalVariables";
+import { fisiologiaTxt, fisiologiaBg, fisiologiaNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
 import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
 import { FlechaBonita } from "../global/FlechaBonita";
 import { fondoDeDisciplina } from "../../utils/fondoDisciplina";
@@ -75,11 +76,11 @@ export function FichaFisioModal({
   leida = false,
   acciones,
   fotoFallback,
-  accent = TXT,
-  bgImage = FISIO_IMG,
+  accent: accentProp = TXT,
+  bgImage: bgImageProp = FISIO_IMG,
   bgColor = BG,
-  txtColor = TXT,
-  textShadow = SOMBRA_OSCURA,
+  txtColor: txtColorProp = TXT,
+  textShadow: textShadowProp = SOMBRA_OSCURA,
 }: {
   /** Ruta de la imagen cuadrada de la izquierda. */
   foto: string;
@@ -125,6 +126,13 @@ export function FichaFisioModal({
   textShadow?: string;
 }) {
   const t = useT();
+  // En la portada del cuerpo humano (/disciplina/fisiologia): mármol rosa suave, sin foto difuminada ni velo
+  // oscuro, letra turquesa oscuro y sin sombra. Solo si quien la abre es esa portada y la ficha es de Fisiología.
+  const marmol = useFisioMarmol() && bgImageProp === FISIO_IMG;
+  const accent = marmol ? FONDO_PAGINA_TURQUESA : accentProp;
+  const txtColor = marmol ? FONDO_PAGINA_TURQUESA : txtColorProp;
+  const textShadow = marmol ? "none" : textShadowProp;
+  const bgImage = marmol ? MARMOL_FISIO : bgImageProp;
   const [imgErr, setImgErr] = useState(false);
   const puedeNavegar = !!onPrev && !!onNext;
   // Contenedores con scroll (móvil: el VELO entero; escritorio: el Box del texto).
@@ -188,14 +196,20 @@ export function FichaFisioModal({
     w: { base: "40px", md: "60px" },
     h: { base: "40px", md: "60px" },
     minW: { base: "40px", md: "60px" },
-    bg: "rgba(0,0,0,0.5)",
-    border: `1px solid ${accent}aa`,
-    boxShadow: "0 2px 14px rgba(0,0,0,0.45)",
-    sx: { backdropFilter: "blur(4px)" },
-    _hover: { bg: "rgba(0,0,0,0.72)", borderColor: accent },
-    _focus: { boxShadow: "0 2px 14px rgba(0,0,0,0.45)" },
-    _focusVisible: { boxShadow: "0 2px 14px rgba(0,0,0,0.45)" },
+    bg: marmol ? "transparent" : "rgba(0,0,0,0.5)",
+    backgroundImage: marmol ? `url(${MARMOL_FISIO})` : undefined,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    border: marmol ? `1.5px solid ${accent}` : `1px solid ${accent}aa`,
+    boxShadow: marmol ? `0 0 14px ${accent}33` : "0 2px 14px rgba(0,0,0,0.45)",
+    sx: marmol ? undefined : { backdropFilter: "blur(4px)" },
+    _hover: { bg: marmol ? "transparent" : "rgba(0,0,0,0.72)", borderColor: accent },
+    _focus: { boxShadow: marmol ? `0 0 14px ${accent}33` : "0 2px 14px rgba(0,0,0,0.45)" },
+    _focusVisible: { boxShadow: marmol ? `0 0 0 2px ${accent}` : "0 2px 14px rgba(0,0,0,0.45)" },
   };
+  // Flechas laterales: blancas con halo en el popup oscuro de siempre; turquesa oscuro y sin sombra sobre el mármol.
+  const flechaColor = marmol ? accent : "#ffffff";
+  const flechaFiltro = marmol ? "none" : `drop-shadow(0 0 6px ${accent}) drop-shadow(0 1px 2px rgba(0,0,0,0.85))`;
 
   return (
     <Box
@@ -240,9 +254,9 @@ export function FichaFisioModal({
           bottom="-28px"
           w="calc(100% + 56px)"
           h="calc(100% + 56px)"
-          style={{ objectFit: "cover", objectPosition: "center", filter: "blur(20px)" }}
+          style={{ objectFit: "cover", objectPosition: "center", filter: marmol ? "none" : "blur(20px)" }}
         />
-        <Box position="absolute" inset="0" bg="rgba(0,0,0,0.45)" />
+        {!marmol && <Box position="absolute" inset="0" bg="rgba(0,0,0,0.45)" />}
       </Box>
 
       {/* X cerrar: la de la casa, con la acuarela de Fisiología */}
@@ -263,16 +277,16 @@ export function FichaFisioModal({
           h={{ base: "42px", md: "48px" }}
           minW={{ base: "42px", md: "48px" }}
           bg={fisiologiaBg}
-          backgroundImage={fondoDeDisciplina(fisiologiaBg) ? `url('${fondoDeDisciplina(fisiologiaBg)}')` : undefined}
+          backgroundImage={marmol ? `url(${MARMOL_FISIO})` : fondoDeDisciplina(fisiologiaBg) ? `url('${fondoDeDisciplina(fisiologiaBg)}')` : undefined}
           backgroundSize="cover"
           backgroundPosition="center"
-          border={`2px solid ${fisiologiaTxt}`}
-          color={fisiologiaTxt}
-          boxShadow={`0 0 12px ${fisiologiaTxt}55, 0 2px 10px rgba(0,0,0,0.4)`}
+          border={`2px solid ${marmol ? accent : fisiologiaTxt}`}
+          color={marmol ? accent : fisiologiaTxt}
+          boxShadow={`0 0 12px ${marmol ? accent : fisiologiaTxt}55, 0 2px 10px rgba(0,0,0,0.4)`}
           transition="transform 0.18s ease, box-shadow 0.18s ease"
-          _hover={{ bg: fisiologiaBg, transform: "scale(1.08)", boxShadow: `0 0 16px ${fisiologiaTxt}88, 0 2px 10px rgba(0,0,0,0.4)` }}
+          _hover={{ bg: fisiologiaBg, transform: "scale(1.08)", boxShadow: `0 0 16px ${marmol ? accent : fisiologiaTxt}88, 0 2px 10px rgba(0,0,0,0.4)` }}
           _active={{ bg: fisiologiaBg }}
-          _focusVisible={{ boxShadow: `0 0 0 2px ${fisiologiaTxt}` }}
+          _focusVisible={{ boxShadow: `0 0 0 2px ${marmol ? accent : fisiologiaTxt}` }}
           icon={<FlechaBonita dir="prev" size="22px" />}
         />
       )}
@@ -286,8 +300,8 @@ export function FichaFisioModal({
             left={{ base: 1, md: 6 }}
             {...flechaSx}
             icon={
-              <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w={{ base: "24px", md: "32px" }} h={{ base: "24px", md: "32px" }} fill="#ffffff"
-                style={{ filter: `drop-shadow(0 0 6px ${accent}) drop-shadow(0 1px 2px rgba(0,0,0,0.85))` }}>
+              <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w={{ base: "24px", md: "32px" }} h={{ base: "24px", md: "32px" }} fill={flechaColor}
+                style={{ filter: flechaFiltro }}>
                 <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
               </Box>
             }
@@ -298,8 +312,8 @@ export function FichaFisioModal({
             right={{ base: 1, md: 6 }}
             {...flechaSx}
             icon={
-              <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w={{ base: "24px", md: "32px" }} h={{ base: "24px", md: "32px" }} fill="#ffffff"
-                style={{ filter: `drop-shadow(0 0 6px ${accent}) drop-shadow(0 1px 2px rgba(0,0,0,0.85))` }}>
+              <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w={{ base: "24px", md: "32px" }} h={{ base: "24px", md: "32px" }} fill={flechaColor}
+                style={{ filter: flechaFiltro }}>
                 <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
               </Box>
             }
@@ -324,7 +338,10 @@ export function FichaFisioModal({
         borderRadius="xl"
         overflow="hidden"
         animation={`${fadeIn} 0.5s ease both`}
-        boxShadow={`0 0 22px ${bgColor}88, 0 0 50px ${bgColor}55, 0 0 18px ${accent}44, 0 0 40px ${accent}22, inset 0 0 20px rgba(0,0,0,0.35)`}
+        boxShadow={marmol
+          ? `0 0 22px ${accent}33, 0 0 50px ${accent}1a`
+          : `0 0 22px ${bgColor}88, 0 0 50px ${bgColor}55, 0 0 18px ${accent}44, 0 0 40px ${accent}22, inset 0 0 20px rgba(0,0,0,0.35)`}
+        border={marmol ? `1.5px solid ${accent}` : undefined}
       >
         {/* Fondo de la caja (foto de disciplina + velo) */}
         <Box
@@ -345,7 +362,7 @@ export function FichaFisioModal({
             h="100%"
             style={{ objectFit: "cover", objectPosition: "center", filter: "saturate(1.05)" }}
           />
-          <Box position="absolute" inset="0" bg={`${bgColor}66`} />
+          {!marmol && <Box position="absolute" inset="0" bg={`${bgColor}66`} />}
         </Box>
 
         {/* Línea de luz superior */}
@@ -492,7 +509,7 @@ export function FichaFisioModal({
             fontStyle="italic"
             letterSpacing="0.18em"
             pointerEvents="none"
-            style={{ textShadow: "0 0 10px rgba(255,255,255,0.4)" }}
+            style={{ textShadow: marmol ? "none" : "0 0 10px rgba(255,255,255,0.4)" }}
           >
             {contador}
           </Text>

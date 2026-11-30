@@ -3,7 +3,7 @@ export const header = {
   "header.con": "with",
   "header.mapa": "The Map",
   "header.asesoria": "1:1 Coaching",
-  "header.psicologia": "Psychology",
+  "header.psicologia": "Self-knowledge",
   "header.cuerpo": "Body",
   "header.filosofia": "Philosophy",
   "header.asesorias": "Coaching",

@@ -12,11 +12,13 @@ import {
   CelulasOrganosIcon,
   fisiologiaBg,
   fisiologiaTxt,
+  FONDO_PAGINA_TURQUESA,
 } from "../../GlobalVariables";
+import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
 import type { Celula } from "../../hardCoded/espacio/CelulasCuerpoData";
 import { useCelulas } from "../../hardCoded/espacio/useCelulas";
 
-const TXT = fisiologiaTxt;
+const FISIO_TXT = fisiologiaTxt;
 const BG = fisiologiaBg;
 const FISIO_IMG = "/img/fondos/fisio.webp";
 
@@ -63,6 +65,10 @@ export function TusCelulasModal({
   fondoSolido?: boolean;
 }) {
   const t = useT();
+  // En la portada del cuerpo humano: fondo de mármol y letra turquesa oscuro, sin sombra.
+  const marmol = useFisioMarmol();
+  const TXT = marmol ? FONDO_PAGINA_TURQUESA : FISIO_TXT;
+  const FONDO_IMG = marmol ? MARMOL_FISIO : FISIO_IMG;
   // Por defecto, todas las de Fisiología en el idioma activo (no se puede poner
   // en el valor por defecto del parámetro: es un hook).
   const todas = useCelulas();
@@ -79,7 +85,7 @@ export function TusCelulasModal({
   // célula) estén cargadas; mientras, se ve la animación de espera de Fisiología.
   // Se precargan solo cuando el popup está abierto.
   const fotosListas = usePrecargarImagenes(
-    isOpen ? [FISIO_IMG, ...celulas.map((c) => c.foto)] : [],
+    isOpen ? [FONDO_IMG, ...celulas.map((c) => c.foto)] : [],
   );
 
   // Al abrir el popup, traemos del backend las células ya descubiertas.
@@ -136,7 +142,7 @@ export function TusCelulasModal({
         {!fondoSolido && (<>
         <Box
           as="img"
-          src={FISIO_IMG}
+          src={FONDO_IMG}
           alt=""
           loading="eager"
           position="absolute"
@@ -164,7 +170,7 @@ export function TusCelulasModal({
         <Flex direction="column" align="center" gap={{ base: 8, md: 10 }} w="100%">
           {/* Título: icono a la IZQUIERDA + "Tus células" */}
           <Flex direction="row" align="center" justify="center" gap={{ base: 3, md: 4 }}>
-            <CelulasOrganosIcon size={{ base: "40px", md: "54px" }} />
+            <CelulasOrganosIcon size={{ base: "40px", md: "54px" }} color={TXT} />
             <Text
               color={TXT}
               fontSize={{ base: "3xl", md: "5xl" }}
@@ -202,7 +208,7 @@ export function TusCelulasModal({
             </SimpleGrid>
           ) : (
             <Text color={`${TXT}dd`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" textAlign="center"
-                  style={{ textShadow: "0 1px 6px rgba(0,0,0,0.6)" }}>
+                  style={{ textShadow: marmol ? "none" : "0 1px 6px rgba(0,0,0,0.6)" }}>
               {t("fisiologia.lasCelulas.sinCelulas")}
             </Text>
           )}

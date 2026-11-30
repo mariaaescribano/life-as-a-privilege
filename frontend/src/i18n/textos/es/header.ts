@@ -8,7 +8,7 @@ export const header = {
   "header.con": "con",
   "header.mapa": "El Mapa",
   "header.asesoria": "Asesorías 1:1",
-  "header.psicologia": "Psicología",
+  "header.psicologia": "Autoconocimiento",
   "header.cuerpo": "Cuerpo",
   "header.filosofia": "Filosofía",
   /** Menú de administración: la lista de personas asesoradas. */

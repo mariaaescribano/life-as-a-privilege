@@ -38,13 +38,15 @@ export const disciplinasPagina = {
   /** Página «Cómo veo la Astrología» (/astrologia): frase bajo el titular. La 2.ª línea (entre **) sale en negrita. */
   "astroVision.frase": "La Astrología acompaña a la humanidad desde hace 4.000 años.\n**Descubre qué puede aportarte a ti.**",
   /** Portada de Psicología (/disciplina/psicologia): frase bajo el titular y textos. */
-  "psicoPortada.frase": "Entender tu historia y tu pasado es entender mejor las dificultades del presente.",
-  "psicoPortada.p1": "La forma en que sientes, actúas y te relacionas hoy, pudo ser en el pasado una respuesta adaptativa a las circunstancias y a las personas que te rodeaban.",
-  "psicoPortada.p2": "Entender la neurociencia, el trauma y el apego es poder mirarte desde otra perspectiva.",
-  "psicoPortada.p3": "Conmigo podrás explorar el sentido de lo que hoy te frena porque, aunque pueda sonar extraño, **muchos problemas cumplen una función**.",
-  "psicoPortada.p4": "A veces, lo que vemos como el problema es una respuesta: desplaza nuestra atención hacia un dolor más tolerable, o por el que podemos pedir comprensión sin exponer la herida.",
-  "psicoPortada.p5": "**El pasado no desaparece solo por dejar de mirarlo.** No tienes una mente de repuesto, pero lo vivido no tiene por qué pesar siempre igual. Vamos a aprender a mirar tu historia y a integrarla. Juntos.",
-  "psicoPortada.origen": "El posible origen del sufrimiento",
+  "psicoPortada.frase": "Entender tu pasado es poder encontrar una solución a las dificultades del presente.",
+  "psicoPortada.p1": "La forma en que sientes, actúas y te relacionas hoy pudo constituir, en el pasado, una **respuesta adaptativa** a las circunstancias y a las personas que te rodeaban.",
+  "psicoPortada.p2": "Comprender la *neurociencia*, el *trauma* y el *apego* nos permite abordar nuestra historia desde una perspectiva más amplia.",
+  "psicoPortada.p3": "En las asesorías exploraremos el **sentido y la función** de aquello que hoy te frena, así como los posibles *orígenes de las dificultades* que experimentas en el presente.",
+  "psicoPortada.p4": "A veces, lo que identificamos como un problema pudo ser una respuesta que ayudó a afrontar determinadas circunstancias. La dificultad aparece cuando esos **mecanismos de defensa** persisten, incluso cuando las circunstancias que les dieron origen han cambiado.",
+  "psicoPortada.p5": "El pasado no desaparece por dejar de mirarlo. No podemos cambiar nuestra historia, pero sí **transformar la forma en que nos relacionamos con ella.**",
+  // La negrita va dentro de una cursiva: dos trozos (cursiva · negrita-cursiva).
+  "psicoPortada.p6": "*Este es un espacio para* ***mirar tu historia, comprenderte y construir nuevas formas de vivir.***",
+  "psicoPortada.origen": "Las heridas que nos habitan",
   "psicoPortada.llamada": "Reserva mi primera sesión",
   /** Portada de Fisiología (/disciplina/fisiologia): frase bajo el titular y texto de apertura. */
   "fisioPortada.frase": "No tenemos un cuerpo, **somos un cuerpo**, somos polvo de estrellas.",

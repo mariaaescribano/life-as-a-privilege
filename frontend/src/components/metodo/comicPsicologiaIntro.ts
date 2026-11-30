@@ -18,44 +18,42 @@ export const INTRO_PSICOLOGIA: Vineta[] = [
   {
     src: `${P}/sufrimiento2.webp`,
     paragraphs: [
-      "Tu historia comenzó a construirse dentro de ese entorno.",
-      "Entre el Amor que pudieron ofrecerte... y el dolor que nunca aprendieron a sanar.",
+      "Tu historia comenzó a construirse desde el embarazo de tu madre, desde su propia historia y la historia de tu padre. Ellos te dieron el amor que fueron capaces y el dolor que nunca aprendieron a sanar.",
     ],
   },
   {
     src: `${P}/sufrimiento3.webp`,
     paragraphs: [
-      "Tu cerebro se desarrolla adaptándose a quienes te cuidan.",
-      "Muchas de las conexiones que hoy dirigen tu forma de sentir, pensar y relacionarte nacieron cuando aún no podías comprender ni recordar con palabras lo que vivías.",
+      "El cerebro de los niños siempre se desarrolla adaptándose a quienes le cuidan. Por eso, muchas de las conexiones que hoy dirigen tu forma de sentir, pensar y relacionarte nacieron cuando aún no podías comprender ni recordar con palabras lo que vivías.",
     ],
   },
   {
     src: `${P}/sufrimiento4.webp`,
     paragraphs: [
-      "De niño harías cualquier cosa por conservar el amor de quienes te cuidaban.",
-      "Deseabas que tus padres fuesen felices, lo que no sabías es que nunca estuvo en tu mano.",
-      "Si te hacían daño, pensabas que el problema estaba en ti, que había algo malo en ti y por eso te trataban de esa manera.",
+      "Como mecanismo de vinculación, los niños necesitan conservar el amor de sus cuidadores.",
+      "Los hijos suelen desear que sus padres sean felices, por eso, cuando ven a sus padres angustiados, enfadados o tristes se culpan a sí mismos, pensando que es su culpa que sus padres le traten injustamente. Aquí se instala la creencia, no es que no me quieran, es que yo no merezco amor.",
     ],
   },
   {
     src: `${P}/sufrimiento5.webp`,
     paragraphs: [
-      "Entonces apareció un conflicto imposible con el que cargas a día de hoy.",
-      "El sistema de apego dice: «Acércate, ahí está quien te protege.»",
-      "El sistema de defensa responde: «Aléjate, ahí también está quien te hace daño.»",
+      "Apareció un conflicto muy difícil...",
+      "El sistema de apego decía: «Acércate, ahí está quien te protege.»",
+      "El sistema de defensa respondía: «Aléjate, ahí también está quien te hace daño.»",
       "Para resolver esa contradicción, muchos niños llegan a una conclusión devastadora: «El problema soy yo.»",
     ],
   },
   {
     src: `${P}/sufrimiento6.webp`,
     paragraphs: [
-      "Con los años, muchas experiencias despiertan las mismas heridas. Sin darte cuenta, vuelves una y otra vez al dolor de tu infancia y al vacío que se formó dentro de ti.",
+      "Aunque uno crezca, puede arrastrar las heridas de la infancia.",
+      "Allá a dónde vaya puede seguir pensando que no es suficiente.",
     ],
   },
   {
     src: `${P}/sufrimiento7.webp`,
     paragraphs: [
-      "Así viven muchas personas: creyendo que no son suficientes, culpándose y repitiendo estrategias que un día les ayudaron a sobrevivir, pero que hoy las mantienen atrapadas.",
+      "Así viven muchas personas: creyendo que son insuficientes, culpándose y repitiendo adaptaciones que un día les ayudaron a sobrevivir, pero que hoy las mantienen atrapadas.",
       "«Si quienes debían quererme no pudieron hacerlo, significa que no soy merecedor de amor. ¿Quién podría quererme?»",
     ],
   },
@@ -63,10 +61,9 @@ export const INTRO_PSICOLOGIA: Vineta[] = [
     src: `${P}/sufrimiento8.webp`,
     paragraphs: [
       "Pero hoy puedes empezar otro camino.",
-      "Tus padres, tus abuelos y tus ancestros también fueron hijos no queridos en su propia historia. Te dieron lo que te pudieron dar.",
+      "Tus padres, tus abuelos y tus ancestros también se sintieron no queridos en su propia historia. Por eso, te dieron lo que te pudieron dar.",
       "Comprender no significa justificar; significa dejar de seguir cargando con un peso que nunca fue culpa tuya.",
-      "Míralos con compasión.",
-      "Mírate y trátate con el mismo Amor que siempre necesitaste. Te lo mereces.",
+      "Aprende a mirarte y a tratarte con el amor que siempre necesitaste.",
     ],
   },
 ];

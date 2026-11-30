@@ -16,13 +16,11 @@ const MASCARA = "linear-gradient(to bottom, transparent 0, #000 55px, #000 calc(
 /**
  * Banda con el fondo de la disciplina y PARALAJE: la foto es algo más alta que la banda y se desliza despacio en
  * sentido contrario al scroll, así el fondo tiene profundidad al bajar. Difuminada arriba y abajo (55 px). Detrás del
- * contenido, un MANDALA enorme y casi transparente que gira muy despacio (`mandala`: de qué lado asoma).
+ * contenido no va nada más: el mármol, sin mandala.
  */
-export function BandaParalaje({ nom, visible, color, mandala, children, ...rest }: {
+export function BandaParalaje({ nom, visible, children, ...rest }: {
   nom: string;
   visible: boolean;
-  color: string;
-  mandala?: "izq" | "der";
   children: React.ReactNode;
 } & BoxProps) {
   const reduce = useReducedMotion();
@@ -44,22 +42,6 @@ export function BandaParalaje({ nom, visible, color, mandala, children, ...rest 
         <MotionBox position="absolute" top="-8%" bottom="-8%" left={0} right={0} style={reduce ? undefined : { y }}>
           <DisciplinaBgLayer nom={nom} borderRadius="0" />
         </MotionBox>
-        {mandala && (
-          <Box
-            position="absolute"
-            top="50%"
-            {...(mandala === "izq" ? { left: { base: "-40%", md: "-14%" } } : { right: { base: "-40%", md: "-14%" } })}
-            w={{ base: "420px", md: "620px" }}
-            opacity={0.11}
-            sx={{
-              "@keyframes mandalaGira": { from: { transform: "translateY(-50%) rotate(0deg)" }, to: { transform: "translateY(-50%) rotate(360deg)" } },
-              animation: "mandalaGira 140s linear infinite",
-              "@media (prefers-reduced-motion: reduce)": { animation: "none", transform: "translateY(-50%)" },
-            }}
-          >
-            <MandalaTinte h="auto" color={color} style={{ width: "100%" }} />
-          </Box>
-        )}
       </Box>
       {children}
     </Box>
@@ -103,7 +85,7 @@ export function RayaMandala({ color }: { color: string }) {
 }
 
 /**
- * Foto de la portada: se descorre al entrar, luego FLOTA despacio (sube y baja unos píxeles) y lleva por fuera un
+ * Foto de la portada: se descorre al entrar, luego se queda quieta y lleva por fuera un
  * segundo filo que se dibuja con retraso. Si el fichero aún no existe, no se pinta (el texto ocupa el ancho).
  */
 export function FotoPsico({ src, desde, listo = true, color, delay = 0, respira = false }: { src: string; desde: "izq" | "der"; listo?: boolean; color: string; delay?: number; /** La imagen se acerca y se aleja muy despacio. */ respira?: boolean }) {
@@ -114,8 +96,6 @@ export function FotoPsico({ src, desde, listo = true, color, delay = 0, respira 
     <MotionBox
       w={{ base: "260px", md: "340px", lg: "400px" }}
       flexShrink={0}
-      animate={reduce ? undefined : { y: [0, -9, 0] }}
-      transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
     >
       <Box position="relative">
         <MotionBox

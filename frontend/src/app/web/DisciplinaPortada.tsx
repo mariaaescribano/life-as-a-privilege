@@ -9,7 +9,7 @@ import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
 import { presentacionPorKey, type PresentacionDisciplina } from "../../data/presentacionDisciplinas";
-import { AprendizajeIcon, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { AprendizajeIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { TusCelulasModal } from "../../components/metodo/TusCelulasModal";
 import FotoDisciplina from "../../components/web/FotoDisciplina";
 import LineaTiempoAstrologia from "../../components/web/LineaTiempoAstrologia";
@@ -31,6 +31,7 @@ const FONDO_ESPERA = 0.45;
 import CarruselCelulas from "../../components/web/CarruselCelulas";
 import { FotoBox } from "../../components/metodo/FotoBox";
 import { SistemaModal } from "../../components/metodo/SistemaModal";
+import { FisioMarmolProvider, MARMOL_FISIO } from "../../components/metodo/fisioMarmol";
 import { ORIGEN_CIENCIA } from "../../components/metodo/ComicCienciaModal";
 import ComicEnLinea from "../../components/web/ComicEnLinea";
 import { INTRO_PSICOLOGIA } from "../../components/metodo/comicPsicologiaIntro";
@@ -43,8 +44,7 @@ import { TemaProfundizaModal } from "../../components/metodo/TemaProfundizaModal
 import { MandalaTinte } from "../../components/global/MandalaTinte";
 import { BotonesLectura } from "../../components/web/QueEsCartaAstral";
 import TituloSeccion from "../../components/global/TituloSeccion";
-import { BandaParalaje, RayaMandala, FotoPsico, BotonReserva } from "../../components/web/PsicologiaVida";
-import LineaTiempoFilosofia from "../../components/web/LineaTiempoFilosofia";
+import { BandaParalaje, FotoPsico, BotonReserva } from "../../components/web/PsicologiaVida";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /disciplina/:disciplina — PORTADA COMÚN de una disciplina.
@@ -246,6 +246,8 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
   return (
     // minH + columna + contenido flex=1: el footer se queda abajo aunque la
     // página sea corta (tres cajas y poco más).
+    // En la portada del cuerpo humano, tarjetas y popups llevan el mármol (ver fisioMarmol.tsx).
+    <FisioMarmolProvider value={esFisio}>
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="auto" />
 
@@ -353,18 +355,15 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
               _active={{ transform: "translateY(-1px) scale(0.985)" }}
               _focusVisible={focoBlanco}
             >
-              {/* La foto de la disciplina, a resolución completa; respira con un zoom lento al pasar el puntero. */}
-              <Box position="absolute" inset={0} transition="transform 1.2s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "scale(1.08)" }}>
-                <DisciplinaBgLayer nom={d.nom} borderRadius="full" />
-              </Box>
+              {/* El mármol de la página (el mismo de las bandas), a resolución completa; respira con un zoom lento al pasar el puntero. */}
+              <Box position="absolute" inset={0} transition="transform 1.2s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "scale(1.08)" }} bgImage={`url(${MARMOL_FISIO})`} bgSize="cover" bgPosition="center" />
               <Box position="relative" zIndex={1} transition="transform 1.4s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "rotate(45deg) scale(1.08)" }}>
-                <MandalaTinte h={{ base: "34px", md: "42px" }} color={FONDO_PAGINA_BEIGE} />
+                <MandalaTinte h={{ base: "34px", md: "42px" }} color={FONDO_PAGINA_TURQUESA} />
               </Box>
               <Text
                 position="relative"
                 zIndex={1}
-                color={d.txt}
-                textShadow={sombraTexto(d.nom, d.bg)}
+                color={FONDO_PAGINA_TURQUESA}
                 fontWeight="700"
                 fontSize={{ base: "lg", md: "2xl" }}
                 letterSpacing="0.16em"
@@ -478,9 +477,8 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
         </Box>
       ) : esFilo ? (
         <Box flex={1}>
-          {/* Apertura: el mármol de Filosofía, la foto a la izquierda y los tres textos a la derecha. */}
+          {/* Apertura: la foto a la izquierda y los textos a la derecha, sobre el beige (sin mármol). */}
           <Box position="relative" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
-            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/filosofia-marmol-claro.webp" deriva />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               <FotoPsico src="/img/disciplinas/filosofia-estatua.webp" desde="izq" listo={banda} color={FONDO_PAGINA_TURQUESA} respira />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
@@ -495,71 +493,20 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             </Flex>
           </Box>
 
-          {/* Sobre el beige: los grandes pensadores en una línea del tiempo que acaba en «Tú · Hoy», el mensaje y el botón. */}
-          <Box pt={{ base: 16, md: 24 }}>
-            <LineaTiempoFilosofia color={FONDO_PAGINA_TURQUESA} />
-          </Box>
-          <Flex direction="column" align="center" gap={{ base: 6, md: 8 }} maxW="900px" mx="auto" w="100%" px={{ base: 6, md: 10 }} pt={{ base: 14, md: 20 }} pb={{ base: 20, md: 28 }} textAlign="center">
-            <Reveal inView once direction="up" distance={16} duration={0.9} delay={0.2}>
-              <Flex
-                as="button"
-                type="button"
-                onClick={() => navigate("/reservar-cita")}
-                align="center"
-                justify="center"
-                gap={{ base: 4, md: 6 }}
-                mt={{ base: 4, md: 6 }}
-                px={{ base: 8, md: 10 }}
-                py="14px"
-                borderRadius="full"
-                color={FONDO_PAGINA_BEIGE}
-                style={{ backgroundImage: "url(/img/fondos/marmol-chocolate.webp)", backgroundSize: "cover", backgroundPosition: "center" }}
-                fontFamily="'EB Garamond', serif"
-                fontWeight="700"
-                fontSize={{ base: "md", md: "lg" }}
-                letterSpacing="0.16em"
-                textTransform="uppercase"
-                lineHeight="1.3"
-                cursor="pointer"
-                position="relative"
-                overflow="hidden"
-                sx={{
-                  "@keyframes destelloBoton": { "0%": { left: "-55%" }, "45%,100%": { left: "130%" } },
-                  "&::after": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    bottom: 0,
-                    width: "40%",
-                    left: "-55%",
-                    background: `linear-gradient(105deg, ${FONDO_PAGINA_BEIGE}00, ${FONDO_PAGINA_BEIGE}40, ${FONDO_PAGINA_BEIGE}00)`,
-                    animation: "destelloBoton 6s ease-in-out 1.5s infinite",
-                    pointerEvents: "none",
-                  },
-                  "@media (prefers-reduced-motion: reduce)": { "&::after": { animation: "none", opacity: 0 } },
-                }}
-                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease"
-                _hover={{ transform: "translateY(-2px)", filter: "brightness(1.12)" }}
-                _active={{ transform: "translateY(0) scale(0.99)" }}
-                _focusVisible={focoBlanco}
-              >
-                <MandalaTinte h="26px" color={FONDO_PAGINA_BEIGE} />
-                {t("welcome.hero.pedirCita")}
-              </Flex>
-            </Reveal>
-          </Flex>
+          {/* La línea del tiempo de los pensadores y el botón de reservar están quitados por ahora. */}
+          <Box pb={{ base: 20, md: 28 }} />
         </Box>
       ) : esPsico ? (
         <Box flex={1}>
           {/* Primer mármol (el fondo de Psicología): la foto a la izquierda y los tres primeros textos a la derecha. */}
-          <BandaParalaje nom={d.nom} visible={banda} color={d.txt} mandala="der" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
+          <BandaParalaje nom={d.nom} visible={banda} mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               <FotoPsico src="/img/psicologia/portada-1.webp" desde="izq" listo={banda} color={d.txt} delay={FONDO_ESPERA} />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
                 {(["psicoPortada.p1", "psicoPortada.p2", "psicoPortada.p3"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
                     <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
-                      <PalabrasVivas texto={t(k)} listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
+                      <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
                 ))}
@@ -567,16 +514,13 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             </Flex>
           </BandaParalaje>
 
-          {/* Un separador: dos rayas que nacen del centro y el mandala en medio. */}
-          <Box pt={{ base: 12, md: 20 }}><RayaMandala color={FONDO_PAGINA_TURQUESA} /></Box>
-
           {/* Sobre el beige: el texto a la izquierda y la foto a la derecha. */}
           <Flex maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }} pt={{ base: 10, md: 16 }} pb={{ base: 14, md: 24 }} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }}>
             <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
-              {(["psicoPortada.p4", "psicoPortada.p5"] as const).map((k, i) => (
+              {(["psicoPortada.p4", "psicoPortada.p5", "psicoPortada.p6"] as const).map((k, i) => (
                 <Reveal key={k} inView direction="right" distance={30} blur duration={1} delay={i * 0.2}>
                   <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
-                    <PalabrasVivas texto={t(k)} total={1.5} />
+                    <PalabrasVivas texto={t(k)} cursivas total={1.5} />
                   </Text>
                 </Reveal>
               ))}
@@ -585,7 +529,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           </Flex>
 
           {/* Segundo mármol: la historia del origen del sufrimiento, con el mismo formato que la de Astrología. */}
-          <BandaParalaje nom={d.nom} visible={banda} color={d.txt} mandala="izq" mb={{ base: "56px", md: "96px" }} pt={{ base: "72px", md: "110px" }} pb={{ base: "72px", md: "110px" }}>
+          <BandaParalaje nom={d.nom} visible={banda} mb={{ base: "56px", md: "96px" }} pt={{ base: "72px", md: "110px" }} pb={{ base: "72px", md: "110px" }}>
             <Box position="relative" zIndex={1}>
               <Box px={{ base: 5, md: 10, lg: 14 }} mb={{ base: 10, md: 14 }}>
                 <TituloSeccion color={d.txt} grande>{t("psicoPortada.origen")}</TituloSeccion>
@@ -828,6 +772,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       {esFisio && <TemaProfundizaModal tema={temaAbierto} onClose={() => setTemaAbierto(null)} />}
       {esFisio && <SistemaModal sistema={sistemaAbierto} sistemas={sistemasPortada} onSelect={setSistemaAbierto} onClose={() => setSistemaAbierto(null)} />}
     </Box>
+    </FisioMarmolProvider>
   );
 }
 

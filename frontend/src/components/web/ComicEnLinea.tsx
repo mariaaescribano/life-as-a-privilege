@@ -59,6 +59,9 @@ const ComicEnLinea = ({ vinetas, color, sombra }: { vinetas: Vineta[]; color: st
   const anterior = () => ir((n) => Math.max(0, n - 1));
   const siguiente = () => ir((n) => Math.min(total - 1, n + 1));
   const s = sentido.current;
+  // En escritorio, cuanto más corto el texto, más grande la letra (queda elegante y centrado en el box).
+  const largo = v.paragraphs.join("").length;
+  const tamano = largo < 300 ? "2xl" : largo < 900 ? "xl" : "lg";
 
   return (
     <Reveal inView direction="up" distance={30} scaleFrom={0.97} blur duration={1} delay={0.1} w="100%">
@@ -77,7 +80,7 @@ const ComicEnLinea = ({ vinetas, color, sombra }: { vinetas: Vineta[]; color: st
             {/* Texto, a la derecha: box transparente con el scroll vertical a la vista. */}
             <Box
               key={`t${i}`}
-              sx={entra(s, 0.08)}
+              sx={{ ...entra(s, 0.08), backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)" }}
               position="relative"
               border={`1.5px solid ${color}80`}
               borderRadius="2xl"
@@ -90,6 +93,8 @@ const ComicEnLinea = ({ vinetas, color, sombra }: { vinetas: Vineta[]; color: st
                 position={{ base: "relative", md: "absolute" }}
                 inset={{ md: 0 }}
                 overflowY={{ base: "visible", md: "auto" }}
+                display="flex"
+                flexDirection="column"
                 px={{ base: 5, md: 7 }}
                 py={{ base: 5, md: 6 }}
                 tabIndex={0}
@@ -102,11 +107,14 @@ const ComicEnLinea = ({ vinetas, color, sombra }: { vinetas: Vineta[]; color: st
                   "&::-webkit-scrollbar-thumb": { background: `${color}b3`, borderRadius: "8px" },
                 }}
               >
-                {v.paragraphs.map((p, j) => (
-                  <Text key={j} fontSize={{ base: "md", md: "lg" }} lineHeight="1.65" mt={j === 0 ? 0 : 3}>
-                    <PalabrasVivas texto={p} cursivas total={1.3} retraso={0.5 + j * 0.25} />
-                  </Text>
-                ))}
+                {/* `my="auto"`: si el texto cabe, queda en el centro del box; si no, empieza arriba y se hace scroll. */}
+                <Box my="auto">
+                  {v.paragraphs.map((p, j) => (
+                    <Text key={j} fontSize={{ base: "md", md: tamano }} lineHeight="1.65" mt={j === 0 ? 0 : { base: 3, md: 4 }}>
+                      <PalabrasVivas texto={p} cursivas total={1.3} retraso={0.5 + j * 0.25} />
+                    </Text>
+                  ))}
+                </Box>
               </Box>
             </Box>
           </Grid>

@@ -88,13 +88,13 @@ export const noSelectSx = {
     WebkitUserSelect: "text",
   },
 } as const;
-export function FisiologiaIcon({ size = { base: "24px", md: "24px" } }: { size?: string | { base: string; md: string } })  {
+export function FisiologiaIcon({ size = { base: "24px", md: "24px" }, color = fisiologiaTxt }: { size?: string | { base: string; md: string }; color?: string })  {
   return (
     <Box
       as="svg"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 -960 960 960"
-      fill={fisiologiaTxt}
+      fill={color}
       w={size}
       h={size}
     >
@@ -103,13 +103,13 @@ export function FisiologiaIcon({ size = { base: "24px", md: "24px" } }: { size?:
   
   );
 }
-export function CelulasOrganosIcon({ size = { base: "24px", md: "24px" } }: { size?: string | { base: string; md: string } }) {
+export function CelulasOrganosIcon({ size = { base: "24px", md: "24px" }, color = fisiologiaTxt }: { size?: string | { base: string; md: string }; color?: string }) {
   return (
     <Box
       as="svg"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 -960 960 960"
-      fill={fisiologiaTxt}
+      fill={color}
       w={size}
       h={size}
     >
