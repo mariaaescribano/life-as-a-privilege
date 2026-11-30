@@ -84,7 +84,8 @@ const ReservarCita = lazy(() => import("./app/web/ReservarCita"));
 const PedirLectura = lazy(() => import("./app/web/PedirLectura"));
 const CartaGratis = lazy(() => import("./app/web/CartaGratis"));
 const AdminLecturas = lazy(() => import("./app/admin/AdminLecturas"));
-const Productos = lazy(() => import("./app/web/Productos"));
+// APARCADO (nov-2026): /productos, sin enlaces desde la web visible.
+// const Productos = lazy(() => import("./app/web/Productos"));
 const Asesoria = lazy(() => import("./app/web/Asesoria"));
 // Premium (público): apartado APARCADO, el código sigue en el repo. Para revivirlo: descomentar estos imports y las rutas /premium/*.
 // const Premium = lazy(() => import("./app/web/Premium"));
@@ -95,7 +96,8 @@ const BajaLista = lazy(() => import("./app/web/BajaLista"));
 // const PremiumContenido = lazy(() => import("./app/web/PremiumContenido"));
 // Premium (admin): apartado aparcado, el panel sigue en el repo. Para revivirlo: descomentar esto, la ruta y el menú.
 // const AdminPremium = lazy(() => import("./app/admin/AdminPremium"));
-const Disciplinas = lazy(() => import("./app/web/Disciplinas"));
+// APARCADO (nov-2026): /disciplinas, sin enlaces desde la web visible.
+// const Disciplinas = lazy(() => import("./app/web/Disciplinas"));
 const LibrosPage = lazy(() => import("./app/web/LibrosPage"));
 const DescargarLibroPage = lazy(() => import("./app/web/DescargarLibroPage"));
 // const Contacto = lazy(() => import("./app/web/Contacto"));
@@ -464,9 +466,9 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
           <Route path="/premium/podcasts" element={<PrivateRoute><PremiumContenido tipo="podcast" /></PrivateRoute>} />
           <Route path="/premium/reels" element={<PrivateRoute><PremiumContenido tipo="reel" /></PrivateRoute>} />
       */}
-      <Route path="/disciplinas" element={<Disciplinas />} />
+      {/* APARCADO (nov-2026): <Route path="/disciplinas" element={<Disciplinas />} /> */}
 
-      <Route path="/productos" element={<Productos />} />
+      {/* APARCADO (nov-2026): <Route path="/productos" element={<Productos />} /> */}
 
       <Route path="/libros" element={<LibrosPage />} />
       <Route path="/libros/descargar" element={<DescargarLibroPage />} />
