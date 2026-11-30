@@ -35,10 +35,10 @@ import { useT } from "../../i18n";
 // Las cuatro cajas, una debajo de otra, cada una con el fondo de su disciplina. `enlace`: "opiniones" lleva
 // a las experiencias; "formacion" abre el popup con la formación de esa disciplina.
 const CAJAS = [
-  { n: 1, nom: astrologiaNom, bg: astrologiaBg, txt: astrologiaTxt, ruta: "/disciplina/astrologia", parrafos: 2, enlace: "opiniones" as const },
+  { n: 1, nom: astrologiaNom, bg: astrologiaBg, txt: astrologiaTxt, ruta: "/disciplina/astrologia", parrafos: 3, enlace: "opiniones" as const, marmol: "/img/fondos/astrologia-marmol.webp", oscuro: true },
   { n: 2, nom: neuropsicologiaNom, bg: neuropsicologiaBg, txt: neuropsicologiaTxt, ruta: "/disciplina/psicologia", parrafos: 2, enlace: "formacion" as const, lista: FORMACION_PSICOLOGIA },
-  { n: 3, nom: fisiologiaNom, bg: fisiologiaBg, txt: fisiologiaTxt, ruta: "/disciplina/fisiologia", parrafos: 1, enlace: "formacion" as const, lista: FORMACION_FISIOLOGIA },
-  { n: 4, nom: culturaNom, bg: culturaBg, txt: culturaTxt, ruta: "/disciplina/filosofia", parrafos: 3, enlace: null },
+  { n: 3, nom: fisiologiaNom, bg: fisiologiaBg, txt: fisiologiaTxt, ruta: "/disciplina/fisiologia", parrafos: 3, enlace: "formacion" as const, lista: FORMACION_FISIOLOGIA, marmol: "/img/fondos/fisio-marmol-rosa.webp" },
+  { n: 4, nom: culturaNom, bg: culturaBg, txt: culturaTxt, ruta: "/disciplina/filosofia", parrafos: 2, enlace: null, marmol: "/img/fondos/filosofia-marmol-claro.webp" },
 ];
 
 // El texto junto a mi foto: todo del mismo tamaño y fuente.
@@ -47,8 +47,6 @@ const HISTORIA = [
   { k: "asesoria.historia.p2" as const },
   { k: "asesoria.historia.p3" as const },
   { k: "asesoria.historia.p4" as const },
-  { k: "asesoria.historia.p5" as const },
-  { k: "asesoria.historia.p6" as const },
 ];
 
 const Asesoria = () => {
@@ -124,7 +122,12 @@ const Asesoria = () => {
 
           <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 6, md: 8 }} maxW="1080px" mx="auto" mt={{ base: 8, md: 12 }}>
             {CAJAS.map((c, idx) => {
-              const sombra = sombraTexto(c.nom, c.bg);
+              const marmol = (c as { marmol?: string }).marmol;
+              // Con mármol claro la letra va en chocolate y sin sombra; con el mármol oscuro (Astrología)
+              // sigue la letra y la sombra de la disciplina.
+              const claro = marmol && !(c as { oscuro?: boolean }).oscuro;
+              const tinta = claro ? T : c.txt;
+              const sombra = claro ? "none" : sombraTexto(c.nom, c.bg);
               const parrafos = Array.from({ length: c.parrafos }, (_, i) => t(`asesoria.caja${c.n}.p${i + 1}` as any));
               return (
                 <Reveal key={c.n} inView direction="up" distance={26} duration={0.9} delay={(idx % 2) * 0.15} h="100%">
@@ -134,15 +137,15 @@ const Asesoria = () => {
                     position="relative"
                     overflow="hidden"
                     borderRadius="2xl"
-                    border={`1.5px solid ${c.txt}`}
-                    boxShadow={glowHeader(c.txt)}
-                    color={c.txt}
+                    border={`1.5px solid ${tinta}`}
+                    boxShadow={glowHeader(tinta)}
+                    color={tinta}
                     px={{ base: 6, md: 9 }}
                     py={{ base: 7, md: 9 }}
                     transition="transform 0.35s cubic-bezier(0.22,1,0.36,1)"
                     _hover={{ transform: "translateY(-3px)" }}
                   >
-                    <DisciplinaBgLayer nom={c.nom} borderRadius="2xl" />
+                    {marmol ? <Box position="absolute" inset={0} borderRadius="2xl" bgImage={`url(${marmol})`} bgSize="cover" bgPosition="center" /> : <DisciplinaBgLayer nom={c.nom} borderRadius="2xl" />}
                     <Flex position="relative" zIndex={1} direction="column" flex="1" textShadow={sombra}>
                       {/* Cabecera: el título a la izquierda y una raya fina debajo */}
                       <Flex align="center" gap={3}>
@@ -150,16 +153,16 @@ const Asesoria = () => {
                           {t(`asesoria.caja${c.n}.titulo` as any)}
                         </Text>
                       </Flex>
-                      <Box h="1px" w="100%" bg={`${c.txt}88`} mt={{ base: 4, md: 5 }} mb={{ base: 4, md: 5 }} />
+                      <Box h="1px" w="100%" bg={`${tinta}88`} mt={{ base: 4, md: 5 }} mb={{ base: 4, md: 5 }} />
 
                       <Flex direction="column" gap={4} flex="1">
                         {parrafos.map((p, i) => (
-                          <Text key={i} fontSize={{ base: "md", md: "lg" }} lineHeight="1.65">{p}</Text>
+                          <Text key={i} fontSize={{ base: "md", md: "lg" }} lineHeight="1.65"><TextoRico texto={p} /></Text>
                         ))}
                       </Flex>
 
                       {/* Pie: el enlace a la izquierda y, a la derecha, el botón a la página de la disciplina */}
-                      <Flex align="center" justify="space-between" gap={4} wrap="wrap" mt={{ base: 6, md: 8 }} pt={{ base: 4, md: 5 }} borderTop={`1px solid ${c.txt}44`}>
+                      <Flex align="center" justify="space-between" gap={4} wrap="wrap" mt={{ base: 6, md: 8 }} pt={{ base: 4, md: 5 }} borderTop={`1px solid ${tinta}44`}>
                         {c.enlace ? (
                           <Flex
                             as="button"
@@ -172,11 +175,11 @@ const Asesoria = () => {
                             w={{ base: "44px", md: "50px" }}
                             h={{ base: "44px", md: "50px" }}
                             borderRadius="full"
-                            border={`1.5px solid ${c.txt}`}
+                            border={`1.5px solid ${tinta}`}
                             bg="transparent"
-                            color={c.txt}
+                            color={tinta}
                             transition="background 0.25s ease, transform 0.25s ease"
-                            _hover={{ bg: `${c.txt}1f`, transform: "translateY(-2px)" }}
+                            _hover={{ bg: `${tinta}1f`, transform: "translateY(-2px)" }}
                             _focusVisible={focoBlanco}
                           >
                             <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" w="24px" h="24px" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -203,15 +206,15 @@ const Asesoria = () => {
                           px={{ base: 5, md: 6 }}
                           py="10px"
                           borderRadius="full"
-                          border={`1.5px solid ${c.txt}`}
+                          border={`1.5px solid ${tinta}`}
                           bg="transparent"
-                          color={c.txt}
+                          color={tinta}
                           fontWeight="700"
                           fontSize={{ base: "md", md: "lg" }}
                           letterSpacing="0.06em"
                           textShadow={sombra}
                           transition="background 0.25s ease"
-                          _hover={{ bg: `${c.txt}1f` }}
+                          _hover={{ bg: `${tinta}1f` }}
                           _focusVisible={focoBlanco}
                         >
                           {t(`asesoria.caja${c.n}.boton` as any)}

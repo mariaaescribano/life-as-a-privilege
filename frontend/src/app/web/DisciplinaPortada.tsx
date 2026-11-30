@@ -258,28 +258,28 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
         <Box flex={1}>
           {/* Primer box: foto de la disciplina de fondo; el texto a la izquierda y la foto a la derecha. */}
           <Box position="relative" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
-            <FondoBanda nom={d.nom} visible={banda} />
+            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/fisio-marmol-rosa-suave.webp" />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }} order={{ base: 1, md: 0 }}>
                 {/* Nada entra antes que el fondo: todo espera a `banda` (+ lo que tarda en encenderse la foto). */}
                 {(["fisioPortada.p1", "fisioPortada.p1b", "fisioPortada.p2"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="right" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
-                    <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
                       <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
                 ))}
                 <Reveal inView listo={banda} direction="right" distance={30} blur duration={1} delay={FONDO_ESPERA + 0.7}>
                   <Flex direction="column" gap={3} align={{ base: "center", md: "flex-start" }}>
-                    <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55">
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55">
                       <PalabrasVivas texto={t("fisioPortada.cita")} cursivas listo={banda} retraso={FONDO_ESPERA + 0.8} total={1.2} />
                     </Text>
                     {/* La raya nace junto a la cita y se extiende; después, el autor. */}
                     <Reveal inView listo={banda} direction="none" duration={1.2} delay={FONDO_ESPERA + 1.9} w="100%" maxW="220px">
-                      <Box h="1px" w="100%" style={{ background: `linear-gradient(to right, ${d.txt}cc, ${d.txt}00)` }} />
+                      <Box h="1px" w="100%" style={{ background: `linear-gradient(to right, ${FONDO_PAGINA_TURQUESA}cc, ${FONDO_PAGINA_TURQUESA}00)` }} />
                     </Reveal>
                     <Reveal inView listo={banda} direction="up" distance={10} blur duration={0.9} delay={FONDO_ESPERA + 2.2}>
-                      <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "md", md: "lg" }} letterSpacing="0.02em">
+                      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} letterSpacing="0.02em">
                         <TextoRico texto={t("fisioPortada.citaAutor")} />
                       </Text>
                     </Reveal>
@@ -288,7 +288,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
               </Flex>
               {/* El cuerpo: se descorre desde la derecha, se asienta con zoom, lo cruza un destello y se inclina hacia el ratón. */}
               <Box w={{ base: "260px", md: "340px", lg: "400px" }} flexShrink={0} order={{ base: 0, md: 1 }}>
-                <FotoViva desde="der" listo={banda} delay={FONDO_ESPERA} radio="22px" border={`1.5px solid ${d.txt}`}>
+                <FotoViva desde="der" listo={banda} delay={FONDO_ESPERA} radio="22px" border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}>
                   <Image src="/img/disciplinas/fisiologia-cuerpo.webp" alt="" w="100%" h="auto" display="block" loading="lazy" />
                 </FotoViva>
               </Box>
@@ -304,18 +304,18 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
 
           {/* Otra banda con la foto de la disciplina: «Descubres la grandeza…» y el siguiente párrafo. */}
           <Box position="relative" mb={{ base: "40px", md: "88px" }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
-            <FondoBanda nom={d.nom} visible={banda} />
+            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/fisio-marmol-rosa-suave.webp" />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               {/* Izquierda: las fotos de «Tus células», cambiando solas. */}
               <Box w={{ base: "260px", md: "340px", lg: "400px" }} flexShrink={0}>
-                <FotoViva desde="izq" listo={banda} delay={FONDO_ESPERA} radio="22px" border={`1.5px solid ${d.txt}`} sx={{ aspectRatio: "1 / 1" }}>
-                  <CarruselCelulas color={d.txt} conBorde={false} />
+                <FotoViva desde="izq" listo={banda} delay={FONDO_ESPERA} radio="22px" border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`} sx={{ aspectRatio: "1 / 1" }}>
+                  <CarruselCelulas color={FONDO_PAGINA_TURQUESA} conBorde={false} />
                 </FotoViva>
               </Box>
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
                 {(["fisioPortada.p4", "fisioPortada.p5"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
-                    <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
                       <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
@@ -422,12 +422,12 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           {/* Otra banda con la foto de la disciplina: el cómic del origen según la ciencia, leído aquí mismo
               (viñeta a la izquierda, texto a la derecha y flechas para pasar). */}
           <Box position="relative" mb={{ base: "56px", md: "96px" }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
-            <FondoBanda nom={d.nom} visible={banda} />
+            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/fisio-marmol-rosa-suave.webp" />
             <Box position="relative" zIndex={1}>
               <Box px={{ base: 5, md: 10, lg: 14 }} mb={{ base: 10, md: 14 }}>
-                <TituloSeccion color={d.txt} grande>{t("fisioPortada.origen")}</TituloSeccion>
+                <TituloSeccion color={FONDO_PAGINA_TURQUESA} grande>{t("fisioPortada.origen")}</TituloSeccion>
               </Box>
-              <ComicEnLinea vinetas={vinetasCiencia} color={d.txt} sombra={sombraTexto(d.nom, d.bg)} />
+              <ComicEnLinea vinetas={vinetasCiencia} color={FONDO_PAGINA_TURQUESA} sombra="none" />
             </Box>
           </Box>
 
@@ -480,13 +480,13 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
         <Box flex={1}>
           {/* Apertura: el mármol de Filosofía, la foto a la izquierda y los tres textos a la derecha. */}
           <Box position="relative" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
-            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/filosofia-marmol.webp" deriva />
+            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/filosofia-marmol-claro.webp" deriva />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
-              <FotoPsico src="/img/disciplinas/filosofia-estatua.webp" desde="izq" listo={banda} color={d.txt} respira />
+              <FotoPsico src="/img/disciplinas/filosofia-estatua.webp" desde="izq" listo={banda} color={FONDO_PAGINA_TURQUESA} respira />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
                 {(["filoPortada.p1", "filoPortada.p1b", "filoPortada.cierre", "filoLinea.t1", "filoLinea.t2", "filoLinea.t3"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
-                    <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "lg", lg: "xl" }} lineHeight="1.55" letterSpacing="0.01em">
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "lg", lg: "xl" }} lineHeight="1.55" letterSpacing="0.01em">
                       <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
@@ -625,7 +625,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           A la izquierda, su foto cuadrada; a la derecha, las puertas apiladas con el mismo
           alto que la foto. */}
       <Box flex={1} position="relative" mt={{ base: 8, md: 14 }} mb={{ base: "40px", md: "88px" }} pt={{ base: esAstro ? "72px" : "104px", md: "110px" }} pb={{ base: esAstro ? "72px" : "116px", md: "120px" }}>
-        <FondoBanda nom={d.nom} visible={banda} />
+        <FondoBanda nom={d.nom} visible={banda} src={esAstro ? "/img/fondos/astrologia-marmol.webp" : undefined} />
 
         {esAstro ? (
           <Box position="relative" zIndex={1} w="100%" maxW="1320px" mx="auto" px={{ base: 5, md: 10, lg: 14 }}>
@@ -742,7 +742,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       {/* Tercera sección, con OTRO fondo de estrellas: los autores de la historia de la Astrología, de dos en dos. */}
       {esAstro && (
         <Box position="relative" mb={{ base: "40px", md: "88px" }} pt={{ base: "64px", md: "96px" }} pb={{ base: "64px", md: "96px" }}>
-          <FondoBanda nom={d.nom} visible={banda} />
+          <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/astrologia-marmol.webp" />
           <Box position="relative" zIndex={1} w="100%" px={{ base: 5, md: 10, lg: 14 }}>
             <AutoresAstrologia lista={AUTORES_ASTROLOGIA} titulo="astroAutores.defensores" />
           </Box>
@@ -767,7 +767,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       {/* Segundo box de autores, con otro fondo de estrellas: los CRÍTICOS. */}
       {esAstro && (
         <Box position="relative" mb={{ base: "40px", md: "88px" }} pt={{ base: "64px", md: "96px" }} pb={{ base: "64px", md: "96px" }}>
-          <FondoBanda nom={d.nom} visible={banda} />
+          <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/astrologia-marmol.webp" />
           <Box position="relative" zIndex={1} w="100%" px={{ base: 5, md: 10, lg: 14 }}>
             <AutoresAstrologia lista={CRITICOS_ASTROLOGIA} titulo="astroAutores.criticos" />
           </Box>
@@ -792,7 +792,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       {/* Último apartado, con otro fondo de estrellas: Astrología en el arte (casi todo imágenes). */}
       {esAstro && (
         <Box position="relative" mb={{ base: "40px", md: "88px" }} pt={{ base: "64px", md: "96px" }} pb={{ base: "64px", md: "96px" }}>
-          <FondoBanda nom={d.nom} visible={banda} />
+          <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/astrologia-marmol.webp" />
           <Box position="relative" zIndex={1} w="100%" px={{ base: 5, md: 10, lg: 14 }}>
             <ArteAstrologia />
           </Box>
