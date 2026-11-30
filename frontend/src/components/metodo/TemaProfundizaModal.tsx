@@ -88,7 +88,7 @@ export function TemaProfundizaModal({ tema, onClose }: { tema: TemaProfundiza | 
       {/* Fondo: la foto de Fisiología a pantalla completa, nítida y sin velos (el lila liso queda debajo mientras carga). */}
       <Box position="absolute" inset={0} zIndex={0} overflow="hidden" pointerEvents="none">
         {marmol
-          ? <Box position="absolute" inset={0} bgImage={`url(${MARMOL_FISIO})`} bgSize="cover" bgPosition="center" />
+          ? <Box position="absolute" inset={0} bgImage={`url(${MARMOL_FISIO})`} bgSize="cover" bgPosition="center" style={{ filter: "blur(4px)", transform: "scale(1.04)" }} />
           : <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="0" />}
       </Box>
       <BotonCerrarDisciplina onClose={onClose} bg={fisiologiaBg} txt={TXT} zIndex={3} />

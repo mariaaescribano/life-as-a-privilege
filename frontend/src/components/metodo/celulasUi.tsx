@@ -197,9 +197,6 @@ export function FichaFisioModal({
     h: { base: "40px", md: "60px" },
     minW: { base: "40px", md: "60px" },
     bg: marmol ? "transparent" : "rgba(0,0,0,0.5)",
-    backgroundImage: marmol ? `url(${MARMOL_FISIO})` : undefined,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
     border: marmol ? `1.5px solid ${accent}` : `1px solid ${accent}aa`,
     boxShadow: marmol ? `0 0 14px ${accent}33` : "0 2px 14px rgba(0,0,0,0.45)",
     sx: marmol ? undefined : { backdropFilter: "blur(4px)" },
@@ -254,7 +251,7 @@ export function FichaFisioModal({
           bottom="-28px"
           w="calc(100% + 56px)"
           h="calc(100% + 56px)"
-          style={{ objectFit: "cover", objectPosition: "center", filter: marmol ? "none" : "blur(20px)" }}
+          style={{ objectFit: "cover", objectPosition: "center", filter: marmol ? "blur(4px)" : "blur(20px)" }}
         />
         {!marmol && <Box position="absolute" inset="0" bg="rgba(0,0,0,0.45)" />}
       </Box>
@@ -276,16 +273,17 @@ export function FichaFisioModal({
           w={{ base: "42px", md: "48px" }}
           h={{ base: "42px", md: "48px" }}
           minW={{ base: "42px", md: "48px" }}
-          bg={fisiologiaBg}
-          backgroundImage={marmol ? `url(${MARMOL_FISIO})` : fondoDeDisciplina(fisiologiaBg) ? `url('${fondoDeDisciplina(fisiologiaBg)}')` : undefined}
+          bg={marmol ? "transparent" : fisiologiaBg}
+          sx={marmol ? { backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" } : undefined}
+          backgroundImage={marmol ? undefined : fondoDeDisciplina(fisiologiaBg) ? `url('${fondoDeDisciplina(fisiologiaBg)}')` : undefined}
           backgroundSize="cover"
           backgroundPosition="center"
           border={`2px solid ${marmol ? accent : fisiologiaTxt}`}
           color={marmol ? accent : fisiologiaTxt}
           boxShadow={`0 0 12px ${marmol ? accent : fisiologiaTxt}55, 0 2px 10px rgba(0,0,0,0.4)`}
           transition="transform 0.18s ease, box-shadow 0.18s ease"
-          _hover={{ bg: fisiologiaBg, transform: "scale(1.08)", boxShadow: `0 0 16px ${marmol ? accent : fisiologiaTxt}88, 0 2px 10px rgba(0,0,0,0.4)` }}
-          _active={{ bg: fisiologiaBg }}
+          _hover={{ bg: marmol ? "transparent" : fisiologiaBg, transform: "scale(1.08)", boxShadow: `0 0 16px ${marmol ? accent : fisiologiaTxt}88, 0 2px 10px rgba(0,0,0,0.4)` }}
+          _active={{ bg: marmol ? "transparent" : fisiologiaBg }}
           _focusVisible={{ boxShadow: `0 0 0 2px ${marmol ? accent : fisiologiaTxt}` }}
           icon={<FlechaBonita dir="prev" size="22px" />}
         />

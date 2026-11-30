@@ -149,7 +149,7 @@ export function TusCelulasModal({
           inset={0}
           w="100%"
           h="100%"
-          style={{ objectFit: "cover", objectPosition: "center" }}
+          style={{ objectFit: "cover", objectPosition: "center", ...(marmol ? { filter: "blur(4px)", transform: "scale(1.04)" } : {}) }}
         />
         {/* La foto se ve entera: sin velos ni capa blanca encima. */}
         </>)}
