@@ -237,7 +237,8 @@ const Asesoria = () => {
             items={c.lista!}
             nom={c.nom}
             bg={c.bg}
-            txt={c.txt}
+            txt={(c as { marmol?: string }).marmol ? T : c.txt}
+            marmol={(c as { marmol?: string }).marmol}
             onCerrar={() => setFormacion(null)}
           />
         ))}

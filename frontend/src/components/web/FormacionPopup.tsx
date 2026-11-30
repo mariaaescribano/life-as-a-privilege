@@ -18,7 +18,7 @@ const entra = (delay: number) => ({
  * lleva a su lado la foto de su diploma (el de verdad), con su entidad y, si el diploma las trae, sus horas;
  * una raya horizontal entre cada fila. Al pulsar un diploma se ve en grande. La X, arriba a la derecha.
  */
-export function FormacionPopup({ abierto, titulo, items, nom, bg, txt, onCerrar }: {
+export function FormacionPopup({ abierto, titulo, items, nom, bg, txt, marmol, onCerrar }: {
   abierto: boolean;
   titulo: string;
   items: FormacionItem[];
@@ -26,6 +26,8 @@ export function FormacionPopup({ abierto, titulo, items, nom, bg, txt, onCerrar 
   nom: string;
   bg: string;
   txt: string;
+  /** Si se pasa, el fondo es ese mármol (en vez de la foto de la disciplina) y la letra va sin sombra. */
+  marmol?: string;
   onCerrar: () => void;
 }) {
   const [ampliado, setAmpliado] = useState<FormacionItem | null>(null);
@@ -44,7 +46,7 @@ export function FormacionPopup({ abierto, titulo, items, nom, bg, txt, onCerrar 
   }, [abierto, ampliado, onCerrar]);
 
   if (!abierto) return null;
-  const sombra = sombraTexto(nom, bg);
+  const sombra = marmol ? "none" : sombraTexto(nom, bg);
 
   return (
     <Portal>
@@ -78,7 +80,9 @@ export function FormacionPopup({ abierto, titulo, items, nom, bg, txt, onCerrar 
           onClick={(e) => e.stopPropagation()}
         >
           {/* El fondo de la disciplina: quieto mientras se desliza la lista */}
-          <DisciplinaBgLayer nom={nom} borderRadius="2xl" />
+          {marmol
+            ? <Box position="absolute" inset={0} borderRadius="2xl" bgImage={`url(${marmol})`} bgSize="cover" bgPosition="center" pointerEvents="none" />
+            : <DisciplinaBgLayer nom={nom} borderRadius="2xl" />}
 
           <Box
             as="button"
