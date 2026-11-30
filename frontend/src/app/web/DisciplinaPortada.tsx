@@ -477,8 +477,9 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
         </Box>
       ) : esFilo ? (
         <Box flex={1}>
-          {/* Apertura: la foto a la izquierda y los textos a la derecha, sobre el beige (sin mármol). */}
+          {/* Apertura: el mármol de Filosofía, la foto a la izquierda y los tres textos a la derecha. */}
           <Box position="relative" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
+            <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/filosofia-marmol-claro.webp" deriva />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               <FotoPsico src="/img/disciplinas/filosofia-estatua.webp" desde="izq" listo={banda} color={FONDO_PAGINA_TURQUESA} respira />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
