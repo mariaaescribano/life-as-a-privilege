@@ -9,7 +9,7 @@ import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
 import { presentacionPorKey, type PresentacionDisciplina } from "../../data/presentacionDisciplinas";
-import { AprendizajeIcon, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { AprendizajeIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { TusCelulasModal } from "../../components/metodo/TusCelulasModal";
 import FotoDisciplina from "../../components/web/FotoDisciplina";
 import LineaTiempoAstrologia from "../../components/web/LineaTiempoAstrologia";
@@ -508,8 +508,9 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
                 px={{ base: 8, md: 10 }}
                 py="14px"
                 borderRadius="full"
-                color={FONDO_PAGINA_BEIGE}
-                style={{ backgroundImage: "url(/img/fondos/marmol-chocolate.webp)", backgroundSize: "cover", backgroundPosition: "center" }}
+                bg="transparent"
+                color={FONDO_PAGINA_TURQUESA}
+                border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
                 fontFamily="'EB Garamond', serif"
                 fontWeight="700"
                 fontSize={{ base: "md", md: "lg" }}
@@ -517,29 +518,12 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
                 textTransform="uppercase"
                 lineHeight="1.3"
                 cursor="pointer"
-                position="relative"
-                overflow="hidden"
-                sx={{
-                  "@keyframes destelloBoton": { "0%": { left: "-55%" }, "45%,100%": { left: "130%" } },
-                  "&::after": {
-                    content: '""',
-                    position: "absolute",
-                    top: 0,
-                    bottom: 0,
-                    width: "40%",
-                    left: "-55%",
-                    background: `linear-gradient(105deg, ${FONDO_PAGINA_BEIGE}00, ${FONDO_PAGINA_BEIGE}40, ${FONDO_PAGINA_BEIGE}00)`,
-                    animation: "destelloBoton 6s ease-in-out 1.5s infinite",
-                    pointerEvents: "none",
-                  },
-                  "@media (prefers-reduced-motion: reduce)": { "&::after": { animation: "none", opacity: 0 } },
-                }}
-                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease"
-                _hover={{ transform: "translateY(-2px)", filter: "brightness(1.12)" }}
+                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), background 0.3s ease"
+                _hover={{ transform: "translateY(-2px)", bg: `${FONDO_PAGINA_TURQUESA}14` }}
                 _active={{ transform: "translateY(0) scale(0.99)" }}
                 _focusVisible={focoBlanco}
               >
-                <MandalaTinte h="26px" color={FONDO_PAGINA_BEIGE} />
+                <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
                 {t("welcome.hero.pedirCita")}
               </Flex>
             </Reveal>
