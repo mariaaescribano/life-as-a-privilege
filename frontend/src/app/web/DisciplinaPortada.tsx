@@ -9,7 +9,7 @@ import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
 import { presentacionPorKey, type PresentacionDisciplina } from "../../data/presentacionDisciplinas";
-import { AprendizajeIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { AprendizajeIcon, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { TusCelulasModal } from "../../components/metodo/TusCelulasModal";
 import FotoDisciplina from "../../components/web/FotoDisciplina";
 import LineaTiempoAstrologia from "../../components/web/LineaTiempoAstrologia";
@@ -494,8 +494,56 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             </Flex>
           </Box>
 
-          {/* La línea del tiempo de los pensadores y el botón de reservar están quitados por ahora. */}
-          <Box pb={{ base: 20, md: 28 }} />
+          {/* Debajo del mármol: el botón de reservar (la línea del tiempo de pensadores está quitada por ahora). */}
+          <Flex direction="column" align="center" gap={{ base: 6, md: 8 }} maxW="900px" mx="auto" w="100%" px={{ base: 6, md: 10 }} pt={{ base: 14, md: 20 }} pb={{ base: 20, md: 28 }} textAlign="center">
+            <Reveal inView once direction="up" distance={16} duration={0.9} delay={0.2}>
+              <Flex
+                as="button"
+                type="button"
+                onClick={() => navigate("/reservar-cita")}
+                align="center"
+                justify="center"
+                gap={{ base: 4, md: 6 }}
+                mt={{ base: 4, md: 6 }}
+                px={{ base: 8, md: 10 }}
+                py="14px"
+                borderRadius="full"
+                color={FONDO_PAGINA_BEIGE}
+                style={{ backgroundImage: "url(/img/fondos/marmol-chocolate.webp)", backgroundSize: "cover", backgroundPosition: "center" }}
+                fontFamily="'EB Garamond', serif"
+                fontWeight="700"
+                fontSize={{ base: "md", md: "lg" }}
+                letterSpacing="0.16em"
+                textTransform="uppercase"
+                lineHeight="1.3"
+                cursor="pointer"
+                position="relative"
+                overflow="hidden"
+                sx={{
+                  "@keyframes destelloBoton": { "0%": { left: "-55%" }, "45%,100%": { left: "130%" } },
+                  "&::after": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    bottom: 0,
+                    width: "40%",
+                    left: "-55%",
+                    background: `linear-gradient(105deg, ${FONDO_PAGINA_BEIGE}00, ${FONDO_PAGINA_BEIGE}40, ${FONDO_PAGINA_BEIGE}00)`,
+                    animation: "destelloBoton 6s ease-in-out 1.5s infinite",
+                    pointerEvents: "none",
+                  },
+                  "@media (prefers-reduced-motion: reduce)": { "&::after": { animation: "none", opacity: 0 } },
+                }}
+                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), filter 0.3s ease"
+                _hover={{ transform: "translateY(-2px)", filter: "brightness(1.12)" }}
+                _active={{ transform: "translateY(0) scale(0.99)" }}
+                _focusVisible={focoBlanco}
+              >
+                <MandalaTinte h="26px" color={FONDO_PAGINA_BEIGE} />
+                {t("welcome.hero.pedirCita")}
+              </Flex>
+            </Reveal>
+          </Flex>
         </Box>
       ) : esPsico ? (
         <Box flex={1}>
