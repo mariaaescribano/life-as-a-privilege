@@ -1290,6 +1290,7 @@ export const metodo = {
   "metodo.psico.tramoAntesDeNacer": "Before you were born – age {fin}",
   "metodo.psico.tramoAnios": "Ages {desde} – {hasta}",
   "metodo.psico.tuEdad": "Your age",
+  "metodo.psico.edadOAnio": "Your age or your birth year",
   "metodo.psico.anadeOtro": "Add another…",
   "metodo.psico.escribeYEnter": "Write and press Enter…",
   "metodo.psico.sinRecuerdosBoton": "No memories",

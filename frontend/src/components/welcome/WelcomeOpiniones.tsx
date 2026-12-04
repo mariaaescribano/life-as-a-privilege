@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { keyframes } from "@emotion/react";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { Reveal } from "../global/Reveal";
 import { API_URL, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
@@ -10,17 +11,22 @@ import { LifeLoader } from "../metodo/comicLoaders";
 
 /**
  * Las experiencias de las personas (TODAS las opiniones publicadas), debajo de las cuatro fotos de la portada.
- * Van en una fila que se desliza hacia los lados (con el dedo en móvil, con las flechas en escritorio), cada
- * opinión en una tarjeta (en escritorio caben tres a la vez) de borde turquesa oscuro y sin fondo; las tarjetas se frenan alineadas al borde.
+ * Se ven de una en una, en una tarjeta de borde turquesa oscuro y sin fondo; las flechas van debajo, con el
+ * contador «1/15» en medio.
  * Sin opiniones publicadas no se pinta nada.
  */
+const fundido = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+`;
+
 const Flecha = ({ dir, onClick, label }: { dir: "izq" | "dcha"; onClick: () => void; label: string }) => (
   <Box
     as="button"
     type="button"
     onClick={onClick}
     aria-label={label}
-    display={{ base: "none", md: "flex" }}
+    display="flex"
     alignItems="center"
     justifyContent="center"
     w="42px"
@@ -44,7 +50,7 @@ const WelcomeOpiniones = () => {
   const t = useT();
   const [opiniones, setOpiniones] = useState<Opinion[]>([]);
   const [cargando, setCargando] = useState(true);
-  const pista = useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     fetch(`${API_URL}/opinion`)
@@ -68,11 +74,10 @@ const WelcomeOpiniones = () => {
 
   if (opiniones.length === 0) return null;
 
-  const mover = (sentido: 1 | -1) => {
-    const el = pista.current;
-    if (!el) return;
-    el.scrollBy({ left: sentido * Math.max(280, el.clientWidth * 0.8), behavior: "smooth" });
-  };
+  const total = opiniones.length;
+  const indice = Math.min(index, total - 1);
+  const actual = opiniones[indice];
+  const mover = (sentido: 1 | -1) => setIndex((i) => (i + sentido + total) % total);
 
   return (
     <Box w="100%">
@@ -86,48 +91,38 @@ const WelcomeOpiniones = () => {
         </Reveal>
 
         <Reveal inView direction="up" distance={30} scaleFrom={0.97} duration={1.1} delay={0.15} w="100%">
-          <Flex align="center" gap={{ base: 0, md: 4 }} w="100%">
-            <Flecha dir="izq" onClick={() => mover(-1)} label="‹" />
+          <Flex direction="column" align="center" gap={{ base: 5, md: 6 }} w="100%">
+            {/* Una experiencia cada vez; key={indice} repite el fundido al cambiar. */}
             <Flex
-              ref={pista}
-              flex="1"
-              minW={0}
-              gap={{ base: 4, md: 5 }}
-              align="stretch"
-              overflowX="auto"
-              sx={{
-                scrollSnapType: "x mandatory",
-                scrollbarWidth: "none",
-                "&::-webkit-scrollbar": { display: "none" },
-                WebkitOverflowScrolling: "touch",
-              }}
-              pb={1}
+              key={indice}
+              direction="column"
+              gap={4}
+              w="100%"
+              maxW="720px"
+              px={{ base: 6, md: 10 }}
+              py={{ base: 7, md: 10 }}
+              borderRadius="2xl"
+              bg="transparent"
+              border={`1.5px solid ${T}55`}
+              animation={`${fundido} 0.45s ease`}
             >
-              {opiniones.map((op) => (
-                <Flex
-                  key={op.id}
-                  direction="column"
-                  gap={4}
-                  flex="0 0 auto"
-                  w={{ base: "82%", sm: "340px", md: "calc((100% - 40px) / 3)" }}
-                  px={{ base: 6, md: 7 }}
-                  py={{ base: 7, md: 8 }}
-                  borderRadius="2xl"
-                  bg="transparent"
-                  border={`1.5px solid ${T}55`}
-                  sx={{ scrollSnapAlign: "start" }}
-                >
-                  <Text color={T} fontFamily="'EB Garamond', serif" fontSize={{ base: "md", md: "lg" }} lineHeight="1.65" fontStyle="italic" flex="1">
-                    {op.texto}
-                  </Text>
-                  <Box h="1px" w="64px" bgGradient={`linear(to-r, ${T}cc, ${T}00)`} />
-                  <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.06em">
-                    {op.nombre}
-                  </Text>
-                </Flex>
-              ))}
+              <Text color={T} fontFamily="'EB Garamond', serif" fontSize={{ base: "md", md: "xl" }} lineHeight="1.65" fontStyle="italic">
+                {actual.texto}
+              </Text>
+              <Box h="1px" w="64px" bgGradient={`linear(to-r, ${T}cc, ${T}00)`} />
+              <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.06em">
+                {actual.nombre}
+              </Text>
             </Flex>
-            <Flecha dir="dcha" onClick={() => mover(1)} label="›" />
+
+            {/* Flechas debajo y el contador 1/15 en medio. */}
+            <Flex align="center" justify="center" gap={5}>
+              <Flecha dir="izq" onClick={() => mover(-1)} label="‹" />
+              <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.1em" minW="64px" textAlign="center">
+                {indice + 1}/{total}
+              </Text>
+              <Flecha dir="dcha" onClick={() => mover(1)} label="›" />
+            </Flex>
           </Flex>
         </Reveal>
       </Flex>

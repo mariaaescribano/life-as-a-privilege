@@ -10,26 +10,21 @@
 //
 // Sale SOLO en el navegador de María. La persona no ve nada de esto.
 //
-// Va abajo a la DERECHA (encima de «Notas» donde esta existe) porque abajo a la
-// izquierda vive «Índice».
+// Va abajo a la DERECHA porque abajo a la izquierda vive «Índice».
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useState } from "react";
-import { useLocation } from "react-router-dom";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { salirDeLaPersona, personaActiva } from "../../api/persona";
 import { focoBlanco } from "./foco";
+import { FONDO_PAGINA_TURQUESA as T, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
 
-const HALO = "0 0 22px rgba(255,255,255,0.32), 0 0 50px rgba(180,255,245,0.14)";
+const HALO = "0 0 22px rgba(255,255,255,0.32), 0 0 50px rgba(255,235,210,0.14)";
 
 export default function BarraPersona() {
   // Se lee una sola vez: la sesión no cambia de dueña sin recargar la página.
   const [quien] = useState(() => personaActiva());
   const [encogida, setEncogida] = useState(true);
-  // Donde hay «Notas» (/home y /metodo) ocupa la esquina de abajo a la derecha:
-  // la barra se apila encima.
-  const { pathname } = useLocation();
-  const conNotas = /^\/(home|metodo)(\/|$)/i.test(pathname);
-  const abajo = conNotas ? { base: "78px", md: "98px" } : { base: "18px", md: "26px" };
+  const abajo = { base: "18px", md: "26px" };
 
   if (!quien) return null;
 
@@ -51,12 +46,12 @@ export default function BarraPersona() {
         w={{ base: "46px", md: "52px" }}
         h={{ base: "46px", md: "52px" }}
         borderRadius="full"
-        bg="rgba(0,79,79,0.94)"
+        bg="rgba(59,36,24,0.96)"
         border="1.5px solid rgba(255,255,255,0.8)"
         cursor="pointer"
         boxShadow={HALO}
         transition="all 0.2s"
-        _hover={{ bg: "rgba(0,100,100,0.97)", transform: "translateY(-1px)" }}
+        _hover={{ bg: "rgba(84,54,38,0.98)", transform: "translateY(-1px)" }}
         _focusVisible={focoBlanco}
       >
         <Image src="/img/icono/life.webp" alt="" w="26px" h="26px" objectFit="contain" />
@@ -77,7 +72,7 @@ export default function BarraPersona() {
       pr={{ base: 2, md: 3 }}
       py={{ base: "9px", md: "11px" }}
       borderRadius="full"
-      bg="rgba(0,79,79,0.94)"
+      bg="rgba(59,36,24,0.96)"
       border="1.5px solid rgba(255,255,255,0.8)"
       fontFamily="'EB Garamond', serif"
       boxShadow={HALO}
@@ -113,13 +108,13 @@ export default function BarraPersona() {
           borderRadius="full"
           bg="white"
           border="1px solid white"
-          color="#008080"
+          color={T}
           fontSize={{ base: "xs", md: "sm" }}
           fontWeight="700"
           whiteSpace="nowrap"
           cursor="pointer"
           transition="all 0.18s"
-          _hover={{ bg: "#e8fffc", transform: "translateY(-1px)" }}
+          _hover={{ bg: FONDO_PAGINA_BEIGE, transform: "translateY(-1px)" }}
           _focusVisible={focoBlanco}
         >
           Volver a Asesorías

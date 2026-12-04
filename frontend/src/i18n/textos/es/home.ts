@@ -19,9 +19,11 @@ export const home = {
   /** Saludo grande del Mapa. `{coma}` trae ", Nombre" cuando se sabe el nombre. */
   /** Las dos cajas de la home de quien se acompaña (PROVISIONAL en inglés). */
   /** Titular sobre las ocho disciplinas de la home (propuesto por María; PROVISIONAL en inglés). */
-  "home.perspectivas.titulo": "Distintas perspectivas complementarias. Conócete más conociendo más.",
+  "home.perspectivas.titulo": "Conócete más conociendo más.",
   "home.cajas.lectura": "La lectura de mi carta",
   "home.cajas.diario": "Diario de sesiones",
+  "home.cajas.astral": "Tu carta astral",
+  "home.cajas.vida": "Tu línea de vida",
 
   "home.bienvenida": "Bienvenido a una comprensión más profunda de ti{coma}",
   "home.continuar": "Continuar:",

@@ -1415,6 +1415,7 @@ export const metodo = {
   "metodo.psico.tramoAntesDeNacer": "Antes de nacer – {fin} años",
   "metodo.psico.tramoAnios": "Años {desde} – {hasta}",
   "metodo.psico.tuEdad": "Tu edad",
+  "metodo.psico.edadOAnio": "Tu edad o tu año de nacimiento",
   "metodo.psico.anadeOtro": "Añade otro…",
   "metodo.psico.escribeYEnter": "Escribe y pulsa Enter…",
   "metodo.psico.sinRecuerdosBoton": "Sin recuerdos",

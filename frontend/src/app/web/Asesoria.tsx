@@ -271,18 +271,20 @@ const Asesoria = () => {
               onClick={() => navigate("/reservar-cita")}
               align="center"
               gap={{ base: 4, md: 6 }}
-              px={{ base: 8, md: 10 }}
+              px={{ base: 6, md: 10 }}
               py="14px"
-              borderRadius="full"
+              maxW="100%"
+              borderRadius={{ base: "40px", md: "full" }}
               bg="transparent"
               border={`1.5px solid ${T}`}
               color={T}
               fontFamily="'EB Garamond', serif"
               fontWeight="700"
-              fontSize={{ base: "md", md: "lg" }}
-              letterSpacing="0.16em"
+              fontSize={{ base: "sm", md: "lg" }}
+              letterSpacing={{ base: "0.12em", md: "0.16em" }}
               textTransform="uppercase"
-              whiteSpace="nowrap"
+              textAlign={{ base: "left", md: "center" }}
+              whiteSpace={{ base: "normal", md: "nowrap" }}
               cursor="pointer"
               transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease"
               _hover={{ transform: "translateY(-2px)", bg: `${T}14` }}

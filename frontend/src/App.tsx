@@ -289,7 +289,8 @@ const FisiologiaEspacio = lazy(() => import("./components/espacio/pages/Fisiolog
 const FitoterapiaEspacio = lazy(() => import("./components/espacio/pages/FitoterapiaEspacio"));
 const CelulasCuerpoPage = lazyConMetodo(() => import("./app/espacio/CelulasCuerpoPage"));
 import { ExitIntentSubscribeModal } from "./components/global/ExitIntentSubscribeModal";
-import { MiniDiario } from "./components/global/MiniDiario";
+// Aparcado: «Notas» y «Diario» (abajo a la derecha) ya no salen.
+// import { MiniDiario } from "./components/global/MiniDiario";
 const RecuperarPassword = lazy(() => import("./app/auth/RecuperarPassword"));
 const AvisoLegal = lazy(() => import("./app/legal/AvisoLegal"));
 const Privacidad = lazy(() => import("./app/legal/Privacidad"));
@@ -411,7 +412,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
     {/* Apunta qué recursos gratuitos abre quien tiene cuenta (para los emails). */}
     <RegistroActividad />
     {!antigua && <ExitIntentSubscribeModal />}
-    <MiniDiario />
+    {/* <MiniDiario /> aparcado: sin «Notas» ni «Diario» abajo a la derecha. */}
     <BarraPersona />
     {/* Suspense: cada pagina viaja en su propio fichero y se descarga solo
         cuando se entra en ella. Mientras llega, se ve la pantalla de carga de la

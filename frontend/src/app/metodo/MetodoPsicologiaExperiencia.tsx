@@ -102,6 +102,9 @@ export default function MetodoPsicologiaExperiencia() {
         setData(d);
         guardadoRef.current = JSON.parse(JSON.stringify(d));
         if (typeof d.edad === "number") setEdadInput(String(d.edad));
+        // Venir desde la línea del camino: /…?ano=N abre directamente ese año.
+        const anoUrl = new URLSearchParams(window.location.search).get("ano");
+        if (anoUrl !== null && Number.isInteger(Number(anoUrl)) && typeof d.edad === "number") setAnoAbierto(Number(anoUrl));
       } catch {
         // silencioso
       } finally {

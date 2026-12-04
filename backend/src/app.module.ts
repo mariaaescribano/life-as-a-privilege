@@ -32,7 +32,6 @@ import { MetodoTcmModule } from './metodoTcm/metodoTcm.module';
 import { MetodoFisiologiaModule } from './metodoFisiologia/metodoFisiologia.module';
 import { MetodoNutricionModule } from './metodoNutricion/metodoNutricion.module';
 import { MetodoCabalaModule } from './metodoCabala/metodoCabala.module';
-import { MetodoNotasModule } from './metodoNotas/metodoNotas.module';
 import { NotasPaginaModule } from './notasPagina/notasPagina.module';
 import { DiarioMariaModule } from './diarioMaria/diarioMaria.module';
 import { CorreoSesionModule } from './correoSesion/correoSesion.module';
@@ -86,7 +85,6 @@ export const uploadFolder = join(process.cwd(), 'img');
     MetodoFisiologiaModule,
     MetodoNutricionModule,
     MetodoCabalaModule,
-    MetodoNotasModule,
     NotasPaginaModule,
     DiarioMariaModule,
     CorreoSesionModule,

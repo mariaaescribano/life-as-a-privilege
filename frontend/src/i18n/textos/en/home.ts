@@ -18,6 +18,8 @@ export const home = {
   "home.perspectivas.titulo": "Different, complementary perspectives. Know yourself more by knowing more.",
   "home.cajas.lectura": "The reading of my chart",
   "home.cajas.diario": "Session journal",
+  "home.cajas.astral": "Your birth chart",
+  "home.cajas.vida": "Your life line",
 
   "home.bienvenida": "Welcome to a deeper understanding of yourself{coma}",
   "home.continuar": "Continue:",

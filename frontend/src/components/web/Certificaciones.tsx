@@ -109,7 +109,20 @@ const Certificaciones = () => {
   return (
     <>
       <Box px={{ base: 5, md: 10, lg: 16 }} pt={{ base: 4, md: 6 }}>
-        <Box maxW="1100px" mx="auto">
+        <Box maxW="1100px" mx="auto" position="relative" sx={{ isolation: "isolate" }}>
+          {/* Un poco de desenfoque del mármol solo detrás del título y el botón; los bordes se funden con la máscara. */}
+          <Box
+            position="absolute"
+            inset={{ base: "-20px -16px", md: "-36px -60px" }}
+            pointerEvents="none"
+            zIndex={-1}
+            sx={{
+              backdropFilter: "blur(3px)",
+              WebkitBackdropFilter: "blur(3px)",
+              maskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, #000 55%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, #000 55%, transparent 100%)",
+            }}
+          />
           <Reveal inView amount={0.5} direction="up" distance={18} duration={0.8}>
             <Text
               textAlign="center"

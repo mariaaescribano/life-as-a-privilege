@@ -6,7 +6,7 @@ export const welcome = {
   "welcome.persp.2.titulo": "Your essential philosophy",
   "welcome.persp.3.titulo": "Your being through tradition",
   "welcome.persp.4.titulo": "Your body and how it works",
-  "welcome.hero.pedirCita": "Book your first session at no cost",
+  "welcome.hero.pedirCita": "Book your first free session",
   "welcome.hero.nombre": "Your name",
   // The three core ideas (second section, WelcomePilares)
   "welcome.explorar": "Explore",

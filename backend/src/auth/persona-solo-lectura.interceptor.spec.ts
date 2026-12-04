@@ -23,7 +23,6 @@ describe('María mirando la cuenta de una persona', () => {
   });
 
   it.each([
-    ['POST', '/notas/abc123'],
     ['POST', '/notas-pagina/abc123'],
     ['PATCH', '/metodo-astrologia/admin/abc123/nacimiento'],
     ['PATCH', '/metodo-astrologia/carta-natal/abc123/cuerpo'],

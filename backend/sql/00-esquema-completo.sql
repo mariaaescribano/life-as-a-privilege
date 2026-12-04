@@ -6,10 +6,10 @@
 --
 -- Cómo se hizo (2026-11-05): las tablas y columnas salen de la base REAL (la descripción que
 -- publica PostgREST), no de memoria; encima van lo que ya está escrito en backend/sql/*.sql y
--- aún no estaba en la base (nota_pagina, camino_visto, notas.autor, suscriptor.nombre,
+-- aún no estaba en la base (nota_pagina, camino_visto, suscriptor.nombre,
 -- user.created_at), los índices, la vista estudio_stats, el RLS y el bucket de imágenes.
 --
--- Tablas (36): user, notas, diario_maria, nota_pagina, diario_sesion, recorrido_progreso, camino_visto,
+-- Tablas (36): user, diario_maria, nota_pagina, diario_sesion, recorrido_progreso, camino_visto,
 -- actividad_recurso, metodo_* (astrologia, psicologia, ayurveda, tcm, fisiologia, nutricion,
 -- cabala), psicologia_des, astrologia, astrologia_arquetipos, ayurveda, ayurveda_respuestas,
 -- tcm, tcm_respuestas, nutricion, cabala, fitoterapia, neuroPsicologia, curso, curso_revisado,
@@ -242,15 +242,6 @@ create table if not exists public.diario_maria (
   primary key (id)
 );
 
-create table if not exists public.notas (
-  id uuid default gen_random_uuid() not null,
-  user_id text not null,
-  contenido text not null,
-  categoria text,
-  created_at timestamptz default now() not null,
-  primary key (id)
-);
-
 create table if not exists public.nutricion (
   id uuid default gen_random_uuid() not null,
   "userId" text not null,
@@ -414,7 +405,6 @@ create table if not exists public.metodo_astrologia (
 );
 
 -- ── Lo que está escrito en backend/sql pero aún no estaba en la base ────────
-alter table public.notas      add column if not exists autor text;
 alter table public.suscriptor add column if not exists nombre text;
 alter table public."user"     add column if not exists created_at timestamptz;
 

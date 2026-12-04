@@ -24,6 +24,7 @@ import { claveDeSlug, porcentajeCamino } from "../../data/camino";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
 import { API_URL, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import CaminoDisciplina from "../../components/metodo/CaminoDisciplina";
+import LineaDeVidaCamino from "../../components/metodo/LineaDeVidaCamino";
 
 /** La barra de avance: se llena con un muelle suave y sin brillo. */
 function BarraAvance({ pct, color }: { pct: number; color: string }) {
@@ -107,10 +108,10 @@ export default function CaminoPagina() {
         {disc && listo && (
           <Reveal direction="down" distance={18} duration={0.7} w="100%" maxW="850px">
             <MetodoStepHeader
-              // Astrología va sin el icono de la estrella en el header del camino.
-              icon={disciplina === "astrologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
+              // Astrología y Psicología van sin icono en el header del camino.
+              icon={disciplina === "astrologia" || disciplina === "psicologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
               // La persona de lectura ve en el título a qué ha venido: «Astrología: Tu Carta Astral».
-              title={disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} - ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
+              title={disciplina === "psicologia" ? t("home.cajas.vida").toUpperCase() : disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} - ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
               nom={disc.nombre}
               bgColor={`${disc.bg}dd`}
               color={disc.txt}
@@ -138,6 +139,13 @@ export default function CaminoPagina() {
             </Text>
           </Flex>
         </Reveal>}
+
+        {/* Psicología: la línea de vida (escribes edad o año y se coloca sola) antes de las cajitas. */}
+        {listo && disciplina === "psicologia" && !sinProgreso && fase >= 1 && (
+          <Reveal direction="up" distance={14} duration={0.6} w="100%" display="flex" justifyContent="center" mt={{ base: 7, md: 9 }} mb={{ base: 9, md: 12 }}>
+            <LineaDeVidaCamino />
+          </Reveal>
+        )}
 
         {/* María, dentro del camino de la persona, ve además los botones para abrirle pasos. */}
         <CaminoDisciplina mostrar={fase >= 2} clave={clave} userId={personaActiva()?.id} esAdmin={esMariaMirando()} onCargando={setCargando} />

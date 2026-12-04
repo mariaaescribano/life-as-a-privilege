@@ -35,9 +35,8 @@ import { DisciplinaBgLayer, hasDisciplinaBg, disciplinaBgImg } from "../../compo
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { irAPagoDisciplina } from "../../components/metodo/pagoDisciplinaLink";
 // (Tu mapa quitado) import CaminoUsuario from "./CaminoUsuario";
-import MapaDePersona from "./MapaDePersona";
+// (Mapa de la persona quitado del /home; el acceso se abre desde Asesorías) import MapaDePersona from "./MapaDePersona";
 import { rutaCamino } from "../../data/camino";
-import { personaActiva } from "../../api/persona";
 // Aparcado: el aviso «Únete a la comunidad» no sale por ahora.
 // import { ComunidadPrimeraVez } from "../../components/global/ComunidadPrimeraVez";
 import { useT, type ClaveTexto } from "../../i18n";
@@ -896,25 +895,9 @@ const Home = () => {
     ir[scope]();
   }, [metodoSuscrito, psicologiaSuscrito, ayurvedaSuscrito, tcmSuscrito, fisiologiaSuscrito, nutricionSuscrito, cabalaSuscrito, culturaSuscrito]);
 
-  const suscritasCamino = {
-    metodo: metodoSuscrito,
-    psicologia: psicologiaSuscrito,
-    ayurveda: ayurvedaSuscrito,
-    tcm: tcmSuscrito,
-    fisiologia: fisiologiaSuscrito,
-    nutricion: nutricionSuscrito,
-    cabala: cabalaSuscrito,
-    cultura: culturaSuscrito,
-  };
-
-  // Solo María, en el camino de una persona: el panel donde decide qué tiene abierto.
-  const personaMaria = personaActiva();
-  const mapaMaria = personaMaria
-    ? <MapaDePersona personaId={personaMaria.id} nombre={personaMaria.name} suscritas={suscritasCamino} />
-    : null;
-
-  // María no ve «Tu mapa» (eso es de la persona): solo su panel.
-  const columnaCamino = mapaMaria; // «Tu mapa» (CaminoUsuario) QUITADO: la persona ve las dos cajas de HomeCajas.
+  // «Tu mapa» (CaminoUsuario) y «Mapa de <persona>» (MapaDePersona) QUITADOS del /home:
+  // la persona ve las dos cajas de HomeCajas y María abre los accesos desde Asesorías.
+  const columnaCamino = null;
 
   const ultimoRecorrido = (() => { try { return localStorage.getItem("ultimoRecorrido"); } catch { return null; } })();
   const contDisc = ultimoRecorrido ? disciplinaDeRuta(ultimoRecorrido) : null;
