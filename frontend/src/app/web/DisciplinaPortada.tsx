@@ -22,6 +22,7 @@ import { useCabeceraEscribiendo } from "../../components/global/cabeceraEntrada"
 import { useNombreDisciplina } from "../../i18n/nombreDisciplina";
 import { getUserMe } from "../../api/userMe";
 import { useIdioma, useT } from "../../i18n";
+import type { ClaveTexto } from "../../i18n/textos/es";
 import TextoRico from "../../components/global/TextoRico";
 import PalabrasVivas from "../../components/global/PalabrasVivas";
 import FotoViva from "../../components/global/FotoViva";
@@ -496,7 +497,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
                 {(["filoPortada.p1", "filoPortada.p1a", "filoPortada.p1b", "filoPortada.cierre", "filoLinea.t1", "filoLinea.t2", "filoLinea.t3"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
                     <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "lg", lg: "xl" }} lineHeight="1.55" letterSpacing="0.01em">
-                      <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
+                      <PalabrasVivas texto={t(k as ClaveTexto)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
                 ))}

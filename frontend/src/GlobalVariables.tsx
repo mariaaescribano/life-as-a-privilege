@@ -247,7 +247,7 @@ export const nutricionNom = "Nutrición";
 export const nutricionNomLink = "nutricion";
 // export const nutricionBg = "#e4f8e1"; // el de antes (claro: con letra beige no se leería)
 // export const nutricionTxt = "#2b362a"; // el de antes
-// PRUEBA con la foto clara (nutri-anterior.webp): superficie clara y letra chocolate.
+// PRUEBA con la foto clara (nutri.webp): superficie clara y letra chocolate.
 // Para volver a la oscura: DisciplinaBgLayer → nutri.webp, Bg "#2b362a", Txt FONDO_PAGINA_BEIGE.
 export const nutricionBg = "#e4f8e1";
 export const nutricionTxt = FONDO_PAGINA_TURQUESA;
