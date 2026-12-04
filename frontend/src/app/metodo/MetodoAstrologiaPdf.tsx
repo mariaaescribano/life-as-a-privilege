@@ -29,7 +29,7 @@ import {
   resumenPdf,
   type DatosPdfCarta,
 } from "../../components/metodo/pdf/pdfCartaAstral";
-import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 import { AREAS_TOTAL, rutaArea, tituloArea } from "../../components/metodo/astrologiaAreas";
 
@@ -176,7 +176,7 @@ export default function MetodoAstrologiaPdf() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={6}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.pdf")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

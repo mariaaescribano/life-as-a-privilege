@@ -12,7 +12,7 @@ import { ASTROLOGIA_TOTAL } from "../../components/metodo/astrologiaRecorrido";
 import { Reveal } from "../../components/global/Reveal";
 import { AstrologiaLoading } from "../../components/metodo/comicLoaders";
 import { AreaCasa } from "../../components/metodo/AreaCasa";
-import { API_URL, astrologiaBg, astrologiaTxt, AstrologiaIcon } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaTxt } from "../../GlobalVariables";
 import { useIdioma } from "../../i18n";
 
 /**
@@ -66,7 +66,7 @@ export default function MetodoAstrologiaArea() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={{ base: 6, md: 8 }}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={titulo}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

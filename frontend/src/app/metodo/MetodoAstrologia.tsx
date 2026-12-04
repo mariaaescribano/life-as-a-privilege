@@ -393,7 +393,7 @@ export default function MetodoAstrologia() {
           {/* ── Header de disciplina ── */}
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("disciplina.astrologia")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

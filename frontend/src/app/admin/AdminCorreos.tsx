@@ -32,7 +32,16 @@ interface Borrador {
 }
 
 const CLAVE = "correos:borrador:v1";
-const VACIO: Borrador = { disciplina: "psicologia", correos: "", asunto: "", mensaje: "", fondoCorreo: "disciplina", conInforme: false };
+// El mensaje que sale escrito por defecto en cada correo nuevo (texto de María).
+const MENSAJE_POR_DEFECTO = `Hola Almudena,
+
+Esta es tu lectura inicial. Ten en cuenta que es una parte muy, muy pequeña, pero espero que le encuentres valor.
+
+Cuando la leas, te agradecería mucho que me dejaras un comentario:
+https://mariaescribano.onrender.com/opiniones
+
+Si te apetece que haga la lectura completa, dímelo y te cuento más.`;
+const VACIO: Borrador = { disciplina: "psicologia", correos: "", asunto: "", mensaje: MENSAJE_POR_DEFECTO, fondoCorreo: "disciplina", conInforme: false };
 
 /** Las fotos del correo: se reducen aquí antes de subirlas (el correo pesa poco y se quitan los datos de la cámara). */
 const MAX_FOTOS = 6;
@@ -67,7 +76,7 @@ export default function AdminCorreos() {
   const [b, setB] = useState<Borrador>(() => {
     try {
       const g = JSON.parse(localStorage.getItem(CLAVE) ?? "null");
-      if (g && typeof g === "object") return { ...VACIO, ...g };
+      if (g && typeof g === "object") return { ...VACIO, ...g, mensaje: typeof g.mensaje === "string" && g.mensaje.trim() ? g.mensaje : MENSAJE_POR_DEFECTO };
     } catch { /* borrador corrupto: se empieza de cero */ }
     return VACIO;
   });

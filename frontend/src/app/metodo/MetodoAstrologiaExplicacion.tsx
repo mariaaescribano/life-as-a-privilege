@@ -15,7 +15,7 @@ import { useAstroLeidos } from "../../hooks/useAstroLeidos";
 import { BotonLeido } from "../../components/metodo/BotonLeido";
 import { esMariaMirando } from "../../api/persona";
 import { esSoloLectura } from "../../api/sesion";
-import { astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { astrologiaBg, astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { useIdioma, useT } from "../../i18n";
 import type { ClaveTexto } from "../../i18n";
 
@@ -55,7 +55,7 @@ export default function MetodoAstrologiaExplicacion() {
         <Flex direction="column" align="center" w="100%" maxW="1020px" gap={{ base: 8, md: 12 }}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%" maxW="850px">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.explicacion")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

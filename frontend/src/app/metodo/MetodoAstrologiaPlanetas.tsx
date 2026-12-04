@@ -21,7 +21,6 @@ import {
   astrologiaBg,
   astrologiaNom,
   astrologiaTxt,
-  AstrologiaIcon,
   FONDO_PAGINA_TURQUESA,
 } from "../../GlobalVariables";
 import { useT } from "../../i18n";
@@ -47,7 +46,7 @@ export default function MetodoAstrologiaPlanetas() {
       <Flex justify="center" px={{ base: 5, md: 10, lg: 16 }} pt={{ base: 8, md: 12 }}>
         <Reveal direction="down" distance={16} duration={0.6} w="100%" display="flex" justifyContent="center">
         <MetodoStepHeader
-          icon={<AstrologiaIcon size={{ base: "28px", md: "38px" }} />}
+          icon={null}
           title={t("disciplina.astrologia")}
           bgColor={`${astrologiaBg}dd`}
           color={astrologiaTxt}

@@ -531,7 +531,21 @@ export function MetodoStepHeader({
                 _focusVisible={focoBlanco}
                 sx={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
               >
-                <discCirculo.Icon size={dense ? { base: "18px", md: "22px" } : { base: "20px", md: "24px" }} />
+                {claveCamino === "metodo" ? (
+                  // Astrología: en vez de la estrella, el mandala (la silueta teñida con el color de letra del header).
+                  <Box
+                    aria-hidden
+                    w={dense ? { base: "20px", md: "24px" } : { base: "22px", md: "26px" }}
+                    h={dense ? { base: "20px", md: "24px" } : { base: "22px", md: "26px" }}
+                    bg={color}
+                    sx={{
+                      WebkitMask: "url(/img/correo/informe-mandala-astrologia.png) center / contain no-repeat",
+                      mask: "url(/img/correo/informe-mandala-astrologia.png) center / contain no-repeat",
+                    }}
+                  />
+                ) : (
+                  <discCirculo.Icon size={dense ? { base: "18px", md: "22px" } : { base: "20px", md: "24px" }} />
+                )}
               </Box>
   ) : null;
   return (

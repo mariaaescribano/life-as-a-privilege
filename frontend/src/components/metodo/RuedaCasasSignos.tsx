@@ -1,6 +1,8 @@
 import React, { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { Box, Flex } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
+import { focoBlanco } from "../global/foco";
+import { useT } from "../../i18n";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { glowHeaderDisciplina } from "./MetodoStepHeader";
 import { ZODIAC_SIGNS, cuerpoByKey } from "./astrologiaData";
@@ -43,6 +45,9 @@ export function RuedaCasasSignos() {
   const reducir = useReducedMotion();
   const entra = visto || !!reducir;
   const [activa, setActiva] = useState(0);
+  const t = useT();
+  // Dos formas de ver lo mismo: la rueda o la tabla. Un solo botón las alterna.
+  const [vista, setVista] = useState<"rueda" | "tabla">("rueda");
 
   const signo = ZODIAC_SIGNS[activa].name;
   const colorActivo = COLOR_SIGNO[signo] ?? astrologiaTxt;
@@ -57,7 +62,75 @@ export function RuedaCasasSignos() {
     >
       <DisciplinaBgLayer nom={astrologiaNom} borderRadius="2xl" overlay="rgba(8,13,30,0.28)" />
       <Flex position="relative" zIndex={1} justify="center" px={{ base: 3, md: 8 }} py={{ base: 5, md: 8 }}>
-        <Box w="100%" maxW="600px">
+        <Flex direction="column" align="center" w="100%" maxW="600px" gap={{ base: 4, md: 5 }}>
+          {/* El título es siempre el mismo, se vea la rueda o la tabla. */}
+          <Text color={astrologiaTxt} fontWeight="700" textAlign="center" textTransform="uppercase"
+                fontSize={{ base: "md", md: "xl" }} letterSpacing="0.14em" lineHeight="1.35">
+            {t("metodo.astro.regencias.titulo")}
+          </Text>
+          <Box
+            as="button"
+            type="button"
+            onClick={() => setVista((v) => (v === "rueda" ? "tabla" : "rueda"))}
+            px={6}
+            py="7px"
+            borderRadius="full"
+            bg={`${astrologiaTxt}1a`}
+            border={`1.5px solid ${astrologiaTxt}aa`}
+            color={astrologiaTxt}
+            fontWeight="600"
+            fontSize={{ base: "sm", md: "md" }}
+            cursor="pointer"
+            transition="background 0.15s ease, border-color 0.15s ease, transform 0.1s ease"
+            _hover={{ bg: `${astrologiaTxt}2b`, borderColor: `${astrologiaTxt}cc` }}
+            _active={{ transform: "scale(0.96)" }}
+            _focusVisible={focoBlanco}
+            sx={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
+          >
+            {vista === "rueda" ? t("metodo.astro.regencias.verTabla") : t("metodo.astro.regencias.verRueda")}
+          </Box>
+          {vista === "tabla" ? (
+            <Box w="100%" role="table" aria-label={t("metodo.astro.regencias.titulo")}
+                 sx={{ "@media (min-width: 768px)": { minHeight: "600px" } }}
+                 display="flex" flexDirection="column" justifyContent="center" gap={{ base: 1, md: 1.5 }}>
+              <Flex role="row" px={{ base: 3, md: 5 }} pb={1} color={`${astrologiaTxt}cc`} fontWeight="700" textTransform="uppercase"
+                    letterSpacing="0.12em" fontSize={{ base: "xs", md: "sm" }}>
+                <Box role="columnheader" w="22%">{t("metodo.astro.explica.casas")}</Box>
+                <Box role="columnheader" w="39%">{t("metodo.astro.explica.signos")}</Box>
+                <Box role="columnheader" w="39%">{t("metodo.astro.regente")}</Box>
+              </Flex>
+              {ZODIAC_SIGNS.map((sg, i) => {
+                const color = COLOR_SIGNO[sg.name] ?? astrologiaTxt;
+                const cuerpo = cuerpoByKey(REGENTE_MODERNO[i]);
+                const trazos = trazosSigno(sg.name) ?? [];
+                return (
+                  <motion.div key={sg.name} role="row"
+                    initial={reducir ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}>
+                    <Flex align="center" px={{ base: 3, md: 5 }} py={{ base: 1.5, md: 2 }} borderRadius="lg"
+                          bg={`${color}22`} borderLeft={`3px solid ${color}`} color={color} fontSize={{ base: "md", md: "xl" }}>
+                      <Box role="cell" w="22%" fontWeight="700" fontSize={{ base: "lg", md: "2xl" }} lineHeight="1">{i + 1}</Box>
+                      <Flex role="cell" w="39%" align="center" gap={2.5} fontWeight="600">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke={color} strokeWidth={1.8}
+                             strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ flexShrink: 0 }}>
+                          {trazos.map((d, j) => <path key={j} d={d} />)}
+                        </svg>
+                        {nombres.signo(sg.name)}
+                      </Flex>
+                      <Flex role="cell" w="39%" align="center" gap={2.5} fontStyle="italic">
+                        <Box as="span" fontFamily={FUENTE_GLIFOS} fontStyle="normal" fontSize={{ base: "xl", md: "2xl" }} lineHeight="1"
+                             sx={{ fontVariantEmoji: "text" }}>
+                          {cuerpo?.symbol}{VS_TEXTO}
+                        </Box>
+                        {nombres.cuerpo(REGENTE_MODERNO[i])}
+                      </Flex>
+                    </Flex>
+                  </motion.div>
+                );
+              })}
+            </Box>
+          ) : (
+          <Box w="100%">
           <svg ref={ref} viewBox="0 0 600 600" width="100%" role="group" style={{ display: "block", overflow: "visible" }}>
             {/* Las tres coronas y el centro: solo líneas finas, luz y no sombra. */}
             {[R_CENTRO, R_CASAS, R_SIGNOS, R_PLANETAS].map((r, n) => (
@@ -145,7 +218,9 @@ export function RuedaCasasSignos() {
               </text>
             </motion.g>
           </svg>
-        </Box>
+          </Box>
+          )}
+        </Flex>
       </Flex>
     </Box>
   );

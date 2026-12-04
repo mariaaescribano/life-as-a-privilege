@@ -26,7 +26,7 @@ import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { esMariaMirando } from "../../api/persona";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal } from "../../components/global/Reveal";
-import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 
 /** Qué es una caja: el planeta en su signo, o en una de sus casas. */
@@ -221,7 +221,7 @@ export default function MetodoAstrologiaCartaAstral() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={{ base: 6, md: 8 }}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.arquetipos")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

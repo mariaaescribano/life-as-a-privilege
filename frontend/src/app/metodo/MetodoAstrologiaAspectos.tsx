@@ -21,7 +21,7 @@ import { useAstroLeidos } from "../../hooks/useAstroLeidos";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal, RevealStagger, Float } from "../../components/global/Reveal";
-import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt } from "../../GlobalVariables";
 import { LetrasVivas } from "../../components/global/LetrasVivas";
 import { PalabrasVivas } from "../../components/global/PalabrasVivas";
 
@@ -207,7 +207,7 @@ export default function MetodoAstrologiaAspectos() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={6}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.aspectos")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

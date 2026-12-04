@@ -107,7 +107,8 @@ export default function CaminoPagina() {
         {disc && listo && (
           <Reveal direction="down" distance={18} duration={0.7} w="100%" maxW="850px">
             <MetodoStepHeader
-              icon={<disc.Icon size={{ base: "40px", md: "52px" }} />}
+              // Astrología va sin el icono de la estrella en el header del camino.
+              icon={disciplina === "astrologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
               // La persona de lectura ve en el título a qué ha venido: «Astrología: Tu Carta Astral».
               title={disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} - ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
               nom={disc.nombre}

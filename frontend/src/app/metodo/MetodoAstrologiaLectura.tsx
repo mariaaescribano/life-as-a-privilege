@@ -16,7 +16,7 @@ import { useImagesReady } from "../../hooks/useImagesReady";
 import { useAstroLeidos } from "../../hooks/useAstroLeidos";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal } from "../../components/global/Reveal";
-import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { BotonLeido } from "../../components/metodo/BotonLeido";
 import { useT } from "../../i18n";
 import { rutaArea, tituloArea } from "../../components/metodo/astrologiaAreas";
@@ -220,7 +220,7 @@ export default function MetodoAstrologiaLectura() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={6}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.puntosClave")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

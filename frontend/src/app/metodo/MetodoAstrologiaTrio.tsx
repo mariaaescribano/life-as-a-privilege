@@ -18,7 +18,7 @@ import { useImagesReady } from "../../hooks/useImagesReady";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { esMariaMirando } from "../../api/persona";
 import { Reveal } from "../../components/global/Reveal";
-import { API_URL, astrologiaBg, astrologiaTxt, AstrologiaIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 
 // Orden visual: Luna (izq) · Sol (centro) · Ascendente (dcha). En móvil se apila.
@@ -129,7 +129,7 @@ export default function MetodoAstrologiaTrio() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={{ base: 7, md: 9 }}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.trio")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

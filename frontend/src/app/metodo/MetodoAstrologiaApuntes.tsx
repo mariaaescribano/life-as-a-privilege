@@ -10,7 +10,7 @@ import { glowHeader } from "../../components/metodo/FotoBox";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { esMariaMirando } from "../../api/persona";
 import { Reveal } from "../../components/global/Reveal";
-import { astrologiaBg, astrologiaNom, astrologiaTxt, AstrologiaIcon } from "../../GlobalVariables";
+import { astrologiaBg, astrologiaNom, astrologiaTxt } from "../../GlobalVariables";
 import { useIdioma, useT } from "../../i18n";
 
 /**
@@ -36,7 +36,7 @@ export default function MetodoAstrologiaApuntes() {
         <Flex direction="column" align="center" w="100%" maxW="850px" gap={7}>
           <Reveal direction="down" distance={16} duration={0.6} w="100%">
             <MetodoStepHeader
-              icon={<AstrologiaIcon size={{ base: "40px", md: "52px" }} />}
+              icon={null}
               title={t("metodo.astro.paso.apuntes")}
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}

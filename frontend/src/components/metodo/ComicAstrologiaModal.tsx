@@ -254,8 +254,10 @@ export const VINETAS_CASAS: Vineta[] = [
     paragraphs: [
       "CASA I",
       "El instante del nacimiento.",
-      "La forma en que nos perciben y nos percibimos. No es lo que somos. Es la herramienta con la que avanzamos hacia el Sol natal.",
-      "También la energía de los inicios.",
+      "Cómo nos recibieron y, por tanto, cómo esperamos que nos reciban.",
+      "Nuestra forma de presentarnos ante el mundo, de percibirnos a nosotros mismos, de cómo nos perciben los demás y de entender nuestra propia identidad.",
+      "Representa la manera en que nos abrimos caminos en la vida. También se relaciona con nuestra apariencia física y nuestra salud natal.",
+      "Siempre que iniciamos algo nuevo, volvemos a esta casa.",
     ],
   },
   {
