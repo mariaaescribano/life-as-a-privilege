@@ -31,7 +31,7 @@ const TINTA = tcmTxt;
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc, 0 2px 16px ${tcmBg}88`;
 // Mismo glow ligero que el header (MetodoStepHeader, rama con fondo de disciplina),
 // para que todos los boxes queden uniformes.
-const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = "none";
 
 export default function MetodoTcm() {
   const t = useT();

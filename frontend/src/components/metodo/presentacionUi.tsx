@@ -92,8 +92,8 @@ export function CajaDisciplina({
  * halo fuerte. Llevan este mismo halo y ningún borde, para que ninguna destaque
  * más que el header ni parezca un botón. Si hay que retocarlo, se retoca aquí.
  */
-export const glowComoHeader = (txt: string): string =>
-  `0 0 20px ${txt}1a, 0 0 48px ${txt}10`;
+export const glowComoHeader = (_txt: string): string =>
+  "none";
 
 /** Caja lisa con el material de la disciplina: su foto de fondo, sin borde y con
  *  el halo del header. Es la base de las cajas de las presentaciones. */

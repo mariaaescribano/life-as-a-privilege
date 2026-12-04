@@ -13,7 +13,7 @@
 import { cabalaTxt } from "../../GlobalVariables";
 
 /** Halo del header (MetodoStepHeader, rama `useDiscBg`). Es la referencia. */
-export const CAJA_GLOW = `0 0 20px ${cabalaTxt}1a, 0 0 48px ${cabalaTxt}10`;
+export const CAJA_GLOW = "none";
 
 /** Mismo halo, con el ámbar algo más presente: para la caja destacada de una
  *  página (resultado del diagnóstico, sefirá protagonista…). Sigue sin sombra. */

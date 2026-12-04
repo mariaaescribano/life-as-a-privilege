@@ -4,7 +4,7 @@ export const disciplinas = {
   "disciplina.ayurveda": "Ayurveda",
   "disciplina.medicinaChina": "Oriental Tradition",
   "disciplina.medicinaChina.corto": "Oriental Trad.",
-  "disciplina.fisiologia": "Human Body",
+  "disciplina.fisiologia": "Physiology",
   "disciplina.nutricion": "Food",
   "disciplina.cultura": "Culture",
   "disciplina.cabala": "Kabbalah",

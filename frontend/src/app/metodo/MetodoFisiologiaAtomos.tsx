@@ -27,7 +27,7 @@ import {
 
 const MBox = motion(Box);
 const INK = `0 1px 3px ${fisiologiaBg}f5, 0 0 8px ${fisiologiaBg}cc, 0 2px 16px ${fisiologiaBg}88`;
-const GLOW_BOX = `0 0 22px ${fisiologiaTxt}1a`;
+const GLOW_BOX = "none";
 
 // ── Partículas del átomo ────────────────────────────────────────────────────
 type Tipo = "proton" | "neutron" | "electron";

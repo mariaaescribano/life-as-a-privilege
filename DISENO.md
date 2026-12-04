@@ -362,7 +362,8 @@ El sistema entero vive en `Reveal.tsx`. Se **reutiliza**, no se reescribe.
 | Visor de ilustración / lectura | `ComicViewer`, `NutrienteFichaModal`, `FichaFisioModal` |
 | Botón al final de página | `BotonPaso` |
 | Pop-up de pago de una disciplina | `Pago<Disciplina>Modal.tsx` más cercano |
-| Un recorrido como camino (cajitas + flechas) | `CaminoVista` (`components/metodo/CaminoVista.tsx`) |
+| Índice de un curso (lista serena: número · título · candado/tick; sin fotos ni halos; dic-2026) | `CaminoIndice` (`components/metodo/CaminoIndice.tsx`), lo usa `CaminoDisciplina` en `/camino/<slug>` |
+| (Antes) un recorrido como camino (cajitas + flechas) | `CaminoVista` (`components/metodo/CaminoVista.tsx`) |
 
 Cuando haya duda, **la página hermana de la misma disciplina manda**.
 

@@ -15,7 +15,7 @@ export const disciplinas = {
   "disciplina.medicinaChina": "Tradición Oriental",
   /** Versión corta para móvil, donde «Tradición Oriental» no cabe en la tarjeta. */
   "disciplina.medicinaChina.corto": "Tradición Oriental",
-  "disciplina.fisiologia": "Cuerpo Humano",
+  "disciplina.fisiologia": "Fisiología",
   "disciplina.nutricion": "Alimentación",
   "disciplina.cultura": "Cultura",
   "disciplina.cabala": "Cábala",

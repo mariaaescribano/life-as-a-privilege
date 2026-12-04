@@ -21,7 +21,7 @@ import { Box, Flex, Text, useBreakpointValue } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer";
 import { sombraSoloContraste } from "../global/disciplinaSombras";
-import { astrologiaNom, astrologiaTxt, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { Reveal } from "../global/Reveal";
 import { focoBlanco } from "../global/foco";
 import { useT } from "../../i18n";
@@ -133,7 +133,7 @@ function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "do
 
 /** El halo del header, un poco más grande (para cuando se pasa el ratón por una caja). */
 const glowHeaderGrande = (color: string) =>
-  color === astrologiaTxt ? "none" : `0 0 30px ${color}2a, 0 0 72px ${color}1a`;
+  color === astrologiaTxt ? "none" : "none";
 
 const Candado = ({ color }: { color: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -165,7 +165,7 @@ function Caja({
     try { await admin.fijar(paso.n); } catch { /* el aviso lo da quien usa la vista */ } finally { setAbriendo(false); }
   };
 
-  // Astrología: las cajas llevan el mármol (no el cielo), con letra turquesa oscuro.
+  // Astrología: las cajas llevan el mármol (no el cielo), con su letra beige de siempre.
   const marmol = nom === astrologiaNom;
   const caja = (
     <Box
@@ -179,7 +179,7 @@ function Caja({
       w="100%"
       minH={{ base: "112px", md: "148px" }}
       borderRadius="24px"
-      bg={marmol ? FONDO_PAGINA_BEIGE : bg}
+      bg={bg}
       // El MISMO halo que el header; al pasar el ratón por ESTA caja (solo por ella), el halo crece.
       boxShadow={glowHeaderDisciplina(txt)}
       cursor={pulsable ? "pointer" : "not-allowed"}
@@ -276,7 +276,7 @@ function Caja({
       {/* Visto: el tick va en el mismo sitio que el candado. */}
       {!cerrado && paso.visto && !paso.inicio && (
         <Box position="absolute" top="10px" {...(numeroEnEsquina ? { left: "10px" } : { right: "10px" })} zIndex={2}>
-          <MarcaLeido tinta={txt} bg={marmol ? FONDO_PAGINA_BEIGE : bg} inline transparente />
+          <MarcaLeido tinta={txt} bg={bg} inline transparente />
         </Box>
       )}
     </Box>

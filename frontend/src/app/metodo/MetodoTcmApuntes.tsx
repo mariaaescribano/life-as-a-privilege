@@ -31,7 +31,7 @@ import { useT } from "../../i18n";
 import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
 import type { DatosTcm } from "../../components/metodo/tcmRecorrido";
 
-const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = "none";
 
 // Candado blanco con brillo (mismo que el resto de botones de disciplina
 // bloqueada). Estaba en «Cursos», que era el último paso; ahora el último es

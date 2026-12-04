@@ -33,12 +33,12 @@ interface AyurvedaPanelProps {
  */
 export function AyurvedaPanel({
   children,
-  color,
+  color: _color,
   tile,
   px = { base: 6, md: 10 },
   py = { base: 7, md: 9 },
 }: AyurvedaPanelProps) {
-  const baseShadow = `0 0 20px ${color}1a, 0 0 48px ${color}10`;
+  const baseShadow = "none";
 
   const fondo = tile ? (
     // Fondo en bandas (la acuarela se repite a lo ancho y se apila).

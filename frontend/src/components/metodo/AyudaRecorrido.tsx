@@ -745,6 +745,8 @@ function BotonAyuda({ children, onClick, icon }: { children: React.ReactNode; on
  *  La página `inicio` es especial: solo muestra «¿Necesitas ayuda?» (que abre la
  *  reserva de llamada para hacer el recorrido acompañado) y «Orientación» (que
  *  abre un popup con un curso de acceso libre). */
+const MOSTRAR_BOTONES_AYUDA = false;
+
 export function AyudaRecorrido({ pagina, ocultarCompania }: { pagina: keyof typeof AYUDA_RECORRIDO; ocultarCompania?: boolean }) {
   const t = useT();
   // Popups.
@@ -806,7 +808,9 @@ export function AyudaRecorrido({ pagina, ocultarCompania }: { pagina: keyof type
           desbloqueado y los va abriendo al llegar al siguiente. */}
       <IndiceRecorrido progresoKey="psicologia" registroKey="psicologia" />
 
-      <Flex position="fixed" bottom={{ base: "78px", md: "98px" }} right={{ base: 4, md: 6 }} zIndex={20}
+      {/* Los botones «Orientación» y «Agenda una llamada» están APAGADOS en todos los cursos (decisión de María, 2026-12-04).
+          Para volver a encenderlos: MOSTRAR_BOTONES_AYUDA = true. */}
+      {MOSTRAR_BOTONES_AYUDA && <Flex position="fixed" bottom={{ base: "78px", md: "98px" }} right={{ base: 4, md: 6 }} zIndex={20}
             direction="column" align="flex-end" gap={2}>
         {/* Orden fijo de la columna: Orientación arriba y «Agenda una llamada»
             SIEMPRE abajo del todo. (El botón «Ejemplo» ya no existe: sus
@@ -827,7 +831,7 @@ export function AyudaRecorrido({ pagina, ocultarCompania }: { pagina: keyof type
             )}
           </>
         )}
-      </Flex>
+      </Flex>}
 
       {/* Popup previo «¿Necesitas ayuda?» → invita a hacerlo acompañado */}
       {acompPreguntaOpen && (

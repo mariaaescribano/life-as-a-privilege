@@ -86,7 +86,7 @@ export function VideoYoutube(props: {
     ordenar("setPlaybackRate", [v]);
   };
 
-  const GLOW = `0 0 20px ${color}1a, 0 0 48px ${color}10`;
+  const GLOW = "none";
   const TEXT_GLOW = `0 1px 4px ${bgColor}, 0 0 10px ${bgColor}, 0 0 22px ${bgColor}`;
 
   if (!id) {

@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { FlechaBonita } from "../global/FlechaBonita";
 import { Box, Flex, Text, Tooltip } from "@chakra-ui/react";
-import { astrologiaNom, astrologiaTxt, ayurvedaNom, ayurvedaTxt, cabalaNom, cabalaTxt, culturaNom, fisiologiaNom, neuropsicologiaNom, nutricionNom, tcmNom, tcmTxt } from "../../GlobalVariables";
+import { FONDO_PAGINA_TURQUESA, astrologiaNom, astrologiaTxt, ayurvedaNom, ayurvedaTxt, cabalaNom, cabalaTxt, culturaNom, fisiologiaNom, neuropsicologiaNom, nutricionNom, tcmNom, tcmTxt } from "../../GlobalVariables";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer";
 import { LetrasVivas } from "../global/LetrasVivas";
 import { SpaceBg } from "./SpaceBg";
@@ -56,8 +56,8 @@ const ArrowIcon = ({ dir }: { dir: "prev" | "next" }) => (
 /** Glow del box del header cuando lleva el fondo de la disciplina (Astrología,
  *  Cábala…). Se exporta para que las cajas de la MISMA página puedan llevar
  *  exactamente el mismo halo que el header en vez de una sombra propia. */
-export const glowHeaderDisciplina = (color: string) =>
-  `0 0 20px ${color}1a, 0 0 48px ${color}10`;
+export const glowHeaderDisciplina = (_color: string) =>
+  "none";
 
 interface MetodoStepHeaderProps {
   icon: React.ReactNode;
@@ -562,7 +562,7 @@ export function MetodoStepHeader({
       borderRadius="2xl"
       overflow="hidden"
       bg={useDiscBg ? "transparent" : bgColor}
-      border={useDiscBg ? "none" : `1px solid ${color}33`}
+      border={isPsico ? `1px solid ${FONDO_PAGINA_TURQUESA}` : useDiscBg ? "none" : `1px solid ${color}33`}
       boxShadow={
         // Astrología, por ahora, SIN LUZ: ni halo alrededor de la caja ni brillo en sus botones.
         sinLuz ? "none" :

@@ -70,7 +70,7 @@ function gruposLengua(capas: DimensionLengua[], t: (k: ClaveTexto) => string): G
 }
 
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
-const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = "none";
 
 // Consejos prácticos de observación (Módulo "el método"): breves, no teoría.
 const COMO_MIRAR: ClaveTexto[] = [

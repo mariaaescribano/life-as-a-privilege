@@ -7,20 +7,22 @@
 // glowBtn / glowBtnHover.
 // ─────────────────────────────────────────────────────────────────────────
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+
 export const AZUL = "#2f6fe0";
 
 /** Panel/box de contenido. */
-export const glowPanel = `0 0 34px ${AZUL}1a`;
+export const glowPanel = "none";
 /** Panel más sutil (estados vacíos, secundarios). */
-export const glowPanelSoft = `0 0 28px ${AZUL}14`;
+export const glowPanelSoft = "none";
 /** Cabecera (MetodoStepHeader → prop boxShadow). */
-export const glowHeader = `0 0 34px ${AZUL}22`;
+export const glowHeader = "none";
 /** Botón principal. */
-export const glowBtn = `0 0 24px ${AZUL}1a`;
+export const glowBtn = "none";
 /** Botón principal en hover. */
-export const glowBtnHover = `0 0 32px ${AZUL}26`;
+export const glowBtnHover = "none";
 /** Borde fino azul para enmarcar el glow de un panel. */
-export const azulBorde = `1px solid ${AZUL}33`;
+export const azulBorde = `1px solid ${FONDO_PAGINA_TURQUESA}`;
 
 /**
  * Barra de scroll de cualquier caja de acuarela (popups y paneles de

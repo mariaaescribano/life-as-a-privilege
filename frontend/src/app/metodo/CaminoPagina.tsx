@@ -22,7 +22,7 @@ import { useT } from "../../i18n";
 import { esMariaMirando, personaActiva } from "../../api/persona";
 import { claveDeSlug, porcentajeCamino } from "../../data/camino";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
-import { API_URL, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import CaminoDisciplina from "../../components/metodo/CaminoDisciplina";
 import LineaDeVidaCamino from "../../components/metodo/LineaDeVidaCamino";
 
@@ -113,8 +113,8 @@ export default function CaminoPagina() {
               // La persona de lectura ve en el título a qué ha venido: «Astrología: Tu Carta Astral».
               title={disciplina === "psicologia" ? t("home.cajas.vida").toUpperCase() : disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} - ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
               nom={disc.nombre}
-              bgColor={disciplina === "astrologia" ? FONDO_PAGINA_BEIGE : `${disc.bg}dd`}
-              color={disciplina === "astrologia" ? FONDO_PAGINA_TURQUESA : disc.txt}
+              bgColor={`${disc.bg}dd`}
+              color={disc.txt}
               fondoFoto={disciplina === "astrologia" ? "/img/fondos/astrologia-marmol.webp" : undefined}
               mb={0}
             />

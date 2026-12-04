@@ -25,7 +25,7 @@ import { irAPagoDisciplina } from "../../components/metodo/pagoDisciplinaLink";
 
 // Halo oscuro para leer el texto claro sobre el fondo morado de Fisiología.
 const INK_SHADOW = `0 1px 3px ${fisiologiaBg}f5, 0 0 8px ${fisiologiaBg}cc, 0 2px 16px ${fisiologiaBg}88`;
-const CAJA_GLOW = `0 0 20px ${fisiologiaTxt}1a, 0 0 48px ${fisiologiaTxt}10`;
+const CAJA_GLOW = "none";
 
 export default function MetodoFisiologia() {
   const t = useT();

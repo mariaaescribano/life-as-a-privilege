@@ -1,11 +1,11 @@
 import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { MandalaTinte } from "./MandalaTinte";
 import React, { useEffect, useState } from "react";
-import { Box, Flex, Image, Text } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cerrarSesionLocal, esAdminDesbloqueado, esSoloLectura, rutaHome } from "../../api/sesion";
 import { salirDeLaPersona, personaActiva, esMariaMirando } from "../../api/persona";
-// (Premium aparcado) import { getUserMe } from "../../api/userMe";
+import { getUserMe } from "../../api/userMe";
 import { useT } from "../../i18n";
 import SelectorIdioma from "./SelectorIdioma";
 import MenuHamburguesa, { type ItemMenu } from "./MenuHamburguesa";
@@ -28,12 +28,27 @@ type SiteHeaderProps = {
   userImg?: string;
 };
 
-const SiteHeader = ({ variant, userImg }: SiteHeaderProps) => {
+const SiteHeader = ({ variant }: SiteHeaderProps) => {
   const navigate = useNavigate();
   const location = useLocation();
   const t = useT();
-  const [sessionImg] = useState<string | null>(() => localStorage.getItem("img"));
   const [menuAbierto, setMenuAbierto] = useState(false);
+  // Cuenta de ASESORÍA (la crea María; `en_sesiones`): dentro de su espacio no lleva el menú de la derecha. Se recuerda
+  // la última respuesta para que el menú no parpadee al cargar cada página.
+  const [enSesion, setEnSesion] = useState<boolean>(() => {
+    try { return localStorage.getItem("enSesion") === "1"; } catch { return false; }
+  });
+  useEffect(() => {
+    if (variant === "public" || !localStorage.getItem("token")) return;
+    let cancel = false;
+    getUserMe().then((me) => {
+      if (cancel) return;
+      const si = me.data?.en_sesiones === true;
+      setEnSesion(si);
+      try { if (si) localStorage.setItem("enSesion", "1"); else localStorage.removeItem("enSesion"); } catch { /* modo privado */ }
+    }).catch(() => { /* sin respuesta: se queda lo recordado */ });
+    return () => { cancel = true; };
+  }, [variant]);
 
   // Recordamos la última página del Mapa (recorrido) visitada, para que /home
   // pueda ofrecer «Continuar por dónde lo dejé». Persiste en localStorage, así
@@ -121,13 +136,6 @@ const SiteHeader = ({ variant, userImg }: SiteHeaderProps) => {
   // mandala de dentro del proyecto no puede echarte fuera de él.
   const homeTarget = isPrivate ? rutaHome() : "/";
   const logoTarget = homeTarget;
-  // Solo se pinta una foto que el navegador pueda cargar de verdad (http/https,
-  // una ruta del propio sitio o una imagen embebida). Una ruta local guardada
-  // por error en la sesión («file:///…», «C:\…») no se puede abrir desde una web:
-  // el navegador la rechaza con «Content … may not load or link to file:///».
-  const fotoValida = (u: string | null | undefined) =>
-    u && /^(https?:\/\/|\/|data:image\/|blob:)/i.test(u.trim()) ? u.trim() : null;
-  const avatarSrc  = fotoValida(userImg) ?? fotoValida(sessionImg) ?? "/img/icono/noImg.webp";
 
   const path = location.pathname.toLowerCase();
   // «El Mapa» ya no está en el menú, así que no hace falta saber si estás en él.
@@ -409,37 +417,9 @@ const SiteHeader = ({ variant, userImg }: SiteHeaderProps) => {
         {/* La persona de lectura (sin cuenta) no cambia de idioma: sin «ES · EN». */}
         {(!sinCuenta || !isPrivate) && <SelectorIdioma compact={compact} />}
 
-        {isPrivate && !sinCuenta && (
-          <Box
-            as="button"
-            onClick={() => navigate("/user/account")}
-            aria-label={t("header.miCuenta")}
-            w={{ base: "40px", md: "50px" }}
-            h={{ base: "40px", md: "50px" }}
-            borderRadius="full"
-            overflow="hidden"
-            border={`2px solid ${FONDO_PAGINA_TURQUESA}`}
-            cursor="pointer"
-            transition="border-color 0.25s ease, box-shadow 0.25s ease"
-            _hover={{
-              borderColor: FONDO_PAGINA_TURQUESA,
-            }}
-            _focusVisible={{ borderColor: "white", ...focoBlanco }}
-            flexShrink={0}
-            p={0}
-          >
-            <Image
-              src={avatarSrc}
-              alt={t("header.miCuenta")}
-              w="100%"
-              h="100%"
-              objectFit="cover"
-            />
-          </Box>
-        )}
 
         {/* La cuenta «solo carta» va FOCALIZADA: sin menú, solo el camino (el mandala de la izquierda siempre vuelve a él). */}
-        {(!sinCuenta || enCaminoDePersona || !isPrivate) && (
+        {(!sinCuenta || enCaminoDePersona || !isPrivate) && !(isPrivate && enSesion && !enCaminoDePersona && !esAdminDesbloqueado()) && (
           <MenuHamburguesa
             abierto={menuAbierto}
             onToggle={() => setMenuAbierto((v) => !v)}

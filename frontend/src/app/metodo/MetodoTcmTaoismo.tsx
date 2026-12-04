@@ -21,7 +21,7 @@ import { useComic } from "../../i18n/comics";
 import { useT } from "../../i18n";
 
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
-const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = "none";
 
 export default function MetodoTcmTaoismo() {
   const t = useT();

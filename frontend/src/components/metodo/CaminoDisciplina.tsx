@@ -14,14 +14,15 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useIdioma, useT } from "../../i18n";
-import { API_URL, astrologiaNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL } from "../../GlobalVariables";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
 import { CAMINO, rutaVista, type CaminoKey } from "../../data/camino";
 import { useCaminoVistos } from "../../hooks/useCaminoVistos";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
-import { CaminoVista, type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
+import { CaminoIndice } from "./CaminoIndice";
+import { type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 import { psicologiaIndice } from "./psicologiaRecorrido";
 import { astrologiaIndice } from "./astrologiaRecorrido";
@@ -181,10 +182,10 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
   const admin: ControlAdmin | null = esAdmin && datos.control ? datos.control : null;
 
   return (
-    <CaminoVista
+    <CaminoIndice
       nom={disc.nombre}
       bg={disc.bg}
-      txt={disc.nombre === astrologiaNom ? FONDO_PAGINA_TURQUESA : disc.txt}
+      txt={disc.txt}
       secciones={secciones}
       // Todas las disciplinas empiezan con la casilla EMPEZAR (START): lleva a la entrada de la
       // disciplina (su cómic de origen). En Astrología, al saltarlo desemboca en la Introducción.
