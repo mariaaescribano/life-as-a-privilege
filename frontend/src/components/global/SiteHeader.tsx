@@ -181,7 +181,7 @@ const SiteHeader = ({ variant, userImg }: SiteHeaderProps) => {
   // Las opciones de la web, iguales con sesión y sin ella (cambia solo la
   // última). «El Mapa» y «Materiales» salieron del menú mientras esas páginas
   // no se usan; las rutas /elMetodo y /materiales siguen vivas.
-  const itAsesorias: ItemMenu = { etiqueta: t("header.asesorias"), onSelect: () => navigate("/asesoria"), activo: path.startsWith("/asesoria") };
+  const itAsesorias: ItemMenu = { etiqueta: t("header.asesoria"), onSelect: () => navigate("/asesoria"), activo: path.startsWith("/asesoria") };
   const itRecursos: ItemMenu = { etiqueta: t("header.formacion"), onSelect: () => navigate("/materiales"), activo: isMaterialesPage };
   const itQuienSoy: ItemMenu = { etiqueta: t("header.quienSoy"), onSelect: () => navigate("/quienSoy"), activo: path.startsWith("/quiensoy") };
   // Menú desplegable (hamburguesa): Asesorías, las cuatro perspectivas (portada de cada disciplina) y luego Recursos y Quién soy.

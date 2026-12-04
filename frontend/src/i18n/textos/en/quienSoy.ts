@@ -1,12 +1,12 @@
 export const quienSoy = {
   /** «Who I am»: the long text, in paragraphs. Format: ***x*** bold italic, **x** bold, *x* italic. (Traducción provisional: revisar.) */
   "quienSoy.a1": "I am **María Escribano**.",
-  "quienSoy.a2": "I am driven by a deep search for the ***meaning of existence*** and a genuine wish to remember that it is possible to develop our own ***potential***.",
-  "quienSoy.a3": "That search has led me to devote **more than 600 hours** to **psychology** and to study **traditional knowledge** and **physiology** in depth, attending university classes while I was enrolled in another degree.",
-  "quienSoy.a4": "Officially I studied **Computer Engineering**, which helped me *structure my thinking* and build *complex systems*. Curiously, that lets me understand *psychological patterns* better.",
-  "quienSoy.b1": "We are reminded that we must take care of the planet, of others, or of our work. But if we do not realise ***our own worth***, we will not be able to commit to doing good, because we will stop feeling that we *matter* and that our actions have consequences, both good and bad.",
-  "quienSoy.b2": "Sometimes our potential stays hidden behind *blind loyalties* to the family, *lack of confidence*, *shame* about what others might say, or *painful experiences and traumas* that keep acting without our seeing them.",
-  "quienSoy.b3": "To recognise that worth, we need to look in several places: our story and its **psychology**, **how the body works**, **symbols** and our **philosophy**, which is *our way of living*.",
+  "quienSoy.a2": "I am driven by a deep search for the ***meaning of existence*** and the genuine desire to remember that we can all develop our own ***potential***.",
+  "quienSoy.a3": "That search has led me to devote **more than 600 hours to the study of psychology**, as well as to going deeper into **traditional knowledge** and **physiology**. During my academic training, I expanded my knowledge in these areas on my own initiative.",
+  "quienSoy.a4": "My university degree is in **Computer Engineering**, a discipline that taught me to *structure thought*, analyse relationships and understand complex systems. A perspective that has helped me understand patterns of human experience.",
+  "quienSoy.b1": "We are often reminded that we must look after the planet, other people or our work, but it is hard to do so fully if we do **not** look after ourselves first. Recognising our worth lets us understand that we matter and that our decisions and actions have consequences.",
+  "quienSoy.b2": "Sometimes our potential stays hidden behind *family loyalties*, *lack of confidence*, *shame* about what others will say or *painful experiences* that keep shaping the way we think, feel and relate, without our being fully aware of it.",
+  "quienSoy.b3": "To get closer to that potential, I consider it necessary to explore different dimensions of our existence: **our story and its psychological dimension, how the body works, symbols and our personal philosophy**, understood as our way of interpreting and living life.",
   "quienSoy.c1": "***Integrate your past. Inhabit your present. Sustain your future.***",
   "quienSoy.c2": "I walk with you to **integrate your story**, **create your philosophy** and **live from your potential**.",
   "quienSoy.mision":

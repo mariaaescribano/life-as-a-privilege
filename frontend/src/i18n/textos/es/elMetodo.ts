@@ -79,7 +79,7 @@ export const elMetodo = {
    *  segundo en cursiva (es el que deja caer la pregunta grande de debajo).
    *  Van en dos claves porque se pintan con estilos distintos. */
   /** Cabecera de El Mapa: la frase principal y la secundaria, en cursiva. */
-  "elMetodo.hero.principal": "Te acompaño a integrar tu historia, crear tu filosofía y vivir desde tu potencial",
+  "elMetodo.hero.principal": "Comprende tu historia.\nReconecta contigo.\nDescubre quién puedes llegar a ser.",
   "elMetodo.hero.secundaria": "**Integra tu pasado. Habita tu presente. Sostén tu futuro.**\nNo tienes mente ni cuerpo de repuesto.",
   "elMetodo.hero.tituloAntes": "Para cambiar,",
   "elMetodo.hero.tituloPide": "pregúntate",

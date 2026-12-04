@@ -58,10 +58,12 @@ const QuienSoy = () => {
               </Box>
             </Reveal>
 
-            <Flex direction="column" flex="1" minW={0} gap={{ base: 4, md: 5 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
+            <Flex position="relative" sx={{ isolation: "isolate" }} direction="column" flex="1" minW={0} gap={{ base: 4, md: 5 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
+              {/* Parche del tono base del mármol detrás del texto: aplana las vetas justo donde hay letra y se desvanece hacia los bordes. */}
+              <Box position="absolute" inset={{ base: "-24px -20px", md: "-44px -48px" }} pointerEvents="none" zIndex={-1} style={{ background: "radial-gradient(ellipse at center, #2b1407f2 0%, #2b1407e6 55%, #2b140700 100%)" }} />
               {(["quienSoy.a2", "quienSoy.a3", "quienSoy.a4"] as const).map((k, i) => (
                 <Reveal key={k} activo={mounted} direction="left" distance={30} duration={0.9} delay={0.3 + i * 0.2}>
-                  <Text color={BEIGE} fontSize={{ base: "md", md: "lg", lg: "xl" }} lineHeight="1.7" letterSpacing="0.01em">
+                  <Text color={BEIGE} fontSize={{ base: "lg", md: "xl", lg: "22px" }} lineHeight="1.7" letterSpacing="0.01em">
                     <TextoRico texto={t(k)} />
                   </Text>
                 </Reveal>
@@ -85,7 +87,7 @@ const QuienSoy = () => {
           <Flex direction="column" flex="1" minW={0} gap={{ base: 4, md: 5 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }} order={{ base: 1, md: 0 }}>
             {(["quienSoy.b1", "quienSoy.b2", "quienSoy.b3"] as const).map((k, i) => (
               <Reveal key={k} inView direction="right" distance={30} duration={0.9} delay={i * 0.15}>
-                <Text color={T} fontSize={{ base: "md", md: "lg", lg: "xl" }} lineHeight="1.7" letterSpacing="0.01em">
+                <Text color={T} fontSize={{ base: "lg", md: "xl", lg: "22px" }} lineHeight="1.7" letterSpacing="0.01em">
                   <TextoRico texto={t(k)} />
                 </Text>
               </Reveal>

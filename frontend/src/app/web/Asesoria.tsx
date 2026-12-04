@@ -35,10 +35,10 @@ import { useT } from "../../i18n";
 // Las cuatro cajas, una debajo de otra, cada una con el fondo de su disciplina. `enlace`: "opiniones" lleva
 // a las experiencias; "formacion" abre el popup con la formación de esa disciplina.
 const CAJAS = [
-  { n: 1, nom: astrologiaNom, bg: astrologiaBg, txt: astrologiaTxt, ruta: "/disciplina/astrologia", parrafos: 3, enlace: "opiniones" as const, marmol: "/img/fondos/astrologia-marmol.webp", oscuro: true },
   { n: 2, nom: neuropsicologiaNom, bg: neuropsicologiaBg, txt: neuropsicologiaTxt, ruta: "/disciplina/psicologia", parrafos: 2, enlace: "formacion" as const, lista: FORMACION_PSICOLOGIA },
   { n: 3, nom: fisiologiaNom, bg: fisiologiaBg, txt: fisiologiaTxt, ruta: "/disciplina/fisiologia", parrafos: 3, enlace: "formacion" as const, lista: FORMACION_FISIOLOGIA, marmol: "/img/fondos/fisio-marmol-rosa.webp" },
   { n: 4, nom: culturaNom, bg: culturaBg, txt: culturaTxt, ruta: "/disciplina/filosofia", parrafos: 2, enlace: null, marmol: "/img/fondos/filosofia-marmol-claro.webp" },
+  { n: 1, nom: astrologiaNom, bg: astrologiaBg, txt: astrologiaTxt, ruta: "/disciplina/astrologia", parrafos: 3, enlace: "opiniones" as const, marmol: "/img/fondos/astrologia-marmol.webp", oscuro: true },
 ];
 
 // El texto junto a mi foto: todo del mismo tamaño y fuente.
@@ -94,7 +94,16 @@ const Asesoria = () => {
                 </Box>
               </Reveal>
 
-              <Flex direction="column" flex="1" minW={0} gap={{ base: 4, md: 5 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
+              <Flex position="relative" sx={{ isolation: "isolate" }} direction="column" flex="1" minW={0} gap={{ base: 4, md: 5 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
+                {/* Parche del tono base del mármol detrás del texto: aplana las vetas justo donde hay letra y se
+                    desvanece hacia los bordes, así el mármol se sigue viendo alrededor. */}
+                <Box
+                  position="absolute"
+                  inset={{ base: "-24px -20px", md: "-44px -48px" }}
+                  pointerEvents="none"
+                  zIndex={-1}
+                  style={{ background: "radial-gradient(ellipse at center, #2b1407f2 0%, #2b1407e6 55%, #2b140700 100%)" }}
+                />
                 {HISTORIA.map((h, i) => (
                   <Reveal key={h.k} activo={mounted} direction="left" distance={30} duration={0.9} delay={0.3 + i * 0.15}>
                     <Text
@@ -146,6 +155,16 @@ const Asesoria = () => {
                     _hover={{ transform: "translateY(-3px)" }}
                   >
                     {marmol ? <Box position="absolute" inset={0} borderRadius="2xl" bgImage={`url(${marmol})`} bgSize="cover" bgPosition="center" /> : <DisciplinaBgLayer nom={c.nom} borderRadius="2xl" />}
+                    {/* Cuerpo humano: parche del tono claro del mármol detrás del texto, para aplanar las vetas oscuras
+                        que cruzan las letras; se desvanece hacia los bordes de la caja. */}
+                    {c.n === 3 && (
+                      <Box
+                        position="absolute"
+                        inset="0"
+                        pointerEvents="none"
+                        style={{ background: "radial-gradient(ellipse 60% 48% at 50% 54%, #e9c2b2d9 0%, #e9c2b2a6 45%, #e9c2b200 100%)" }}
+                      />
+                    )}
                     <Flex position="relative" zIndex={1} direction="column" flex="1" textShadow={sombra}>
                       {/* Cabecera: el título a la izquierda y una raya fina debajo */}
                       <Flex align="center" gap={3}>

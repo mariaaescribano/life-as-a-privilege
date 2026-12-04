@@ -7,7 +7,7 @@ export const header = {
   /** Bajo el nombre de la persona: «con María Escribano». */
   "header.con": "con",
   "header.mapa": "El Mapa",
-  "header.asesoria": "Asesorías 1:1",
+  "header.asesoria": "Acompañamiento",
   "header.psicologia": "Autoconocimiento",
   "header.cuerpo": "Cuerpo",
   "header.filosofia": "Filosofía",

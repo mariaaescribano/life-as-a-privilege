@@ -80,7 +80,7 @@ export const elMetodo = {
    *  second in italics (it's the one that drops the big question below).
    *  Two keys because they're painted with different styles. */
   /** The Map header: the main phrase and the secondary one, in italics. */
-  "elMetodo.hero.principal": "I will accompany you to integrate your story, create your philosophy and live from your potential",
+  "elMetodo.hero.principal": "Understand your story.\nReconnect with yourself.\nDiscover who you can become.",
   "elMetodo.hero.secundaria": "**Integrate your past. Inhabit your present. Sustain your future.**\nYou have no spare mind or body.",
   "elMetodo.hero.tituloAntes": "To change,",
   "elMetodo.hero.tituloPide": "ask yourself",

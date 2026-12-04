@@ -262,7 +262,16 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           <Box position="relative" mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
             <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/fisio-marmol-rosa-suave.webp" />
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
-              <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }} order={{ base: 1, md: 0 }}>
+              <Flex position="relative" sx={{ isolation: "isolate" }} direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }} order={{ base: 1, md: 0 }}>
+                {/* Parche ligero del tono claro del mármol detrás del texto: aplana las vetas oscuras que cruzan las
+                    letras y se desvanece hacia los bordes, así el mármol se sigue viendo alrededor. */}
+                <Box
+                  position="absolute"
+                  inset={{ base: "-20px -16px", md: "-36px -40px" }}
+                  pointerEvents="none"
+                  zIndex={-1}
+                  style={{ background: "radial-gradient(ellipse 60% 55% at 50% 52%, #e2bca9d9 0%, #e2bca9a6 45%, #e2bca900 100%)" }}
+                />
                 {/* Nada entra antes que el fondo: todo espera a `banda` (+ lo que tarda en encenderse la foto). */}
                 {(["fisioPortada.p1", "fisioPortada.p1b", "fisioPortada.p2"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="right" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
@@ -349,9 +358,10 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
               borderRadius="full"
               fontFamily="'EB Garamond', serif"
               cursor="pointer"
-              boxShadow={`0 0 26px ${d.bg}88, 0 0 60px ${d.bg}44`}
+              border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
+              boxShadow={`0 0 12px ${d.bg}2e`}
               transition="transform 0.35s cubic-bezier(0.22,1,0.36,1), box-shadow 0.35s ease"
-              _hover={{ transform: "translateY(-4px)", boxShadow: `0 0 34px ${d.bg}bb, 0 0 80px ${d.bg}66` }}
+              _hover={{ transform: "translateY(-4px)", boxShadow: `0 0 18px ${d.bg}44` }}
               _active={{ transform: "translateY(-1px) scale(0.985)" }}
               _focusVisible={focoBlanco}
             >
@@ -483,7 +493,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
               <FotoPsico src="/img/disciplinas/filosofia-estatua.webp" desde="izq" listo={banda} color={FONDO_PAGINA_TURQUESA} respira />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
-                {(["filoPortada.p1", "filoPortada.p1b", "filoPortada.cierre", "filoLinea.t1", "filoLinea.t2", "filoLinea.t3"] as const).map((k, i) => (
+                {(["filoPortada.p1", "filoPortada.p1a", "filoPortada.p1b", "filoPortada.cierre", "filoLinea.t1", "filoLinea.t2", "filoLinea.t3"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
                     <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "lg", lg: "xl" }} lineHeight="1.55" letterSpacing="0.01em">
                       <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />

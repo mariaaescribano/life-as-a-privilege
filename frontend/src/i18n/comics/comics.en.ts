@@ -27,51 +27,61 @@ export const COMICS_EN: Record<string, ComicEn> = {
     {
       paragraphs: [
         "Long before you were born, there was already a story.",
-        "The wounds, the stories, the love, the resentment, the fears and the way your parents treated themselves and each other were already shaping how you would see reality.",
+        "The wounds, the experiences, the love, the fears and the way your parents related to themselves and to each other were already beginning to shape you.",
       ],
     },
     {
       paragraphs: [
-        "Your story began to take shape from your mother's pregnancy, out of her own story and your father's. They gave you the love they were able to give and the pain they never learned to heal.",
+        "Your story began to develop even before your birth. During pregnancy, your mother's body, thoughts and circumstances were already influencing your development. Afterwards, family experiences, bonds and the environment you grew up in kept leaving a mark on you.",
+        "Your parents also had a story of their own. They gave you the resources, the care and the love they could, shaped by their own experiences and circumstances.",
       ],
     },
     {
       paragraphs: [
-        "A child's brain always develops by adapting to the people who take care of it. That is why many of the connections that today run the way you feel, think and relate to others were formed when you still couldn't understand — or put into words — what you were living through.",
+        "A child's brain develops in relation to its environment.",
+        "From the very first moments of life, the brain organises itself through interaction with those who care for us and with the world around us.",
+        "That is why many of our emotional responses and ways of relating begin to develop before we can understand, or remember in words, what we are living.",
       ],
     },
     {
       paragraphs: [
-        "As a way of bonding, children need to hold on to the love of their caregivers.",
-        "Children usually want their parents to be happy, so when they see their parents distressed, angry or sad, they blame themselves, thinking it is their fault that their parents treat them unfairly. This is where the belief takes root: it's not that they don't love me, it's that I don't deserve love.",
+        "In childhood, we need a bond with those who care for us.",
+        "Children depend on their caregivers to feel protected and to develop a sense of safety.",
+        "In certain circumstances, when they perceive distress, anger or rejection in their figures of reference, they may come to interpret that they themselves are to blame for what is happening.",
+        "Sometimes, that interpretation can become a painful belief: “They are right, there must be something very wrong with me for them to treat me like this.”",
       ],
     },
     {
       paragraphs: [
-        "A very difficult conflict appeared...",
-        "The attachment system said: «Come closer, that's the person who protects you.»",
-        "The defense system answered: «Get away, that's also the person who hurts you.»",
-        "To resolve that contradiction, many children reach a devastating conclusion: «I am the problem.»",
+        "A very difficult conflict can arise...",
+        "The attachment system seems to say: “Come closer, there is the one who protects you.”",
+        "Meanwhile, the defensive response may say: “Move away, there is also the one who hurts you.”",
+        "When the person you depend on to feel protected is also a source of fear or suffering, contradictory responses and deep confusion can appear.",
+        "Some children end up internalising a painful conclusion: “The problem is me.”",
       ],
     },
     {
       paragraphs: [
-        "Even when we grow up, we can carry the wounds of childhood with us.",
-        "Wherever we go, we may keep thinking that we are not enough.",
+        "Even as you grow up, some of those experiences can keep influencing you.",
+        "The ways of interpreting the world, relating and protecting yourself that you developed in childhood can carry on into adult life.",
+        "Wherever you go, you may keep feeling that you are not enough, that you have to prove your worth or that you do not deserve to receive love.",
       ],
     },
     {
       paragraphs: [
-        "That is how many people live: believing they are insufficient, blaming themselves and repeating adaptations that once helped them survive and today keep them trapped.",
-        "«If the people who were supposed to love me couldn't do it, it means I don't deserve love. Who could ever love me?»",
+        "This is how some wounds and patterns persist.",
+        "We may keep blaming ourselves, feeling inadequate or repeating responses that at some point helped us adapt to our surroundings.",
+        "“If those who were meant to love me could not, perhaps it means I am not worthy of love. So who could love me?”",
       ],
     },
     {
       paragraphs: [
-        "But today you can start down another path.",
-        "Your parents, your grandparents and your ancestors also felt unloved in their own story. That is why they gave you what they were able to give.",
-        "Understanding doesn't mean excusing; it means stopping carrying a weight that was never your fault.",
-        "Learn to look at yourself and treat yourself with the love you always needed.",
+        "But having learned to see yourself that way does not make it true.",
+        "Today you can begin to build a different relationship with yourself.",
+        "Your parents, your grandparents and the generations before them also had their own experiences, difficulties and ways of relating to the world.",
+        "Understanding how their story may have influenced yours does not mean justifying the harm or downplaying what you went through.",
+        "It means recognising that what happened does not determine your worth and does not have to define your future.",
+        "You can begin to question the beliefs you learned, understand your needs and develop a kinder way of looking at and treating yourself.",
       ],
     },
   ],
@@ -128,52 +138,62 @@ export const COMICS_EN: Record<string, ComicEn> = {
   "origen-ciencia": [
     {
       paragraphs: [
-        "About 13.8 billion years ago, the whole universe was concentrated in a tiny, extremely dense point.",
-        "Then the Big Bang happened: space began to expand and the first particles were born.",
+        "About 13.8 billion years ago, the expansion of the universe began.",
+        "In its first moments, the universe was extremely hot and dense.",
+        "With the Big Bang, space began to expand and, as the universe cooled, the first particles appeared and, later, the first atoms.",
       ],
     },
     {
       paragraphs: [
-        "Gravity gathered those particles together.",
-        "That's how the first stars were born — factories where nuclear fusion joined particles to create new atoms, like carbon, oxygen or iron.",
+        "Gravity gathered matter together.",
+        "Over time, gas began to clump together, forming the first stars.",
+        "Inside them, through nuclear fusion, elements such as carbon, oxygen and others essential for life were formed.",
       ],
     },
     {
       paragraphs: [
-        "When those stars died, they released the atoms they had formed into space.",
-        "New stars, planets and solar systems took shape out of that material.",
+        "Stars also come to an end.",
+        "When some stars reach the end of their lives, they release part of the elements they have formed into space.",
+        "Other elements originate in extraordinary cosmic events, such as supernova explosions and collisions of neutron stars.",
+        "That material enriched the universe and made possible the formation of new generations of stars and planets.",
       ],
     },
     {
       paragraphs: [
-        "Planets are born from atoms made by stars. One of those planets was the Earth.",
-        "Over millions of years, it kept changing until it became a place able to hold Life.",
+        "One of those systems was our solar system.",
+        "About 4.6 billion years ago, a cloud of gas and dust began to concentrate under the effect of gravity.",
+        "Around the newly formed Sun, the remaining material gradually gathered until it gave rise to the planets, Earth among them.",
+        "Over millions of years, our planet was transformed until it reached conditions that allowed life to appear.",
       ],
     },
     {
       paragraphs: [
-        "Atoms combined into molecules.",
-        "Some of them managed to organize into cells, and over millions of years those first cells gave rise to every living thing there is.",
+        "Atoms combined to form molecules.",
+        "On the early Earth, chemical processes arose that, over a history still being studied by science, gave rise to the first living systems.",
+        "Over billions of years, biological evolution gave rise to an enormous diversity of organisms, from the first forms of life to the living beings we know today.",
       ],
     },
     {
       paragraphs: [
-        "In nature, nothing is wasted.",
-        "Atoms pass constantly from one being to another through cycles like those of water, carbon, nitrogen or oxygen.",
-        "There's no such thing as what we call death — everything is transformed.",
+        "In nature, matter is constantly transformed.",
+        "Atoms circulate between the air, water, soil and living beings through natural cycles such as those of carbon, nitrogen and oxygen.",
+        "When an organism dies, its components also take part in these processes of transformation and recycling.",
       ],
     },
     {
       paragraphs: [
-        "The atoms that make up your body were born inside stars.",
-        "Before they were in you, they may have been part of a mountain, an ocean, an animal or a flower.",
-        "Today they make you; tomorrow they may not.",
+        "The atoms that make up your body have a history far older than you.",
+        "Many of the chemical elements that make you up were formed in stars and in other cosmic events before the birth of the Sun.",
+        "Before becoming part of you, those atoms may have been in water, soil, plants or other living beings.",
+        "Today they are part of your body. And someday they will become part of other natural processes.",
       ],
     },
     {
       paragraphs: [
-        "We're not individuals made of stardust.",
-        "We're the universe experiencing itself.",
+        "We are not something separate from the universe.",
+        "We are made of the same matter as the stars, the planets and everything around us.",
+        "We are a part of that universe which, through life and consciousness, has come to observe itself and ask questions about itself.",
+        "We are stardust, but we are also life.",
       ],
     },
   ],
