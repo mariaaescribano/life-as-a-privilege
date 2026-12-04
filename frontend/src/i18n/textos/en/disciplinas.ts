@@ -1,6 +1,6 @@
 export const disciplinas = {
   "disciplina.astrologia": "Astrology",
-  "disciplina.psicologia": "Self-Knowledge",
+  "disciplina.psicologia": "Psychoeducation",
   "disciplina.ayurveda": "Ayurveda",
   "disciplina.medicinaChina": "Oriental Tradition",
   "disciplina.medicinaChina.corto": "Oriental Trad.",

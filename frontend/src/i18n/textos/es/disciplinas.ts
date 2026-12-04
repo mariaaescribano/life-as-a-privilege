@@ -8,7 +8,7 @@
  */
 export const disciplinas = {
   "disciplina.astrologia": "Astrología",
-  "disciplina.psicologia": "Autoconocimiento",
+  "disciplina.psicologia": "Psicoeducación",
   /** El nombre interno sigue siendo «Hinduismo» (URLs, BD), pero en pantalla
    *  la disciplina se llama «Ayurveda» en toda la web (2026-09-29). */
   "disciplina.ayurveda": "Ayurveda",

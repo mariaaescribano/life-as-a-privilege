@@ -21,7 +21,7 @@ import { Box, Flex, Text, useBreakpointValue } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer";
 import { sombraSoloContraste } from "../global/disciplinaSombras";
-import { astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { astrologiaNom, astrologiaTxt, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { Reveal } from "../global/Reveal";
 import { focoBlanco } from "../global/foco";
 import { useT } from "../../i18n";
@@ -165,6 +165,8 @@ function Caja({
     try { await admin.fijar(paso.n); } catch { /* el aviso lo da quien usa la vista */ } finally { setAbriendo(false); }
   };
 
+  // Astrología: las cajas llevan el mármol (no el cielo), con letra turquesa oscuro.
+  const marmol = nom === astrologiaNom;
   const caja = (
     <Box
       as="button"
@@ -177,7 +179,7 @@ function Caja({
       w="100%"
       minH={{ base: "112px", md: "148px" }}
       borderRadius="24px"
-      bg={bg}
+      bg={marmol ? FONDO_PAGINA_BEIGE : bg}
       // El MISMO halo que el header; al pasar el ratón por ESTA caja (solo por ella), el halo crece.
       boxShadow={glowHeaderDisciplina(txt)}
       cursor={pulsable ? "pointer" : "not-allowed"}
@@ -188,7 +190,7 @@ function Caja({
     >
       {hasDisciplinaBg(nom) && (
         <Box position="absolute" inset={0}>
-          <DisciplinaBgLayer nom={nom} borderRadius="24px" overlay={`${bg}59`} />
+          <DisciplinaBgLayer nom={nom} borderRadius="24px" overlay={marmol ? "#00000000" : `${bg}59`} imageSrc={marmol ? "/img/fondos/astrologia-marmol.webp" : undefined} />
         </Box>
       )}
       {/* La casilla en la que vas: un aro de luz que late despacio. */}
@@ -274,7 +276,7 @@ function Caja({
       {/* Visto: el tick va en el mismo sitio que el candado. */}
       {!cerrado && paso.visto && !paso.inicio && (
         <Box position="absolute" top="10px" {...(numeroEnEsquina ? { left: "10px" } : { right: "10px" })} zIndex={2}>
-          <MarcaLeido tinta={txt} bg={bg} inline transparente />
+          <MarcaLeido tinta={txt} bg={marmol ? FONDO_PAGINA_BEIGE : bg} inline transparente />
         </Box>
       )}
     </Box>

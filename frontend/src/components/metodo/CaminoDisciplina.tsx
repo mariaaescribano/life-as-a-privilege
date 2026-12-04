@@ -14,7 +14,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useIdioma, useT } from "../../i18n";
-import { API_URL } from "../../GlobalVariables";
+import { API_URL, astrologiaNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
 import { CAMINO, rutaVista, type CaminoKey } from "../../data/camino";
 import { useCaminoVistos } from "../../hooks/useCaminoVistos";
@@ -184,7 +184,7 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
     <CaminoVista
       nom={disc.nombre}
       bg={disc.bg}
-      txt={disc.txt}
+      txt={disc.nombre === astrologiaNom ? FONDO_PAGINA_TURQUESA : disc.txt}
       secciones={secciones}
       // Todas las disciplinas empiezan con la casilla EMPEZAR (START): lleva a la entrada de la
       // disciplina (su cómic de origen). En Astrología, al saltarlo desemboca en la Introducción.

@@ -107,7 +107,7 @@ export default function HomeCajas() {
         </Box>
       </Caja>
 
-      <Caja titulo={t("home.cajas.vida")} ruta={ir("psicologia")} retraso={0.45} letra={T} marmol="/img/fondos/psciologia.webp" />
+      <Caja titulo={t("home.cajas.vida")} ruta={ir("psicologia")} retraso={0.45} letra={T} marmol="/img/fondos/psciologia-marmol.webp" />
 
       <Caja titulo={nombreDisciplina(fisiologiaNom)} ruta={ir("fisiologia")} retraso={0.6} letra={T} marmol="/img/fondos/fisio-marmol-rosa.webp" />
 

@@ -94,6 +94,8 @@ interface MetodoStepHeaderProps {
   hideCursos?: boolean;
   /** Sin halo ni sombra de letra (las páginas de los cursos). */
   sinLuz?: boolean;
+  /** Foto de fondo propia en lugar del cielo de Astrología (el mármol del camino). */
+  fondoFoto?: string;
   /** El título va SIEMPRE en una sola línea: si a su tamaño natural no cabe,
    *  se encoge (paso a paso) hasta que quepa. Nunca salta a dos líneas ni se
    *  trunca. Ignora el modo `tituloUniforme` de las disciplinas (que sí
@@ -341,6 +343,7 @@ export function MetodoStepHeader({
   tallTitle = false,
   hideCursos = false,
   sinLuz: sinLuzProp = false,
+  fondoFoto,
   fitTitle = false,
   titleScale = 1,
   multiline = false,
@@ -396,7 +399,7 @@ export function MetodoStepHeader({
   // se queda en el icono solo (la palabra no cabía). Lo decide el header (no
   // cada página), así que las páginas siguen pasando su `label` de siempre,
   // que queda de aria-label.
-  const ilusColor = headerNom === astrologiaNom ? astrologiaTxt
+  const ilusColor = headerNom === astrologiaNom ? (fondoFoto ? color : astrologiaTxt)
     : headerNom === ayurvedaNom ? ayurvedaTxt
     : headerNom === tcmNom ? tcmTxt
     : headerNom === cabalaNom ? cabalaTxt
@@ -571,9 +574,9 @@ export function MetodoStepHeader({
     >
       {/* Astrología: el cielo VIVO (estrellas que titilan, estrella fugaz, la foto a la deriva), el
           mismo que el de sus cajas. Las demás disciplinas, su foto de siempre. */}
-      {useDiscBg && (headerNom === astrologiaNom
+      {useDiscBg && (headerNom === astrologiaNom && !fondoFoto
         ? <SpaceBg overlay="rgba(8,13,30,0.25)" escala={0.45} />
-        : <DisciplinaBgLayer nom={headerNom!} borderRadius="2xl" />)}
+        : <DisciplinaBgLayer nom={headerNom!} borderRadius="2xl" imageSrc={fondoFoto} overlay={fondoFoto ? "#00000000" : undefined} />)}
 
       <Box position="relative" zIndex={1} px={{ base: 4, md: dense ? 10 : 14 }}
            py={dense ? { base: 2.5, md: 3 } : { base: 3, md: 4 }}>
