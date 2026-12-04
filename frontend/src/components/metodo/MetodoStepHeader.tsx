@@ -57,7 +57,7 @@ const ArrowIcon = ({ dir }: { dir: "prev" | "next" }) => (
  *  Cábala…). Se exporta para que las cajas de la MISMA página puedan llevar
  *  exactamente el mismo halo que el header en vez de una sombra propia. */
 export const glowHeaderDisciplina = (color: string) =>
-  `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${color}1a, 0 0 48px ${color}10`;
+  `0 0 20px ${color}1a, 0 0 48px ${color}10`;
 
 interface MetodoStepHeaderProps {
   icon: React.ReactNode;
@@ -155,7 +155,7 @@ const StepBtn = ({ label, color, onClick, disabled, icon, disabledTooltip, white
       // casi instantáneo al pulsar. background/border/box-shadow son las
       // propiedades que pintan el "pressed".
       transition="background 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, color 0.08s ease, transform 0.08s ease"
-      boxShadow={disabled || sinLuz ? "none" : `0 0 10px rgba(255,255,255,0.16), 0 0 22px ${c}44, inset 0 0 12px ${c}22`}
+      boxShadow={disabled || sinLuz ? "none" : `0 0 22px ${c}44, inset 0 0 12px ${c}22`}
       // En el header de TCM (whiteBg) el texto lleva una sombra granate oscura
       // para contrastar con el fondo de la disciplina.
       textShadow={whiteBg && !disabled ? "0 1px 4px rgba(58,10,10,0.95), 0 2px 10px rgba(58,10,10,0.85), 0 0 5px rgba(58,10,10,0.8)" : undefined}
@@ -171,14 +171,14 @@ const StepBtn = ({ label, color, onClick, disabled, icon, disabledTooltip, white
       _hover={disabled ? undefined : {
         bg: hoverBg,
         borderColor: `${c}cc`,
-        boxShadow: sinLuz ? "none" : `0 0 14px rgba(255,255,255,0.35), 0 0 30px ${c}33, 0 0 30px ${c}44`,
+        boxShadow: sinLuz ? "none" : `0 0 30px ${c}33, 0 0 30px ${c}44`,
       }}
       // _active: feedback inmediato al pulsar (móvil y desktop).
       _active={disabled ? undefined : {
         bg: activeBg,
         borderColor: c,
         transform: "scale(0.96)",
-        boxShadow: sinLuz ? "none" : `0 0 22px rgba(255,255,255,0.5), 0 0 42px ${c}66`,
+        boxShadow: sinLuz ? "none" : `0 0 42px ${c}66`,
       }}
       // Sin texto visible, el botón se queda mudo para los lectores de pantalla:
       // se le pone de nombre la etiqueta que llevaba (sin la flecha del texto).
@@ -525,8 +525,8 @@ export function MetodoStepHeader({
                 color={color}
                 cursor="pointer"
                 transition="background 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, transform 0.08s ease"
-                boxShadow={sinLuz ? "none" : `0 0 10px rgba(255,255,255,0.16), 0 0 22px ${color}44, inset 0 0 12px ${color}22`}
-                _hover={{ bg: btnWhiteBg ? "rgba(255,255,255,0.12)" : `${color}2b`, borderColor: `${color}cc`, boxShadow: sinLuz ? "none" : `0 0 14px rgba(255,255,255,0.35), 0 0 30px ${color}44` }}
+                boxShadow={sinLuz ? "none" : `0 0 22px ${color}44, inset 0 0 12px ${color}22`}
+                _hover={{ bg: btnWhiteBg ? "rgba(255,255,255,0.12)" : `${color}2b`, borderColor: `${color}cc`, boxShadow: sinLuz ? "none" : `0 0 30px ${color}44` }}
                 _active={{ transform: "scale(0.94)" }}
                 _focusVisible={focoBlanco}
                 sx={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
@@ -566,7 +566,7 @@ export function MetodoStepHeader({
         boxShadow ??
         (useDiscBg
           ? glowHeaderDisciplina(color)
-          : `0 4px 20px rgba(0,0,0,0.22), 0 0 12px rgba(255,255,255,0.14), 0 0 26px rgba(255,255,255,0.07), 0 0 16px ${color}2b`)
+          : `0 4px 20px rgba(0,0,0,0.22), 0 0 16px ${color}2b`)
       }
     >
       {/* Astrología: el cielo VIVO (estrellas que titilan, estrella fugaz, la foto a la deriva), el
@@ -641,7 +641,7 @@ export function MetodoStepHeader({
                 style={{
                   textShadow: sinLuz ? "none" : useDiscBg
                     ? `0 1px 3px ${bgHex}f5, 0 0 8px ${bgHex}cc, 0 2px 16px ${bgHex}88`
-                    : `0 0 14px rgba(255,255,255,0.6), 0 0 30px rgba(255,255,255,0.3), 0 0 60px ${color}55`,
+                    : `0 0 60px ${color}55`,
                 }}
               >
                 {tituloMagico

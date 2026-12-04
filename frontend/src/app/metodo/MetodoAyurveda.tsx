@@ -34,7 +34,7 @@ import { irAPagoDisciplina } from "../../components/metodo/pagoDisciplinaLink";
 const TINTA = ayurvedaTxt;
 const PAPEL = "#fbf4e8";
 const INK_SHADOW = `0 1px 2px ${PAPEL}, 0 0 6px ${PAPEL}, 0 0 13px ${ayurvedaBg}`;
-const glowPanel = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`;
+const glowPanel = `0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`;
 
 export default function MetodoAyurveda() {
   const t = useT();

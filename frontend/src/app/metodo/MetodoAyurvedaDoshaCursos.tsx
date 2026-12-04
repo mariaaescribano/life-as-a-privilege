@@ -176,7 +176,7 @@ export default function MetodoAyurvedaDoshaCursos() {
               mx="auto"
               borderRadius="2xl"
               overflow="hidden"
-              boxShadow={`0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`}
+              boxShadow={`0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`}
             >
               <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
               <Box position="relative" zIndex={1} px={{ base: 6, md: 10 }} py={{ base: 7, md: 9 }} textAlign="center">

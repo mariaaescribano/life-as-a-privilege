@@ -35,7 +35,7 @@ import { irAPagoDisciplina } from "../../components/metodo/pagoDisciplinaLink";
 // que el texto va en verde oscuro (nutricionTxt) con un halo claro que lo
 // despega de las zonas de la foto con más detalle.
 // Glow de la caja = el mismo de la cabecera (a juego, siempre glow, nunca sombra).
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${nutricionTxt}1a, 0 0 48px ${nutricionTxt}10`;
+const CAJA_GLOW = `0 0 20px ${nutricionTxt}1a, 0 0 48px ${nutricionTxt}10`;
 
 export default function MetodoNutricion() {
   const t = useT();

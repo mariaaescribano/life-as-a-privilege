@@ -8,7 +8,7 @@ import { ICONO_ELEMENTO, FOTO_ELEMENTO, CONTENIDO_ELEMENTOS } from "./tcmElement
 import { useContenidoElemento, useNombresElementos } from "./tcmElementosEn";
 import { useT, type ClaveTexto } from "../../i18n";
 
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
 
 // Los 5 elementos del selector «florecen» uno a uno al asomar el box en pantalla.
 const MotionG = motion.g as any;

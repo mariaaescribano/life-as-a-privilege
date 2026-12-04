@@ -39,7 +39,7 @@ import { culturaBg, culturaNom, culturaTxt, CulturaIcon } from "../../GlobalVari
 
 // Mismo halo que el header de la página (regla de la casa: nada de sombras
 // oscuras propias, el brillo de la disciplina y punto).
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${culturaTxt}1a, 0 0 48px ${culturaTxt}10`;
+const CAJA_GLOW = `0 0 20px ${culturaTxt}1a, 0 0 48px ${culturaTxt}10`;
 
 export default function MetodoCulturaApuntes() {
   const t = useT();

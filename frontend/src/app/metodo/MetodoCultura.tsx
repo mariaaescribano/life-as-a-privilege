@@ -16,7 +16,7 @@ import { irAPagoDisciplina } from "../../components/metodo/pagoDisciplinaLink";
 
 // Halo oscuro (verde profundo) para que el texto se lea sobre el fondo de Cultura.
 const INK_SHADOW = `0 1px 3px ${culturaBg}f5, 0 0 8px ${culturaBg}cc, 0 2px 16px ${culturaBg}88`;
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.14), 0 0 34px rgba(255,255,255,0.07), 0 0 20px ${culturaTxt}22, 0 0 48px ${culturaTxt}14`;
+const CAJA_GLOW = `0 0 20px ${culturaTxt}22, 0 0 48px ${culturaTxt}14`;
 
 export default function MetodoCultura() {
   const t = useT();

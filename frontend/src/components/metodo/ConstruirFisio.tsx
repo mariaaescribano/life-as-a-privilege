@@ -303,7 +303,7 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
                   <Reveal direction="up" distance={26} scaleFrom={0.98} duration={0.65}
                           flex={{ base: "1 1 auto", md: "0 0 46%" }} display="flex">
                   <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
-                       boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`}>
+                       boxShadow={`0 0 22px ${fisiologiaTxt}1a`}>
                     <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
                     <Flex position="relative" zIndex={1} justify="center" align="center"
                           px={{ base: 5, md: 8 }} py={{ base: 8, md: 9 }} h="100%" minH={{ base: "280px", md: "340px" }}>
@@ -342,7 +342,7 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
                   <Reveal inView once amount={0.2} direction="up" distance={26} scaleFrom={0.98}
                           duration={0.65} flex="1" display="flex">
                   <Box position="relative" w="100%" borderRadius="2xl"
-                       boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`}>
+                       boxShadow={`0 0 22px ${fisiologiaTxt}1a`}>
                     <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
                     <Flex position="relative" zIndex={1} direction="column" align="center" justify="center" gap={5}
                           px={{ base: 5, md: 8 }} py={{ base: 8, md: 9 }} h="100%" minH={{ base: "auto", md: "340px" }}>
@@ -377,7 +377,7 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
 
                   {/* ── Box foto ── */}
                   <Box position="relative" flex={{ base: "1 1 auto", md: "0 0 42%" }} borderRadius="2xl" overflow="hidden"
-                       boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`}>
+                       boxShadow={`0 0 22px ${fisiologiaTxt}1a`}>
                     <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
                     <Flex position="relative" zIndex={1} direction="column" justify="center" align="center"
                           px={{ base: 6, md: 8 }} py={{ base: 8, md: 9 }} h="100%" minH={{ base: "280px", md: "360px" }}>
@@ -404,7 +404,7 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
                   <Reveal inView once amount={0.2} direction="up" distance={26} scaleFrom={0.98}
                           duration={0.65} flex="1" display="flex">
                   <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
-                       boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`}>
+                       boxShadow={`0 0 22px ${fisiologiaTxt}1a`}>
                     <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
                     <Flex position="relative" zIndex={1} direction="column" justify="center" gap={4}
                           px={{ base: 7, md: 10 }} py={{ base: 8, md: 10 }} h="100%" textAlign={{ base: "center", md: "left" }}>

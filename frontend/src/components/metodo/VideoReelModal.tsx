@@ -135,7 +135,7 @@ export function VideoReelModal({
               border={`1.5px solid ${fisiologiaTxt}aa`}
               fontStyle="italic"
               letterSpacing="0.05em"
-              boxShadow={`0 0 10px rgba(255,255,255,0.16), 0 0 22px ${fisiologiaTxt}44`}
+              boxShadow={`0 0 22px ${fisiologiaTxt}44`}
               cursor="pointer"
               transition="all 0.15s ease"
               _hover={{ transform: "translateY(-2px)" }}

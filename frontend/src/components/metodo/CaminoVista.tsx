@@ -133,7 +133,7 @@ function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "do
 
 /** El halo del header, un poco más grande (para cuando se pasa el ratón por una caja). */
 const glowHeaderGrande = (color: string) =>
-  color === astrologiaTxt ? "none" : `0 0 24px rgba(255,255,255,0.24), 0 0 52px rgba(255,255,255,0.13), 0 0 92px rgba(180,255,245,0.14), 0 0 30px ${color}2a, 0 0 72px ${color}1a`;
+  color === astrologiaTxt ? "none" : `0 0 30px ${color}2a, 0 0 72px ${color}1a`;
 
 const Candado = ({ color }: { color: string }) => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

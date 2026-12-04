@@ -152,7 +152,7 @@ export {};
 //       borderRadius="2xl"
 //       bg={`${bg}e6`}
 //       border={`1px solid ${color}55`}
-//       boxShadow={`0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 20px ${color}1a`}
+//       boxShadow={`0 0 20px ${color}1a`}
 //     >
 //       {children}
 //     </Flex>

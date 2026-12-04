@@ -68,7 +68,7 @@ export function TestVidaModal({
          bg={`${fisiologiaTxt}1a`} border={`1.5px solid ${fisiologiaTxt}aa`}
          fontStyle="italic" letterSpacing="0.05em" fontSize={{ base: "md", md: "lg" }}
          opacity={disabled ? 0.45 : 1} cursor={disabled ? "not-allowed" : "pointer"}
-         boxShadow={disabled ? "none" : `0 0 10px rgba(255,255,255,0.16), 0 0 22px ${fisiologiaTxt}44`}
+         boxShadow={disabled ? "none" : `0 0 22px ${fisiologiaTxt}44`}
          transition="all 0.15s ease" style={{ textShadow: SOMBRA }}
          _hover={disabled ? undefined : { bg: `${fisiologiaTxt}2b`, transform: "translateY(-2px)" }}
          _active={disabled ? undefined : { transform: "scale(0.96)" }}

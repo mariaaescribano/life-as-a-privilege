@@ -79,7 +79,7 @@ export function BotonPaso({ label, onClick, nom, color, bg, direction = "next", 
       _hover={disabled ? undefined : {
         borderColor: color,
         transform: "translateY(-2px)",
-        boxShadow: `0 0 14px rgba(255,255,255,0.35), 0 0 34px ${color}55`,
+        boxShadow: `0 0 34px ${color}55`,
       }}
       _active={disabled ? undefined : { transform: "scale(0.97)" }}
       sx={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent", userSelect: "none" }}

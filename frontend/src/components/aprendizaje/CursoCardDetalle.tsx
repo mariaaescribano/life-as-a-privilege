@@ -97,7 +97,7 @@ export function CursoCardDetalle({
       borderRadius="2xl"
       overflow="hidden"
       bg={bgColor}
-      boxShadow={`0 0 18px rgba(255,255,255,0.15), 0 0 42px rgba(180,255,245,0.1), 0 0 24px ${color}40, 0 0 60px ${color}22`}
+      boxShadow={`0 0 24px ${color}40, 0 0 60px ${color}22`}
     >
       {/* Fondo propio de la disciplina (con su color real, sin velo) */}
       {hasDisciplinaBg(nom) && <DisciplinaBgLayer nom={nom} borderRadius="2xl" />}

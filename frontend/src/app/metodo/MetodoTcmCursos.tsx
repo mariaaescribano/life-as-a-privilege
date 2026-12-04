@@ -127,7 +127,7 @@ export default function MetodoTcmCursos() {
               w="100%"
               borderRadius="2xl"
               overflow="hidden"
-              boxShadow={`0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`}
+              boxShadow={`0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`}
             >
               <DisciplinaBgLayer nom={tcmNom} borderRadius="2xl" overlay={`${tcmBg}22`} />
               <Box position="relative" zIndex={1} px={{ base: 6, md: 10 }} py={{ base: 7, md: 9 }} textAlign="center">

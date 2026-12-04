@@ -260,7 +260,7 @@ export default function MetodoFisiologiaCuerpo() {
                                px={5} py={2} borderRadius="full" color={fisiologiaTxt}
                                bg={`${fisiologiaTxt}1a`} border={`1.5px solid ${fisiologiaTxt}aa`}
                                fontStyle="italic" letterSpacing="0.04em" cursor="pointer"
-                               boxShadow={`0 0 10px rgba(255,255,255,0.16), 0 0 22px ${fisiologiaTxt}44`}
+                               boxShadow={`0 0 22px ${fisiologiaTxt}44`}
                                transition="all 0.15s ease"
                                _hover={{ bg: `${fisiologiaTxt}2b`, transform: "translateY(-2px)" }}
                                _active={{ transform: "scale(0.96)" }}

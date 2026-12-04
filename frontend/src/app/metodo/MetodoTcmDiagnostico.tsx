@@ -38,7 +38,7 @@ import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT, type ClaveTexto } from "../../i18n";
 
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
 
 // Los tres veredictos del diagnóstico: su rótulo (del diccionario) y su color.
 // «En carga» = lo que ese elemento te pesa gana a tus recursos; «Te sostiene» =

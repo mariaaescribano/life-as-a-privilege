@@ -165,7 +165,7 @@ mismo** que el de la caja.
 
 ### 5.2 Recetas de halo (copiar, no inventar)
 - **Halo de cabecera / caja** (`glowHeader`, `glowHeaderDisciplina`, `glowComoHeader`, `CAJA_GLOW`):
-  `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${txt}1a, 0 0 48px ${txt}10`
+  `0 0 20px ${txt}1a, 0 0 48px ${txt}10` (dic-2026: **sin capas blancas ni menta**; sobre el beige velaban la caja)
 - **Tarjeta pequeña** (`glowSuave`): `0 0 14px ${txt}26, 0 0 32px ${txt}14`; hover
   `glowSuaveHover` `0 0 20px ${txt}3a, 0 0 42px ${txt}1e`; visto `glowSuaveVisto`.
   Solo con el acento de la disciplina: **sin capas blancas ni menta** (sobre el turquesa se

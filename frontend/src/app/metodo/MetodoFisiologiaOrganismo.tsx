@@ -28,7 +28,7 @@ import { useSistemas, useFraseOrganismo } from "../../hardCoded/espacio/Sistemas
 
 const MBox = motion(Box);
 const INK = `0 1px 3px ${fisiologiaBg}f5, 0 0 8px ${fisiologiaBg}cc, 0 2px 16px ${fisiologiaBg}88`;
-const GLOW_BOX = `0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`;
+const GLOW_BOX = `0 0 22px ${fisiologiaTxt}1a`;
 const PRE = "/recorrido/fisiologia/pre";
 
 const pulse = keyframes`

@@ -26,7 +26,7 @@ import {
 import { preguntasAyurveda } from "../../hardCoded/espacio/PreguntasAyurveda";
 
 type Dosha = "vata" | "pitta" | "kapha";
-const GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`;
+const GLOW = `0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`;
 
 const MotionBox = motion(Box) as any;
 const EASE = [0.22, 1, 0.36, 1] as const;

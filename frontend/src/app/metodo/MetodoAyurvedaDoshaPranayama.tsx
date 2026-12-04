@@ -302,7 +302,7 @@ function SelectorDosha({ sel, onSelect }: { sel: DoshaKey; onSelect: (k: DoshaKe
             letterSpacing="0.06em"
             cursor="pointer"
             transition="border-color 0.12s ease, color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease"
-            boxShadow={activo ? `0 0 14px ${m.color}66, 0 0 30px rgba(255,255,255,0.18)` : "none"}
+            boxShadow={activo ? `0 0 14px ${m.color}66` : "none"}
             sx={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent", userSelect: "none" }}
             _hover={{ borderColor: m.color, transform: "translateY(-2px)" }}
             _active={{ transform: "scale(0.96)" }}

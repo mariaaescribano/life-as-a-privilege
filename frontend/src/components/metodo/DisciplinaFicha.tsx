@@ -47,14 +47,14 @@ const sombraNombre = (nom: string, bg: string) =>
     ? SHADOW_GRANATE
     : esOscuraNegra(nom)
     ? SHADOW_BLACK
-    : `0 1px 3px ${bg}f5, 0 0 8px ${bg}cc, 0 2px 16px ${bg}88, 0 0 16px rgba(255,255,255,0.41), 0 0 36px rgba(255,255,255,0.22)`;
+    : `0 1px 3px ${bg}f5, 0 0 8px ${bg}cc, 0 2px 16px ${bg}88`;
 
 const sombraFrase = (nom: string, bg: string) =>
   nom === tcmNom
     ? SHADOW_GRANATE
     : esOscuraNegra(nom)
     ? SHADOW_BLACK
-    : `0 1px 3px ${bg}f5, 0 0 8px ${bg}cc, 0 2px 16px ${bg}88, 0 0 12px rgba(255,255,255,0.38), 0 0 26px rgba(255,255,255,0.19)`;
+    : `0 1px 3px ${bg}f5, 0 0 8px ${bg}cc, 0 2px 16px ${bg}88`;
 
 const sombraCaja = (nom: string, bg: string) =>
   nom === tcmNom ? SHADOW_GRANATE : esOscuraNegra(nom) ? SHADOW_BLACK : naturalBoxShadow(bg);

@@ -35,9 +35,9 @@ const ProfundizarBtn = ({ label, color, enabled, onClick, align = "left" }: Prof
     justifyContent={align === "right" ? "flex-end" : "flex-start"}
     gap={2}
     transition="all 0.2s"
-    boxShadow={enabled ? `0 0 10px rgba(255,255,255,0.2), 0 0 22px ${color}33` : "none"}
+    boxShadow={enabled ? `0 0 22px ${color}33` : "none"}
     textShadow={enabled ? `0 0 10px rgba(255,255,255,0.45), 0 0 22px ${color}55` : "none"}
-    _hover={enabled ? { borderColor: color, boxShadow: `0 0 16px rgba(255,255,255,0.4), 0 0 30px ${color}66`, color } : undefined}
+    _hover={enabled ? { borderColor: color, boxShadow: `0 0 30px ${color}66`, color } : undefined}
     title={enabled ? undefined : "Elige primero para profundizar"}
   >
     <Text as="span">{label}</Text>

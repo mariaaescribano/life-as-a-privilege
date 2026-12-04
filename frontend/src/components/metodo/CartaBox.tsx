@@ -73,7 +73,7 @@ export function CartaBox() {
       w="100%"
       borderRadius="2xl"
       overflow="hidden"
-      boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 34px ${neuropsicologiaBg}55, 0 0 20px ${TINTA}1a`}
+      boxShadow={`0 0 34px ${neuropsicologiaBg}55, 0 0 20px ${TINTA}1a`}
       fontFamily="'EB Garamond', serif"
     >
       <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />

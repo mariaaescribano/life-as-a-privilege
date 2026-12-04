@@ -70,7 +70,7 @@ export function SiluetaAvance({ hasta, maxW = "340px" }: { hasta: number; maxW?:
         h="2px"
         pointerEvents="none"
         bgGradient={`linear(to-r, transparent, #ffffffd9, transparent)`}
-        boxShadow={`0 0 12px rgba(255,255,255,0.7), 0 0 30px ${fisiologiaTxt}99`}
+        boxShadow={`0 0 30px ${fisiologiaTxt}99`}
         style={{
           top: `${mostrado}%`,
           opacity: linea ? 1 : 0,

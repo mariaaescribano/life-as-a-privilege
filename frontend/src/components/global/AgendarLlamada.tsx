@@ -291,7 +291,7 @@ export function AgendarLlamada({
       borderRadius="2xl"
       overflow="hidden"
       bg={hasBg ? undefined : bgColor}
-      boxShadow={`0 0 22px rgba(255,255,255,0.12), 0 0 50px rgba(255,255,255,0.06), 0 0 30px ${color}1a`}
+      boxShadow={`0 0 30px ${color}1a`}
       fontFamily="'EB Garamond', serif"
     >
       {/* En Astrología, el cielo va con un velo intermedio SOLO aquí: este box

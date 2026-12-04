@@ -15,7 +15,7 @@ export const INK = `0 1px 3px ${fisiologiaBg}f5, 0 0 8px ${fisiologiaBg}cc, 0 2p
 export function PanelBox({ children, minH, px, py, ...rest }: any) {
   return (
     <Box position="relative" borderRadius="2xl" overflow="hidden"
-         boxShadow={`0 0 16px rgba(255,255,255,0.14), 0 0 40px rgba(200,181,209,0.12), 0 0 22px ${fisiologiaTxt}1a`}
+         boxShadow={`0 0 22px ${fisiologiaTxt}1a`}
          {...rest}>
       <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
       <Box position="relative" zIndex={1} h="100%"

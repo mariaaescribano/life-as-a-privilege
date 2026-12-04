@@ -15,7 +15,7 @@ import { ComicViewer } from "./ComicViewer";
 import { TcmLoader } from "./comicLoaders";
 import { useIdioma, useT } from "../../i18n";
 
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
 
 // Artículo de cada elemento, para redactar los títulos ("La Madera genera el Fuego").
 // Solo en español: en inglés el título va sin artículos ("Wood generates Fire").

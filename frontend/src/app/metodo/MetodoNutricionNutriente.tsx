@@ -56,7 +56,7 @@ function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
     <Box position="relative" overflow="hidden" w="100%" borderRadius="2xl"
          // Mismo glow que la cabecera (halo blanco + menta con el tinte de la
          // disciplina), en vez del glow suave solo-color.
-         boxShadow={`0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${nutricionTxt}1a, 0 0 48px ${nutricionTxt}10`}
+         boxShadow={`0 0 20px ${nutricionTxt}1a, 0 0 48px ${nutricionTxt}10`}
          {...rest}>
       <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
       <Box position="relative" zIndex={1}>{children}</Box>

@@ -28,7 +28,7 @@ import { useComic } from "../../i18n/comics";
 import { useT } from "../../i18n";
 
 // Mismo glow ligero que el header, para uniformar los boxes.
-const CAJA_GLOW = `0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09), 0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
+const CAJA_GLOW = `0 0 20px ${tcmTxt}1a, 0 0 48px ${tcmTxt}10`;
 // El halo del header es para una caja ancha: en la píldora del cómic, sus
 // capas blancas y de menta se juntan alrededor de algo pequeño y la dejan
 // encendida. Este es el mismo material pero solo con el color de la
