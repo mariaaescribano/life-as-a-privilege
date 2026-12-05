@@ -10,7 +10,7 @@ import { Glifo } from "../../components/metodo/Glifo";
 import { cuerpoByKey, soloClavesPlaneta, type CuerpoKey } from "../../components/metodo/astrologiaData";
 import { getTextoSigno, getTextoCasa } from "../../components/metodo/astrologiaTextos";
 import { useOverridesRemotos } from "../../data/astrologiaOverridesRemotos";
-import { SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { useImagesReady } from "../../hooks/useImagesReady";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal } from "../../components/global/Reveal";
@@ -32,7 +32,7 @@ const SpaceBg = ({ overlay = "rgba(8,13,30,0.25)" }: { overlay?: string }) => (
   >
     <Box
       as="img"
-      src="/img/astrologia/space.webp"
+      src="/img/fondos/astrologia-marmol.webp"
       alt=""
       loading="eager"
       position="absolute"
@@ -97,7 +97,7 @@ export default function MetodoAstrologiaProfundizar() {
   // Los textos editados desde /admin viven en la BD: al llegar, esto provoca el
   // re-render para que getTextoSigno/getTextoCasa devuelvan ya la versión nueva.
   const overridesListos = useOverridesRemotos();
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });

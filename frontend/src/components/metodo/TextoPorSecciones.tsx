@@ -1,16 +1,17 @@
 import React from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Reveal, Breathe } from "../global/Reveal";
+import { Reveal } from "../global/Reveal";
+import { MandalaTinte } from "../global/MandalaTinte";
 import { PalabrasVivas } from "../global/PalabrasVivas";
 import { SpaceBg } from "./SpaceBg";
 import { Glifo } from "./Glifo";
 import { CUERPOS } from "./astrologiaData";
-import { astrologiaTxt, AstrologiaIcon } from "../../GlobalVariables";
+import { astrologiaTxt } from "../../GlobalVariables";
 
 /**
  * EL TEXTO QUE ESCRIBE MARÍA para una persona (las Áreas, la bienvenida, la despedida), todo con la misma presentación:
- * UNA caja, el texto seguido (sin scroll propio) y, en cada «---», una línea horizontal con el icono de Astrología en el
+ * UNA caja, el texto seguido (sin scroll propio) y, en cada «---», una línea horizontal con el mandala de la casa en el
  * medio donde el fondo se vuelve a pintar (así no se estira ni se deforma). Las palabras se desvelan una a una.
  */
 
@@ -60,16 +61,14 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * La separación entre dos secciones («---») DENTRO de la misma caja, como en las tarjetas de Cursos: una línea fina
- * horizontal justo donde empieza el fondo de la sección siguiente, con el icono de Astrología en el medio. Va pegada al
+ * horizontal justo donde empieza el fondo de la sección siguiente, con el mandala de la casa en el medio. Va pegada al
  * borde de arriba de la sección y centrada sobre él (mitad por encima, mitad por debajo).
  *
- * Con vida: al llegar a ella, las dos mitades de la línea se dibujan desde el icono hacia los lados y el icono entra
- * girando y enfocándose con un muelle; después una luz recorre la línea muy despacio y el icono respira con un halo suave.
- * Con «reducir movimiento» todo queda quieto.
+ * Solo se mueve al entrar: las dos mitades de la línea se dibujan desde el mandala hacia los lados y el mandala entra
+ * girando y enfocándose con un muelle. Después queda quieto (y con «reducir movimiento» no se anima nada).
  */
 function Separador() {
   const reducir = useReducedMotion();
-  const quieto = { "@media (prefers-reduced-motion: reduce)": { animation: "none" } };
   const linea = (origen: "left" | "right") => (
     <MotionBox
       flex="1" h="1px" position="relative" overflow="hidden" bg={`${astrologiaTxt}66`}
@@ -81,10 +80,6 @@ function Separador() {
         transition: { duration: 1.2, delay: 0.25, ease: EASE },
       })}
     >
-      {/* la luz que la recorre, despacio, cuando ya se ha dibujado */}
-      <Box position="absolute" top={0} bottom={0} left={0} w="38%"
-           bgGradient={`linear(to-r, ${astrologiaTxt}00, ${astrologiaTxt}ee, ${astrologiaTxt}00)`}
-           sx={{ animation: "lineaLuz 6.5s ease-in-out 2s infinite", "@keyframes lineaLuz": { "0%": { transform: "translateX(-120%)" }, "55%, 100%": { transform: "translateX(320%)" } }, ...quieto }} />
     </MotionBox>
   );
   return (
@@ -100,13 +95,8 @@ function Separador() {
             transition: { type: "spring", stiffness: 120, damping: 14, delay: 0.1 },
           })}
         >
-          {/* el halo: luz, no sombra; late despacio */}
-          <Box position="absolute" w={{ base: "58px", md: "70px" }} h={{ base: "58px", md: "70px" }} borderRadius="full" pointerEvents="none"
-               bg={`radial-gradient(circle, ${astrologiaTxt}40 0%, ${astrologiaTxt}00 68%)`}
-               sx={{ animation: "icoHalo 5.5s ease-in-out 1.6s infinite", "@keyframes icoHalo": { "0%, 100%": { opacity: 0.25, transform: "scale(0.85)" }, "50%": { opacity: 0.9, transform: "scale(1.1)" } }, ...quieto }} />
-          <Breathe scale={0.1} duration={5.5} delay={1.4} position="relative" display="flex">
-            <AstrologiaIcon size={{ base: "26px", md: "30px" }} />
-          </Breathe>
+          {/* El mandala de la casa, quieto: solo se mueve al entrar. */}
+          <MandalaTinte h={{ base: "34px", md: "42px" }} color={astrologiaTxt} />
         </MotionBox>
         {linea("right")}
       </Flex>
@@ -122,11 +112,11 @@ export function TextoPorSecciones({ secciones, retraso = 0.35 }: { secciones: st
         {secciones.map((parrafos, si) => (
           <Box key={si} position="relative">
             {/* El mismo cielo vivo que el header de Astrología (estrellas que titilan cada una a su aire y fugaces), con su propio reparto en cada sección. */}
-            <SpaceBg overlay="rgba(8,13,30,0.25)" escala={0.45} estrellas={44} fugaces={2} semilla={si + 1} />
+            <SpaceBg imagen="/img/fondos/astrologia-marmol.webp" overlay="rgba(0,0,0,0)" escala={0.45} estrellas={44} fugaces={2} semilla={si + 1} />
             {si > 0 && <Separador />}
-            <Box position="relative" zIndex={1} px={{ base: 5, md: 10 }}
-                 pt={{ base: si > 0 ? 10 : 6, md: si > 0 ? 12 : 8 }} pb={{ base: si < secciones.length - 1 ? 10 : 6, md: si < secciones.length - 1 ? 12 : 8 }}
-                 color={astrologiaTxt} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.7" letterSpacing="0.005em">
+            <Box position="relative" zIndex={1} px={{ base: 7, md: 16 }}
+                 pt={{ base: si > 0 ? 12 : 9, md: si > 0 ? 16 : 12 }} pb={{ base: si < secciones.length - 1 ? 12 : 9, md: si < secciones.length - 1 ? 16 : 12 }}
+                 color={astrologiaTxt} fontSize={{ base: "20px", md: "22px" }} lineHeight="1.7" letterSpacing="0.005em">
               {parrafos.map((p, k, arr) => (
                 <Parrafo key={k} texto={p} ultimo={k === arr.length - 1} retraso={(si === 0 ? retraso + 0.4 : 0.35) + Math.min(k * 0.3, 2.4)} />
               ))}

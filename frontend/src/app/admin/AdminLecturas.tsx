@@ -371,7 +371,7 @@ export default function AdminLecturas() {
           abierto
           titulo={`Correo para ${confirmando.nombre}`}
           para={confirmando.email}
-          asuntoInicial="Tu carta ya está lista"
+          asuntoInicial="Tu Carta Astral completa"
           textoInicial={`Hola ${confirmando.nombre},\n\nTu carta ya está lista. Entra con el botón de abajo para leerla. No necesitas contraseña: este correo es tu llave, así que no lo pierdas, por favor 😊\n\nUn abrazo,\nMaría`}
           etiquetaBoton="Entrar a mi carta"
           onEnviar={async (d) => {

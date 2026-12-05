@@ -293,7 +293,7 @@ export const metodo = {
   "metodo.astro.paso.introduccion": "Tu Carta Astral",
   "metodo.astro.sinDisciplina": "Tienes que abrir la disciplina de Astrología.",
   "metodo.camino.astro.lectura": "{nombre}, esta es una lectura del plan que tu alma diseñó para ti.",
-  "metodo.astro.intro.cartaTexto": "{nombre}, esta es tu Carta Astral, tu mapa diseñado por tu alma para guiarte en esta vida. Juntos vamos a ir desglosándola.",
+  "metodo.astro.intro.cartaTexto": "{nombre}, esta es tu Carta Astral, tu mapa diseñado por tu alma para guiarte en esta vida.\nJuntos vamos a ir desglosándola.",
   "metodo.astro.intro.datosTexto": "{nombre}, para poder leer tu Carta Astral, busca muy bien la hora y la ciudad en la que naciste. Cuanto más preciso sea, mejor saldrá la lectura.",
   "metodo.astro.intro.apuntes1": "No hace falta que tomes apuntes,",
   "metodo.astro.intro.apuntes2": "al final lo tendrás todo en pdf",

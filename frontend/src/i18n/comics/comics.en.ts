@@ -200,7 +200,7 @@ export const COMICS_EN: Record<string, ComicEn> = {
 
   // ── El cómic del Origen «según la espiritualidad» ─────────────────────────
   // El más leído de la casa: se abre al entrar en cualquier disciplina y es
-  // también la intro de Astrología. 14 viñetas.
+  // también la intro de Astrología. 13 viñetas.
   "origen-espiritualidad": [
     {
       paragraphs: [
@@ -287,13 +287,6 @@ export const COMICS_EN: Record<string, ComicEn> = {
       paragraphs: [
         "At the exact instant you were born, the sky held a configuration that will never happen again.",
         "That is your birth chart. It tells you where you act from and what you act for. It is your way back Home.",
-      ],
-    },
-    {
-      paragraphs: [
-        "The Map will walk with you through the eight disciplines that help you understand yourself and remember the meaning of your Life.",
-        "You will be given tools for your path — a path you have to walk with your own courage and your own strength.",
-        "No one will do for you what you can do for yourself.",
       ],
     },
   ],

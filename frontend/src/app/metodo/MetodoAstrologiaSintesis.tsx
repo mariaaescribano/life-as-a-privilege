@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex } from "@chakra-ui/react";
 import axios from "axios";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -9,25 +9,17 @@ import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { TextoPorSecciones, construirSecciones } from "../../components/metodo/TextoPorSecciones";
 import { Reveal } from "../../components/global/Reveal";
 import { AstrologiaLoading } from "../../components/metodo/comicLoaders";
-import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
-import { esMariaMirando } from "../../api/persona";
-import { API_URL, astrologiaBg, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, astrologiaBg, astrologiaTxt } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 
 /**
- * Paso 11 del recorrido de Astrología: la Síntesis. Debajo del header, una frase
- * para la persona y, debajo, una caja con la foto de Astrología con lo que María
+ * Paso 11 del recorrido de Astrología: la Síntesis. Debajo del header, una caja con la foto de Astrología con lo que María
  * escribió en el editor de su carta (/admin/astrologia/:userId, «La Síntesis»).
  * Aquí no se escribe nada: sale sola. Sin texto escrito, la caja no sale.
  */
 export default function MetodoAstrologiaSintesis() {
   const t = useT();
   const navigate = useNavigate();
-  const { bloqueada, cargado } = useAstrologiaProgreso();
-  const nombre = (() => {
-    try { return (localStorage.getItem("name") ?? "").trim().split(/\s+/)[0] ?? ""; } catch { return ""; }
-  })();
-
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, []);
 
   // La Síntesis de su carta (escrita en el editor de la carta, guardada en `data.sintesis`).
@@ -60,22 +52,11 @@ export default function MetodoAstrologiaSintesis() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 18, total: 19 }}
+              fondoFoto="/img/fondos/astrologia-marmol.webp"
+              step={{ current: 18, total: 18 }}
               mb={0}
               prev={{ label: `← ${t("metodo.astro.paso.pdf")}`, onClick: () => navigate("/metodo/astrologia/pdf") }}
-              next={{
-                label: `${t("metodo.astro.paso.cursos")} →`,
-                onClick: () => navigate("/metodo/astrologia/cursos"),
-                disabled: !esMariaMirando() && cargado && bloqueada(19),
-              }}
             />
-          </Reveal>
-
-          {/* Fuera de las cajas: turquesa oscuro y sin sombra. */}
-          <Reveal direction="up" distance={18} delay={0.15} duration={0.7} w="100%" maxW="680px">
-            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic">
-              {t("metodo.astro.sintesis.intro", { nombre })}
-            </Text>
           </Reveal>
 
           {/* Mismo texto y separadores que las Áreas: cada «---» es una línea con el icono de Astrología en medio. */}

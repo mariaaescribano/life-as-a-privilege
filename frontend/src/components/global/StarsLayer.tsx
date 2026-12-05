@@ -42,7 +42,7 @@ export const StarsLayer = ({
   >
     <Box
       as="img"
-      src="/img/astrologia/space.webp"
+      src="/img/fondos/astrologia-marmol.webp"
       alt=""
       loading="eager"
       position="absolute"

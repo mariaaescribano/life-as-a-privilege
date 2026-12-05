@@ -7,7 +7,7 @@ import { MAPA } from "../../components/web/mapaDisciplinasData";
 import { useNombreDisciplina } from "../../i18n/nombreDisciplina";
 import { useT } from "../../i18n";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
-import { FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
+import { astrologiaNom, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
 import { CAMINO, type CaminoKey } from "../../data/camino";
 
 /** Las ocho: mismo orden que MAPA, con la clave de su recorrido. Pulsar una lleva DIRECTAMENTE a empezarla
@@ -35,7 +35,7 @@ export default function HomeDisciplinas() {
       </Reveal>
 
       <SimpleGrid columns={{ base: 2, md: 4 }} spacing={{ base: 3, md: 5 }} mt={{ base: 8, md: 10 }} mb={{ base: 12, md: 16 }}>
-        {MAPA.map((d, i) => (
+        {MAPA.map((d, i) => d.name === astrologiaNom ? null : (
           <Reveal key={d.name} inView amount={0.3} direction="up" distance={24} scaleFrom={0.95} duration={0.7} delay={(i % 4) * 0.1}>
             <Flex
               as="button"

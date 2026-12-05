@@ -39,7 +39,7 @@ function BarraAvance({ pct, color }: { pct: number; color: string }) {
       w="100%"
       h="8px"
       borderRadius="full"
-      bg={`${FONDO_PAGINA_TURQUESA}33`}
+      bg={`${color}33`}
       overflow="hidden"
       position="relative"
     >
@@ -90,6 +90,7 @@ export default function CaminoPagina() {
 
   if (!clave) return <Navigate to={rutaHome()} replace />;
   const disc = disciplinaByKey(disciplina === "medicinachina" ? "tcm" : disciplina ?? "");
+  const tinta = FONDO_PAGINA_TURQUESA;
   const pct = progreso ? porcentajeCamino(progreso, clave) : 0;
   // Hasta tener el camino Y el progreso no se pinta nada de la página: solo el header de la casa
   // y, en el centro, el loader de ESTA disciplina (nada de mandala genérico ni de cabecera que
@@ -110,8 +111,8 @@ export default function CaminoPagina() {
             <MetodoStepHeader
               // Astrología y Psicología van sin icono en el header del camino.
               icon={disciplina === "astrologia" || disciplina === "psicologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
-              // La persona de lectura ve en el título a qué ha venido: «Astrología: Tu Carta Astral».
-              title={disciplina === "psicologia" ? t("home.cajas.vida").toUpperCase() : disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} - ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
+              // La persona de lectura ve en el título a qué ha venido: «Astrología · Tu Carta Astral».
+              title={disciplina === "psicologia" ? t("home.cajas.vida").toUpperCase() : disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} · ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
               nom={disc.nombre}
               bgColor={`${disc.bg}dd`}
               color={disc.txt}
@@ -124,7 +125,7 @@ export default function CaminoPagina() {
         {/* La persona de lectura: una frase bajo el header, con aire por encima y por debajo. Fuera de las cajas: turquesa oscuro. */}
         {listo && sinProgreso && disciplina === "astrologia" && fase >= 1 && (
           <Reveal direction="up" distance={14} duration={0.6} w="100%" maxW="680px" mt={{ base: 8, md: 10 }} mb={{ base: 10, md: 14 }}>
-            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic">
+            <Text color={tinta} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic">
               {t("metodo.camino.astro.lectura", { nombre: (localStorage.getItem("name") ?? "").trim().split(/\s+/)[0] ?? "" })}
             </Text>
           </Reveal>
@@ -134,8 +135,8 @@ export default function CaminoPagina() {
         {listo && !sinProgreso && fase >= 1 && <Reveal direction="up" distance={14} duration={0.45} w="100%" display="flex" justifyContent="center"
                 mt={{ base: 7, md: 9 }} mb={{ base: 9, md: 12 }}>
           <Flex align="center" gap={4} w={{ base: "86%", md: "460px" }} maxW="100%">
-            <Box flex="1" minW={0}><BarraAvance pct={pct} color={FONDO_PAGINA_TURQUESA} /></Box>
-            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "xl", md: "2xl" }} fontWeight="700" minW="64px" textAlign="right" lineHeight="1">
+            <Box flex="1" minW={0}><BarraAvance pct={pct} color={tinta} /></Box>
+            <Text color={tinta} fontSize={{ base: "xl", md: "2xl" }} fontWeight="700" minW="64px" textAlign="right" lineHeight="1">
               <Contador valor={pct} sufijo="%" duracion={0.9} />
             </Text>
           </Flex>

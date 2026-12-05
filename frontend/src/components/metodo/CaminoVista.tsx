@@ -23,6 +23,7 @@ import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer"
 import { sombraSoloContraste } from "../global/disciplinaSombras";
 import { astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { Reveal } from "../global/Reveal";
+import { CieloVivo } from "./SpaceBg";
 import { focoBlanco } from "../global/foco";
 import { useT } from "../../i18n";
 
@@ -77,7 +78,7 @@ const ANCHO_MAX_CAMINO = 1000;
 
 /** Una flecha del camino: un hilo recto muy fino que se dibuja de una caja a la siguiente, con una
  *  punta pequeña, y una luz tenue que lo recorre de vez en cuando. Sobria, sin adornos. */
-function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "down"; retraso?: number; entrada?: number }) {
+function Flecha({ dir, retraso = 0, entrada = 0, tinta = FONDO_PAGINA_TURQUESA }: { dir: "right" | "left" | "down"; retraso?: number; entrada?: number; tinta?: string }) {
   const reduce = useReducedMotion();
   const vertical = dir === "down";
   const giro = dir === "left" ? "scaleX(-1)" : vertical ? "rotate(90deg)" : "";
@@ -100,7 +101,7 @@ function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "do
           {/* El hilo. */}
           <motion.line
             x1="5" y1="14" x2="47" y2="14"
-            stroke={FONDO_PAGINA_TURQUESA} strokeOpacity="0.7" strokeWidth="1.2" strokeLinecap="round"
+            stroke={tinta} strokeOpacity="0.7" strokeWidth="1.2" strokeLinecap="round"
             initial={reduce ? false : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={vista}
@@ -109,7 +110,7 @@ function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "do
           {/* La punta, al llegar. */}
           <motion.path
             d="M43 9.5 L49 14 L43 18.5"
-            stroke={FONDO_PAGINA_TURQUESA} strokeOpacity="0.95" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"
+            stroke={tinta} strokeOpacity="0.95" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"
             initial={reduce ? false : { opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={vista}
@@ -119,7 +120,7 @@ function Flecha({ dir, retraso = 0, entrada = 0 }: { dir: "right" | "left" | "do
           {!reduce && (
             <motion.line
               x1="5" y1="14" x2="47" y2="14"
-              stroke={FONDO_PAGINA_TURQUESA} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="9 120"
+              stroke={tinta} strokeWidth="1.8" strokeLinecap="round" strokeDasharray="9 120"
               initial={{ strokeDashoffset: 9, opacity: 0 }}
               animate={{ strokeDashoffset: [9, -45], opacity: [0, 0.95, 0.95, 0] }}
               transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity, repeatDelay: 2.6, delay: entrada + 1.2 + retraso * 0.6 }}
@@ -156,8 +157,8 @@ function Caja({
   const puedeAbrir = !!admin && cerrado && admin.aplicaA(paso.n, seccion);
   // En Astrología el número del paso va pequeño en un círculo arriba a la derecha (el título manda).
   const numeroEnEsquina = nom === astrologiaNom;
-  // En Astrología, «Casa I - Tu nacimiento» se pinta en dos líneas: «Casa I» y el nombre debajo.
-  const casaPartida = numeroEnEsquina ? /^((?:Casa|House) [IVX]+) - (.+)$/.exec(paso.titulo) : null;
+  // En Astrología, «Casa I · Tu nacimiento» se pinta en dos líneas: «Casa I» y el nombre debajo.
+  const casaPartida = numeroEnEsquina ? /^((?:Casa|House) [IVX]+) · (.+)$/.exec(paso.titulo) : null;
 
   const abrirHasta = async () => {
     if (!admin || abriendo) return;
@@ -193,6 +194,8 @@ function Caja({
           <DisciplinaBgLayer nom={nom} borderRadius="24px" overlay={marmol ? "#00000000" : `${bg}59`} imageSrc={marmol ? "/img/fondos/astrologia-marmol.webp" : undefined} />
         </Box>
       )}
+      {/* Astrología: puntitos blancos que aparecen y desaparecen y, de vez en cuando, un cometa (no en todas las cajas a la vez). */}
+      {marmol && <CieloVivo semilla={paso.n + 1} estrellas={9} escala={0.6} fugaces={paso.n % 3 === 0 ? 1 : 0} />}
       {/* La casilla en la que vas: un aro de luz que late despacio. */}
       {/* (En Astrología este aro no late: se quedó quieto a petición de María.) */}
       {actual && !cerrado && nom !== astrologiaNom && (
@@ -294,17 +297,17 @@ function Caja({
             px={4}
             py="5px"
             borderRadius="full"
-            border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
+            border={`1.5px solid ${txt}`}
             bg="transparent"
-            color={FONDO_PAGINA_TURQUESA}
+            color={txt}
             fontSize="sm"
             fontWeight="600"
             letterSpacing="0.04em"
             cursor={abriendo ? "wait" : "pointer"}
             opacity={abriendo ? 0.6 : 1}
             transition="all 0.2s"
-            _hover={{ bg: `${FONDO_PAGINA_TURQUESA}14`, transform: "translateY(-1px)" }}
-            _focusVisible={{ outline: `2px solid ${FONDO_PAGINA_TURQUESA}cc`, outlineOffset: "2px" }}
+            _hover={{ bg: `${txt}14`, transform: "translateY(-1px)" }}
+            _focusVisible={{ outline: `2px solid ${txt}cc`, outlineOffset: "2px" }}
           >
             {abriendo ? "Abriendo…" : "Abrir hasta aquí"}
           </Box>
@@ -321,6 +324,7 @@ const trocear = <T,>(lista: T[], n: number): T[][] => {
 };
 
 export function CaminoVista({ nom, bg, txt, secciones: seccionesDe, conInicio, entraAunCerrado = false, admin, onIr }: Props) {
+  const tinta = FONDO_PAGINA_TURQUESA;
   const t = useT();
   // EMPEZAR (START en inglés): una casilla delante del primer paso, que lleva a donde diga `conInicio`.
   const secciones: SeccionCamino[] = conInicio && seccionesDe[0]
@@ -357,15 +361,15 @@ export function CaminoVista({ nom, bg, txt, secciones: seccionesDe, conInicio, e
         const actual = actualDe(sec.pasos);
         return (
           <Flex key={si} direction="column" align="center" w="100%">
-            {si > 0 && <Flecha dir="down" entrada={Math.max(tiempoCaja(k) - PULSO, 0)} />}
+            {si > 0 && <Flecha tinta={tinta} dir="down" entrada={Math.max(tiempoCaja(k) - PULSO, 0)} />}
             {sec.titulo && (
               <Reveal inView direction="up" distance={14} w="100%" mb={{ base: 5, md: 7 }} mt={si > 0 ? 3 : 0}>
                 <Flex align="center" gap={4} w="100%" maxW="900px" mx="auto">
-                  <Box flex="1" h="1px" bg={`${FONDO_PAGINA_TURQUESA}66`} />
-                  <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" letterSpacing="0.14em" textTransform="uppercase" textAlign="center">
+                  <Box flex="1" h="1px" bg={`${tinta}66`} />
+                  <Text color={tinta} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" letterSpacing="0.14em" textTransform="uppercase" textAlign="center">
                     {sec.titulo}
                   </Text>
-                  <Box flex="1" h="1px" bg={`${FONDO_PAGINA_TURQUESA}66`} />
+                  <Box flex="1" h="1px" bg={`${tinta}66`} />
                 </Flex>
               </Reveal>
             )}
@@ -398,7 +402,7 @@ export function CaminoVista({ nom, bg, txt, secciones: seccionesDe, conInicio, e
                         return (
                           <React.Fragment key={p.n}>
                             {caja}
-                            {ci < fila.length - 1 && <Flecha dir={invertida ? "left" : "right"} retraso={(ci % 4) * 0.35} entrada={tiempoCaja(miK) + PULSO} />}
+                            {ci < fila.length - 1 && <Flecha tinta={tinta} dir={invertida ? "left" : "right"} retraso={(ci % 4) * 0.35} entrada={tiempoCaja(miK) + PULSO} />}
                           </React.Fragment>
                         );
                       })}
@@ -406,7 +410,7 @@ export function CaminoVista({ nom, bg, txt, secciones: seccionesDe, conInicio, e
                     {fi < filas.length - 1 && (
                       <Flex justify={columnas === 1 ? "center" : invertida ? "flex-start" : "flex-end"}>
                         <Flex w={anchoCaja(columnas)} justify="center">
-                          <Flecha dir="down" retraso={0.2} entrada={tiempoCaja(k - 1) + PULSO} />
+                          <Flecha tinta={tinta} dir="down" retraso={0.2} entrada={tiempoCaja(k - 1) + PULSO} />
                         </Flex>
                       </Flex>
                     )}

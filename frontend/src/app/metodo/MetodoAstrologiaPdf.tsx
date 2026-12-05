@@ -18,7 +18,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader, glowHeaderDisciplina } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, SPACE_IMG, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { useImagesReady } from "../../hooks/useImagesReady";
 import { Reveal, Breathe } from "../../components/global/Reveal";
 import { BotonCompania } from "../../components/global/BotonCompania";
@@ -74,7 +74,7 @@ export default function MetodoAstrologiaPdf() {
   const [error, setError] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
 
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG, SPACE_IMG]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -181,7 +181,7 @@ export default function MetodoAstrologiaPdf() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 17, total: 19 }}
+              step={{ current: 17, total: 18 }}
               mb={0}
               prev={{ label: `← ${tituloArea(AREAS_TOTAL)}`, onClick: () => navigate(rutaArea(AREAS_TOTAL)) }}
               next={{ label: `${t("metodo.astro.paso.sintesis")} →`, onClick: () => navigate("/metodo/astrologia/sintesis") }}

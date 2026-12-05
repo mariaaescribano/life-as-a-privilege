@@ -60,7 +60,7 @@ export default function MetodoAstrologiaExplicacion() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 3, total: 19 }}
+              step={{ current: 3, total: 18 }}
               mb={0}
               prev={{ label: `← ${t("metodo.astro.paso.historia")}`, onClick: () => navigate("/metodo/astrologia/historia") }}
               next={{

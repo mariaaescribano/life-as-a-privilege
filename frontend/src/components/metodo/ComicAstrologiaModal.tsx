@@ -19,7 +19,7 @@ import { FUENTE_GLIFOS } from "./glifosAstro";
 import { GlifoSigno } from "./Glifo";
 import { SIGNOS_ORDEN } from "./signosIconos";
 
-const SPACE_IMG = "/img/astrologia/space.webp";
+const SPACE_IMG = "/img/fondos/astrologia-marmol.webp";
 
 const fadeInScale = keyframes`
   from { opacity: 0; transform: scale(0.95); }
@@ -264,40 +264,38 @@ export const VINETAS_CASAS: Vineta[] = [
     src: "/viñetas/astrologia/casas/casa2.webp",
     paragraphs: [
       "CASA II",
-      "El contacto con el mundo tangible.",
-      "Nuestra valía y la valía que aportamos al mundo. Habla de la relación con los recursos y el dinero.",
-      "Revela las capacidades que queremos desarrollar en esta Vida y que nos darán seguridad.",
+      "El contacto y el valor que le damos al mundo tangible.",
+      "Esta relación se establece durante los primeros años de vida, cuando descubrimos nuestro cuerpo y comenzamos a relacionarnos con la materia.",
+      "Habla de nuestra propia valía, del valor que sentimos que podemos aportar al mundo y de nuestra relación con los recursos y el dinero.",
+      "También revela las capacidades que queremos desarrollar.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa3.webp",
     paragraphs: [
       "CASA III",
-      "La comunicación. El pensamiento estructurado.",
-      "Cómo creamos nuestra realidad con palabras. Habla de los hermanos y los vecinos.",
-      "Revela cómo fueron la infancia y los años de escuela.",
+      "La estructura del pensamiento, la comunicación y la infancia.",
+      "Habla de cómo creamos nuestra realidad a través de nuestras propias palabras y pensamientos, así como de las influencias que recibimos y que intervienen en nuestra forma de pensar.",
+      "Revela cómo fueron nuestra infancia y nuestros años escolares, además del trato y la influencia que recibimos de las personas de nuestro entorno más próximo, como profesores, compañeros, hermanos y vecinos.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa4.webp",
     paragraphs: [
       "CASA IV",
-      "La familia de origen y sus raíces.",
-      "La seguridad interna.",
-      "El niño interior que sigue viviendo dentro.",
-      "Cómo damos sentido a lo que nos pasa.",
-      "El hogar que construimos de adultos.",
-      "Cómo nos nutrimos.",
+      "La influencia de la familia de origen.",
+      "La seguridad que recibimos durante la infancia moldea cómo vivimos las circunstancias desde nuestro interior. Los vínculos que establecemos con nuestros padres influyen en nuestra seguridad interna y en cómo afrontamos la vida.",
+      "Todos llevamos dentro al niño que fuimos, con sus inseguridades, heridas y, tal vez, falta de amor.",
+      "La Casa IV nos invita a convertirnos en nuestro propio refugio y a construir un verdadero hogar dentro de nosotros. No hace falta tener hijos.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa5.webp",
     paragraphs: [
       "CASA V",
-      "El niño que fuimos. El romance, la creatividad, el placer.",
-      "La Casa de las ideas sin garantía. Los hijos y las creaciones.",
-      "Revela la intensidad con la que necesitamos sentirnos únicos.",
-      "El Signo en el que está es la energía con la que se disfraza el ego.",
+      "El niño que fuimos, el romance, la creatividad y el disfrute de las cosas buenas.",
+      "Revela la intensidad con la que necesitamos sentirnos únicos, desde dónde creamos y nuestra necesidad de crear. Esto también se puede extender a los hijos.",
+      "En su lado más negativo, también nos habla de las características que adquiere el ego, que es aquello que nos separa de nuestra alma y la unidad, con el objetivo de tener una experiencia individualizada. Por ello, puede llevarnos a hacer cosas para sentirnos especiales.",
     ],
   },
   {
@@ -305,64 +303,61 @@ export const VINETAS_CASAS: Vineta[] = [
     paragraphs: [
       "CASA VI",
       "Qué hacemos a diario con nuestra energía y nuestro tiempo.",
-      "Rutina, el cómo cuidamos a otros y a nosotros mismos. Necesidad de orden y limpieza.",
-      "Debes encontrar tu orden interno y aplicarlo, si no, somatizas.",
+      "Nuestra rutina y la forma en que cuidamos de los demás y de nosotros mismos. También habla de la necesidad de orden y limpieza, tanto en nuestro cuerpo como en nuestro hogar.",
+      "Debes encontrar tu propio orden interno y aplicarlo. De lo contrario, es posible que somatices la incomodidad o la ansiedad.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa7.webp",
     paragraphs: [
       "CASA VII",
-      "La pareja. Las relaciones de igualdad. Los socios.",
-      "Muestra cómo vives estas relaciones, qué personas atraes y te atraen.",
-      "Lo que proyectamos en el otro es nuestro. El otro como espejo.",
+      "La pareja, las relaciones de igualdad y los socios.",
+      "Muestra cómo vivimos estas relaciones, qué personas atraemos y qué personas nos atraen.",
+      "También nos recuerda que aquello que proyectamos en el otro puede hablarnos de aspectos propios. Espiritualmente, el otro se presta para que podamos ver aquello que proyectamos. Psicológicamente, a veces nos resulta más fácil reconocer en los demás características propias que todavía no sabemos cómo gestionar en nosotros mismos.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa8.webp",
     paragraphs: [
       "CASA VIII",
-      "El territorio de la sombra.",
-      "La Muerte del ego, la Muerte del 'yo',",
-      "Lo que tiene poder sobre nosotros sin que lo sepamos. Muerte, intensidad, destrucción, transformación, dolor.",
-      "La fusión con el otro a través del sexo.",
+      "Aquello que hemos tenido que negar de nosotros mismos, pero que sigue pulsando desde el inconsciente hasta que nos hacemos cargo de ello. Pueden ser deseos, emociones o partes de nuestra identidad que nos cuesta reconocer porque durante nuestra infancia fueron negados o no se nos permitió expresarlos.",
+      "Puede hablar de cómo vivimos la sexualidad y de la intensidad y la fusión que le otorgamos, pero también de los abusos de poder y sexuales.",
+      "Es el área de la muerte y la destrucción, que dan paso a un nuevo cultivo y a una transformación profunda.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa9.webp",
     paragraphs: [
       "CASA IX",
-      "La búsqueda de sentido.",
-      "La Vida como algo que vale la pena entender. Filosofías, misticismos, universidades, culturas.",
-      "Los viajes largos que cambian la forma de ver el mundo.",
+      "La búsqueda y la importancia del sentido existencial.",
+      "Se nos presenta la vida como algo que vale la pena entender. Para ello, podemos recurrir a distintas filosofías, la espiritualidad, el conocimiento superior y las culturas extranjeras.",
+      "También habla de ampliar nuestra visión del mundo, cuestionar nuestras creencias y encontrar nuestra propia verdad.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa10.webp",
     paragraphs: [
       "CASA X",
-      "La vocación, la profesión, el estatus, el perfil público.",
-      "La relación con la autoridad.",
-      "La necesidad de dejar algo que trascienda la propia Vida.",
+      "La vocación, la profesión, el estatus y el perfil público.",
+      "También puede hablar de nuestra relación con la autoridad, la ambición y la responsabilidad, así como de la necesidad de crear algo que trascienda nuestra propia existencia.",
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa11.webp",
     paragraphs: [
       "CASA XI",
-      "Los amigos, los grupos, las asociaciones.",
-      "Los anhelos del alma. Salir de la individualidad y conectar con algo mayor.",
-      "En baja frecuencia: necesidad de pertenencia.",
-      "En alta: consciencia de la red que nos une a todos."
+      "Los amigos, los grupos, los cleintes, las asociaciones y los anhelos del alma.",
+      "Esta casa nos invita a salir de la individualidad para conectar con la humanidad y la sociedad, normalmente a través de grupos u organizaciones.",
+      "En negativo, puede llevarnos a renunciar a nuestra propia individualidad para poder pertenecer. En positivo, nos permite conectar con esa red que, espiritualmente, nos une a todos los seres humanos."
     ],
   },
   {
     src: "/viñetas/astrologia/casas/casa12.webp",
     paragraphs: [
       "CASA XII",
-      "Lo trascendental.",
-      "El inconsciente colectivo y lo no digerido por nuestros ancestros. Heridas que se heredan hasta que se sanan.",
-      "Aquí el ego teme su disolución, porque es la vuelta al origen, al Uno y al todo.",
+      "Esta es la casa de la conexión divina con tu alma y con lo trascendental.",
+      "Habla de cómo vivimos el inconsciente colectivo más cercano y de cómo nos encontramos con el transgeneracional: aquello de lo que nuestros ancestros no pudieron hacerse cargo y cuyas heridas se transmiten a través del árbol familiar hasta que alguien realiza el trabajo de sanarlas. Sanarlas también te permite avanzar en tu propio camino y compromiso, no solo contribuir a sanar a tu familia.",
+      "Aquí es normal que el ego tema su disolución, porque representa la vuelta al origen, al Uno y al Todo. Por eso, todo aquello por lo que habíamos trabajado arduamente puede disolverse con nuestra vida; solo queda la energía que hemos utilizado y el Amor que hemos sentido al vivir .",
     ],
   },
 ];
@@ -478,7 +473,7 @@ function SelectorCard({ option, onClick, delay = "0s" }: SelectorCardProps) {
           <>
             <Box
               as="img"
-              src="/img/astrologia/space.webp"
+              src="/img/fondos/astrologia-marmol.webp"
               alt=""
               loading="eager"
               position="absolute"
@@ -668,7 +663,7 @@ export function ComicAstrologiaModal({ isOpen, onClose, onComplete }: ComicAstro
             >
               <Box
                 as="img"
-                src="/img/astrologia/space.webp"
+                src="/img/fondos/astrologia-marmol.webp"
                 alt=""
                 loading="eager"
                 position="absolute"
@@ -782,7 +777,7 @@ export function ComicAstrologiaModal({ isOpen, onClose, onComplete }: ComicAstro
           <ComicViewer
             key={seccion}
             vinetas={VINETAS_BY_SECCION[seccion]}
-            disciplinaBgImage={SPACE_IMG}
+            disciplinaBgImage="/img/fondos/astrologia-marmol.webp"
             disciplinaBgColor={astrologiaBg}
             onClose={onClose}
             onComplete={handleComplete}

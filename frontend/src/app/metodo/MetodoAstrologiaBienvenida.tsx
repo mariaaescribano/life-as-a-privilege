@@ -56,7 +56,8 @@ export default function MetodoAstrologiaBienvenida() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 1, total: 19 }}
+              fondoFoto="/img/fondos/astrologia-marmol.webp"
+              step={{ current: 1, total: 18 }}
               mb={0}
               next={{ label: `${t("metodo.astro.paso.historia")} →`, onClick: () => navigate("/metodo/astrologia/historia") }}
             />

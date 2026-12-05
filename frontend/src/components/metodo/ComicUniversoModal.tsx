@@ -19,108 +19,103 @@ export const ORIGEN_ESPIRITUALIDAD: Vineta[] = [
     src: "/viñetas/comicInicio/viñeta1.webp",
     paragraphs: [
       "Al principio existía lo infinito.",
-      "Luz y sombra, lo femenino y lo masculino, todo unido en fusión. Todos eran Uno, Uno eran todos.",
+      "Luz y sombra, lo femenino y lo masculino: todo unido en una misma fusión. Todos eran Uno y el Uno lo era todo.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta2.webp",
     paragraphs: [
-      "Un día, lo infinito quiso saber qué se siente al recibir Amor.",
-      "Para poder sentirlo, tuvo que manifestarse en dos.",
+      "Un día, el infinito, Dios, quiso experimentar qué se siente al recibir su propio Amor.",
+      "Y, para poder experimentarlo, tuvo que manifestarse en dos.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta3.webp",
     paragraphs: [
       "Así nacieron la vasija que sostiene y la luz que se entrega.",
-      "Yang, Purusha, Or: el portador y dador de luz.",
-      "Yin, Prakriti, Kli: la energía que recibe, contiene y transforma para crear.",
+      "Yang (en el Taoísmo), Purusha (en el Hinduismo), Or (en la Cábala): el principio que porta y entrega la luz y la consciencia.",
+      "Yin (en el Taoísmo), Prakriti (en el Hinduismo), Kli (en la Cábala): la energía que recibe, contiene y transforma para manifestar.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta4.webp",
     paragraphs: [
-      "Pero lo infinito quería más. Quería experimentarse desde todos los puntos de vista que fuese capaz de imaginar.",
-      "Y dentro de ese límite que se había puesto, empezó a presionar hacia fuera.",
+      "Pero lo infinito quería experimentar todavía más. Quería conocerse desde todos los puntos de vista que fuera capaz de imaginar.",
+      "Y, dentro de los límites que se había impuesto, comenzó a expandirse.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta5.webp",
     paragraphs: [
-      "Estalló. La primera expansión.",
-      "La ciencia la llama Big Bang y la fecha es de hace 13.800 millones de años.",
+      "Y entonces llegó la gran expansión: el Big Bang.",
+      "La ciencia sitúa este acontecimiento hace aproximadamente 13.800 millones de años.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta6.webp",
     paragraphs: [
-      "En los primeros minutos, esa energía se convirtió en materia. Esa materia dio origen a miles de millones de partículas.",
-      "Desde una perspectiva espiritual, esa separación fue el primer gran dolor.",
-      "Todas nuestras heridas son recordatorios de esta separación.",
-      "El rechazo: 'Debe haber algo malo en mí, por eso fui expulsado.'",
-      "El abandono: 'No soy suficiente, por eso todos se van.'",
-      "Pero, a pesar del dolor, el Uno quiso experimentar el Amor y encontrarse a sí mismo.",
+      "En los primeros instantes, el Universo comenzó a expandirse y a enfriarse. La energía dio lugar a las primeras partículas y, con el tiempo, a la materia.",
+      "Desde una perspectiva espiritual, podemos entender aquella separación como el primer gran dolor.",
+      "Quizá todas nuestras heridas sean, de alguna manera, un recuerdo de esa separación.",
+      "El rechazo: «Debe haber algo malo en mí; por eso me han expulsado».",
+      "El abandono: «No soy suficiente; por eso todos se van».",
+      "Y, sin embargo, a pesar del dolor, el Uno quiso experimentar el Amor y encontrar el camino de vuelta hacia sí mismo.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta7.webp",
     paragraphs: [
-      "La materia se buscó a sí misma. Se agrupó en estrellas.",
-      "Dentro de ellas, por gravedad, nacieron los elementos pesados: el carbono, el oxígeno, el hierro... Todo lo que hoy existe.",
+      "La materia comenzó a agruparse. Así nacieron las primeras estrellas.",
+      "En su interior, mediante procesos nucleares, se fueron formando nuevos elementos: carbono, oxígeno y muchos otros ingredientes de los que hoy estamos hechos.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta8.webp",
     paragraphs: [
-      "Las estrellas murieron y con su polvo nacieron los planetas, la naturaleza y nosotros.",
-      "El hierro de tu sangre estuvo dentro de una estrella. Esto no es metáfora.",
+      "Las estrellas llegaron al final de sus vidas y liberaron al espacio parte de los elementos que habían creado.",
+      "De ese polvo estelar nacieron nuevas estrellas, planetas y, mucho más tarde, nosotros.",
+      "El hierro de tu sangre se formó en el interior de estrellas. Esto no es una metáfora.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta9.webp",
     paragraphs: [
-      "Ese polvo estelar se unió para formar planetas. El nuestro halló el lugar perfecto.",
-      "A lo largo de la historia, las culturas han hablado de elementos distintos.",
-      "Sin embargo, todas están de acuerdo en una cosa: tierra, agua, fuego, aire y energía se unen para crear la Vida.",
+      "Ese polvo estelar se reunió para formar planetas. Uno de ellos fue la Tierra, donde se dieron las condiciones necesarias para que surgiera la vida.",
+      "A lo largo de la historia, distintas culturas han explicado el mundo a través de los elementos.",
+      "Tierra, agua, fuego y aire; y, en algunas tradiciones, también el éter o la energía. Diferentes formas de hablar de las fuerzas que participan en la creación de la Vida.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta10.webp",
     paragraphs: [
-      "La materia, en algún momento, empezó a copiarse, duplicarse y expandirse.",
-      "Eso somos: un préstamo de polvo de estrellas. Una inversión del Universo.",
-      "Las moléculas de cada célula que permiten que te llames «yo» existen desde hace más de 13.800 millones de años.",
+      "La materia siguió organizándose hasta que, en nuestro planeta, surgieron las primeras formas de vida. La vida aprendió a reproducirse, transformarse y expandirse.",
+      "Eso somos: polvo de estrellas. Una expresión del Universo que, de alguna manera, ha llegado a reconocerse a sí misma.",
+      "Los átomos que forman tu cuerpo tienen una historia que comenzó mucho antes de que tú nacieras.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta11.webp",
     paragraphs: [
-      "Todo lo que ves es una manifestación distinta de Dios. Tú eres parte de lo divino, pero se te ha olvidado.",
-      "La Cábala lo llama el exilio de la chispa: la luz que olvidó de dónde venía.",
+      "Todo lo que ves es, desde esta perspectiva espiritual, una manifestación distinta de Dios.",
+      "Tú también formas parte de lo divino, pero quizá lo hayas olvidado.",
+      "La Cábala habla del exilio de la chispa: la luz que ha olvidado de dónde viene.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta12.webp",
     paragraphs: [
-      "No estás aquí por casualidad, ni por castigo. No has sido abandonado ni expulsado.",
-      "Estás aquí para recordar que eres una manifestación de Dios y estás formado por Amor.",
-      "Para recordarlo, atravesarás circunstancias difíciles y dolorosas. Forma parte del camino.",
-      "El propósito es comprender que el dolor te revela dónde están tus heridas; y así poder empezar a sanarlas. ",
+      "No estás aquí por casualidad ni como castigo. No has sido abandonado ni expulsado.",
+      "Estás aquí para recordar que eres una manifestación de Dios y que estás formado por Amor.",
+      "En ese camino atravesarás circunstancias difíciles y dolorosas. No porque tengas que sufrir para merecer el Amor, sino porque esas experiencias pueden mostrarte dónde están tus heridas.",
+      "El propósito es reconocerlas, comprenderlas y comenzar a sanarlas.",
     ],
   },
   {
     src: "/viñetas/comicInicio/viñeta13.webp",
     paragraphs: [
-      "En el instante exacto en que naciste, el cielo tenía una configuración que no se repetirá.",
-      "Esa es tu carta natal. Te dice desde dónde y para qué actúas. Es tu camino para volver al Hogar.",
-    ],
-  },
-  {
-    src: "/viñetas/comicInicio/viñeta14.webp",
-    paragraphs: [
-      "El Mapa te acompañará a través de las ocho disciplinas que te ayudarán a entenderte y recordar el sentido de tu Vida.",
-      "Obtendrás herramientas que te ayudarán en tu camino, el cual tienes que caminar con tu valentía y fortaleza.",
-      "Nadie hará por ti lo que tú puedes hacer por ti.",
+      "En el instante exacto en que naciste, el cielo tenía una configuración única.",
+      "Esa es tu carta natal.",
+      "Desde la Astrología, podemos leerla como un mapa simbólico que nos habla de tus tendencias, tus desafíos y tu potencial. Una herramienta para comprender tu camino y recordar el Hogar.",
     ],
   },
 ];

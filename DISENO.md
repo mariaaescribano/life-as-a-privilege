@@ -186,6 +186,10 @@ mismo** que el de la caja.
   **Excepción pedida por María:** las cuatro cajas de `/asesoria` llevan la foto NÍTIDA y, detrás
   de cada frase, un cristal esmerilado (`backdrop-filter: blur(12px)` + blanco al 12 %): es el
   texto el que desenfoca lo que tiene detrás, no la foto entera (`CajaFoto` en `Asesoria.tsx`).
+  **Excepción pedida por María (dic-2026):** el mármol azul de Astrología lleva, solo donde hay texto, un
+  parche del tono base (`#050a1e`) y `backdrop-filter: blur(2px)`, ambos enmascarados para que se
+  desvanezcan hacia los bordes (prop `legible` de `SpaceBg`; como el parche de «Quién soy»). La foto sigue
+  nítida a resolución completa; cabeceras y cajitas lo apagan (`legible={false}`).
   **(nov-2026, obsoleta)** `/asesoria` se rehízo: sus cuatro cajas (Carta astral, Psicología, Fisiología,
   Filosofía) llevan ahora `DisciplinaBgLayer` + `glowHeader` + `sombraTexto`, como el resto; los popups de
   «Mi formación» (`FormacionPopup`) son beige con letra marrón.

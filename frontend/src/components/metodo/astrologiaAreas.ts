@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 // LAS ÁREAS DEL CAMINO DE ASTROLOGÍA · ÁREA I … ÁREA XII (una por casa), después de «Tu Carta Astral».
 //
-// El camino va así: 1-4 (Bienvenida, Historia, Explicación, Tu Carta Astral) · 5-16 las doce Áreas · 17 Tu carta en PDF · 18 Despedida · 19 Cursos.
+// El camino va así: 1-4 (Bienvenida, Historia, Explicación, Tu Carta Astral) · 5-16 las doce Áreas · 17 Tu carta en PDF · 18 Despedida.
 // Este mismo camino lo recorre quien solo ha pedido su lectura de carta astral.
 //
 // El NOMBRE de cada área está en el diccionario (`metodo.astro.area.N.nombre`). El TEXTO (la caja de arriba, con
@@ -39,6 +39,6 @@ export const rutaArea = (n: number) => `/metodo/astrologia/area/${n}`;
 /** El número de paso del camino que le toca al área `n` (la 1 es el paso 5). */
 export const pasoDeArea = (n: number) => PASOS_ANTES_DE_AREAS + n;
 
-/** «Casa I - Tu nacimiento»: la casa (en romano) y el nombre del área, en el idioma activo. */
+/** «Casa I · Tu nacimiento»: la casa (en romano) y el nombre del área, en el idioma activo. */
 export const tituloArea = (n: number): string =>
-  `${palabraCasa()} ${ROMANOS[n - 1]} - ${traducir(`metodo.astro.area.${n}.nombre` as ClaveTexto)}`;
+  `${palabraCasa()} ${ROMANOS[n - 1]} · ${traducir(`metodo.astro.area.${n}.nombre` as ClaveTexto)}`;

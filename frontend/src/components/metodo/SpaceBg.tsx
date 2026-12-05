@@ -92,6 +92,8 @@ export const CieloVivo = ({ sinEstrellas = false, estrellas = ESTRELLAS.length, 
 /** Ruta del fondo espacial, para poder precargarla (useImagesReady) desde las
  *  páginas y no mostrarlas hasta que la foto esté lista. */
 export const SPACE_IMG = "/img/astrologia/space.webp";
+/** El mármol azul oscuro de Astrología: el fondo de sus páginas y cómics. */
+export const MARMOL_IMG = "/img/fondos/astrologia-marmol.webp";
 
 interface SpaceBgProps {
   overlay?: string;
@@ -110,10 +112,14 @@ interface SpaceBgProps {
   semilla?: number;
   /** Cuántas estrellas fugaces (por defecto 1). */
   fugaces?: number;
+  /** Foto de fondo en lugar del cielo (Astrología: el mármol azul oscuro). */
+  imagen?: string;
+  /** Un pelín de desenfoque y de tono base del mármol en el centro, donde va el texto, para leer mejor sin apagar las vetas (como en «Quién soy»). Por defecto sí; las cabeceras y cajitas lo apagan. */
+  legible?: boolean;
 }
 
 /* Fondo espacial con degradado cósmico de respaldo */
-export const SpaceBg = ({ overlay = "rgba(8,13,30,0.25)", quieto = false, sinEstrellas = false, estrellas, escala, semilla, fugaces }: SpaceBgProps) => (
+export const SpaceBg = ({ overlay = "rgba(8,13,30,0.25)", quieto = false, sinEstrellas = false, estrellas, escala, semilla, fugaces, imagen = MARMOL_IMG, legible = true }: SpaceBgProps) => (
   <Box
     position="absolute"
     inset="0"
@@ -127,7 +133,7 @@ export const SpaceBg = ({ overlay = "rgba(8,13,30,0.25)", quieto = false, sinEst
   >
     <Box
       as="img"
-      src={SPACE_IMG}
+      src={imagen}
       alt=""
       loading="eager"
       position="absolute"
@@ -135,10 +141,21 @@ export const SpaceBg = ({ overlay = "rgba(8,13,30,0.25)", quieto = false, sinEst
       w="100%"
       h="100%"
       style={{ objectFit: "cover", objectPosition: "center", opacity: 1 }}
-      animation={quieto ? undefined : `${deriva} 46s ease-in-out infinite alternate`}
+      animation={quieto || imagen === MARMOL_IMG ? undefined : `${deriva} 46s ease-in-out infinite alternate`}
       sx={SIN_MOV}
     />
     <Box position="absolute" inset="0" style={{ background: overlay }} />
+    {legible && imagen === MARMOL_IMG && (
+      // Texto sobre el mármol: parche del tono base (aplana un poco las vetas justo donde hay letra) y un
+      // desenfoque mínimo; ambos se desvanecen hacia los bordes para que el mármol siga viéndose entero.
+      <Box position="absolute" inset="0" pointerEvents="none"
+           style={{
+             background: "radial-gradient(ellipse at center, #050a1e8c 0%, #050a1e66 55%, #050a1e00 100%)",
+             backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)",
+             maskImage: "radial-gradient(ellipse at center, #000 0%, #000 55%, transparent 100%)",
+             WebkitMaskImage: "radial-gradient(ellipse at center, #000 0%, #000 55%, transparent 100%)",
+           }} />
+    )}
     {!quieto && <CieloVivo sinEstrellas={sinEstrellas} estrellas={estrellas} escala={escala} semilla={semilla} fugaces={fugaces} />}
   </Box>
 );

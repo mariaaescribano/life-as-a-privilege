@@ -796,7 +796,7 @@ export function ComicViewer({
       >
         <Box
           as="img"
-          src={isDisciplinaMode ? disciplinaBgImage : "/img/astrologia/space.webp"}
+          src={isDisciplinaMode ? disciplinaBgImage : "/img/fondos/astrologia-marmol.webp"}
           alt=""
           loading="eager"
           display={fondoBanda ? { base: "none", md: "block" } : "block"}
@@ -820,7 +820,7 @@ export function ComicViewer({
           >
             <Box
               as="img"
-              src={isDisciplinaMode ? disciplinaBgImage : "/img/astrologia/space.webp"}
+              src={isDisciplinaMode ? disciplinaBgImage : "/img/fondos/astrologia-marmol.webp"}
               alt=""
               loading="eager"
               display="block"
@@ -1057,7 +1057,7 @@ export function ComicViewer({
           >
             <Box
               as="img"
-              src={isDisciplinaMode ? disciplinaBgImage : "/img/astrologia/space.webp"}
+              src={isDisciplinaMode ? disciplinaBgImage : "/img/fondos/astrologia-marmol.webp"}
               alt=""
               loading="eager"
               display="block"
@@ -1473,6 +1473,8 @@ export function ComicViewer({
           {/* Contador de página. Usa el color del texto (si se pasó, p.ej. el
               verde oscuro de Nutrición) para que sea legible sobre fotos claras;
               si no, cae en el acento como el resto de cómics. */}
+          {/* Con una sola viñeta no hay nada que contar: sin «1 / 1». */}
+          {total > 1 && (
           <Text
             position="absolute"
             bottom={{ base: 2, md: 3 }}
@@ -1486,6 +1488,7 @@ export function ComicViewer({
           >
             {index + 1} / {total}
           </Text>
+          )}
         </Box>
       </ModalBody>
     </>

@@ -7,7 +7,7 @@ import { HISTORIA_ASTROLOGIA } from "../../components/metodo/comicHistoriaAstrol
 import { useComic } from "../../i18n/comics";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { esMariaMirando } from "../../api/persona";
-import { astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { astrologiaBg, astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
 
 /**
  * Paso 2 del recorrido de Astrología: la Historia. Ya no hay página: al entrar se abre directamente el cómic de las
@@ -32,6 +32,8 @@ export default function MetodoAstrologiaHistoria() {
         isOpen
         vinetas={vinetas}
         themeColor={astrologiaTxt}
+        disciplinaBgImage="/img/fondos/astrologia-marmol.webp"
+        disciplinaBgColor={astrologiaBg}
         loader={<AstrologiaLoader color={astrologiaTxt} />}
         soloFlechas
         siguienteArriba

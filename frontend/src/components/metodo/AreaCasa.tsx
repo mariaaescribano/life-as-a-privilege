@@ -87,7 +87,7 @@ export function AreaCasa({ n, texto, pendiente, demo = false, medio, cargandoTex
   const abrirPlaneta = (c: Cuerpo) => {
     const v = VINETAS_PLANETAS.find((x) => x.src.endsWith(`/${c.key}.webp`));
     if (!v) return;
-    setVisor({ color: c.color, vinetas: [{ ...v, titulo: nombres.cuerpo(c.key), colorTitulo: c.color }] });
+    setVisor({ color: astrologiaTxt, vinetas: [{ ...v, titulo: nombres.cuerpo(c.key), colorTitulo: astrologiaTxt }] });
   };
 
   // 0 · la ilustración inmersiva de la casa: sale cada vez que se entra en el área.

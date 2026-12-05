@@ -4,7 +4,7 @@ import { Box, Flex, Text, Tooltip } from "@chakra-ui/react";
 import { FONDO_PAGINA_TURQUESA, astrologiaNom, astrologiaTxt, ayurvedaNom, ayurvedaTxt, cabalaNom, cabalaTxt, culturaNom, fisiologiaNom, neuropsicologiaNom, nutricionNom, tcmNom, tcmTxt } from "../../GlobalVariables";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer";
 import { LetrasVivas } from "../global/LetrasVivas";
-import { SpaceBg } from "./SpaceBg";
+import { SpaceBg, CieloVivo } from "./SpaceBg";
 import { cuandoSinComic } from "../../hooks/cuandoSinComic";
 import { CursosPsicologiaModal } from "./CursosPsicologiaModal";
 import { useT } from "../../i18n";
@@ -575,8 +575,9 @@ export function MetodoStepHeader({
       {/* Astrología: el cielo VIVO (estrellas que titilan, estrella fugaz, la foto a la deriva), el
           mismo que el de sus cajas. Las demás disciplinas, su foto de siempre. */}
       {useDiscBg && (headerNom === astrologiaNom && !fondoFoto
-        ? <SpaceBg overlay="rgba(8,13,30,0.25)" escala={0.45} />
+        ? <SpaceBg overlay="rgba(8,13,30,0.25)" escala={0.45} legible={false} />
         : <DisciplinaBgLayer nom={headerNom!} borderRadius="2xl" imageSrc={fondoFoto} overlay={fondoFoto ? "#00000000" : undefined} />)}
+      {useDiscBg && headerNom === astrologiaNom && fondoFoto && <CieloVivo semilla={7} estrellas={16} escala={0.6} fugaces={1} />}
 
       <Box position="relative" zIndex={1} px={{ base: 4, md: dense ? 10 : 14 }}
            py={dense ? { base: 2.5, md: 3 } : { base: 3, md: 4 }}>

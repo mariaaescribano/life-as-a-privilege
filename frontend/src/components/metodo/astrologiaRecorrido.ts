@@ -16,7 +16,7 @@ import { AREAS_TOTAL, pasoDeArea, rutaArea, tituloArea } from "./astrologiaAreas
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 
 /** Los pasos del recorrido, con los títulos ya en el idioma activo. */
-// El camino (nov-2026): EMPEZAR → Bienvenida → Historia → Explicación → Tu Carta Astral → las doce Áreas → PDF → Despedida → Cursos.
+// El camino (nov-2026): EMPEZAR → Bienvenida → Historia → Explicación → Tu Carta Astral → las doce Áreas → PDF → Despedida (el último paso).
 // «Lo primero de tu carta» (Sol · Luna · Ascendente) vive dentro de «Tu Carta Astral», debajo del formulario de datos.
 export const astrologiaIndice = (): PasoRecorrido[] => [
   // 1 · la Bienvenida que María escribe para ESA persona (editor de su carta). Sin texto, la página salta a la Historia.
@@ -39,10 +39,8 @@ export const astrologiaIndice = (): PasoRecorrido[] => [
   },
   // 18 · la Despedida (la página que antes se llamaba Síntesis; mismo texto del editor).
   { n: 18, titulo: traducir("metodo.astro.paso.sintesis"), ruta: () => "/metodo/astrologia/sintesis" },
-  // 19
-  { n: 19, titulo: traducir("metodo.astro.paso.cursos"), ruta: () => "/metodo/astrologia/cursos" },
 ];
 
 /** Cuántos pasos tiene el recorrido. Constante: no depende del idioma.
  *  ⚠️ Si cambia, cambia también `metodo.total` en data/camino.ts. */
-export const ASTROLOGIA_TOTAL = 19;
+export const ASTROLOGIA_TOTAL = 18;

@@ -5,7 +5,7 @@ import { IntroComicModal } from "../../components/metodo/IntroComicModal";
 import { ORIGEN_ESPIRITUALIDAD } from "../../components/metodo/ComicUniversoModal";
 import { AstrologiaLoader } from "../../components/metodo/comicLoaders";
 import { useComic } from "../../i18n/comics";
-import { astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { astrologiaBg, astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
 
 /**
  * Lo que se abre al pulsar EMPEZAR en el camino de Astrología: directamente el cómic del Origen (las ilustraciones
@@ -14,8 +14,8 @@ import { astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
  */
 export default function MetodoAstrologiaOrigen() {
   const navigate = useNavigate();
-  // Solo las 13 primeras: la 14 («El Mapa te acompañará…») no sale en el cómic de EMPEZAR.
-  const vinetas = useComic("origen-espiritualidad", ORIGEN_ESPIRITUALIDAD).slice(0, 13);
+  // El cómic del Origen (13 viñetas), con el mármol azul de Astrología de fondo.
+  const vinetas = useComic("origen-espiritualidad", ORIGEN_ESPIRITUALIDAD);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, []);
 
   return (
@@ -24,6 +24,8 @@ export default function MetodoAstrologiaOrigen() {
         isOpen
         vinetas={vinetas}
         themeColor={astrologiaTxt}
+        disciplinaBgImage="/img/fondos/astrologia-marmol.webp"
+        disciplinaBgColor={astrologiaBg}
         loader={<AstrologiaLoader color={astrologiaTxt} />}
         soloFlechas
         siguienteArriba

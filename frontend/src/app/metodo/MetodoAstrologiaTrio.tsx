@@ -8,7 +8,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { TrioCard } from "../../components/metodo/TrioCard";
 import { glowHeader } from "../../components/metodo/FotoBox";
 import { SaberMasModal } from "../../components/metodo/Planetas";
@@ -44,7 +44,7 @@ export default function MetodoAstrologiaTrio() {
   const [loading, setLoading] = useState(true);
   const [trio, setTrio] = useState<TrioData>({});
   const [abierto, setAbierto] = useState<CuerpoKey | null>(null);
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
   const { bloqueada, cargado } = useAstrologiaProgreso();
 
   useEffect(() => {
@@ -201,6 +201,7 @@ export default function MetodoAstrologiaTrio() {
         isOpen={!!cuerpoAbierto}
         onClose={() => setAbierto(null)}
         cuerpo={cuerpoAbierto ?? null}
+        tinta={astrologiaTxt}
         signo={valorAbierto.signo}
         casa={cuerpoAbierto?.conCasa ? valorAbierto.casa : undefined}
       />

@@ -11,7 +11,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { useImagesReady } from "../../hooks/useImagesReady";
 import { useAstroLeidos } from "../../hooks/useAstroLeidos";
 import { BotonCompania } from "../../components/global/BotonCompania";
@@ -172,7 +172,7 @@ export default function MetodoAstrologiaLectura() {
   const [retoAbierto, setRetoAbierto] = useState<Reto | null>(null);
   // Cómic de las casas: se intercala antes de pasar a «Casas».
   const { leidos: retosLeidos, marcarLeido: marcarReto, cargado } = useAstroLeidos("retos");
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
 
   // Abre un punto clave y lo marca como leído (persistente en BD).
   // Abrirlo NO lo marca: se marca al pulsar «Leído», abajo del todo del texto.

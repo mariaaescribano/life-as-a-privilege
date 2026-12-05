@@ -7,7 +7,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { IntroComicModal } from "../../components/metodo/IntroComicModal";
 import type { Vineta } from "../../components/metodo/ComicViewer";
 import { AstrologiaLoader } from "../../components/metodo/comicLoaders";
@@ -62,7 +62,7 @@ export default function MetodoAstrologiaCartaAstral() {
   const [loading, setLoading] = useState(true);
   const [carta, setCarta] = useState<CartaNatal | null>(null);
   const { carta: cartaPlanetas, loading: cargandoProgreso, actualizar } = useCartaPlanetas();
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
   const { bloqueada, cargado } = useAstrologiaProgreso();
 
   // El visor: las cajas del planeta pulsado, ya en la que se ha pulsado.
@@ -184,12 +184,12 @@ export default function MetodoAstrologiaCartaAstral() {
         paragraphs: partes ? partes.parrafos : [t("metodo.astro.textoNoDisponible", { arquetipo: titulo })],
         // Primero el título, luego las frases destacadas, luego el texto.
         destacadas: partes?.destacadas ?? 0,
-        // El título lleva el color del planeta que se lee (Marte en rojo…).
-        colorTitulo: p.cuerpo.color,
+        // Título, letra y luz en beige (como en las Explicaciones), no con el color de cada planeta.
+        colorTitulo: astrologiaTxt,
       };
     });
     const inicial = f.tipo === "signo" ? 0 : 1 + indiceCasa;
-    setVisor({ vinetas, inicial, color: p.cuerpo.color, planeta: p });
+    setVisor({ vinetas, inicial, color: astrologiaTxt, planeta: p });
     // Abrirlo ya NO lo marca como leído: se marca al pulsar «Leído», abajo del todo de la última viñeta
     // (así hay que llegar al final y no se adivina qué ha leído).
     setAbriendo(false);

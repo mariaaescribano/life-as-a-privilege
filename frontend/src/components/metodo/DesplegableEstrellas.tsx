@@ -99,7 +99,7 @@ export function DesplegableEstrellas({
                   _hover={{ borderColor: color, color: "white", boxShadow: `0 0 12px ${color}66`, transform: "translateY(-1px)" }}
                   _focusVisible={{ borderColor: "white", boxShadow: `0 0 0 2px ${color}88`, outline: "none" }}
                 >
-                  <SpaceBg quieto overlay={activa ? "rgba(8,13,30,0.05)" : "rgba(8,13,30,0.42)"} />
+                  <SpaceBg quieto legible={false} overlay={activa ? "rgba(8,13,30,0.05)" : "rgba(8,13,30,0.42)"} />
                   <Text as="span" position="relative" zIndex={1} noOfLines={1} px={2}>{o.etiqueta}</Text>
                 </Box>
               );

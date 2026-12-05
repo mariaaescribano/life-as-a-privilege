@@ -41,7 +41,7 @@ const QUE_ES_ESTO: { titulo: string; parrafos: string[] } = {
   ],
 };
 
-const SPACE_IMG = "/img/astrologia/space.webp";
+const SPACE_IMG = "/img/fondos/astrologia-marmol.webp";
 
 // Nombre del paso 2 («Lo primero de tu carta»), abreviado en móvil para que
 // quepa de una línea en los botones. Se resuelve por CSS y no con un hook, así

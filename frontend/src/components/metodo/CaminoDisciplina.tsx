@@ -22,7 +22,7 @@ import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
 import { CaminoIndice } from "./CaminoIndice";
-import { type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
+import { CaminoVista, type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 import { psicologiaIndice } from "./psicologiaRecorrido";
 import { astrologiaIndice } from "./astrologiaRecorrido";
@@ -181,6 +181,28 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
 
   const admin: ControlAdmin | null = esAdmin && datos.control ? datos.control : null;
 
+  const irA = async (ruta: string) => {
+    // Espera a que acabe cualquier guardado en vuelo antes de saltar de página.
+    await flushSaves();
+    navigate(ruta);
+  };
+
+  // Astrología conserva el camino de siempre: una cajita por página unidas por flechas (4 por fila en escritorio).
+  if (clave === "metodo") {
+    return (
+      <CaminoVista
+        nom={disc.nombre}
+        bg={disc.bg}
+        txt={disc.txt}
+        secciones={secciones}
+        conInicio="/metodo/astrologia/origen"
+        entraAunCerrado={esAdmin}
+        admin={admin}
+        onIr={irA}
+      />
+    );
+  }
+
   return (
     <CaminoIndice
       nom={disc.nombre}
@@ -188,15 +210,11 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
       txt={disc.txt}
       secciones={secciones}
       // Todas las disciplinas empiezan con la casilla EMPEZAR (START): lleva a la entrada de la
-      // disciplina (su cómic de origen). En Astrología, al saltarlo desemboca en la Introducción.
-      conInicio={clave === "metodo" ? "/metodo/astrologia/origen" : CAMINO[clave].ruta}
+      // disciplina (su cómic de origen).
+      conInicio={CAMINO[clave].ruta}
       entraAunCerrado={esAdmin}
       admin={admin}
-      onIr={async (ruta) => {
-        // Espera a que acabe cualquier guardado en vuelo antes de saltar de página.
-        await flushSaves();
-        navigate(ruta);
-      }}
+      onIr={irA}
     />
   );
 }

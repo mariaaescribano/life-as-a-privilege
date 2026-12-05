@@ -244,7 +244,7 @@ export function TestDisciplinaModal({
           {R && (
             <DisciplinaBgLayer
               nom={R.nom}
-              imageSrc={R.key === "astrologia" ? "/img/astrologia/space.webp" : undefined}
+              imageSrc={R.key === "astrologia" ? "/img/fondos/astrologia-marmol.webp" : undefined}
               borderRadius="22px"
               overlay={R.key === "astrologia" ? undefined : "rgba(0,0,0,0.42)"}
             />

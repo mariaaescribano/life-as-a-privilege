@@ -9,7 +9,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { useImagesReady } from "../../hooks/useImagesReady";
 import { Glifo, GlifoSigno } from "../../components/metodo/Glifo";
 import { trazosSigno } from "../../components/metodo/signosIconos";
@@ -115,7 +115,7 @@ export default function MetodoAstrologiaCasas() {
   // El cómic de los aspectos, intercalado antes de la página de Aspectos.
 
   const { leidos, marcarLeido, cargado } = useAstroLeidos("casas");
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
   // Para bloquear la ENTRADA a Casas: hay que haber leído todos los puntos clave.
   const { leidos: retosLeidos, cargado: cargadoRetos } = useAstroLeidos("retos");
   const [retos, setRetos] = useState<{ id: string }[]>([]);

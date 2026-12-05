@@ -8,7 +8,7 @@ import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { useImagesReady } from "../../hooks/useImagesReady";
 import { Glifo } from "../../components/metodo/Glifo";
 import { cuerpoByKey, CUERPOS } from "../../components/metodo/astrologiaData";
@@ -82,7 +82,7 @@ export default function MetodoAstrologiaAspectos() {
   const [abierto, setAbierto] = useState<Aspecto | null>(null);
   const [casasTexto, setCasasTexto] = useState<Record<string, string>>({});
   const { leidos, marcarLeido, cargado } = useAstroLeidos("aspectos");
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
   // En móvil el viewport es corto: si escalonamos los items con un `delay` fijo,
   // los de más abajo terminan su animación estando aún fuera de pantalla y, al
   // bajar, ya aparecen puestos (sin dinamismo). Por eso en móvil cada item se

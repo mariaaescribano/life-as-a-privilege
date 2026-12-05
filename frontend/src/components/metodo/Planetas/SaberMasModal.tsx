@@ -19,6 +19,8 @@ interface SaberMasModalProps {
   /** Si se indica, el popup muestra SOLO esa faceta (signo o casa). Sin él,
    *  muestra ambas (comportamiento por defecto en Astrología). */
   facet?: "signo" | "casa";
+  /** Un solo color para letra, glifos y luz (Astrología: el beige), en vez del color de cada planeta. */
+  tinta?: string;
 }
 
 /**
@@ -138,7 +140,7 @@ function ContenidoArquetipo({ texto, color }: { texto: string; color: string }) 
   );
 }
 
-export function SaberMasModal({ isOpen, onClose, cuerpo, signo, casa, facet }: SaberMasModalProps) {
+export function SaberMasModal({ isOpen, onClose, cuerpo, signo, casa, facet, tinta }: SaberMasModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const t = useT();
   const n = useNombresAstro();
@@ -201,7 +203,7 @@ export function SaberMasModal({ isOpen, onClose, cuerpo, signo, casa, facet }: S
 
   if (!isOpen || !cuerpo) return null;
 
-  const color = cuerpo.color;
+  const color = tinta ?? cuerpo.color;
   const signoData = signo ? ZODIAC_SIGNS.find((s) => s.name === signo) : null;
   // Qué bloques mostrar (si llega `facet`, sólo uno).
   const verSigno = facet !== "casa";

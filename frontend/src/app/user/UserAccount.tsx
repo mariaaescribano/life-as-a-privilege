@@ -1,13 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { MandalaTinte } from "../../components/global/MandalaTinte";
 import { useT } from "../../i18n";
-import { Box, Flex, Image, Input, SimpleGrid, Text, VStack } from "@chakra-ui/react";
+import { Box, Flex, Input, SimpleGrid, Text, VStack } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "../../components/global/SiteHeader";
 import { API_URL, FONDO_PAGINA_BEIGE as BEIGE, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
 import { cerrarSesionLocal, esSoloLectura, rutaHome } from "../../api/sesion";
 import { salirDeLaPersona, personaActiva, cabeceraPersona } from "../../api/persona";
-import { encogerFoto } from "../../utils/encogerFoto";
 import { LifeLoader } from "../../components/metodo/comicLoaders";
 
 import { inputAuthStyles } from "../../components/global/CampoContrasena";
@@ -44,7 +43,7 @@ export default function UserAccount() {
     if (esSoloLectura() && !personaActiva()) navigate(rutaHome(), { replace: true });
   }, [navigate]);
 
-  const [img, setImg] = useState<string>(localStorage.getItem("img") ?? "");
+  const [img] = useState<string>(localStorage.getItem("img") ?? "");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [contra, setContra] = useState("");
@@ -61,7 +60,6 @@ export default function UserAccount() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
-  const [uploading, setUploading] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [delPassword, setDelPassword] = useState("");
   const [delWord, setDelWord] = useState("");
@@ -69,7 +67,6 @@ export default function UserAccount() {
   const [deleting, setDeleting] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const fileRef = useRef<HTMLInputElement>(null);
   const initialRef = useRef({ name: "", email: "", telefono: "", fechaNacimiento: "" });
 
   useEffect(() => {
@@ -213,30 +210,6 @@ export default function UserAccount() {
     }
   };
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    const formData = new FormData();
-    // Encogida en el navegador antes de viajar: ~40 kB en vez de varios MB.
-    formData.append("file", await encogerFoto(file));
-    try {
-      const res = await fetch(`${API_URL}/upload/profile-pic/${userId}`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}`, ...cabeceraPersona() },
-        body: formData,
-      });
-      const data = await res.json();
-      const newUrl = `${data.url}?v=${Date.now()}`;
-      setImg(newUrl);
-      localStorage.setItem("img", newUrl);
-    } catch {
-      setError(t("cuenta.error.foto"));
-    } finally {
-      setUploading(false);
-    }
-  };
-
   if (loading) return (
     <Flex minH="100vh" bg={BEIGE} justify="center" align="center">
       <LifeLoader />
@@ -297,56 +270,6 @@ export default function UserAccount() {
           transform={mounted ? "translateY(0)" : "translateY(28px)"}
           transition="opacity 0.85s ease 0.5s, transform 0.85s ease 0.5s"
         >
-
-          {/* ── Foto ── */}
-          <Flex direction="column" align="center" gap={3}>
-            <Box
-              w={{ base: "130px", md: "160px" }}
-              h={{ base: "130px", md: "160px" }}
-              borderRadius="full"
-              overflow="hidden"
-              border={`2px solid ${T}`}
-              cursor={uploading ? "default" : "pointer"}
-              onClick={() => !uploading && fileRef.current?.click()}
-              transition="transform 0.25s"
-              _hover={uploading ? {} : { transform: "scale(1.03)" }}
-              position="relative"
-            >
-              {uploading && (
-                <Flex
-                  w="100%"
-                  h="100%"
-                  align="center"
-                  justify="center"
-                  bg={`${BEIGE}cc`}
-                  position="absolute"
-                  top={0}
-                  left={0}
-                  zIndex={2}
-                >
-                  <LifeLoader size="46px" />
-                </Flex>
-              )}
-              {img ? (
-                <Image src={img} w="100%" h="100%" objectFit="cover" />
-              ) : (
-                <Flex w="100%" h="100%" align="center" justify="center" bg={`${T}14`}>
-                  <svg xmlns="http://www.w3.org/2000/svg" height="56px" viewBox="0 -960 960 960" width="56px" fill={`${T}99`}>
-                    <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/>
-                  </svg>
-                </Flex>
-              )}
-            </Box>
-            <Text
-              color={`${T}b3`}
-              fontSize="sm"
-              letterSpacing="0.06em"
-              fontStyle="italic"
-            >
-              {uploading ? t("cuenta.foto.subiendo") : t("cuenta.foto.tocaParaCambiar")}
-            </Text>
-            <input ref={fileRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleFileChange} />
-          </Flex>
 
           {/* ── Campos, en su cajita ──
               Caja con el borde turquesa oscuro

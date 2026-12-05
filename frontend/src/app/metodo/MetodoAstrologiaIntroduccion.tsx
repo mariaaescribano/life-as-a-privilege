@@ -8,7 +8,7 @@ import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
 import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { rutaArea, tituloArea } from "../../components/metodo/astrologiaAreas";
-import { SpaceBg, SPACE_IMG } from "../../components/metodo/SpaceBg";
+import { SpaceBg, MARMOL_IMG } from "../../components/metodo/SpaceBg";
 import { FormularioNacimiento, type EstadoNacimiento } from "../../components/metodo/FormularioNacimiento";
 import { CartaAstral3D } from "../../components/metodo/CartaAstral3D/CartaAstral3D";
 import type { CartaNatal } from "../../components/metodo/CartaAstral3D/types";
@@ -43,7 +43,7 @@ export default function MetodoAstrologiaIntroduccion() {
   const [estado, setEstado] = useState<EstadoNacimiento | null>(null);
   const [editando, setEditando] = useState(false);
   const mariaMirando = esMariaMirando();
-  const fotosListas = useImagesReady([SPACE_IMG]);
+  const fotosListas = useImagesReady([MARMOL_IMG]);
   // La rueda solo se monta cuando el box ya está a la vista: sus planetas brotan uno a uno
   // desde que se monta, y si la caja estaba bajo el pliegue la animación se gastaba sin que
   // nadie la viera.
@@ -191,7 +191,7 @@ export default function MetodoAstrologiaIntroduccion() {
               color={astrologiaTxt}
               space
               dense
-              step={{ current: 4, total: 19 }}
+              step={{ current: 4, total: 18 }}
               mb={0}
               prev={{ label: `← ${t("metodo.astro.paso.explicacion")}`, onClick: () => navigate("/metodo/astrologia/explicacion") }}
               next={{
@@ -227,7 +227,7 @@ export default function MetodoAstrologiaIntroduccion() {
             <>
             {/* Fuera de las cajas: turquesa oscuro y sin sombra. */}
             <Reveal direction="up" distance={18} delay={0.4} duration={1} blur w="100%">
-              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic">
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic" whiteSpace="pre-line">
                 {t("metodo.astro.intro.cartaTexto", { nombre })}
               </Text>
             </Reveal>
@@ -258,7 +258,7 @@ export default function MetodoAstrologiaIntroduccion() {
                 "@media (prefers-reduced-motion: reduce)": { animation: "none" },
               }}
             >
-              <SpaceBg overlay="rgba(8,13,30,0.28)" />
+              <SpaceBg overlay="rgba(8,13,30,0.28)" escala={0.45} estrellas={46} fugaces={2} semilla={9} />
               <Flex ref={setCajaCarta} position="relative" zIndex={1} direction="column" align="center" px={{ base: 5, md: 12 }} py={{ base: 10, md: 14 }}>
                 {/* Corregir los datos (solo María): lápiz pequeño, abajo a la derecha DENTRO de la caja. */}
                 {mariaMirando && (
