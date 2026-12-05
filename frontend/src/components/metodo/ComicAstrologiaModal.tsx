@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useT } from "../../i18n";
+import { useComic } from "../../i18n/comics";
 import {
   Box,
   Flex,
@@ -576,6 +577,8 @@ interface ComicAstrologiaModalProps {
 export function ComicAstrologiaModal({ isOpen, onClose, onComplete }: ComicAstrologiaModalProps) {
   const t = useT();
   const [seccion, setSeccion] = useState<Seccion | null>(null);
+  // El texto de la sección abierta en el idioma activo (las fotos y el orden, del español).
+  const vinetasSeccion = useComic(`astrologia-${seccion ?? "signos"}`, VINETAS_BY_SECCION[seccion ?? "signos"]);
 
   // El selector muestra las portadas TODAS a la vez: hasta que carguen (con el
   // fondo espacial) se ve la animación de la estrella, para que no aparezcan de
@@ -776,7 +779,7 @@ export function ComicAstrologiaModal({ isOpen, onClose, onComplete }: ComicAstro
         {seccion && (
           <ComicViewer
             key={seccion}
-            vinetas={VINETAS_BY_SECCION[seccion]}
+            vinetas={vinetasSeccion}
             disciplinaBgImage="/img/fondos/astrologia-marmol.webp"
             disciplinaBgColor={astrologiaBg}
             onClose={onClose}

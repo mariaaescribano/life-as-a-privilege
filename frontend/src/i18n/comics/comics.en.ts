@@ -205,88 +205,385 @@ export const COMICS_EN: Record<string, ComicEn> = {
     {
       paragraphs: [
         "In the beginning there was the infinite.",
-        "Light and shadow, the feminine and the masculine, all of it fused into one. All were One, One was all.",
+        "Light and shadow, the feminine and the masculine: all united in one single fusion. All were One, and the One was everything.",
       ],
     },
     {
       paragraphs: [
-        "One day, the infinite wanted to know what it feels like to receive Love.",
-        "And to feel it, it had to become two.",
+        "One day, the infinite, God, wanted to experience what it feels like to receive its own Love.",
+        "And, in order to experience it, it had to manifest as two.",
       ],
     },
     {
       paragraphs: [
         "So the vessel that holds and the light that gives were born.",
-        "Yang, Purusha, Or: the bearer and giver of light.",
-        "Yin, Prakriti, Kli: the energy that receives, contains and transforms in order to create.",
+        "Yang (in Taoism), Purusha (in Hinduism), Or (in Kabbalah): the principle that carries and gives the light and consciousness.",
+        "Yin (in Taoism), Prakriti (in Hinduism), Kli (in Kabbalah): the energy that receives, contains and transforms in order to manifest.",
       ],
     },
     {
       paragraphs: [
-        "But the infinite wanted more. It wanted to experience itself from every point of view it could possibly imagine.",
-        "And within that limit it had set for itself, it began to push outwards.",
+        "But the infinite wanted to experience even more. It wanted to know itself from every point of view it could imagine.",
+        "And, within the limits it had set for itself, it began to expand.",
       ],
     },
     {
       paragraphs: [
-        "It burst. The first expansion.",
-        "Science calls it the Big Bang, and dates it 13.8 billion years ago.",
+        "And then came the great expansion: the Big Bang.",
+        "Science places this event approximately 13.8 billion years ago.",
       ],
     },
     {
       paragraphs: [
-        "In those first minutes, that energy turned into matter. And that matter gave rise to billions upon billions of particles.",
-        "Seen through a spiritual lens, that separation was the first great pain.",
-        "Every one of our wounds is a reminder of it.",
-        "Rejection: «There must be something wrong with me, that's why I was cast out.»",
-        "Abandonment: «I'm not enough, that's why everyone leaves.»",
-        "And yet, in spite of the pain, the One wanted to experience Love and to find itself.",
+        "In the first instants, the Universe began to expand and cool. Energy gave rise to the first particles and, in time, to matter.",
+        "From a spiritual perspective, we can understand that separation as the first great pain.",
+        "Perhaps all our wounds are, in some way, a memory of that separation.",
+        "Rejection: «There must be something wrong with me; that's why I was cast out.»",
+        "Abandonment: «I'm not enough; that's why everyone leaves.»",
+        "And yet, despite the pain, the One wanted to experience Love and find its way back to itself.",
       ],
     },
     {
       paragraphs: [
-        "Matter went looking for itself. It gathered into stars.",
-        "Inside them, pulled together by gravity, the heavy elements were born: carbon, oxygen, iron… everything that exists today.",
+        "Matter began to gather together. That is how the first stars were born.",
+        "Inside them, through nuclear processes, new elements were formed: carbon, oxygen and many other ingredients we are made of today.",
       ],
     },
     {
       paragraphs: [
-        "The stars died, and out of their dust came the planets, nature and us.",
-        "The iron in your blood was once inside a star. That is not a metaphor.",
+        "The stars reached the end of their lives and released into space some of the elements they had created.",
+        "From that stardust, new stars, planets and, much later, we were born.",
+        "The iron in your blood was formed inside stars. This is not a metaphor.",
       ],
     },
     {
       paragraphs: [
-        "That stardust came together to form planets. Ours found the perfect place.",
-        "Throughout history, different cultures have named different elements.",
-        "And yet they all agree on one thing: earth, water, fire, air and energy come together to create Life.",
+        "That stardust gathered to form planets. One of them was the Earth, where the conditions needed for life to arise came together.",
+        "Throughout history, different cultures have explained the world through the elements.",
+        "Earth, water, fire and air; and, in some traditions, also ether or energy. Different ways of speaking about the forces that take part in the creation of Life.",
       ],
     },
     {
       paragraphs: [
-        "At some point, matter began to copy itself, to duplicate and to expand.",
-        "That is what we are: stardust on loan. An investment made by the Universe.",
-        "The molecules in every cell that let you call yourself «I» have existed for more than 13.8 billion years.",
+        "Matter kept organizing itself until, on our planet, the first forms of life appeared. Life learned to reproduce, transform and expand.",
+        "That is what we are: stardust. An expression of the Universe that, in some way, has come to recognize itself.",
+        "The atoms that make up your body have a history that began long before you were born.",
       ],
     },
     {
       paragraphs: [
-        "Everything you see is a different expression of God. You are part of the divine — you have simply forgotten.",
-        "Kabbalah calls it the exile of the spark: the light that forgot where it came from.",
+        "Everything you see is, from this spiritual perspective, a different manifestation of God.",
+        "You too are part of the divine, but perhaps you have forgotten it.",
+        "Kabbalah speaks of the exile of the spark: the light that has forgotten where it comes from.",
       ],
     },
     {
       paragraphs: [
-        "You are not here by chance, nor as a punishment. You have not been abandoned or cast out.",
-        "You are here to remember that you are an expression of God and that you are made of Love.",
-        "To remember it, you will walk through hard and painful circumstances. That is part of the path.",
-        "The purpose is to understand that pain shows you where your wounds are, so that you can begin to heal them.",
+        "You are not here by chance or as a punishment. You have not been abandoned or cast out.",
+        "You are here to remember that you are a manifestation of God and that you are made of Love.",
+        "On that path you will go through difficult and painful circumstances. Not because you have to suffer to deserve Love, but because those experiences can show you where your wounds are.",
+        "The purpose is to recognize them, understand them and begin to heal them.",
       ],
     },
     {
       paragraphs: [
-        "At the exact instant you were born, the sky held a configuration that will never happen again.",
-        "That is your birth chart. It tells you where you act from and what you act for. It is your way back Home.",
+        "At the exact moment you were born, the sky had a unique configuration.",
+        "That is your birth chart.",
+        "From Astrology, we can read it as a symbolic map that speaks to us of your tendencies, your challenges and your potential. A tool to understand your path and remember Home.",
+      ],
+    },
+  ],
+
+  // ── Los cómics de Astrología: planetas, signos y casas (ComicAstrologiaModal) ─────
+  "astrologia-planetas": [
+    {
+      paragraphs: [
+        "The Sun is the energy our soul needs to manifest at its highest frequency.",
+        "It is not who we are; it is what we reach when we have fulfilled ourselves.",
+      ],
+    },
+    {
+      paragraphs: [
+        "The Moon is what sheltered us in the first years of Life.",
+        "Our most sensitive vulnerability, our security, our starting point and where we rest.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Mercury is our type of mind.",
+        "Where we are curious, where we stay open to change and ready to discover new things.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Venus is the energy that opens our heart.",
+        "How we enjoy Life, and where and how we wish to be loved.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Mars is the energy that channels desire into action.",
+        "How and why we take action, our ambition and aggression.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Jupiter is expansion, abundance, the blessings we receive, studies and higher consciousness.",
+        "Our style of growth, our wish to go beyond limits and where we look for the meaning of our Life.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Saturn is structure and self-sustenance. It forces us to take responsibility for ourselves.",
+        "Its growth makes us feel insecure, inadequate and small, but if we integrate it we will become Masters of that energy.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Uranus is creation without limits, originality and the unpredictable.",
+        "Where we want more without valuing what is already there: futurism, the unexpected and freedom.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Neptune is confusion, the longing for real Love and the intangible.",
+        "Where we seek fusion with God, how we deceive others and ourselves. Rational reality may not matter to us.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Pluto is the nuclear bomb that destroys us cyclically.",
+        "We don't see it coming. It is our deepest fear. It is the total destruction that invites us to a painful but necessary transformation and reconstruction.",
+      ],
+    },
+    {
+      paragraphs: [
+        "The South Node is what we must leave behind in our Life because it has nothing more for us.",
+        "But it is what feels easy and comfortable, where we want to stay out of fear of the unknown and of discomfort.",
+      ],
+    },
+    {
+      paragraphs: [
+        "The North Node is what we must integrate to become who we were born to be.",
+        "It feels uncomfortable because it is the opposite of what we are used to.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Chiron is the deepest wound of the soul; the wound of separation.",
+        "It opens before the age of 3. It never heals completely. We learn to live with the pain and accept it, and in doing so, we also accept our greatest gift.",
+      ],
+    },
+    {
+      paragraphs: [
+        "Lilith is our deepest desire, the one we judge unmentionable — because we were taught we had no right to it.",
+        "We fear it being known, not achieving it, or achieving it and losing it.",
+        "We must accept our desire: the more we deny it, the more our frustration will grow.",
+        "Recognizing it, even if we never fulfil it, brings us closer to our essence.",
+      ],
+    },
+  ],
+
+  "astrologia-signos": [
+    {
+      paragraphs: [
+        "ARIES",
+        "Just born. Doesn't know the rules.",
+        "Acts without being aware that actions have consequences. Once the barrier is broken, loses interest in what lies behind it and looks for the next one.",
+        "Needs constant novelty, which is why finishing what is started is hard. Would rather fight than accept defeat.",
+      ],
+    },
+    {
+      paragraphs: [
+        "TAURUS",
+        "Materializes energy. Connected with nature.",
+        "Lives through the senses. Enjoys slowly and works steadily. Finishes what is started.",
+        "Needs to anchor in something solid and stable. Confuses security with attachment to toxic patterns.",
+      ],
+    },
+    {
+      paragraphs: [
+        "GEMINI",
+        "Intelligence at a high frequency. Noise, if awareness is not brought in.",
+        "Finds the emotional world hard, so stays in the mental. Thinks before feeling.",
+        "Cannot stand boredom or what is already known. Changes constantly because it craves novelty.",
+        "Must learn to go deeper and come down into the heart.",
+      ],
+    },
+    {
+      paragraphs: [
+        "CANCER",
+        "Needs to feel in order to know who they are. Needs to belong.",
+        "Their identity comes from their roots. Makes family of those they love.",
+        "Vulnerable inside. That is why they build a shield outside. Finds it hard to let go of the past, even when it hurts.",
+      ],
+    },
+    {
+      paragraphs: [
+        "LEO",
+        "Brilliant, charismatic, charming. Attracts attention and also needs it.",
+        "Seeks validation from others, but must learn to validate themselves.",
+        "Dominates naturally. May hunt to prove supremacy. Is calmed more by praise than by reason.",
+      ],
+    },
+    {
+      paragraphs: [
+        "VIRGO",
+        "Analyzes, orders, cares, serves.",
+        "Lives without wanting to see their own chaos. Somatizes what they deny.",
+        "The harshest critic and judge of themselves and of others.",
+        "Must put their gifts at the service of something greater.",
+      ],
+    },
+    {
+      paragraphs: [
+        "LIBRA",
+        "Diplomacy. Needs the other to discover themselves.",
+        "Wants to fit in and be accepted by society. Indecisive. Wants others to decide for them.",
+        "Dislikes fights. Gathers information from everyone to avoid clashes.",
+      ],
+    },
+    {
+      paragraphs: [
+        "SCORPIO",
+        "Intensity, depth, transformation. All or nothing.",
+        "Walks through hells to discover themselves and their shadow.",
+        "Longs to merge with the other. Separation after fusion hurts deeply, but must learn that without one the other does not exist.",
+      ],
+    },
+    {
+      paragraphs: [
+        "SAGITTARIUS",
+        "The philosopher. Seeks the meaning of Life. Finds the purpose behind their experiences.",
+        "Nomad by nature. Freedom is not negotiable.",
+        "The teacher. The one who goes beyond.",
+      ],
+    },
+    {
+      paragraphs: [
+        "CAPRICORN",
+        "Responsibility. Wants what they build to have a positive impact on the following generations.",
+        "Waits. Renounces. Endures. Puts duty before desire. Meticulous planner.",
+        "Fragile inside. Won't tell, and doesn't want it to show.",
+        "Only rests once everything that was supposedly their obligation is done.",
+      ],
+    },
+    {
+      paragraphs: [
+        "AQUARIUS",
+        "Loves humanity, hates humans.",
+        "Wants to belong, but doesn't want to lose their individuality. Original. Innovative.",
+        "Analyzes everyone before trusting. Dislikes emotional ties and commitments.",
+      ],
+    },
+    {
+      paragraphs: [
+        "PISCES",
+        "Must tell whether what they feel is theirs or was absorbed without meaning to.",
+        "Carries the psychic garbage of others and must learn to free themselves. That pain is not theirs.",
+        "Needs periods of solitude. Sensitive, sweet. Their big heart is pink.",
+      ],
+    },
+  ],
+
+  "astrologia-casas": [
+    {
+      paragraphs: [
+        "HOUSE I",
+        "The moment of birth.",
+        "How we were received and, therefore, how we expect to be received.",
+        "Our way of presenting ourselves to the world, of perceiving ourselves, of how others perceive us and of understanding our own identity.",
+        "It represents the way we make our path in life. It is also related to our physical appearance and our natal health.",
+        "Whenever we start something new, we come back to this house.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE II",
+        "Contact with, and the value we give to, the tangible world.",
+        "This relationship is established during the first years of life, when we discover our body and begin to relate to matter.",
+        "It speaks of our own worth, of the value we feel we can bring to the world and of our relationship with resources and money.",
+        "It also reveals the abilities we want to develop.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE III",
+        "The structure of thought, communication and childhood.",
+        "It speaks of how we create our reality through our own words and thoughts, as well as the influences we receive that shape the way we think.",
+        "It reveals what our childhood and school years were like, as well as the treatment and influence we received from the people closest to us, such as teachers, classmates, siblings and neighbors.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE IV",
+        "The influence of the family of origin.",
+        "The security we received during childhood shapes how we live circumstances from within. The bonds we form with our parents influence our inner security and how we face life.",
+        "We all carry inside the child we were, with their insecurities, wounds and, perhaps, lack of love.",
+        "House IV invites us to become our own refuge and to build a true home within ourselves. You don't need to have children.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE V",
+        "The child we were, romance, creativity and the enjoyment of good things.",
+        "It reveals the intensity with which we need to feel unique, where we create from and our need to create. This can also extend to children.",
+        "On its more negative side, it also speaks of the characteristics the ego takes on, which is what separates us from our soul and unity, in order to have an individualized experience. That is why it can lead us to do things to feel special.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE VI",
+        "What we do every day with our energy and our time.",
+        "Our routine and the way we take care of others and of ourselves. It also speaks of the need for order and cleanliness, both in our body and in our home.",
+        "You must find your own inner order and apply it. Otherwise, you may somatize discomfort or anxiety.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE VII",
+        "The partner, relationships of equality and business partners.",
+        "It shows how we live these relationships, which people we attract and which people attract us.",
+        "It also reminds us that what we project onto the other can tell us about parts of ourselves. Spiritually, the other lends themselves so that we can see what we project. Psychologically, it is sometimes easier to recognize in others traits of our own that we still don't know how to handle in ourselves.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE VIII",
+        "What we have had to deny in ourselves, but which keeps pulsing from the unconscious until we take charge of it. These can be desires, emotions or parts of our identity that are hard to acknowledge because during childhood they were denied or we were not allowed to express them.",
+        "It can speak of how we experience sexuality and of the intensity and fusion we give it, but also of abuses of power and sexual abuse.",
+        "It is the area of death and destruction, which make way for a new crop and a deep transformation.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE IX",
+        "The search for, and the importance of, existential meaning.",
+        "Life is presented to us as something worth understanding. To do so, we can turn to different philosophies, spirituality, higher knowledge and foreign cultures.",
+        "It also speaks of broadening our view of the world, questioning our beliefs and finding our own truth.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE X",
+        "Vocation, profession, status and public profile.",
+        "It can also speak of our relationship with authority, ambition and responsibility, as well as of the need to create something that transcends our own existence.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE XI",
+        "Friends, groups, clients, associations and the longings of the soul.",
+        "This house invites us to step out of individuality to connect with humanity and society, usually through groups or organizations.",
+        "In its negative side, it can lead us to give up our own individuality in order to belong. In its positive side, it lets us connect with that network which, spiritually, unites all human beings.",
+      ],
+    },
+    {
+      paragraphs: [
+        "HOUSE XII",
+        "This is the house of the divine connection with your soul and with the transcendent.",
+        "It speaks of how we experience the nearest collective unconscious and how we encounter the transgenerational: what our ancestors were unable to take charge of and whose wounds are passed down through the family tree until someone does the work of healing them. Healing them also lets you move forward on your own path and commitment, not only help heal your family.",
+        "Here it is normal for the ego to fear its dissolution, because it represents the return to the origin, to the One and the All. That is why everything we had worked so hard for may dissolve with our life; only the energy we have used and the Love we have felt in living remain.",
       ],
     },
   ],

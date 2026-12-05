@@ -8,6 +8,7 @@ import { Glifo } from "./Glifo";
 import { TextoPorSecciones, construirSecciones } from "./TextoPorSecciones";
 import { IntroComicModal } from "./IntroComicModal";
 import { VINETAS_CASAS, VINETAS_PLANETAS } from "./ComicAstrologiaModal";
+import { useComic } from "../../i18n/comics";
 import { AstrologiaLoader } from "./comicLoaders";
 import type { Vineta } from "./ComicViewer";
 import { rutaArea } from "./astrologiaAreas";
@@ -80,12 +81,15 @@ export function AreaCasa({ n, texto, pendiente, demo = false, medio, cargandoTex
   const navigate = useNavigate();
   const nombres = useNombresAstro();
   const { planetas } = useLaCasa(n, demo);
+  // Los cómics en el idioma activo (fotos y orden, del español).
+  const casasComic = useComic("astrologia-casas", VINETAS_CASAS);
+  const planetasComic = useComic("astrologia-planetas", VINETAS_PLANETAS);
 
   // El visor inmersivo de UN planeta, que se abre al pulsar su círculo: la explicación del planeta EN SÍ (la del cómic de
   // los planetas), no la de la casa donde lo tiene esta persona. Solo la X: sin flechas.
   const [visor, setVisor] = useState<{ vinetas: Vineta[]; color: string } | null>(null);
   const abrirPlaneta = (c: Cuerpo) => {
-    const v = VINETAS_PLANETAS.find((x) => x.src.endsWith(`/${c.key}.webp`));
+    const v = planetasComic.find((x) => x.src.endsWith(`/${c.key}.webp`));
     if (!v) return;
     setVisor({ color: astrologiaTxt, vinetas: [{ ...v, titulo: nombres.cuerpo(c.key), colorTitulo: astrologiaTxt }] });
   };
@@ -108,7 +112,7 @@ export function AreaCasa({ n, texto, pendiente, demo = false, medio, cargandoTex
       {/* 0 · la ilustración inmersiva de la casa, con su texto */}
       <IntroComicModal
         isOpen={comicAbierto}
-        vinetas={VINETAS_CASAS[n - 1] ? [VINETAS_CASAS[n - 1]] : []}
+        vinetas={casasComic[n - 1] ? [casasComic[n - 1]] : []}
         themeColor={astrologiaTxt}
         loader={<AstrologiaLoader color={astrologiaTxt} />}
         // Sin X: solo flechas. La de la izquierda vuelve atrás: a la LECTURA del área anterior (sin su ilustración) o, en
