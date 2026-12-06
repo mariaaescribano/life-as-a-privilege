@@ -282,6 +282,7 @@ const RecursosPage = lazy(() => import("./app/recursos/RecursosPage"));
 // const EstudioResultados = lazy(() => import("./app/estudio/EstudioResultados"));
 // const EstudioEstadisticas = lazy(() => import("./app/estudio/EstudioEstadisticas"));
 const UserAccount = lazy(() => import("./app/user/UserAccount"));
+const LineaDeVida = lazy(() => import("./app/home/LineaDeVida"));
 const TCMTest1 = lazyConMetodo(() => import("./components/espacio/components/TCMTest1"));
 const TCMTest2 = lazyConMetodo(() => import("./components/espacio/components/TCMTest2"));
 const TCMTest3 = lazyConMetodo(() => import("./components/espacio/components/TCMTest3"));
@@ -707,6 +708,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/tcm/test/3" element={<TCMTest3 />} />
 
       <Route path="/user/account" element={<PrivateRoute><UserAccount /></PrivateRoute>} />
+      <Route path="/linea-de-vida" element={<PrivateRoute><LineaDeVida /></PrivateRoute>} />
 
       <Route path="/espacio/espacioHome" element={<PrivateRoute><EspacioHome /></PrivateRoute>} />
       <Route path="/espacio/fisiologia" element={<PrivateRoute><FisiologiaEspacio /></PrivateRoute>} />

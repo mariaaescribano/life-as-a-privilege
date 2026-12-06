@@ -313,3 +313,16 @@ Asesorías, ya no existe: todo va por aquí.)
    tenga escrito en esa página.
 5. «Enviarme prueba» (solo a su correo) o «Enviar» (pide confirmar). Cada persona recibe su propio correo y a
    María le llega una copia oculta.
+
+## Tu línea de vida (`/linea-de-vida`)
+
+Página propia de la persona asesorada, a la que lleva la caja «Tu línea de vida» del home. No es el paso «Línea de Vida» de Psicología (ese sigue igual).
+- María fija la **edad** de la persona en Asesorías → Datos → «Línea de vida». Con eso se crea un río con un año por cada edad, de «Nací» a «Hoy».
+- La persona toca un año y deja una piedra: qué es (recuerdo, cambio, algo que empezó y sigue), cómo fue ese momento (de «Muy difícil» a «Muy bueno»), qué pasó, qué sintió y quién estaba. Se guarda sola. La pregunta de cada año cambia según la etapa (bebé, infancia, escuela, adolescencia, juventud, adultez, madurez, mayor).
+- Botón «Ver toda mi vida» / «Recorrer el río»: alterna entre el río desplazable y la vista completa.
+- Solo María ve y marca las **mareas** (periodos teñidos del río); la persona las ve pero no las toca.
+- Textos: `i18n/textos/{es,en}/lineaVida.ts` (propuestos por Claude, a revisar por María).
+
+## Cursos: todo abierto (dic-2026)
+
+Al pulsar una disciplina se llega primero a su menú (`/camino/<disciplina>`): una cajita por página, con la barra de avance, el porcentaje y el tick de lo ya visto. No hay candados por orden: todas las cajitas están abiertas y la persona entra a donde y cuando quiera. María ya no abre pasos. Se mantienen los candados que dependen de un dato (p. ej. Ayurveda necesita el resultado del test del doṣha).

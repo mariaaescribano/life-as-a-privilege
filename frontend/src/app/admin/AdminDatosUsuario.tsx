@@ -14,6 +14,7 @@ import { Reveal } from "../../components/global/Reveal";
 import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { API_URL, astrologiaBg, astrologiaNom, astrologiaTxt } from "../../GlobalVariables";
 import { dmaAIso, fechaDMA, mascaraDMA } from "../../utils/fechas";
+import { useT } from "../../i18n";
 import { adminHeaders, useAdminGuard } from "./useAdminGuard";
 import { BotonPildora, MandalaTurquesa } from "./PildorasAdmin";
 
@@ -160,6 +161,11 @@ export default function AdminDatosUsuario() {
   const navigate = useNavigate();
   const { userId } = useParams();
   const { verificando } = useAdminGuard();
+  const t = useT();
+  // Línea de vida (el río): la edad la fija María; el río tiene un año por cada edad.
+  const [edadRio, setEdadRio] = useState("");
+  const [edadRioGuardada, setEdadRioGuardada] = useState<number | null>(null);
+  const [guardandoRio, setGuardandoRio] = useState(false);
 
   const [persona, setPersona] = useState<Persona | null>(null);
   const [carta, setCarta] = useState<NacimientoCarta | null>(null);
@@ -192,6 +198,9 @@ export default function AdminDatosUsuario() {
       const p = (todos.data ?? []).find((u) => u.id === userId) ?? null;
       setPersona(p);
       setCarta(cartaRes.data ?? null);
+      axios.get<{ edad: number | null }>(`${API_URL}/linea-vida/${userId}`, { headers: adminHeaders() })
+        .then((r) => { setEdadRioGuardada(r.data.edad); setEdadRio(r.data.edad === null ? "" : String(r.data.edad)); })
+        .catch(() => { /* sin tabla todavía: se queda vacío */ });
       setNombre(p?.name ?? "");
       setTelefono(p?.telefono ?? "");
       setNacimiento(fechaDMA(p?.fecha_nacimiento) ?? "");
@@ -254,6 +263,23 @@ export default function AdminDatosUsuario() {
     && cLugar.trim() === (carta?.lugar ?? "")
     && cRegion.trim() === (carta?.region ?? "")
     && cPais.trim() === (carta?.pais ?? "");
+
+  const guardarRio = async () => {
+    if (!persona || guardandoRio || edadRio.trim() === "") return;
+    const e = Number(edadRio);
+    if (!Number.isInteger(e) || e < 0 || e > 120) { setAviso("La edad tiene que ser un número entre 0 y 120."); return; }
+    setGuardandoRio(true);
+    setAviso(null);
+    try {
+      await axios.put(`${API_URL}/linea-vida/${persona.id}/edad`, { edad: e }, { headers: adminHeaders() });
+      setEdadRioGuardada(e);
+      setAviso(t("lineaVida.admin.hecho"));
+    } catch {
+      setAviso("No se pudo guardar la línea de vida (¿falta correr backend/sql/linea-vida.sql?).");
+    } finally {
+      setGuardandoRio(false);
+    }
+  };
 
   const guardarCarta = async () => {
     if (!persona || guardandoCarta || sinCambiosCarta) return;
@@ -454,6 +480,20 @@ export default function AdminDatosUsuario() {
                   {guardandoCarta ? "Guardando…" : "Guardar datos de la carta"}
                 </BotonPildora>
                 <BotonPildora solido desactivado={!carta?.fecha_nacimiento} onClick={() => navigate(`/admin/astrologia/${persona.id}`)}>Abrir su carta astral</BotonPildora>
+              </Flex>
+            </Box>
+          </Reveal>
+
+          {/* ── Línea de vida: la edad de la persona (el río tiene un año por cada edad) ── */}
+          <Reveal direction="up" distance={22} delay={0.35} mb={{ base: 5, md: 7 }}>
+            <Box {...CAJA_MARMOL}>
+              <Box mb={3}>{tituloMarmol(t("lineaVida.admin.titulo"))}</Box>
+              <Text fontSize="lg" fontStyle="italic" mb={6}>{t("lineaVida.admin.ayuda")}</Text>
+              <Flex align="flex-end" gap={4} wrap="wrap">
+                <Box w="180px">{campo("rio-edad", t("lineaVida.admin.edad"), edadRio, (v) => setEdadRio(v.replace(/\D/g, "").slice(0, 3)), undefined, { inputMode: "numeric" })}</Box>
+                <PildoraMarmol off={guardandoRio || edadRio.trim() === "" || edadRio === String(edadRioGuardada ?? "")} onClick={guardarRio}>
+                  {guardandoRio ? "Guardando…" : edadRioGuardada === null ? t("lineaVida.admin.crear") : t("lineaVida.admin.actualizar")}
+                </PildoraMarmol>
               </Flex>
             </Box>
           </Reveal>

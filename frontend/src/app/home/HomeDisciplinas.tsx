@@ -8,10 +8,10 @@ import { useNombreDisciplina } from "../../i18n/nombreDisciplina";
 import { useT } from "../../i18n";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
 import { astrologiaNom, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
-import { CAMINO, type CaminoKey } from "../../data/camino";
+import { rutaCamino, type CaminoKey } from "../../data/camino";
 
-/** Las ocho: mismo orden que MAPA, con la clave de su recorrido. Pulsar una lleva DIRECTAMENTE a empezarla
- *  (`CAMINO[clave].ruta`, p. ej. /metodo/cabala), sin pasar por la portada de la disciplina (ilustraciones, cursos, pack). */
+/** Las ocho: mismo orden que MAPA, con la clave de su recorrido. Pulsar una lleva al MENÚ de esa
+ *  disciplina (`/camino/<slug>`: una cajita por página, con el seguimiento y los números); desde ahí se entra a donde se quiera. */
 const CLAVES: CaminoKey[] = ["psicologia", "fisiologia", "nutricion", "cultura", "tcm", "metodo", "cabala", "ayurveda"];
 
 /**
@@ -40,7 +40,7 @@ export default function HomeDisciplinas() {
             <Flex
               as="button"
               type="button"
-              onClick={() => navigate(CAMINO[CLAVES[i]].ruta)}
+              onClick={() => navigate(rutaCamino(CLAVES[i]))}
               position="relative"
               overflow="hidden"
               direction="column"

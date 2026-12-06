@@ -12,7 +12,6 @@ import {
   astrologiaNom, astrologiaBg, astrologiaTxt,
   neuropsicologiaNom, neuropsicologiaBg, neuropsicologiaTxt,
   fisiologiaNom, fisiologiaBg, fisiologiaTxt,
-  culturaNom, culturaBg, culturaTxt,
 } from "../../GlobalVariables";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { sombraTexto } from "../../components/global/disciplinaSombras";
@@ -32,12 +31,11 @@ import { useT } from "../../i18n";
  * mapa de disciplinas, opiniones, formulario…) está fuera: la página completa se guardó en
  * `Asesoria.completa.tsx.txt`.
  */
-// Las cuatro cajas, una debajo de otra, cada una con el fondo de su disciplina. `enlace`: "opiniones" lleva
+// Las tres cajas, en una línea horizontal (Astrología la última), cada una con el fondo de su disciplina. `enlace`: "opiniones" lleva
 // a las experiencias; "formacion" abre el popup con la formación de esa disciplina.
 const CAJAS = [
-  { n: 2, nom: neuropsicologiaNom, bg: neuropsicologiaBg, txt: neuropsicologiaTxt, ruta: "/disciplina/psicologia", parrafos: 2, enlace: "formacion" as const, lista: FORMACION_PSICOLOGIA },
+  { n: 2, nom: neuropsicologiaNom, bg: neuropsicologiaBg, txt: neuropsicologiaTxt, ruta: "/disciplina/psicologia", parrafos: 2, enlace: "formacion" as const, lista: FORMACION_PSICOLOGIA, marmol: "/img/fondos/psciologia-marmol.webp" },
   { n: 3, nom: fisiologiaNom, bg: fisiologiaBg, txt: fisiologiaTxt, ruta: "/disciplina/fisiologia", parrafos: 3, enlace: "formacion" as const, lista: FORMACION_FISIOLOGIA, marmol: "/img/fondos/fisio-marmol-rosa.webp" },
-  { n: 4, nom: culturaNom, bg: culturaBg, txt: culturaTxt, ruta: "/disciplina/filosofia", parrafos: 2, enlace: null, marmol: "/img/fondos/filosofia-marmol-claro.webp" },
   { n: 1, nom: astrologiaNom, bg: astrologiaBg, txt: astrologiaTxt, ruta: "/disciplina/astrologia", parrafos: 3, enlace: "opiniones" as const, marmol: "/img/fondos/astrologia-marmol.webp", oscuro: true },
 ];
 
@@ -129,7 +127,7 @@ const Asesoria = () => {
             </Text>
           </Reveal>
 
-          <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 6, md: 8 }} maxW="1080px" mx="auto" mt={{ base: 8, md: 12 }}>
+          <SimpleGrid columns={{ base: 1, lg: 3 }} spacing={{ base: 6, md: 8 }} maxW="1360px" mx="auto" mt={{ base: 8, md: 12 }}>
             {CAJAS.map((c, idx) => {
               const marmol = (c as { marmol?: string }).marmol;
               // Con mármol claro la letra va en chocolate y sin sombra; con el mármol oscuro (Astrología)
@@ -139,7 +137,7 @@ const Asesoria = () => {
               const sombra = claro ? "none" : sombraTexto(c.nom, c.bg);
               const parrafos = Array.from({ length: c.parrafos }, (_, i) => t(`asesoria.caja${c.n}.p${i + 1}` as any));
               return (
-                <Reveal key={c.n} inView direction="up" distance={26} duration={0.9} delay={(idx % 2) * 0.15} h="100%">
+                <Reveal key={c.n} inView direction="up" distance={26} duration={0.9} delay={idx * 0.15} h="100%">
                   <Flex
                     direction="column"
                     h="100%"

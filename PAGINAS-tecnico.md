@@ -2448,3 +2448,14 @@ El pago se comprueba siempre. Lo que no se comprueba al entrar en cada página e
 - PDF: `utils/generateInformePdf.ts` sobre el mismo taller de las disciplinas (`utils/pdf/atelier.ts`) en «modo informe» (`TallerOpts.informe`): `marcoInforme()` pinta la píldora de cabecera (mandala `/img/correo/mandala-turquesa.png` teñido con el acento + icono = `tema.emblema`) y la caja de papel sobre la foto de `fondo`. Nombre de la disciplina alineado a mano (jsPDF no cuenta el espaciado al alinear a la derecha). `TEMA_FISIOLOGIA` se creó para esto.
 - Correos: `frontend/src/app/admin/AdminCorreos.tsx` (ruta `/admin/correos`, menú «Correos»), borrador en `correos:borrador:v1`; puede adjuntar el informe compuesto desde el borrador de Informes. El resumen de sesión por persona (`/admin/asesorias/:id/correo`, `correo-sesion/*`, `construirResumenSesion`) se BORRÓ (2026-11-19). Sin selector de emojis ni de iconos.
 - Envío: `POST /informes/enviar` (`correoSesion/informes.controller.ts`, JwtAuthGuard + MariaGuard). Multipart (`pdf` + `para`, `asunto`, `mensaje`, `prueba`); PDF ≤ 12 MB y debe empezar por `%PDF`; máx. 10 destinatarios, un correo por persona; `MailService.enviarInforme` + adjuntos en `enviar()`. El servidor no guarda el PDF ni los destinatarios.
+
+## Tu línea de vida (el río)
+
+- Front: `app/home/LineaDeVida.tsx` (ruta `/linea-de-vida`, SVG con el río; la ficha se autoguarda a los 800 ms). Edad en `AdminDatosUsuario.tsx`.
+- Back: módulo `lineaVida/` (`GET /linea-vida/:userId`, `PUT …/edad` y `POST/DELETE …/marea` solo María, `PUT/DELETE …/hito` la persona).
+- BD: `backend/sql/linea-vida.sql` (`linea_vida`, `linea_vida_hito`, `linea_vida_marea`, RLS sin políticas; también en `00-esquema-completo.sql` y en `relatedTables` del borrado de cuenta). **Falta correrlo en Supabase**; sin tablas la página avisa y no guarda.
+- Bajar la edad borra las piedras y mareas que sobren.
+
+## Cursos abiertos (dic-2026)
+
+`hooks/usePasoMax.ts` y `hooks/useRecorridoProgreso.ts` devuelven `pasoMax = PASO_ABIERTO (9999)` sin llamar al servidor y sin `fijar`/`avanzar`: así se abren astrología, el Índice y el camino. Las rutas `recorrido-progreso/*` y la tabla `recorrido_progreso` siguen en el backend (consentimiento de salud y filas `camino-*` del "Tu camino"); el techo antiguo (filas sin prefijo `camino-`) ya no se lee. `HomeDisciplinas` lleva a `/camino/<slug>`.

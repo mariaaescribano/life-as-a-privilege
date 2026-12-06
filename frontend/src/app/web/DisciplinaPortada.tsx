@@ -5,7 +5,6 @@ import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { Reveal } from "../../components/global/Reveal";
 import { focoBlanco } from "../../components/global/foco";
-import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
 import { presentacionPorKey, type PresentacionDisciplina } from "../../data/presentacionDisciplinas";
@@ -543,13 +542,13 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       ) : esPsico ? (
         <Box flex={1}>
           {/* Primer mármol (el fondo de Psicología): la foto a la izquierda y los tres primeros textos a la derecha. */}
-          <BandaParalaje nom={d.nom} visible={banda} mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
+          <BandaParalaje nom={d.nom} imagen="/img/fondos/psciologia-marmol.webp" visible={banda} mt={{ base: 8, md: 14 }} pt={{ base: "88px", md: "120px" }} pb={{ base: "88px", md: "120px" }}>
             <Flex position="relative" zIndex={1} direction={{ base: "column", md: "row" }} align="center" gap={{ base: 10, md: 12, lg: 16 }} maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }}>
-              <FotoPsico src="/img/psicologia/portada-1.webp" desde="izq" listo={banda} color={d.txt} delay={FONDO_ESPERA} />
+              <FotoPsico src="/img/psicologia/portada-1.webp" desde="izq" listo={banda} color={FONDO_PAGINA_TURQUESA} delay={FONDO_ESPERA} />
               <Flex direction="column" flex="1" minW={0} gap={{ base: 6, md: 8 }} align={{ base: "center", md: "flex-start" }} textAlign={{ base: "center", md: "left" }}>
                 {(["psicoPortada.p1", "psicoPortada.p2", "psicoPortada.p3"] as const).map((k, i) => (
                   <Reveal key={k} inView listo={banda} direction="left" distance={30} blur duration={1} delay={FONDO_ESPERA + i * 0.35}>
-                    <Text color={d.txt} textShadow={sombraTexto(d.nom, d.bg)} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.55" letterSpacing="0.01em">
                       <PalabrasVivas texto={t(k)} cursivas listo={banda} retraso={FONDO_ESPERA + 0.1 + i * 0.5} total={1.5} />
                     </Text>
                   </Reveal>
@@ -573,12 +572,12 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           </Flex>
 
           {/* Segundo mármol: la historia del origen del sufrimiento, con el mismo formato que la de Astrología. */}
-          <BandaParalaje nom={d.nom} visible={banda} mb={{ base: "56px", md: "96px" }} pt={{ base: "72px", md: "110px" }} pb={{ base: "72px", md: "110px" }}>
+          <BandaParalaje nom={d.nom} imagen="/img/fondos/psciologia-marmol.webp" visible={banda} mb={{ base: "56px", md: "96px" }} pt={{ base: "72px", md: "110px" }} pb={{ base: "72px", md: "110px" }}>
             <Box position="relative" zIndex={1}>
               <Box px={{ base: 5, md: 10, lg: 14 }} mb={{ base: 10, md: 14 }}>
-                <TituloSeccion color={d.txt} grande>{t("psicoPortada.origen")}</TituloSeccion>
+                <TituloSeccion color={FONDO_PAGINA_TURQUESA} grande>{t("psicoPortada.origen")}</TituloSeccion>
               </Box>
-              <ComicEnLinea vinetas={vinetasSufrimiento} color={d.txt} sombra={sombraTexto(d.nom, d.bg)} />
+              <ComicEnLinea vinetas={vinetasSufrimiento} color={FONDO_PAGINA_TURQUESA} sombra="none" />
             </Box>
           </BandaParalaje>
 

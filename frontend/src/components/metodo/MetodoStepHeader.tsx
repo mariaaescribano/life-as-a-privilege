@@ -334,8 +334,8 @@ export function MetodoStepHeader({
   space = false,
   prev: prevProp,
   next: nextProp,
-  extra,
-  extra2,
+  extra: extraProp,
+  extra2: extra2Prop,
   compact = false,
   step,
   pageLabel,
@@ -394,6 +394,11 @@ export function MetodoStepHeader({
   // El botón "Cursos" de Psicología puede ocultarse en páginas concretas.
   const showPsicoCursos = isPsico && !hideCursos;
   const [cursosOpen, setCursosOpen] = useState(false);
+  // El botón «Ilustraciones» YA NO sale en ningún header del recorrido (dic-2026): quedan anterior, el de en medio
+  // (Cómic, Cursos…) y siguiente. Las páginas aún lo pasan; aquí se descarta.
+  const esIlus = (b?: StepButton) => !!b && b.label === t("metodo.ilustraciones");
+  const extra = esIlus(extraProp) ? undefined : extraProp;
+  const extra2 = esIlus(extra2Prop) ? undefined : extra2Prop;
   // Astrología, Ayurveda, Medicina China y Cábala: el botón «Ilustraciones»
   // lleva el icono del marco de foto a la IZQUIERDA del nombre, y en el móvil
   // se queda en el icono solo (la palabra no cabía). Lo decide el header (no

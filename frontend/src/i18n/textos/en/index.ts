@@ -14,6 +14,7 @@ import { header } from "./header";
 import { home } from "./home";
 import { landing } from "./landing";
 import { lectura } from "./lectura";
+import { lineaVida } from "./lineaVida";
 import { metodo } from "./metodo";
 import { footer } from "./footer";
 import { opiniones } from "./opiniones";
@@ -47,6 +48,7 @@ export const en: Partial<Record<ClaveTexto, string>> = {
   ...home,
   ...landing,
   ...lectura,
+  ...lineaVida,
   ...metodo,
   ...footer,
   ...opiniones,

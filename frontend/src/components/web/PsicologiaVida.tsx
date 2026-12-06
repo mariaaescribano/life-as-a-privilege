@@ -18,8 +18,10 @@ const MASCARA = "linear-gradient(to bottom, transparent 0, #000 55px, #000 calc(
  * sentido contrario al scroll, así el fondo tiene profundidad al bajar. Difuminada arriba y abajo (55 px). Detrás del
  * contenido no va nada más: el mármol, sin mandala.
  */
-export function BandaParalaje({ nom, visible, children, ...rest }: {
+export function BandaParalaje({ nom, visible, children, imagen, ...rest }: {
   nom: string;
+  /** Foto propia en lugar de la de la disciplina (p. ej. el mármol). */
+  imagen?: string;
   visible: boolean;
   children: React.ReactNode;
 } & BoxProps) {
@@ -40,7 +42,7 @@ export function BandaParalaje({ nom, visible, children, ...rest }: {
         sx={{ WebkitMaskImage: MASCARA, maskImage: MASCARA }}
       >
         <MotionBox position="absolute" top="-8%" bottom="-8%" left={0} right={0} style={reduce ? undefined : { y }}>
-          <DisciplinaBgLayer nom={nom} borderRadius="0" />
+          <DisciplinaBgLayer nom={nom} borderRadius="0" imageSrc={imagen} />
         </MotionBox>
       </Box>
       {children}

@@ -1,52 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import axios from "axios";
-import { API_URL } from "../GlobalVariables";
+import { PASO_ABIERTO } from "./usePasoMax";
 
 /**
- * Progreso SECUENCIAL del recorrido (persistido en BD), por disciplina. Devuelve
- * el paso máximo desbloqueado y una función `avanzar(paso)` para subirlo cuando
- * el usuario llega legítimamente al siguiente paso. El Índice bloquea los pasos
- * posteriores a `pasoMax`.
+ * TODO ABIERTO (dic-2026): el Índice ya no bloquea ningún paso. Antes devolvía el paso máximo desbloqueado de la BD
+ * (`recorrido_progreso`) y una función para subirlo; ahora todo está abierto siempre. Se conserva la firma para no
+ * tocar a quien lo usa. Ver usePasoMax.
  */
-export function useRecorridoProgreso(disciplina: string | null | undefined) {
-  const [pasoMax, setPasoMax] = useState(1);
-  const [cargado, setCargado] = useState(false);
-  const pasoMaxRef = useRef(1);
-  pasoMaxRef.current = pasoMax;
-
-  useEffect(() => {
-    if (!disciplina) { setCargado(true); return; }
-    const token = localStorage.getItem("token");
-    if (!token) { setCargado(true); return; }
-    let cancel = false;
-    axios
-      .get(`${API_URL}/recorrido-progreso/${disciplina}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then((r) => { if (!cancel) setPasoMax(Math.max(1, Number(r.data?.pasoMax) || 1)); })
-      .catch(() => { /* si falla, queda en 1 (todo bloqueado salvo el primero) */ })
-      .finally(() => { if (!cancel) setCargado(true); });
-    return () => { cancel = true; };
-  }, [disciplina]);
-
-  const avanzar = useCallback((paso: number) => {
-    if (!disciplina) return;
-    const token = localStorage.getItem("token");
-    if (!token) return;
-    if (paso <= pasoMaxRef.current) return; // ya desbloqueado
-    setPasoMax(paso); // optimista: desbloquea ya en la UI
-    axios
-      .post(
-        `${API_URL}/recorrido-progreso/${disciplina}/avanzar`,
-        { paso },
-        { headers: { Authorization: `Bearer ${token}` } },
-      )
-      .then((r) => {
-        const v = Number(r.data?.pasoMax);
-        if (Number.isFinite(v)) setPasoMax((p) => Math.max(p, v));
-      })
-      .catch(() => { /* la UI ya refleja el avance; se reintentará en la próxima página */ });
-  }, [disciplina]);
-
-  return { pasoMax, cargado, avanzar };
+export function useRecorridoProgreso(_disciplina: string | null | undefined) {
+  return { pasoMax: PASO_ABIERTO, cargado: true, avanzar: (_paso: number): void => {} };
 }

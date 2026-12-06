@@ -155,7 +155,6 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
   // no hay aquí ningún `isEntrarPage`: entrar es una acción, no un sitio del
   // menú, así que va sin la rayita de «estás aquí» —una opción más, como las
   // demás— también cuando ya estás en la pantalla de login.
-  const isCuentaPage = path.startsWith("/user");
   // Navegación de administración (pestañas en el header).
   const isAdminPage = path.startsWith("/admin");
   const adminCursosActive = path.startsWith("/admin/cursos");
@@ -197,7 +196,6 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
     itAsesorias,
     { etiqueta: t("header.psicologia"), onSelect: () => navigate("/disciplina/psicologia"), activo: path.startsWith("/disciplina/psicologia") },
     { etiqueta: t("header.cuerpo"),     onSelect: () => navigate("/disciplina/fisiologia"), activo: path.startsWith("/disciplina/fisiologia") },
-    { etiqueta: t("header.filosofia"),  onSelect: () => navigate("/disciplina/filosofia"),  activo: path.startsWith("/disciplina/filosofia") || path.startsWith("/disciplina/cultura") },
     { etiqueta: t("header.astrologia"), onSelect: () => navigate("/disciplina/astrologia"), activo: path.startsWith("/disciplina/astrologia") },
     itRecursos,
     itQuienSoy,
@@ -238,7 +236,6 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
     ? [
         ...(sinCuenta ? [] : [
           { etiqueta: t("header.home"),     onSelect: () => navigate(homeTarget),     activo: path === "/home" },
-          { etiqueta: t("header.miCuenta"), onSelect: () => navigate("/user/account"), activo: isCuentaPage },
         ]),
         itemSalir,
       ]
@@ -262,8 +259,7 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
         ]
       : [
           ...itemsWeb,
-          // Contáctame aparcado (la página está fuera por ahora): { etiqueta: t("header.contacto"), onSelect: () => navigate("/contacto"), activo: isContactoPage },
-          { etiqueta: t("header.miCuenta"), onSelect: () => navigate("/user/account"), activo: isCuentaPage },
+          // Sin «Mi cuenta»: solo hay tres cuentas (lectura, asesoría y admin) y ninguna lo lleva en el menú.
         ]
     : [
         ...itemsWeb,
@@ -367,8 +363,8 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
           Las cuatro primeras opciones del menú (por ahora: Asesorías 1:1, Astrología, Formación, Quién soy), a la vista y en medio (solo en
           pantallas anchas; en las demás viven dentro de la hamburguesa, que se
           queda siempre a la derecha). No hay admin: ahí el menú es otro. */}
-      {/* Con la sesión dentro (la persona, o María desbloqueada) NUNCA salen las opciones públicas (Asesorías, Astrología…). */}
-      {!isAdminPage && !dentro && !isPrivate && (
+      {/* A la vista siempre en la web pública; NO en las cuentas (asesoría, lectura) ni en el admin: ahí hay sesión. */}
+      {!isPrivate && (
         <Flex
           as="nav"
           // Con cuatro opciones hacen falta ~1180 px para que no pisen el nombre

@@ -18,7 +18,6 @@ type Perspectiva = { foto: string; alt: string; ruta: string; titulo?: ClaveText
 
 const PERSPECTIVAS: Perspectiva[] = [
   { foto: "/img/welcome/perspectiva-mente.webp", alt: "", ruta: "/disciplina/psicologia", titulo: "welcome.persp.1.titulo" },
-  { foto: "/img/welcome/perspectiva-filosofia.webp", alt: "", ruta: "/disciplina/filosofia", titulo: "welcome.persp.2.titulo" },
   { foto: "/img/welcome/perspectiva-astrologia.webp", alt: "", ruta: "/disciplina/astrologia", titulo: "welcome.persp.3.titulo" },
   { foto: "/img/welcome/perspectiva-acompanar.webp", alt: "", ruta: "/disciplina/fisiologia", titulo: "welcome.persp.4.titulo" },
 ];
@@ -52,9 +51,9 @@ const WelcomePerspectivas = () => {
         {/* Las cuatro EN HORIZONTAL en escritorio (cuatro columnas anchas); en móvil, una debajo de otra. */}
         <Box
           w="100%"
-          maxW={{ base: "420px", md: "1360px" }}
+          maxW={{ base: "420px", md: "1100px" }}
           display="grid"
-          gridTemplateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }}
+          gridTemplateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }}
           gap={{ base: 10, md: 6, lg: 8 }}
           px={{ base: 6, md: 0 }}
         >

@@ -33,7 +33,7 @@ export const disciplinasPagina = {
   "astroAutores.critica": "También hubo muchos autores que la criticaron, sobre todo porque las personas buscaban justificarse con la Astrología en lugar de asumir la responsabilidad de sus acciones.",
   "astroAutores.defensores": "DEFENSORES",
   "astroAutores.criticos": "CRÍTICOS",
-  "astroAutores.acuerdo": "Yo estoy de acuerdo con la defensa de la responsabilidad, cada persona debe asumir las consecuencias de sus actos. No podemos justificarnos culpando a las estrellas.",
+  "astroAutores.acuerdo": "Yo estoy de acuerdo con la defensa de la responsabilidad, cada persona debe asumir las consecuencias de sus actos. No podemos justificarnos culpando a las estrellas. Pero entender la versión que cuentan de nosotros nos ayuda a asumir esa responsabilidad.",
   "astroArte.titulo": "ASTROLOGÍA EN EL ARTE",
   /** Página «Cómo veo la Astrología» (/astrologia): frase bajo el titular. La 2.ª línea (entre **) sale en negrita. */
   "astroVision.frase": "La Astrología acompaña a la humanidad desde hace 4.000 años.\n**Descubre qué puede aportarte a ti.**",
