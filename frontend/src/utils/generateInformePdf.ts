@@ -62,6 +62,12 @@ export interface InformeDatos {
   para?: string;
   /** true = sin título ni «Para X · fecha»: el texto arranca directamente bajo la cabecera. */
   sinTitulo?: boolean;
+  /** Cabecera solo con el mandala y «María Escribano» pequeño a la derecha. */
+  mandalaDerecha?: boolean;
+  /** Desenfoca la foto de fondo por donde va el texto. */
+  desenfoqueTexto?: boolean;
+  /** Otra foto de fondo en lugar de la de la disciplina (ruta pública). */
+  fondo?: string;
   /** El texto, con el mini-formato de arriba. */
   cuerpo: string;
   /** Una imagen (PNG en base64) justo bajo el título, sobre una tarjeta blanca (p. ej. la rueda de una carta). */
@@ -169,8 +175,11 @@ export async function generarInforme(d: InformeDatos): Promise<{ blob: Blob; nom
 
   const taller = await Taller.abrir(temaInforme(disc), {
     titulo,
-    fondo: disc.fondo,
-    informe: { disciplina: disc.nombre, icono: (await iconoPng(disc.clave)) ?? undefined },
+    fondo: d.fondo ?? disc.fondo,
+    // Astrología va sin icono en la cabecera: solo el nombre.
+    informe: disc.clave === "astrologia"
+      ? { disciplina: disc.nombre, sinIcono: true, mandalaDerecha: d.mandalaDerecha, desenfoqueTexto: d.desenfoqueTexto }
+      : { disciplina: disc.nombre, icono: (await iconoPng(disc.clave)) ?? undefined },
   });
 
   taller.nuevaPagina();

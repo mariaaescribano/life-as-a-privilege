@@ -65,9 +65,11 @@ function pintarCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: nu
 
 /** Una foto como fondo de página (JPEG): a sangre, girada 90° para que su lado largo vaya a lo
  *  alto de la hoja y se recorte lo menos posible (el cielo no tiene «arriba»). */
-function fondoDeFoto(img: HTMLImageElement): string {
-  const W = 930;
-  const H = 1316;
+function fondoDeFoto(img: HTMLImageElement, desenfoqueTexto = false): string {
+  // A la resolución de la foto (hasta ~150 ppp): lo mínimo es 930×1316, pero si la foto da más, se aprovecha.
+  const largo = Math.max(img.naturalWidth, img.naturalHeight);
+  const H = Math.min(1754, Math.max(1316, largo));
+  const W = Math.round((H * 930) / 1316);
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d")!;
@@ -86,7 +88,28 @@ function fondoDeFoto(img: HTMLImageElement): string {
     ctx.drawImage(img, (-img.naturalWidth * e) / 2, (-img.naturalHeight * e) / 2, img.naturalWidth * e, img.naturalHeight * e);
   }
   ctx.restore();
-  return c.toDataURL("image/jpeg", 0.84);
+  if (desenfoqueTexto) {
+    // Desenfoque SOLO donde va el texto (a petición de María, para esa carta): una copia borrosa de la foto
+    // se pega con una máscara de bordes suaves sobre la zona de lectura; fuera de ella, la foto queda nítida.
+    const mm = W / 210;
+    const borroso = document.createElement("canvas");
+    borroso.width = W; borroso.height = H;
+    const b = borroso.getContext("2d")!;
+    b.filter = `blur(${Math.round(W / 85)}px)`;
+    b.drawImage(c, -W * 0.02, -H * 0.02, W * 1.04, H * 1.04); // un pelo más grande: así el borde no se aclara
+    b.filter = "none";
+    const mascara = document.createElement("canvas");
+    mascara.width = W; mascara.height = H;
+    const m = mascara.getContext("2d")!;
+    m.filter = `blur(${Math.round(5 * mm)}px)`;
+    m.fillStyle = "#fff";
+    m.fillRect(15 * mm, 31 * mm, (210 - 30) * mm, (297 - 44) * mm);
+    b.globalCompositeOperation = "destination-in";
+    b.filter = "none";
+    b.drawImage(mascara, 0, 0);
+    ctx.drawImage(borroso, 0, 0);
+  }
+  return c.toDataURL("image/jpeg", 0.92);
 }
 
 /**
@@ -240,7 +263,7 @@ export interface TallerOpts {
    * izquierda y el icono con el nombre de la disciplina a la derecha. El color de la letra es el del
    * tema que se pase (en los informes, el Txt de la disciplina). `disciplina` es el nombre de la derecha.
    */
-  informe?: { disciplina: string; /** El icono de siempre de la disciplina (PNG en base64); sin él, el emblema del taller. */ icono?: string };
+  informe?: { disciplina: string; /** El icono de siempre de la disciplina (PNG en base64); sin él, el emblema del taller. */ icono?: string; /** true = ni icono ni emblema: solo el nombre de la disciplina. */ sinIcono?: boolean; /** true = cabecera solo con el mandala y «María Escribano» pequeño a la derecha (sin nombre de disciplina). */ mandalaDerecha?: boolean; /** true = la foto de fondo se desenfoca (con bordes suaves) por donde va el texto, para que se lea bien. */ desenfoqueTexto?: boolean };
 }
 
 /** El mandala de la marca (PNG con fondo transparente) repintado de un solo color. */
@@ -276,6 +299,9 @@ export class Taller {
   private readonly informe: string | null;
   /** El icono de la disciplina para la cabecera del informe (PNG en base64), si lo hay. */
   private readonly informeIcono: string | null;
+  /** true = la cabecera del informe lleva solo el nombre de la disciplina, sin icono ni emblema. */
+  private readonly informeSinIcono: boolean;
+  private readonly mandalaDerecha: boolean;
   /** El mandala de la marca teñido con el acento de la disciplina (PNG en base64). */
   private readonly mandalaTenido: string | null;
 
@@ -296,8 +322,10 @@ export class Taller {
     this.conFondo = !!fondoImg;
     this.informe = opts.informe ? opts.informe.disciplina : null;
     this.informeIcono = opts.informe?.icono ?? null;
+    this.informeSinIcono = !!opts.informe?.sinIcono;
+    this.mandalaDerecha = !!opts.informe?.mandalaDerecha;
     this.mandalaTenido = opts.informe && mandala ? mandalaTeñido(mandala, tema.acento) : null;
-    this.papel = fondoImg ? fondoDeFoto(fondoImg) : texturaPapel(tema);
+    this.papel = fondoImg ? fondoDeFoto(fondoImg, !!opts.informe?.desenfoqueTexto) : texturaPapel(tema);
     this.lavado = fondoImg ? null : lavadoCabecera(tema, img);
     this.portadaImg = lienzoPortada(tema, img);
     this.fecha = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
@@ -427,6 +455,26 @@ export class Taller {
     const doc = this.doc;
     const t = this.tema;
 
+    // Cabecera mínima: el mandala con «María Escribano» pequeño, arriba a la derecha, y nada más.
+    if (this.mandalaDerecha) {
+      const lado = 10;
+      const xDer = A4_W - MARGEN;
+      if (this.mandalaTenido) doc.addImage(this.mandalaTenido, "PNG", xDer - lado, 9.5, lado, lado, "mandala", "FAST");
+      const nom = "MARÍA ESCRIBANO";
+      const tamN = 6.6;
+      const espN = tamN * 0.16;
+      this.fuente("normal", tamN, t.tinta);
+      doc.setCharSpace(0);
+      const anchoN = doc.getTextWidth(nom) + (nom.length - 1) * espN;
+      this.versalitas(nom, xDer - lado - 3 - anchoN, 15.6, tamN, t.tinta);
+      doc.setDrawColor(...t.acento);
+      doc.setLineWidth(0.3);
+      doc.line(MARGEN, 26, A4_W - MARGEN, 26);
+      this.fuente("normal", 9, t.tinta);
+      doc.text(String(this.pagina), A4_W - MARGEN, A4_H - 12, { align: "right" });
+      return;
+    }
+
     // Izquierda: el mandala y el nombre.
     if (this.mandalaTenido) doc.addImage(this.mandalaTenido, "PNG", MARGEN, 9, 13, 13, "mandala", "FAST");
     this.versalitas("María Escribano", MARGEN + 17.5, 17.2, 9.4, t.tinta);
@@ -441,7 +489,8 @@ export class Taller {
     const ancho = doc.getTextWidth(nombre) + Math.max(0, nombre.length - 1) * espaciado;
     const xDerecha = A4_W - MARGEN;
     this.versalitas(nombre, xDerecha - ancho, 17.2, tam, t.tinta);
-    if (this.informeIcono) doc.addImage(this.informeIcono, "PNG", xDerecha - ancho - 12.5, 10.4, 9.2, 9.2, "icono", "FAST");
+    if (this.informeSinIcono) { /* Astrología: solo el nombre */ }
+    else if (this.informeIcono) doc.addImage(this.informeIcono, "PNG", xDerecha - ancho - 12.5, 10.4, 9.2, 9.2, "icono", "FAST");
     else t.emblema(doc, xDerecha - ancho - 7.5, 15.4, 4.8, t.acento, t.papel);
 
     // Filete bajo la cabecera y número de página abajo.
