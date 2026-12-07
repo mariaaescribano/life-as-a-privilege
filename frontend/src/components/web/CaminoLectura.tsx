@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import TituloSeccion from "../global/TituloSeccion";
 import FotoViva from "../global/FotoViva";
@@ -7,6 +7,99 @@ import { focoBlanco } from "../global/foco";
 import { CAMINO_LECTURA } from "../../data/astrologiaCamino";
 import { FONDO_PAGINA_BEIGE as BEIGE } from "../../GlobalVariables";
 import { useIdioma, useT } from "../../i18n";
+
+/**
+ * Zona con scroll vertical y una barra PROPIA siempre visible (la del navegador, en móvil, ni se ve): raya a la derecha,
+ * fuera de las miniaturas, con su tirador, y un fundido abajo mientras queden fotos por ver. El tirador se arrastra.
+ */
+function ZonaScroll({ children, maxH, w }: { children: React.ReactNode; maxH: React.ComponentProps<typeof Box>["maxH"]; w: React.ComponentProps<typeof Box>["w"] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [m, setM] = useState({ top: 0, size: 100, hay: false, final: true });
+  const medir = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const hay = el.scrollHeight > el.clientHeight + 2;
+    const size = Math.max(14, (el.clientHeight / el.scrollHeight) * 100);
+    const max = el.scrollHeight - el.clientHeight;
+    const top = max > 0 ? (el.scrollTop / max) * (100 - size) : 0;
+    setM({ top, size, hay, final: el.scrollTop >= max - 2 });
+  }, []);
+  useEffect(() => {
+    medir();
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    Array.from(el.children).forEach((c) => ro.observe(c));
+    window.addEventListener("resize", medir);
+    return () => { ro.disconnect(); window.removeEventListener("resize", medir); };
+  }, [medir, children]);
+
+  const arrastrar = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    e.preventDefault();
+    const pista = (e.currentTarget.parentElement as HTMLElement).getBoundingClientRect();
+    const mover = (ev: PointerEvent) => {
+      const frac = Math.min(1, Math.max(0, (ev.clientY - pista.top) / pista.height));
+      el.scrollTop = frac * (el.scrollHeight - el.clientHeight);
+    };
+    mover(e.nativeEvent);
+    const fin = () => { window.removeEventListener("pointermove", mover); window.removeEventListener("pointerup", fin); };
+    window.addEventListener("pointermove", mover);
+    window.addEventListener("pointerup", fin);
+  };
+
+  return (
+    <Flex w={w} gap="10px" flexShrink={0} position="relative" maxH={maxH}>
+      <Box position="relative" flex="1" minW={0} maxH={maxH} display="flex">
+        <Flex
+          ref={ref}
+          onScroll={medir}
+          flexWrap="wrap"
+          justify="center"
+          align="flex-start"
+          alignContent="flex-start"
+          gap={{ base: 3, md: 4 }}
+          w="100%"
+          maxH={maxH}
+          overflowY="auto"
+          overscrollBehavior="contain"
+          p="4px"
+          sx={{ scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}
+        >
+          {children}
+        </Flex>
+        {/* Fundido de abajo: mientras haya más fotos, la última fila se difumina hacia el mármol. */}
+        <Box
+          position="absolute"
+          left={0}
+          right={0}
+          bottom={0}
+          h="56px"
+          pointerEvents="none"
+          opacity={m.hay && !m.final ? 1 : 0}
+          transition="opacity 0.3s ease"
+          style={{ background: "linear-gradient(to top, #050a1cdd, #050a1c00)" }}
+        />
+      </Box>
+      {m.hay && (
+        <Box position="relative" w="8px" flexShrink={0} borderRadius="full" bg={`${BEIGE}33`} alignSelf="stretch">
+          <Box
+            position="absolute"
+            left={0}
+            right={0}
+            borderRadius="full"
+            bg={BEIGE}
+            cursor="grab"
+            onPointerDown={arrastrar}
+            style={{ top: `${m.top}%`, height: `${m.size}%`, touchAction: "none" }}
+          />
+        </Box>
+      )}
+    </Flex>
+  );
+}
 
 /**
  * «El camino de tu lectura», sobre el mármol azul oscuro: título entre rayas y, debajo, la foto elegida en grande
@@ -39,27 +132,7 @@ export default function CaminoLectura() {
 
         {/* El resto, en pequeño: columna a la derecha; en móvil, fila debajo. */}
         {resto.length > 0 && (
-          <Flex
-            flexWrap="wrap"
-            justify="center"
-            align="flex-start"
-            alignContent="flex-start"
-            gap={{ base: 3, md: 4 }}
-            w={{ base: "100%", md: "300px" }}
-            flexShrink={0}
-            // Scroll vertical propio: en móvil la tira de abajo, en escritorio la columna de la derecha.
-            maxH={{ base: "230px", md: "400px" }}
-            overflowY="auto"
-            overscrollBehavior="contain"
-            p="4px"
-            sx={{
-              scrollbarWidth: "thin",
-              scrollbarColor: `${BEIGE}99 transparent`,
-              "&::-webkit-scrollbar": { width: "6px" },
-              "&::-webkit-scrollbar-thumb": { background: `${BEIGE}99`, borderRadius: "3px" },
-              "&::-webkit-scrollbar-track": { background: "transparent" },
-            }}
-          >
+          <ZonaScroll w={{ base: "100%", md: "320px" }} maxH={{ base: "230px", md: "400px" }}>
             {resto.map(({ p, i }) => (
               <Box
                 key={p.foto}
@@ -81,7 +154,7 @@ export default function CaminoLectura() {
                 <Image src={p.foto} alt="" w="100%" h="100%" objectFit="cover" />
               </Box>
             ))}
-          </Flex>
+          </ZonaScroll>
         )}
       </Flex>
     </Flex>

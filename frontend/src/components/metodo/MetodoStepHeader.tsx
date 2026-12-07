@@ -568,7 +568,7 @@ export function MetodoStepHeader({
       borderRadius="2xl"
       overflow="hidden"
       bg={useDiscBg ? "transparent" : bgColor}
-      border={isPsico || headerNom === nutricionNom ? `1px solid ${FONDO_PAGINA_TURQUESA}` : useDiscBg ? "none" : `1px solid ${color}33`}
+      border={isPsico || headerNom === nutricionNom || headerNom === ayurvedaNom ? `1px solid ${FONDO_PAGINA_TURQUESA}` : useDiscBg ? "none" : `1px solid ${color}33`}
       boxShadow={
         // Astrología, por ahora, SIN LUZ: ni halo alrededor de la caja ni brillo en sus botones.
         sinLuz ? "none" :

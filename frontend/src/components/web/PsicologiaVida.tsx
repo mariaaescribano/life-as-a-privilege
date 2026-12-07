@@ -135,16 +135,17 @@ export function BotonReserva({ onClick, color, children, ancho = "100%" }: { onC
       justify="center"
       gap={{ base: 3, md: 5 }}
       w={ancho}
-      px={{ base: 8, md: 10 }}
+      px={{ base: 6, md: 10 }}
       py={{ base: "14px", md: "16px" }}
-      borderRadius="full"
+      maxW="100%"
+      borderRadius={{ base: "40px", md: "full" }}
       bg="transparent"
       color={color}
       border={`1.5px solid ${color}`}
       fontFamily="'EB Garamond', serif"
       fontWeight="700"
-      fontSize={{ base: "md", md: "lg" }}
-      letterSpacing="0.16em"
+      fontSize={{ base: "sm", md: "lg" }}
+      letterSpacing={{ base: "0.1em", md: "0.16em" }}
       textTransform="uppercase"
       textAlign="center"
       lineHeight="1.3"
@@ -170,7 +171,7 @@ export function BotonReserva({ onClick, color, children, ancho = "100%" }: { onC
       />
       <Box position="relative">{children}</Box>
       <Box position="relative" display="flex" transition="transform 0.35s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "translateX(6px)" }}>
-        <FlechaBonita size="30px" grosor={2} />
+        <FlechaBonita size={{ base: "24px", md: "30px" }} grosor={2} />
       </Box>
     </Flex>
   );

@@ -63,6 +63,34 @@ const entra = (delay: number, dur = 0.8) => ({
   animation: `certSube ${dur}s cubic-bezier(0.22,1,0.36,1) ${delay}s both`,
   "@media (prefers-reduced-motion: reduce)": { animation: "none" },
 });
+// Cada miniatura entra con su propio pop (sube, crece y se aclara), una tras otra en cascada.
+const pop = (delay: number) => ({
+  "@keyframes certPop": {
+    "0%": { opacity: 0, transform: "translateY(26px) scale(0.86)" },
+    "60%": { opacity: 1 },
+    "100%": { opacity: 1, transform: "none" },
+  },
+  animation: `certPop 0.7s cubic-bezier(0.22,1,0.36,1) ${delay}s both`,
+  "@media (prefers-reduced-motion: reduce)": { animation: "none" },
+});
+// Precarga de TODOS los diplomas: hasta que no estén cargados no sale nada dentro del popup.
+let precargaCerts: Promise<void> | null = null;
+const precargarCerts = () => {
+  if (!precargaCerts) {
+    precargaCerts = Promise.all(
+      certificados.map(
+        (c) =>
+          new Promise<void>((res) => {
+            const im = new window.Image();
+            im.onload = im.onerror = () => res();
+            im.src = c.img;
+            if (im.complete) res();
+          }),
+      ),
+    ).then(() => undefined);
+  }
+  return precargaCerts;
+};
 const MARMOL_DESKTOP = "/img/fondos/marmol-chocolate.webp";
 const MARMOL_MOVIL = "/img/fondos/marmol-chocolate-vertical.webp"; // vertical (girado 90°) para el móvil: así no se estira ni pierde calidad
 
@@ -74,8 +102,16 @@ const Certificaciones = () => {
   // El mármol SIEMPRE va primero: se precarga y se funde; solo después entra el contenido.
   const [fondoListo, setFondoListo] = useState(false);
   const [contenido, setContenido] = useState(false);
+  const [imgsListas, setImgsListas] = useState(false);
 
   useLockBodyScroll(abierto, { fijarFondo: true });
+
+  // Los diplomas se empiezan a bajar al llegar a la página, para que el popup los tenga ya al abrirse.
+  useEffect(() => {
+    let vivo = true;
+    precargarCerts().then(() => { if (vivo) setImgsListas(true); });
+    return () => { vivo = false; };
+  }, []);
 
   useEffect(() => {
     if (!abierto) { setFondoListo(false); setContenido(false); return; }
@@ -197,7 +233,7 @@ const Certificaciones = () => {
               opacity={fondoListo ? 1 : 0}
               transition={reducir ? "none" : "opacity 0.7s ease"}
             />
-            {contenido && (<>
+            {contenido && imgsListas && (<>
             {/* Cruz arriba a la derecha */}
             <Box
               as="button"
@@ -295,8 +331,8 @@ const Certificaciones = () => {
               }}
             >
               {visibles.map((sec, si) => (
-                <Box key={sec.tituloKey} mb={{ base: 5, lg: 7 }} sx={entra(0.45 + Math.min(si, 4) * 0.12)}>
-                  <Text color={CB} fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.05em" mb={3}>
+                <Box key={sec.tituloKey} mb={{ base: 5, lg: 7 }}>
+                  <Text color={CB} fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.05em" mb={3} sx={entra(0.45 + Math.min(si, 4) * 0.1, 0.7)}>
                     {t(sec.tituloKey)}
                   </Text>
                   <SimpleGrid columns={{ base: 2, sm: 3 }} spacing={{ base: 2, md: 3 }}>
@@ -319,8 +355,9 @@ const Certificaciones = () => {
                           transition="all 0.25s ease"
                           _hover={{ opacity: 1, transform: "translateY(-2px)" }}
                           _focusVisible={focoBlanco}
+                          sx={pop(0.55 + Math.min(idx * 0.045, 1.4))}
                         >
-                          <Image src={cert.img} alt="" w="100%" display="block" loading="lazy" />
+                          <Image src={cert.img} alt="" w="100%" display="block" />
                         </Box>
                       );
                     })}

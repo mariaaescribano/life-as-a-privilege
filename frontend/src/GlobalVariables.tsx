@@ -280,8 +280,10 @@ export const ayurvedaNom = "Hinduismo";
 export const ayurvedaNomLink = "ayurveda";
 // export const ayurvedaBg = "#ffffff"; // "#ecd5ed"; // el de antes (claro: con letra beige no se leería)
 // export const ayurvedaTxt = "#853e0b" ; //"#672d67" ; // el de antes
-export const ayurvedaBg = "#853e0b";
-export const ayurvedaTxt = FONDO_PAGINA_BEIGE;
+// (dic-2026) Foto amarillo clarito (hinduismo.webp): superficie clara y letra chocolate, como Psicoeducación y Alimentación.
+// El de antes (foto naranja, letra beige): ayurvedaBg "#853e0b", ayurvedaTxt FONDO_PAGINA_BEIGE.
+export const ayurvedaBg = "#f3dfa0";
+export const ayurvedaTxt = FONDO_PAGINA_TURQUESA;
 export function AyurvedaIcon({ size = { base: "24px", md: "24px" }}) {
   return (
     <Box as="svg" xmlns="http://www.w3.org/2000/svg" height={size} viewBox="0 -960 960 960" width={size} fill={ayurvedaTxt}>

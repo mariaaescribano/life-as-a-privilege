@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { MarcaLeido } from "./MarcaLeido";
-import { culturaNom, fisiologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { ayurvedaNom, culturaNom, fisiologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
 
 // Glow suave de la tarjeta, SOLO con el color de la disciplina (`c` = <disc>Txt).
@@ -130,7 +130,7 @@ export function FotoBox({
   // border line).
   const sinLineas = nom === culturaNom || nom === fisiologiaNom;
   // Alimentación: borde chocolate en todas sus tarjetas (pedido por María, dic-2026).
-  const bordeChoco = nom === nutricionNom;
+  const bordeChoco = nom === nutricionNom || nom === ayurvedaNom;
 
   return (
     <Box

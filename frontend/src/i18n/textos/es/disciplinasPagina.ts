@@ -39,6 +39,7 @@ export const disciplinasPagina = {
   /** Página «Cómo veo la Astrología» (/astrologia): frase bajo el titular. La 2.ª línea (entre **) sale en negrita. */
   "astroVision.frase": "La Astrología acompaña a la humanidad desde hace 4.000 años.\n**Descubre qué puede aportarte a ti.**",
   /** Portada de Psicología (/disciplina/psicologia): frase bajo el titular y textos. */
+  "psicoPortada.titulo": "Autoconocimiento",
   "psicoPortada.frase": "Comprender tu historia puede ayudarte a entender las dificultades del presente.",
   "psicoPortada.p1": "La forma en que **sientes, piensas, actúas y te relacionas** no se ha construido de manera aislada. Tus experiencias, los vínculos que has establecido y las circunstancias en las que has crecido han influido en tu manera de interpretar el mundo y responder ante él.",
   "psicoPortada.p2": "Conocer algunos principios de la **neurociencia**, el **trauma** y el **apego** nos permite ampliar la mirada sobre nuestra historia y comprender mejor cómo se configuran determinadas respuestas emocionales y patrones de comportamiento.",

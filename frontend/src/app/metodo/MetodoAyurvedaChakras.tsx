@@ -21,6 +21,7 @@ import { useT } from "../../i18n";
 import {
   API_URL,
   AyurvedaIcon, ayurvedaBg, ayurvedaNom, ayurvedaTxt,
+  FONDO_PAGINA_TURQUESA,
 } from "../../GlobalVariables";
 import {
   doshaDeUrl, leerChakrasLeidos, marcarChakraLeido,
@@ -142,7 +143,7 @@ export default function MetodoAyurvedaChakras() {
 
           {/* Fuera de las cajas: blanco y sin sombra. */}
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} lineHeight="1.85"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} lineHeight="1.85"
                   textAlign="center" maxW="760px">
               {intro}
             </Text>
@@ -152,7 +153,7 @@ export default function MetodoAyurvedaChakras() {
               punto» se quitó (las cajas ya invitan solas a pulsarlas). */}
           {todosLeidos && (
             <Reveal direction="up" distance={14} delay={0.16} duration={0.6} w="100%" display="flex" justifyContent="center">
-              <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">
                 {t("metodo.ayur.chakras.todos")}
               </Text>
             </Reveal>

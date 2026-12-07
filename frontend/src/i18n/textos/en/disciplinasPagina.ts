@@ -34,6 +34,7 @@ export const disciplinasPagina = {
   "astroCamino.titulo": "THE PATH OF YOUR READING",
   "astroArte.titulo": "ASTROLOGY IN ART",
   // Self-knowledge page (/disciplina/psicologia).
+  "psicoPortada.titulo": "Self-knowledge",
   "psicoPortada.frase": "Understanding your story can help you make sense of the difficulties of the present.",
   "psicoPortada.p1": "The way you **feel, think, act and relate to others** has not been built in isolation. Your experiences, the bonds you have formed and the circumstances in which you grew up have shaped the way you interpret the world and respond to it.",
   "psicoPortada.p2": "Knowing some principles of **neuroscience**, **trauma** and **attachment** lets us widen our view of our story and better understand how certain emotional responses and behaviour patterns take shape.",

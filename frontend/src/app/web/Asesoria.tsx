@@ -290,7 +290,7 @@ const Asesoria = () => {
               _focusVisible={focoBlanco}
             >
               <MandalaTinte h="26px" color={T} />
-              {t("welcome.hero.pedirCita")}
+              <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
             </Flex>
           </Reveal>
         </Flex>

@@ -94,18 +94,19 @@ const WelcomeHero = ({ activo, compacto = false }: { activo: boolean; marmol?: b
             onClick={() => navigate("/reservar-cita")}
             align="center"
             gap={{ base: 4, md: 6 }}
-            px={{ base: 7, md: 9 }}
+            px={{ base: 6, md: 9 }}
             py="13px"
-            borderRadius="full"
+            maxW="100%"
+            borderRadius={{ base: "40px", md: "full" }}
             bg="transparent"
             border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
             color={FONDO_PAGINA_TURQUESA}
             fontFamily="'EB Garamond', serif"
             fontWeight="700"
-            fontSize={{ base: "md", md: "lg" }}
-            letterSpacing="0.16em"
+            fontSize={{ base: "sm", md: "lg" }}
+            letterSpacing={{ base: "0.1em", md: "0.16em" }}
             textTransform="uppercase"
-            whiteSpace="nowrap"
+            whiteSpace={{ base: "normal", md: "nowrap" }}
             cursor="pointer"
             transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease"
             _hover={{ transform: "translateY(-2px)", bg: `${FONDO_PAGINA_TURQUESA}14` }}
@@ -113,7 +114,7 @@ const WelcomeHero = ({ activo, compacto = false }: { activo: boolean; marmol?: b
             _focusVisible={focoBlanco}
           >
             <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
-            {t("welcome.hero.pedirCita")}
+            <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
           </Flex>
         </Reveal>
       </Flex>

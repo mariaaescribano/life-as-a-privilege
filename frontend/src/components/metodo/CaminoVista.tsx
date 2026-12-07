@@ -21,7 +21,7 @@ import { Box, Flex, Text, useBreakpointValue } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer";
 import { sombraSoloContraste } from "../global/disciplinaSombras";
-import { astrologiaNom, astrologiaTxt, neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { astrologiaNom, astrologiaTxt, ayurvedaNom, neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { Reveal } from "../global/Reveal";
 import { CieloVivo } from "./SpaceBg";
 import { focoBlanco } from "../global/foco";
@@ -182,7 +182,7 @@ function Caja({
       borderRadius="24px"
       bg={bg}
       // Psicoeducación y Alimentación (solo ellas): borde chocolate en todas las cajas.
-      border={nom === neuropsicologiaNom || nom === nutricionNom ? `1.5px solid ${FONDO_PAGINA_TURQUESA}` : undefined}
+      border={nom === neuropsicologiaNom || nom === nutricionNom || nom === ayurvedaNom ? `1.5px solid ${FONDO_PAGINA_TURQUESA}` : undefined}
       // El MISMO halo que el header; al pasar el ratón por ESTA caja (solo por ella), el halo crece.
       boxShadow={glowHeaderDisciplina(txt)}
       cursor={pulsable ? "pointer" : "not-allowed"}
