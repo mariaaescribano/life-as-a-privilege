@@ -133,8 +133,6 @@ export default function MetodoPsicologiaNudos() {
                 // Hasta que no haya al menos un nudo (elegido o escrito), la
                 // siguiente página queda bloqueada. Si los borra todos, se vuelve
                 // a bloquear (nudos.length se recalcula).
-                disabled: nudos.length === 0,
-                disabledTooltip: t("metodo.psico.faltaNudo"),
               }}
             />
             </Reveal>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { traducir, useT } from "../../i18n";
+import { useT } from "../../i18n";
 import { Box, Flex, SimpleGrid, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
 import axios from "axios";
@@ -234,11 +234,9 @@ export function TusCelulasModal({
  *  cualquier página de Fisiología. Mismo patrón que useIlustracionesTcm. */
 export function useTusCelulas() {
   const [open, setOpen] = useState(false);
-  const extra = {
-    label: traducir("metodo.tusCelulas"),
-    onClick: () => setOpen(true),
-    icon: <CelulasOrganosIcon size={{ base: "16px", md: "18px" }} />,
-  };
+  // Sin botón en el header (dic-2026): «Nuestras células» es la última caja de /camino/fisiologia.
+  // Se devuelve `undefined` para que las páginas que lo pasan al header no pinten nada.
+  const extra = undefined as undefined | { label: string; onClick: () => void; icon: React.ReactNode };
   const modal = <TusCelulasModal isOpen={open} onClose={() => setOpen(false)} />;
   return { extra, modal };
 }

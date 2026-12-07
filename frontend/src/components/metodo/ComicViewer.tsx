@@ -18,7 +18,7 @@ import { comicLoaderPorColor } from "./comicLoaders";
 import { ClavesRapidas } from "./ClavesRapidas";
 import { AvisoLeida } from "./MarcaLeido";
 import { useSinBarraDeScroll } from "../global/sinBarraDeScroll";
-import { astrologiaTxt, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { astrologiaTxt, nutricionBg, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
 
 // Frontend único del cómic: misma vista, misma maquetación, mismas animaciones.
 // Lo que varía entre cómics son las viñetas (foto + texto) y las acciones
@@ -994,8 +994,8 @@ export function ComicViewer({
           overflow="hidden"
           animation={`${fadeIn} 0.55s ease both`}
           boxShadow={
-            sinSombra
-              ? "none"
+            sinSombra || disciplinaBgColor === nutricionBg
+              ? "none" // Nutrición: sin luz verde alrededor de la caja
               : fondoNitido
               // Cómic de elementos TCM: SIN glow de color, solo una sombra suave
               // de profundidad para separar el box del fondo blureado.
@@ -1331,7 +1331,7 @@ export function ComicViewer({
             >
               {/* Aviso discreto de «ya la habías leído» (tick + LEÍDA), justo
                   encima del antetítulo/título. */}
-              {leida?.(index) && (
+              {leida?.(index) && disciplinaBgColor !== nutricionBg && (
                 <AvisoLeida color={tituloColor} textShadow={tituloShadow} />
               )}
 

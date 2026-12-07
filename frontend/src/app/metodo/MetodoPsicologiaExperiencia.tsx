@@ -150,7 +150,6 @@ export default function MetodoPsicologiaExperiencia() {
   // Basta con AL MENOS un año relleno (o marcado sin recuerdos) para poder
   // avanzar. Si no ha rellenado toda la Vida, antes de avanzar le recomendamos
   // hacerlo (popup) y le ofrecemos pedir una llamada.
-  const puedeAvanzar = recorridos >= 1;
 
   if (loading) {
     return <PsicologiaLoading />;
@@ -235,10 +234,8 @@ export default function MetodoPsicologiaExperiencia() {
                 boxShadow={glowHeader}
                 prev={{ label: `← ${t("metodo.psico.paso.cerebro")}`, onClick: async () => { await guardarSiCambio(); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/cerebro`); } }}
                 next={{
-                  label: puedeAvanzar ? `${t("metodo.psico.paso.familia")} →` : t("metodo.psico.faltaAnioCorto"),
+                  label: `${t("metodo.psico.paso.familia")} →`,
                   onClick: irAFamilia,
-                  disabled: !puedeAvanzar,
-                  disabledTooltip: t("metodo.psico.faltaAnio"),
                 }}
               />
             </Reveal>

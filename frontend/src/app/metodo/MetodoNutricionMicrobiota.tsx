@@ -19,6 +19,7 @@ import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../Gl
 import { MICROBIOTA_BACTERIAS, MICROBIOTA_TARJETAS } from "../../hardCoded/espacio/MicrobiotaNutricion";
 import { useMicrobiotaBacterias, useMicrobiotaTarjetas } from "../../hardCoded/espacio/useMicrobiota";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Apartado «Microbiota» del recorrido de Nutrición. Se llega desde Los
 // nutrientes (botón «Microbiota →» → cómic de transición → aquí). Primero las
@@ -108,7 +109,7 @@ export default function MetodoNutricionMicrobiota() {
 
           {/* ── Las bacterias más conocidas de tu microbiota ── */}
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="620px">
               {t("metodo.nutri.microbiotaIntro")}
             </Text>
@@ -148,7 +149,7 @@ export default function MetodoNutricionMicrobiota() {
 
           {/* ── Las moléculas que fabrican ── */}
           <Reveal inView amount={0.3} direction="up" distance={18} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="620px">
               {t("metodo.nutri.microbiotaMoleculas")}
             </Text>

@@ -17,6 +17,7 @@ import { useComic } from "../../i18n/comics";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../GlobalVariables";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Apartado «El hambre» del recorrido de Nutrición. Va ENTRE la Microbiota y el
 // plato de Harvard. Contenido: «El hambre, una mirada holística» — 4 lecturas y,
@@ -95,7 +96,7 @@ export default function MetodoNutricionHambre() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "lg", md: "2xl" }} fontWeight={600} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "2xl" }} fontWeight={600} fontStyle="italic"
                   textAlign="center" lineHeight="1.7" maxW="720px">
               {t("metodo.nutri.paso.hambreTitulo")}
             </Text>

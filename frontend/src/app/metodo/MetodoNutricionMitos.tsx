@@ -18,6 +18,7 @@ import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../Gl
 import { MITOS_LEIDOS_KEY } from "../../hardCoded/espacio/MitosNutricion";
 import { useMitosNutricion } from "../../hardCoded/espacio/useMitosNutricion";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Apartado «Preguntas y mitos» del recorrido de Nutrición. Se llega desde la
 // actividad del plato de Harvard. Cada pregunta es una tarjeta con su viñeta;
@@ -91,7 +92,7 @@ export default function MetodoNutricionMitos() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">
               {t("metodo.nutri.mitos.intro")}
             </Text>

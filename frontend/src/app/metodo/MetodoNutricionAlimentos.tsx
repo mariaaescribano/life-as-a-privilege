@@ -20,6 +20,7 @@ import { useMitosNutricion } from "../../hardCoded/espacio/useMitosNutricion";
 import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // BIBLIOTECA DE NUTRICIÓN. Es el hub que se abre desde el botón «Biblioteca» de
 // cualquier página del recorrido. Un título y TRES caminos:
@@ -178,7 +179,7 @@ export default function MetodoNutricionAlimentos() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="620px">
               {t("metodo.nutri.biblioteca.intro")}
             </Text>

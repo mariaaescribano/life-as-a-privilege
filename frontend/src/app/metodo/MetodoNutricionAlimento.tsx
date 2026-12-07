@@ -18,6 +18,7 @@ import {
   useAlimento, useMolsDeAlimento, useEtiquetasAlimentos,
 } from "../../hardCoded/espacio/useAlimentos";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // Caja base con el fondo de Nutrición + velo claro (mismo tratamiento que el
 // resto de la disciplina). El contenido va sobre zIndex 1.
 function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
@@ -253,7 +254,7 @@ export default function MetodoNutricionAlimento() {
 
           {/* Moléculas que lo componen, por grupos */}
           <Reveal inView direction="up" distance={18} delay={0.18} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center">
               {t("metodo.nutri.tocaMolecula")}
             </Text>

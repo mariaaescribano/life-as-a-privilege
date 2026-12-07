@@ -45,6 +45,7 @@ import {
   useBandaPrediabetes,
 } from "../../hardCoded/espacio/usePrediabetes";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ── Marco de sección con el fondo acuarela de Nutrición (igual que Calorías) ──
 function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
   return (
@@ -278,7 +279,7 @@ export default function MetodoNutricionPrediabetes() {
               que tiene que llevar la vista es el progreso. */}
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
             <Flex direction="column" align="center" gap={4} w="100%" maxW="640px">
-              <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                     textAlign="center" lineHeight="1.8">
                 {PREDIABETES_INTRO.subtitulo}
               </Text>

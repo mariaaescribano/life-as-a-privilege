@@ -25,6 +25,7 @@ import {
 } from "../../GlobalVariables";
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ── Cursos para profundizar (Cábala) ────────────────────────────────────────
 // Página-hub que va DESPUÉS de «10 días con tus dimensiones» (última página del
 // recorrido). Los cursos NO se escriben aquí: salen del catálogo real
@@ -104,7 +105,7 @@ export default function MetodoCabalaCursos() {
           {/* Texto introductorio bajo el header */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
             {/* Sin sombra: el texto de debajo del header va sobre el turquesa limpio. */}
-            <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "lg", md: "xl" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="680px">
               {t("metodo.cursosIntro", { disciplina: t("disciplina.cabala") })}
             </Text>

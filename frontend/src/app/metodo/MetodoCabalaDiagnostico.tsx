@@ -33,6 +33,7 @@ import { API_URL, cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../Globa
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 import { Vivo } from "../../components/metodo/CabalaVivo";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // Sombra OSCURA (casi negra), no del color del fondo: da contraste real al
 // texto ámbar (cabalaTxt) sobre el fondo marrón, para que se lea bien.
 const INK_SHADOW = "0 1px 4px rgba(0,0,0,0.9), 0 2px 12px rgba(0,0,0,0.72), 0 0 22px rgba(0,0,0,0.5)";
@@ -225,7 +226,7 @@ export default function MetodoCabalaDiagnostico() {
           {/* Filosofía */}
           <Reveal direction="up" distance={16} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
             {/* Sin sombra: el texto de debajo del header va sobre el turquesa limpio. */}
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "md", md: "lg" }} fontStyle="italic" textAlign="center"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" textAlign="center"
                   lineHeight="1.85" maxW="660px">
               <Vivo>{t("metodo.cabala.diagIntro")}</Vivo>
             </Text>

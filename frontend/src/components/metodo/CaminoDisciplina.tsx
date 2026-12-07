@@ -21,6 +21,7 @@ import { useCaminoVistos } from "../../hooks/useCaminoVistos";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
+import { TusCelulasModal } from "./TusCelulasModal";
 import { CaminoVista, type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 import { psicologiaIndice } from "./psicologiaRecorrido";
@@ -95,7 +96,7 @@ function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
   const esCultura = clave === "cultura";
 
   const psico = usePorPasoMax(esPsico ? "psicologia" : "", userId, esPsico ? [{ pasos: psicologiaIndice() }] : [], "linea-de-Vida");
-  const fisio = usePorPasoMax(esFisio ? "fisiologia" : "", userId, esFisio ? fisiologiaNiveles().map((g) => ({ titulo: g.label, pasos: g.pasos })) : []);
+  const fisio = usePorPasoMax(esFisio ? "fisiologia" : "", userId, esFisio ? [{ pasos: fisiologiaNiveles().flatMap((g) => g.pasos) }] : []);
   const nutri = usePorPasoMax(esNutri ? "nutricion" : "", userId, esNutri ? [{ pasos: nutricionIndice() }] : []);
   const tcm = usePorPasoMax(esTcm ? "tcm" : "", userId, esTcm ? [{ pasos: tcmIndice() }] : []);
 
@@ -168,10 +169,18 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
   const navigate = useNavigate();
   const datos = usarDatos(clave, userId);
   const vistas = useCaminoVistos(clave, userId);
-  const secciones = datos.secciones.map((s) => ({
+  const [celulasAbierto, setCelulasAbierto] = useState(false);
+  const t = useT();
+  const secciones = datos.secciones.map((s, si, todas) => ({
     ...s,
     // Todo abierto: la persona entra a donde quiera (sin candados por orden).
-    pasos: s.pasos.map((p) => ({ ...p, bloqueado: false, visto: vistas.has(rutaVista(p.ruta)) })),
+    pasos: [
+      ...s.pasos.map((p) => ({ ...p, bloqueado: false, visto: vistas.has(rutaVista(p.ruta)) })),
+      // Fisiología: «Nuestras células» (el popup) es la última caja del camino.
+      ...(clave === "fisiologia" && si === todas.length - 1
+        ? [{ n: s.pasos.length + 1, titulo: t("fisioPortada.boton"), ruta: "", bloqueado: false, accion: () => setCelulasAbierto(true) } as PasoCamino]
+        : []),
+    ],
   }));
   const disc = disciplinaByKey(ADMIN_KEY[clave]);
 
@@ -190,6 +199,7 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
   // Todas las disciplinas usan el mismo camino que Astrología: una cajita por página unidas por flechas
   // (4 por fila en escritorio, una columna en móvil), con la casilla EMPEZAR delante.
   return (
+    <>
     <CaminoVista
       nom={disc.nombre}
       bg={disc.bg}
@@ -200,5 +210,7 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
       admin={admin}
       onIr={irA}
     />
+    {clave === "fisiologia" && <TusCelulasModal titulo={t("fisioPortada.boton")} isOpen={celulasAbierto} onClose={() => setCelulasAbierto(false)} />}
+    </>
   );
 }

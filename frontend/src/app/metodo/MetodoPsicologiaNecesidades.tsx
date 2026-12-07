@@ -18,7 +18,6 @@ import {
   experienciaById,
   opcionNecesidad,
   necesidadesRespondidas,
-  necesidadesCompletas,
   necesidadDesbloqueada,
   type LineaDeVidaData,
   type Necesidad,
@@ -110,8 +109,6 @@ export default function MetodoPsicologiaNecesidades() {
 
   const respondidas = necesidadesRespondidas({ necesidades: respuestas });
   const total = necesidades.length;
-  const completas = necesidadesCompletas({ necesidades: respuestas });
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -133,8 +130,6 @@ export default function MetodoPsicologiaNecesidades() {
             next={{
               label: `${t("metodo.psico.paso.heridas")} →`,
               onClick: async () => { await savePromiseRef.current; await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/huellas-nudos`); },
-              disabled: !completas,
-              disabledTooltip: t("metodo.psico.faltaNecesidades"),
             }}
           />
           </Reveal>

@@ -156,8 +156,6 @@ export default function MetodoPsicologiaMiedos() {
                 // Hasta que no haya al menos un miedo (escrito o elegido), la
                 // siguiente página queda bloqueada. Si los borra todos, se vuelve
                 // a bloquear (miedos.length se recalcula).
-                disabled: miedos.length === 0,
-                disabledTooltip: t("metodo.psico.faltaMiedo"),
               }}
             />
             </Reveal>

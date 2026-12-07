@@ -56,8 +56,8 @@ export function BotonCerrarDisciplina({
       backgroundPosition="center"
       border={`2px solid ${txt}`}
       boxShadow={`0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)`}
-      transition="transform 0.18s ease, box-shadow 0.18s ease"
-      _hover={{ bg: marmol ? "transparent" : bg, transform: "scale(1.08)", boxShadow: `0 0 16px ${txt}88, 0 2px 10px rgba(0,0,0,0.4)` }}
+      // Siempre igual: sin crecer ni cambiar la luz al pasar el ratón o pulsar.
+      _hover={{ bg: marmol ? "transparent" : bg }}
       _active={{ bg: marmol ? "transparent" : bg }}
       _focus={{ boxShadow: `0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)` }}
       _focusVisible={{ boxShadow: `0 0 0 2px ${txt}` }}

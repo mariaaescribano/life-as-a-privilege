@@ -178,9 +178,6 @@ export default function MetodoPsicologiaDones() {
   // Una pregunta queda resuelta con texto o marcada «sin ideas». El espejo solo
   // se abre cuando TODAS están resueltas.
   const estaResuelta = (key: string) => (respuestas[key] || "").trim().length > 0 || sinIdeas.includes(key);
-  const resueltas = donesPreguntas.filter((q) => estaResuelta(q.key)).length;
-  const todoResuelto = resueltas === total;
-
   // Antes de navegar (atrás o adelante) forzamos el guardado del estado actual y
   // esperamos a que termine, para que la página destino lea datos ya escritos.
   const irATusRelaciones = async () => { guardarAhora(respuestas, sinIdeas); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/relaciones-lista`); };
@@ -208,8 +205,6 @@ export default function MetodoPsicologiaDones() {
               next={{
                 label: `${t("metodo.psico.paso.dones")} →`,
                 onClick: irAEspejo,
-                disabled: !todoResuelto,
-                disabledTooltip: t("metodo.psico.faltaDones"),
               }}
             />
             </Reveal>

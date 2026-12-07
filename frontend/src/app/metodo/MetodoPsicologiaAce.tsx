@@ -15,6 +15,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -114,11 +115,15 @@ export default function MetodoPsicologiaAce() {
     setGuardando(true);
     const payload = { ...dataRef.current, ace: { respuestas: next } };
     dataRef.current = payload;
-    savePromiseRef.current = axios.patch(
+    // Los guardados van EN FILA: si salieran a la vez podrían llegar desordenados y el servidor
+    // se quedaría con uno viejo (9 respuestas), y el resultado nos devolvería a este test.
+    const cola = savePromiseRef.current.then(() => axios.patch(
       `${API_URL}/metodo-psicologia/${userId}`,
-      { data: payload },
+      { data: dataRef.current },
       { headers: { Authorization: `Bearer ${token}` } },
-    ).catch(() => { /* silencioso */ }).finally(() => setGuardando(false));
+    )).catch(() => { /* silencioso */ });
+    savePromiseRef.current = cola;
+    cola.finally(() => { if (savePromiseRef.current === cola) setGuardando(false); });
 
     // Al completar la última respuesta por primera vez, llevamos la vista al
     // botón de resultado con suavidad.
@@ -160,8 +165,6 @@ export default function MetodoPsicologiaAce() {
               next={{
                 label: `${t("metodo.psico.paso.aceResultado")} →`,
                 onClick: () => setComicOpen(true),
-                disabled: !completo,
-                disabledTooltip: t("metodo.psico.faltaAce"),
               }}
             />
           </Reveal>
@@ -173,12 +176,11 @@ export default function MetodoPsicologiaAce() {
 
             {/* Progreso */}
             <Flex align="center" gap={3} w="100%" maxW="380px">
-              <Box flex="1" h="7px" borderRadius="full" bg="rgba(255,255,255,0.22)" overflow="hidden">
+              <Box flex="1" h="7px" borderRadius="full" bg={`${FONDO_PAGINA_TURQUESA}22`} overflow="hidden">
                 <Box h="100%" borderRadius="full" w={`${(respondidas / total) * 100}%`}
                      bg={TINTA} boxShadow={`0 0 10px ${TINTA}cc`} transition="width 0.4s ease" />
               </Box>
-              <Text color={TINTA} fontSize="sm" fontWeight="700" whiteSpace="nowrap"
-                    style={{ textShadow: "0 0 10px rgba(255,255,255,0.55), 0 1px 2px rgba(255,255,255,0.7)" }}>
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize="sm" fontWeight="700" whiteSpace="nowrap">
                 {respondidas}/{total}
               </Text>
             </Flex>
@@ -256,7 +258,7 @@ export default function MetodoPsicologiaAce() {
           </Flex>
 
           {guardando && (
-            <Text color="rgba(255,255,255,0.7)" fontSize="xs" fontStyle="italic">{t("metodo.psico.guardando")}</Text>
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize="xs" fontStyle="italic">{t("metodo.psico.guardando")}</Text>
           )}
 
           {/* ── Al completar las 10: invitación a ver el resultado ── */}

@@ -1673,35 +1673,11 @@ export const constelacionIntegrada = (c: Constelacion): number =>
   (["proteger", "coste", "verdadSana", "recordatorio"] as const)
     .filter((k) => String(c[k] ?? "").trim().length > 0).length;
 
-/** Gate para avanzar MÁS ALLÁ del paso `n` (1-based): true = puedes pasar al
- *  siguiente. Los pasos sin requisito devuelven true. */
-export function puedeAvanzarPsicologia(data: LineaDeVidaData, n: number): boolean {
-  const t = (s: unknown): string => (typeof s === "string" ? s.trim() : "");
-  switch (n) {
-    case 2:  return t(data["problema-actual"]) !== "";                         // Problemas: escrito
-    case 3:  return aceCompleto(data);                                         // ACE: 10 respondidas
-    case 5:  return desCompleto(data);                                         // Desconexión: las 28
-    case 8:  return aniosRecorridos(data, Number(data.edad) || 0) >= 1;        // Línea de Vida: ≥1 año
-    case 9:  return familiaConSimbolo(data);                                   // Tu familia: ≥1 con personaje
-    case 10: return personasGenograma(data).length > 0;                         // Genograma: ≥1 persona
-    case 11: return Object.values(data.anos || {}).some((a) => (a?.huellas?.length ?? 0) > 0); // Huellas: ≥1 marcada
-    case 12: return (data.nudos || []).length > 0;                             // Nudos: ≥1
-    case 13: return necesidadesCompletas(data);                                // Necesidades: las 18
-    case 14: return (data.heridas || []).length > 0;                           // Heridas: ≥1
-    case 17: return (data.constelaciones || []).some(                          // Relación: ≥1 con contenido
-               (c) => (c?.nudos?.length ?? 0) > 0 || (c?.arquetipos?.length ?? 0) > 0 || t(c?.titulo) !== "" || t(c?.texto) !== "");
-    case 19: return DONES_PREGUNTAS.every(                                      // Recuérdate: todas resueltas
-               (q) => t(data.dones?.respuestas?.[q.key]) !== "" || (data.dones?.sinIdeas || []).includes(q.key));
-    case 20: return (data.dones?.lista || []).some((d) => t(d.texto) !== "");  // Dones: ≥1 don escrito
-    case 22: return (data.miedos || []).length > 0;                            // Miedos: ≥1
-    case 23: return (data.miedos || []).length > 0 &&                          // Atrévete: todos respondidos
-                    (data.miedos || []).every((m) => miedoRespondidas(m) >= MIEDOS_PREGUNTAS.length);
-    case 24: return (data.constelaciones || []).some((c) => constelacionIntegrada(c) > 0); // Integración: ≥1 rellena
-    case 25: return t(data.compromiso?.necesitaste) !== "" && t(data.compromiso?.dartelo) !== ""; // Compromiso
-    case 26: return t(data.brujula?.mensaje) !== "";                           // Carta
-    // 7 («Tu cerebro») no pide nada: es una página de lectura.
-    default: return true;  // 1, 4, 6, 7, 15, 16, 18 y 21 (los listados), 27, 28 (la rueda), 29 y cualquier otro: sin requisito
-  }
+/** (dic-2026) Ya no hay requisitos: ninguna página obliga a rellenar la anterior. Lo que no se rellena
+ *  se avisa en la página que lo usa («No lo rellenaste; puedes volver a su página…»). Se conserva la
+ *  función porque el Índice y el camino la consultan: siempre true. */
+export function puedeAvanzarPsicologia(_data: LineaDeVidaData, _n: number): boolean {
+  return true;
 }
 
 /** Paso máximo ALCANZABLE (1-based): el prefijo contiguo de páginas a las que el

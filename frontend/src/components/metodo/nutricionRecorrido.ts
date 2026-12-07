@@ -10,7 +10,6 @@
 //    con lo que se puede hacer.
 // ─────────────────────────────────────────────────────────────────────────
 import { traducir, type ClaveTexto } from "../../i18n";
-import { NUTRIENTES_MACRO, NUTRIENTES_MICRO, NUTRIENTES_QUIMICOS } from "../../hardCoded/espacio/NutrientesNutricion";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 
 // Todas las páginas del recorrido, en orden. El nombre de cada paso NO se
@@ -59,14 +58,10 @@ export const nutricionIndice = (): PasoRecorrido[] =>
  *  siguiente. Los pasos sin requisito devuelven true. */
 export function puedeAvanzarNutricion(data: any, n: number): boolean {
   const d = data || {};
-  const explorados = (): string[] =>
-    Array.isArray(d.nutrientes_explorados) ? d.nutrientes_explorados : [];
   switch (n) {
     // Los tres pasos de nutrientes: cada grupo se marca revisado al abrir su
     // ficha, y no se pasa de página hasta tenerlos todos.
-    case 2: return NUTRIENTES_MACRO.every((x) => explorados().includes(x.key));
-    case 3: return NUTRIENTES_MICRO.every((x) => explorados().includes(x.key));
-    case 4: return NUTRIENTES_QUIMICOS.every((x) => explorados().includes(x.key));
+    // (dic-2026) Los tres pasos de nutrientes (2, 3 y 4) ya no piden haber revisado nada.
     case 8: return !!d.plato_hecho;                            // El plato: montado
     case 9: return !!d.calorias?.hecho;                        // Tus calorías: calculadas
     default: return true;                                      // el resto: sin requisito

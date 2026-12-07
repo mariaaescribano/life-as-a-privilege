@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useT } from "../../i18n";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -14,13 +13,14 @@ import { SendaNutrientes } from "../../components/metodo/SendaNutrientes";
 import { Reveal } from "../../components/global/Reveal";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import {
-  API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon,
+  nutricionBg, nutricionNom, nutricionTxt, NutricionIcon,
 } from "../../GlobalVariables";
 import {
   type Nutriente,
 } from "../../hardCoded/espacio/NutrientesNutricion";
 import { useNutrientesMacro } from "../../hardCoded/espacio/useNutrientes";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Página 1 de los nutrientes · MACRONUTRIENTES: lo que se come a cucharadas
 // (carbohidratos, fibra, grasas, colesterol, proteínas, agua, etanol). El
@@ -32,8 +32,6 @@ export default function MetodoNutricionMacronutrientes() {
   const t = useT();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [explorados, setExplorados] = useState<string[]>([]);
-  const dataRef = useRef<Record<string, any>>({});
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -44,13 +42,6 @@ export default function MetodoNutricionMacronutrientes() {
       try {
         const me = await getUserMe();
         if (!me.data?.nutricion_suscrito) { navigate("/metodo/nutricion"); return; }
-        try {
-          const r = await axios.get(`${API_URL}/metodo-nutricion/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          dataRef.current = r.data?.data ?? {};
-          const guardados = dataRef.current?.nutrientes_explorados;
-          if (Array.isArray(guardados)) setExplorados(guardados);
-        } catch { /* sin fila todavía */ }
-
         // No mostramos la página hasta que TODAS las portadas de los grupos
         // estén descargadas, para que ninguna aparezca de golpe.
         await precargarImagenes(MACRO.map((x) => x.img));
@@ -67,11 +58,6 @@ export default function MetodoNutricionMacronutrientes() {
   };
 
   if (loading) return <NutricionLoading />;
-
-  const exploradosSet = new Set(explorados);
-  // Los micronutrientes se desbloquean solo cuando TODOS los macro tienen su
-  // tick (el usuario ha visto los subtipos de cada uno).
-  const faltanMacro = !MACRO.every((x) => exploradosSet.has(x.key));
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
@@ -94,32 +80,18 @@ export default function MetodoNutricionMacronutrientes() {
             next={{
               label: `${t("metodo.nutri.paso.microCorto")} →`,
               onClick: () => navigate("/metodo/nutricion/micronutrientes"),
-              disabled: faltanMacro,
-              disabledTooltip: t("metodo.nutri.macroBloqueo"),
             }}
           />
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="620px">
               {t("metodo.nutri.macroIntro")}
             </Text>
           </Reveal>
 
-          {/* Con los 7 macro ya revisados, la vuelta a esta página lo dice en
-              blanco bajo el header: enhorabuena, puedes continuar (el botón
-              «Micro →» de arriba ya está encendido). */}
-          {!faltanMacro && (
-            <Reveal direction="up" distance={18} delay={0.15} duration={0.6} w="100%" display="flex" justifyContent="center">
-              <Text color={nutricionTxt} fontSize={{ base: "lg", md: "xl" }} fontStyle="italic"
-                    textAlign="center" lineHeight="1.7" maxW="760px">
-                {t("metodo.nutri.macroCompletado")}
-              </Text>
-            </Reveal>
-          )}
-
-          <SendaNutrientes pasos={MACRO} hechos={exploradosSet} onAbrir={abrir} />
+          <SendaNutrientes pasos={MACRO} onAbrir={abrir} />
         </Flex>
       </Flex>
 

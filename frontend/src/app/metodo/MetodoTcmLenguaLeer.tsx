@@ -25,6 +25,7 @@ import { useLenguaSeleccionables, usePatronesLengua } from "../../components/met
 import { useNombresElementos } from "../../components/metodo/tcmElementosEn";
 import { useT } from "../../i18n";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
 const CAJA_GLOW = "none";
 
@@ -134,7 +135,7 @@ export default function MetodoTcmLenguaLeer() {
                     textTransform="uppercase" mb={3} style={{ textShadow: INK_SHADOW }}>
                 {t("metodo.tcm.leer.rotulo")}
               </Text>
-              <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                     lineHeight="1.7" maxW="720px" style={{ textShadow: INK_SHADOW }}>
                 <PalabrasVivas texto={t("metodo.tcm.leer.elige")} retraso={0.15} />
               </Text>
@@ -343,7 +344,7 @@ function LecturaLengua({ observarte }: { observarte: DatosTcm["observarte"] }) {
                 <PalabrasVivas texto={t("metodo.tcm.leer.sano")} retraso={0.2} total={1.4} />
               </Text>
             ) : (
-              <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                     lineHeight="1.7" mt={4} style={{ textShadow: INK_SHADOW }}>
                 <PalabrasVivas texto={t("metodo.tcm.leer.sugiere")} retraso={0.2} total={1.4} />
               </Text>

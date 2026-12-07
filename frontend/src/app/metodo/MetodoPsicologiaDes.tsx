@@ -189,8 +189,6 @@ export default function MetodoPsicologiaDes() {
               next={{
                 label: `${t("metodo.psico.paso.desResultado")} →`,
                 onClick: () => setComicOpen(true),
-                disabled: !completo,
-                disabledTooltip: t("metodo.psico.responderTodas"),
               }}
             />
           </Reveal>

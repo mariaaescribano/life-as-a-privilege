@@ -21,6 +21,7 @@ import {
 import { ORIGEN_NUTRIENTES, ORIGEN_LEIDOS_KEY } from "../../components/metodo/comicsOrigenNutrientes";
 import { useComic } from "../../i18n/comics";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // «¿De dónde vienen los nutrientes?» — último paso del recorrido de Nutrición
 // (va entre «Preguntas y mitos» y los cursos). Todo el recorrido cuenta lo que
@@ -108,7 +109,7 @@ export default function MetodoNutricionOrigen() {
 
           {/* Texto bajo el header: SIN textShadow (va sobre el turquesa limpio). */}
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="680px">
               {t("metodo.nutri.paso.origenTitulo")}
             </Text>

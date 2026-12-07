@@ -7,7 +7,7 @@ import { MAPA } from "../../components/web/mapaDisciplinasData";
 import { useNombreDisciplina } from "../../i18n/nombreDisciplina";
 import { useT } from "../../i18n";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
-import { astrologiaNom, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
+import { astrologiaNom, ayurvedaNom, neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
 import { rutaCamino, type CaminoKey } from "../../data/camino";
 
 /** Las ocho: mismo orden que MAPA, con la clave de su recorrido. Pulsar una lleva al MENÚ de esa
@@ -19,6 +19,9 @@ const CLAVES: CaminoKey[] = ["psicologia", "fisiologia", "nutricion", "cultura",
  * cajas, CUATRO por línea, cada una con su icono y su nombre. La letra de cada disciplina es el beige de la
  * página (se define en la paleta, GlobalVariables); la caja lleva el color de la disciplina.
  */
+// Las tres cajas claras (foto clara, letra chocolate) llevan borde chocolate.
+const CON_BORDE: string[] = [neuropsicologiaNom, nutricionNom, ayurvedaNom];
+
 export default function HomeDisciplinas() {
   const t = useT();
   const navigate = useNavigate();
@@ -52,6 +55,7 @@ export default function HomeDisciplinas() {
               px={3}
               borderRadius="2xl"
               bg={d.bg}
+              border={CON_BORDE.includes(d.name) ? `2px solid ${T}` : undefined}
               cursor="pointer"
               role="group"
               transition="transform 0.28s ease"

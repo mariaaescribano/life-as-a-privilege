@@ -22,6 +22,7 @@ import {
   SENALES_ETIQUETA, ULTRAPROCESADOS, ULTRAPROCESADOS_LEIDOS_KEY,
 } from "../../hardCoded/espacio/UltraprocesadosNutricion";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // LOS ULTRAPROCESADOS · paso 6 del recorrido de Nutrición, entre «El hambre» y
 // el plato de Harvard. Después de entender por qué no puedes parar de comer,
@@ -108,7 +109,7 @@ export default function MetodoNutricionUltraprocesados() {
 
           {/* La tesis de la página. Fuera de las cajas: blanco y sin sombra. */}
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "lg", md: "2xl" }} fontWeight={600} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "2xl" }} fontWeight={600} fontStyle="italic"
                   textAlign="center" lineHeight="1.7" maxW="720px">
               {t("metodo.nutri.ultra.tesis")}
             </Text>
@@ -163,7 +164,7 @@ export default function MetodoNutricionUltraprocesados() {
             <Text color={nutricionTxt} fontWeight={700} fontSize={{ base: "xl", md: "2xl" }} textAlign="center">
               {t("metodo.nutri.ultra.etiquetaTitulo")}
             </Text>
-            <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">
               {t("metodo.nutri.ultra.etiquetaIntro")}
             </Text>
@@ -211,7 +212,7 @@ export default function MetodoNutricionUltraprocesados() {
             <Text color={nutricionTxt} fontWeight={700} fontSize={{ base: "xl", md: "2xl" }} textAlign="center">
               {t("metodo.nutri.ultra.fichasTitulo")}
             </Text>
-            <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="680px">
               {t("metodo.nutri.ultra.fichasIntro")}
             </Text>

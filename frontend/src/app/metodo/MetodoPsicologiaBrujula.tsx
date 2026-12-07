@@ -130,8 +130,6 @@ export default function MetodoPsicologiaBrujula() {
   if (!exp) return null;
 
   // No se puede avanzar hasta escribir el mensaje de la carta.
-  const brujulaCompleta = (brujula.mensaje || "").trim() !== "";
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -155,8 +153,6 @@ export default function MetodoPsicologiaBrujula() {
                 next={{
                   label: `${t("metodo.psico.paso.sintesis")} →`,
                   onClick: () => { void persistir(brujula); setComicOpen(true); },
-                  disabled: !brujulaCompleta,
-                  disabledTooltip: t("metodo.psico.faltaCarta"),
                 }}
               />
             </Reveal>

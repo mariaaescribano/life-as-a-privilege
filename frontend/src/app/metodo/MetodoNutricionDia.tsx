@@ -24,6 +24,7 @@ import {
 import { type AlimentoMolecula } from "../../hardCoded/espacio/AlimentosNutricion";
 import { useMoleculas, useEtiquetasAlimentos, useAlimentos } from "../../hardCoded/espacio/useAlimentos";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Actividad «Diseña tu día» (recorrido de Nutrición). Dos columnas:
 //   · Izquierda: tus comidas (zonas de drop) con scroll propio.
@@ -480,7 +481,7 @@ export default function MetodoNutricionDia() {
             <>
               {/* Intro compacta */}
               <Reveal inView direction="up" distance={18} delay={0.08} duration={0.6} w="100%" display="flex" justifyContent="center">
-                <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "lg", md: "2xl" }} fontStyle="italic"
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "2xl" }} fontStyle="italic"
                       textAlign="center" lineHeight="1.7" maxW="820px">
                   <TextoRico>{t("metodo.dia.repartePre")}</TextoRico>{" "}
                   <Text as="span" color={nutricionTxt} fontWeight={700}>{kcalObjetivo} kcal</Text>{" "}

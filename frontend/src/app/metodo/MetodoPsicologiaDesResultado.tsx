@@ -26,6 +26,7 @@ import { IntroRecorrido } from "../../components/metodo/IntroRecorrido";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
 import { useT } from "../../i18n";
+import { SinRellenar } from "../../components/metodo/SinRellenar";
 import {
   experienciaById,
   desScore,
@@ -57,6 +58,7 @@ export default function MetodoPsicologiaDesResultado() {
   const exp = experienciaById(experienciaId || "");
 
   const [loading, setLoading] = useState(true);
+  const [sinRellenar, setSinRellenar] = useState(false);
   // Reserva de llamada (la ofrece la banda alta).
   const [llamadaOpen, setLlamadaOpen] = useState(false);
   useLockBodyScroll(llamadaOpen);
@@ -85,7 +87,7 @@ export default function MetodoPsicologiaDesResultado() {
         });
         const d: LineaDeVidaData = psi.data?.data || {};
         // Sin test completo no hay resultado que mostrar: volvemos al test.
-        if (!desCompleto(d)) { navigate(`/metodo/psicologia/${exp.id}/des`, { replace: true }); return; }
+        setSinRellenar(!desCompleto(d));
         dataRef.current = d;
         setData(d);
 
@@ -132,6 +134,7 @@ export default function MetodoPsicologiaDesResultado() {
             />
           </Reveal>
 
+          {sinRellenar ? <SinRellenar /> : (<>
           {/* Sobre el turquesa: el título de la página */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.7} w="100%" display="flex" justifyContent="center">
             <IntroRecorrido>{t("metodo.psico.queSignificaDes")}</IntroRecorrido>
@@ -223,6 +226,7 @@ export default function MetodoPsicologiaDesResultado() {
             )}
 
           </Flex>
+          </>)}
         </Flex>
       </Flex>
 

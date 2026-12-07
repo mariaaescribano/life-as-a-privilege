@@ -9,11 +9,12 @@
 // ─────────────────────────────────────────────────────────────────────────
 import React from "react";
 import { Text } from "@chakra-ui/react";
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 export function IntroRecorrido({ children }: { children: React.ReactNode }) {
   return (
     <Text
-      color="rgba(255,255,255,0.92)"
+      color={FONDO_PAGINA_TURQUESA}
       fontSize={{ base: "md", md: "lg" }}
       fontStyle="italic"
       textAlign="center"

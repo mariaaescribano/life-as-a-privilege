@@ -276,7 +276,6 @@ export default function MetodoPsicologiaDonesEspejo() {
   const irATusDones = async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones-lista`); };
 
   // Hay que guardar al menos un don (con nombre) para poder continuar.
-  const hayDon = dones.some((d) => (d.texto || "").trim() !== "");
   const recuerdoEnCurso = (texto: string) => selRecuerdos.includes(texto);
   const arqEnCurso = (a: ArqItem) => selArqs.some((x) => arquetipoKey(x) === arquetipoKey(a));
 
@@ -332,8 +331,6 @@ export default function MetodoPsicologiaDonesEspejo() {
               next={{
                 label: `${t("metodo.psico.tusDones")} →`,
                 onClick: irATusDones,
-                disabled: !hayDon,
-                disabledTooltip: t("metodo.psico.faltaDon"),
               }}
             />
             </Reveal>

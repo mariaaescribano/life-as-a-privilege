@@ -186,7 +186,7 @@ export const metodo = {
   "metodo.nutri.macroIntro":
     "",
   "metodo.nutri.microIntro":
-    "No aportan ni una caloría. Sin ellos, nada de lo anterior importa.",
+    "No aportan ni una caloría, pero sin ellos, nada de lo anterior importa.",
   /** Bajo el header de macronutrientes cuando YA están los 7 revisados. */
   "metodo.nutri.macroCompletado": "Enhorabuena, ya los conoces a todos. Puedes continuar.",
   "metodo.nutri.macroBloqueo": "Revisa todos los macronutrientes para desbloquear",
@@ -1388,6 +1388,7 @@ export const metodo = {
   // Un paso no se abre hasta que el anterior está hecho: esto es lo que dice
   // el botón bloqueado al pasar por encima.
   "metodo.psico.faltaProblema": "Escribe primero tu problema para continuar",
+  "metodo.psico.sinRellenar": "No lo rellenaste; puedes volver a su respectiva página y rellenarlo cuando quieras.",
   "metodo.psico.faltaAce": "Responde las 10 preguntas para ver tu resultado.",
   "metodo.psico.faltaAnio": "Rellena al menos un año (o márcalo sin recuerdos) para continuar",
   "metodo.psico.faltaAnioCorto": "Rellena al menos un año",

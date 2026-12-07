@@ -37,6 +37,7 @@ import { ResultadoParKe } from "../../components/metodo/ResultadoParKe";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT, type ClaveTexto } from "../../i18n";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
 const CAJA_GLOW = "none";
 
@@ -518,7 +519,7 @@ function MetricasBalance({ estados }: { estados: Partial<Record<Elemento, Estado
   const enter = reduce || inView;
   return (
     <>
-      <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
             textAlign="center" lineHeight="1.7" mb={5} style={{ textShadow: INK_SHADOW }}>
         {t("metodo.tcm.diag.barras")}
       </Text>
@@ -604,7 +605,7 @@ function TiposAdaptacion({ tipos, estados }: {
             textTransform="uppercase" textAlign="center" mb={2} style={{ textShadow: INK_SHADOW }}>
         {t("metodo.tcm.diag.tipos")}
       </Text>
-      <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
             textAlign="center" lineHeight="1.7" mb={4} style={{ textShadow: INK_SHADOW }}>
         {t("metodo.tcm.diag.tiposTexto")}
       </Text>
@@ -675,7 +676,7 @@ function TuConstitucion({ data, cargado }: {
             textTransform="uppercase" textAlign="center" mb={2} style={{ textShadow: INK_SHADOW }}>
         {t("metodo.tcm.diag.constitucion")}
       </Text>
-      <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
             textAlign="center" lineHeight="1.7" mb={4} style={{ textShadow: INK_SHADOW }}>
         {t("metodo.tcm.diag.constitucionTexto")}
       </Text>

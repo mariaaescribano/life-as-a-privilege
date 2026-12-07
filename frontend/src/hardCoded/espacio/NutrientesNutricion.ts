@@ -1373,23 +1373,10 @@ export const esMicronutriente = (key: string): boolean =>
 export const esQuimico = (key: string): boolean =>
   NUTRIENTES_QUIMICOS.some((n) => n.key === key);
 
-/** La lista (senda) a la que pertenece un grupo. */
-const listaDe = (key: string): Nutriente[] =>
-  esQuimico(key) ? NUTRIENTES_QUIMICOS
-  : esMicronutriente(key) ? NUTRIENTES_MICRO
-  : NUTRIENTES_MACRO;
-
 /** ¿Se puede entrar ya a este grupo? Dentro de su página los grupos se andan en
  *  FILA (ver SendaNutrientes): uno se abre si ya está leído —lo andado no se
  *  vuelve a cerrar— o si lo están todos los anteriores de su lista. */
-export const nutrienteAlcanzable = (key: string, explorados: Iterable<string>): boolean => {
-  const vistos = new Set(explorados);
-  if (vistos.has(key)) return true;
-  const lista = listaDe(key);
-  const i = lista.findIndex((n) => n.key === key);
-  if (i < 0) return true; // grupo fuera de las páginas: sin camino que respetar
-  return lista.slice(0, i).every((n) => vistos.has(n.key));
-};
+export const nutrienteAlcanzable = (_key: string, _explorados: Iterable<string>): boolean => true; // (dic-2026) todo abierto
 
 // Dado un key de nutriente, indica a qué página de la rejilla pertenece (para
 // que el botón «Volver» del detalle regrese a la página correcta).

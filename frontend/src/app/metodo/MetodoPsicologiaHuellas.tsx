@@ -117,10 +117,6 @@ export default function MetodoPsicologiaHuellas() {
   const edad = typeof data.edad === "number" ? data.edad : 0;
   const anios = useMemo(() => aniosConRecuerdo(data, edad), [data, edad]);
   // ¿Ha marcado al menos una huella? Hasta entonces no se desbloquea «Nudos».
-  const algunaHuella = useMemo(
-    () => Object.values(data.anos || {}).some((a) => (a?.huellas?.length ?? 0) > 0),
-    [data],
-  );
   // En ordenador el cuaderno abre por PARES (dos hojas unidas por la espiral).
   // En móvil no hay cuaderno: una sola hoja por pantalla y se pasa de año en año.
   const porPagina = useBreakpointValue({ base: 1, md: 2 }) ?? 2;
@@ -155,8 +151,6 @@ export default function MetodoPsicologiaHuellas() {
             next={{
               label: `${t("metodo.psico.paso.nudos")} →`,
               onClick: () => setComicOpen(true),
-              disabled: !algunaHuella,
-              disabledTooltip: t("metodo.psico.faltaHuella"),
             }}
           />
           </Reveal>

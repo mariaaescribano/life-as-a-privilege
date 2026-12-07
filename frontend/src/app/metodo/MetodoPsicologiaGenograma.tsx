@@ -43,6 +43,7 @@ import {
 } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 const TINTA = neuropsicologiaTxt; // #5e2d10 — marrón tinta
 const PAPEL = "#fbf4e8";          // crema claro
 const INK_SHADOW = `0 1px 2px ${PAPEL}, 0 0 6px ${PAPEL}, 0 0 13px ${neuropsicologiaBg}`;
@@ -93,8 +94,6 @@ export default function MetodoPsicologiaGenograma() {
                 next={{
                   label: `${t("metodo.psico.paso.huellas")} →`,
                   onClick: () => ir(`/metodo/psicologia/${exp.id}/huellas`),
-                  disabled: personas.length === 0,
-                  disabledTooltip: t("metodo.psico.faltaPersona"),
                 }}
               />
             </Reveal>
@@ -124,7 +123,7 @@ export default function MetodoPsicologiaGenograma() {
 
             {personas.length === 0 && (
               <Reveal direction="up" distance={26} scaleFrom={0.97} delay={0.34} duration={0.7} w="100%">
-                <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">{t("metodo.psico.genogramaIntro")}</Text>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">{t("metodo.psico.genogramaIntro")}</Text>
               </Reveal>
             )}
 

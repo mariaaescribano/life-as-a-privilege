@@ -1,7 +1,7 @@
 import React from "react";
-import { FlechaBonita } from "../global/FlechaBonita";
+import { BotonContinuarDisciplina } from "./BotonContinuarDisciplina";
 import { useT } from "../../i18n";
-import { Box, Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
+import { Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
 import { ComicViewer } from "./ComicViewer";
 import { AppleLoader } from "./AppleLoader";
 import { NUTRICION_MICROBIOTA } from "./comicNutricionMicrobiota";
@@ -44,22 +44,7 @@ export function ComicMicrobiotaModal({ isOpen, onClose, onContinue }: ComicMicro
         />
 
         {/* Botón «Ir a la microbiota →» fijo, a la IZQUIERDA de la X del ComicViewer. */}
-        <Box as="button" onClick={onContinue} position="fixed" top={{ base: 3, md: 5 }}
-             right={{ base: "74px", md: "90px" }} zIndex={11} display="inline-flex" alignItems="center" gap={2}
-             h={{ base: "42px", md: "48px" }} px={{ base: 4, md: 6 }} borderRadius="full" overflow="hidden"
-             bg="transparent" color={nutricionTxt} border={`2px solid ${nutricionTxt}`}
-             fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "xs", md: "sm" }}
-             letterSpacing="0.04em" whiteSpace="nowrap" cursor="pointer"
-             boxShadow="0 2px 12px rgba(0,0,0,0.45)"
-             sx={{ backdropFilter: "blur(4px)" }} transition="all 0.2s"
-             _hover={{ transform: "translateY(-1px)" }}>
-          {/* Fondo imagen + velo, como el botón «Saltar»; letra en nutricionTxt. */}
-          <Box as="img" src="/img/fondos/nutri.webp" alt="" loading="eager" position="absolute" inset="0"
-               w="100%" h="100%" style={{ objectFit: "cover", objectPosition: "center" }} pointerEvents="none" />
-          <Box position="absolute" inset="0" bg={`${nutricionBg}b3`} />
-          <Box as="span" position="relative" zIndex={1} display={{ base: "none", md: "inline" }}>{t("metodo.irA", { destino: t("metodo.destino.microbiota") })}</Box>
-          <FlechaBonita position="relative" zIndex={1} size={{ base: "30px", md: "24px" }} />
-        </Box>
+        <BotonContinuarDisciplina onClick={onContinue} bg={nutricionBg} txt={nutricionTxt}>{t("metodo.irA", { destino: t("metodo.destino.microbiota") })}</BotonContinuarDisciplina>
       </ModalContent>
     </Modal>
   );

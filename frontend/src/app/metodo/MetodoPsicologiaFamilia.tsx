@@ -59,6 +59,7 @@ import {
   NeuropsicologiaIcon,
 } from "../../GlobalVariables";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 const TINTA = neuropsicologiaTxt; // #5e2d10 — marrón tinta
 const PAPEL = "#fbf4e8";          // crema claro
 const INK_SHADOW = `0 1px 2px ${PAPEL}, 0 0 6px ${PAPEL}, 0 0 13px ${neuropsicologiaBg}`;
@@ -114,8 +115,6 @@ export default function MetodoPsicologiaFamilia() {
   const abierta = personas.find((p) => p.id === abiertoId) || null;
   // Para pasar al Genograma basta con que haya elegido el personaje/animal de al
   // menos una persona: es el ejercicio de esta página.
-  const algunSimbolo = personas.some((p) => personaSimbolos(p).length > 0);
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -138,11 +137,6 @@ export default function MetodoPsicologiaFamilia() {
                 next={{
                   label: `${t("metodo.psico.paso.genograma")} →`,
                   onClick: irAlGenograma,
-                  disabled: !algunSimbolo,
-                  disabledTooltip:
-                    personas.length === 0
-                      ? t("metodo.psico.faltaFamiliaVacia")
-                      : t("metodo.psico.faltaFamiliaSimbolo"),
                 }}
               />
             </Reveal>
@@ -164,7 +158,7 @@ export default function MetodoPsicologiaFamilia() {
             </Reveal>
 
             <Reveal direction="up" distance={26} scaleFrom={0.97} delay={0.34} duration={0.7} w="100%">
-              <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center">
                 {personas.length === 0
                   ? t("metodo.psico.genogramaIntro")
                   : t("metodo.psico.familiaAyuda")}

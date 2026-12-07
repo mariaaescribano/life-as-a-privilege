@@ -1,6 +1,6 @@
 import React from "react";
-import { Box, Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
-import { FlechaBonita } from "../global/FlechaBonita";
+import { Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
+import { BotonContinuarDisciplina } from "./BotonContinuarDisciplina";
 import { ComicViewer, type Vineta } from "./ComicViewer";
 import { AppleLoader } from "./AppleLoader";
 import { disciplinaBgImg } from "../global/DisciplinaBgLayer";
@@ -70,48 +70,9 @@ export function NutrienteIlustracionModal({
           />
         )}
 
-        {/* Botón de CONTINUAR — arriba, a la IZQUIERDA de la X, en el mismo
-            sitio y con la misma pastilla que el «Saltar →» de ComicPasoModal,
-            pero a la manera de Nutrición: la foto de la disciplina SIN velo
-            oscuro (velo claro nutricionBg, como las cajas) y texto nutricionTxt.
-            En el móvil se queda en la flecha sola. */}
+        {/* Botón de CONTINUAR, a la izquierda de la X: la misma superficie que la X (ver BotonContinuarDisciplina). */}
         {isOpen && continueLabel != null && (
-          <Box
-            as="button"
-            onClick={onClose}
-            position="fixed"
-            top={{ base: 3, md: 5 }}
-            right={{ base: "74px", md: "90px" }}
-            zIndex={11}
-            overflow="hidden"
-            display="inline-flex"
-            alignItems="center"
-            justifyContent="center"
-            h={{ base: "42px", md: "48px" }}
-            px={{ base: 4, md: 6 }}
-            borderRadius="full"
-            border={`2px solid ${nutricionTxt}`}
-            color={nutricionTxt}
-            fontFamily="'EB Garamond', serif"
-            fontWeight="700"
-            fontSize={{ base: "xs", md: "sm" }}
-            letterSpacing="0.04em"
-            whiteSpace="nowrap"
-            cursor="pointer"
-            boxShadow="0 2px 12px rgba(0,0,0,0.25)"
-            transition="all 0.2s"
-            _hover={{ transform: "translateY(-1px)" }}
-          >
-            <Box as="img" src={NUTRI_IMG} alt="" loading="eager" position="absolute" inset="0"
-                 w="100%" h="100%"
-                 style={{ objectFit: "cover", objectPosition: "center", filter: "saturate(1.05)" }}
-                 pointerEvents="none" />
-            <Box position="absolute" inset="0" bg={`${nutricionBg}55`} />
-            <Box as="span" position="relative" zIndex={1} display="inline-flex" alignItems="center" gap={2}>
-              <Box as="span" display={{ base: "none", md: "inline" }}>{continueLabel}</Box>
-              <FlechaBonita position="relative" zIndex={1} size={{ base: "30px", md: "24px" }} />
-            </Box>
-          </Box>
+          <BotonContinuarDisciplina onClick={onClose} bg={nutricionBg} txt={nutricionTxt}>{continueLabel}</BotonContinuarDisciplina>
         )}
       </ModalContent>
     </Modal>

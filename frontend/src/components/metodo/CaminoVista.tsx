@@ -33,6 +33,8 @@ export interface PasoCamino {
   ruta: string;
   /** Cerrado para la persona (candado). María entra igualmente. */
   bloqueado: boolean;
+  /** Caja que no es una página sino un popup (fisiología: «Nuestras células»): al pulsarla se llama a esto. */
+  accion?: () => void;
   /** La casilla inicial (START): no es un paso, solo lleva al primero. */
   inicio?: boolean;
   /** La persona ya ha pasado por esta página: tick arriba a la derecha. */
@@ -172,9 +174,9 @@ function Caja({
     <Box
       as="button"
       type="button"
-      onClick={pulsable ? () => onIr(paso.ruta) : undefined}
+      onClick={pulsable ? () => (paso.accion ? paso.accion() : onIr(paso.ruta)) : undefined}
       aria-disabled={!pulsable}
-      aria-label={paso.inicio ? paso.titulo : `${paso.n}. ${paso.titulo}`}
+      aria-label={paso.inicio || paso.accion ? paso.titulo : `${paso.n}. ${paso.titulo}`}
       position="relative"
       overflow="hidden"
       w="100%"
@@ -226,7 +228,7 @@ function Caja({
         opacity={cerrado ? 0.62 : 1}
         style={cerrado ? { filter: "saturate(0.6)" } : undefined}
       >
-        {(paso.inicio || !numeroEnEsquina) && (
+        {!paso.accion && (paso.inicio || !numeroEnEsquina) && (
         <Flex
           align="center"
           justify="center"
@@ -266,7 +268,7 @@ function Caja({
         )}
       </Flex>
       {/* Astrología: el número del paso, pequeño y en un círculo, arriba a la derecha. */}
-      {numeroEnEsquina && !paso.inicio && (
+      {numeroEnEsquina && !paso.inicio && !paso.accion && (
         <Flex position="absolute" top="10px" right="10px" zIndex={2} align="center" justify="center"
               w="26px" h="26px" borderRadius="full" border={`1.5px solid ${txt}`} color={txt}
               fontSize="xs" fontWeight="700" lineHeight="1" aria-hidden>
@@ -279,7 +281,7 @@ function Caja({
         </Box>
       )}
       {/* Visto: el tick va en el mismo sitio que el candado. */}
-      {!cerrado && paso.visto && !paso.inicio && (
+      {!cerrado && paso.visto && !paso.inicio && !paso.accion && (
         <Box position="absolute" top="10px" {...(numeroEnEsquina ? { left: "10px" } : { right: "10px" })} zIndex={2}>
           <MarcaLeido tinta={txt} bg={bg} inline transparente />
         </Box>

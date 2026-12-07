@@ -33,7 +33,6 @@ import { TextoRico } from "../../i18n/TextoRico";
 import {
   experienciaById,
   necesidadesNoCubiertas,
-  necesidadesCompletas,
   type LineaDeVidaData,
   type RelacionHuellaNudo,
 } from "../../components/metodo/psicologiaRecorrido";
@@ -159,8 +158,6 @@ export default function MetodoPsicologiaHuellasNudos() {
         if (!me.data?.psicologia_suscrito) { navigate("/metodo/psicologia", { replace: true }); return; }
 
         const d: LineaDeVidaData = psi.data?.data || {};
-        // Heridas está bloqueada hasta responder TODAS las necesidades.
-        if (!necesidadesCompletas(d)) { navigate(`/metodo/psicologia/${exp.id}/necesidades`, { replace: true }); return; }
         dataRef.current = d;
         setHuellas(todasLasHuellas(d));
         setNudos(Array.isArray(d.nudos) ? d.nudos : []);
@@ -276,8 +273,6 @@ export default function MetodoPsicologiaHuellasNudos() {
               next={{
                 label: `${t("metodo.psico.paso.tusHeridas")} →`,
                 onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/heridas-lista`); },
-                disabled: heridas.length === 0,
-                disabledTooltip: t("metodo.psico.faltaHerida"),
               }}
             />
             </Reveal>

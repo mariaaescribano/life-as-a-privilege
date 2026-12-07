@@ -26,6 +26,7 @@ import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { IntroRecorrido } from "../../components/metodo/IntroRecorrido";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { useT } from "../../i18n";
+import { SinRellenar } from "../../components/metodo/SinRellenar";
 import {
   experienciaById,
   aceScore,
@@ -54,6 +55,7 @@ export default function MetodoPsicologiaAceResultado() {
   const exp = experienciaById(experienciaId || "");
 
   const [loading, setLoading] = useState(true);
+  const [sinRellenar, setSinRellenar] = useState(false);
   const dataRef = useRef<LineaDeVidaData>({});
   const [data, setData] = useState<LineaDeVidaData>({});
   // La puntuación y su banda, arriba del todo: los hooks no pueden ir después
@@ -79,7 +81,7 @@ export default function MetodoPsicologiaAceResultado() {
         });
         const d: LineaDeVidaData = psi.data?.data || {};
         // Sin test completo no hay resultado que mostrar: volvemos al test.
-        if (!aceCompleto(d)) { navigate(`/metodo/psicologia/${exp.id}/ace`, { replace: true }); return; }
+        setSinRellenar(!aceCompleto(d));
         dataRef.current = d;
         setData(d);
       } catch {
@@ -118,6 +120,7 @@ export default function MetodoPsicologiaAceResultado() {
             />
           </Reveal>
 
+          {sinRellenar ? <SinRellenar /> : (<>
           {/* Sobre el turquesa: el título de la página */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.7} w="100%" display="flex" justifyContent="center">
             <IntroRecorrido>{t("metodo.psico.queSignificaAce")}</IntroRecorrido>
@@ -207,6 +210,7 @@ export default function MetodoPsicologiaAceResultado() {
             </Box>
             </Reveal>
           </Flex>
+          </>)}
         </Flex>
       </Flex>
 

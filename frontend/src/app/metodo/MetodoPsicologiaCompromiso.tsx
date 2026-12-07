@@ -130,9 +130,6 @@ export default function MetodoPsicologiaCompromiso() {
   if (!exp) return null;
 
   // No se puede avanzar hasta responder las dos preguntas del compromiso.
-  const compromisoCompleto =
-    (compromiso.necesitaste || "").trim() !== "" && (compromiso.dartelo || "").trim() !== "";
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -156,8 +153,6 @@ export default function MetodoPsicologiaCompromiso() {
                 next={{
                   label: `${t("metodo.psico.paso.carta")} →`,
                   onClick: async () => { guardarAhora(); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/brujula`); },
-                  disabled: !compromisoCompleto,
-                  disabledTooltip: t("metodo.psico.faltaCompromiso"),
                 }}
               />
             </Reveal>

@@ -1,9 +1,10 @@
 import React from "react";
+import { BotonContinuarDisciplina } from "./BotonContinuarDisciplina";
 import { FlechaBonita } from "../global/FlechaBonita";
 import { Box, Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
 import { ComicViewer } from "./ComicViewer";
 import type { Vineta } from "./ComicViewer";
-import { astrologiaTxt } from "../../GlobalVariables";
+import { astrologiaTxt, nutricionBg, nutricionTxt } from "../../GlobalVariables";
 
 // ─────────────────────────────────────────────────────────────────────────
 // IntroComicModal — cómic de bienvenida que se muestra la PRIMERA vez que el
@@ -206,6 +207,10 @@ export function IntroComicModal({
           const bgImgSrc = continueBgImage ?? disciplinaBgImage ?? "/img/fondos/astrologia-marmol.webp";
           const txtColor = textColor ?? themeColor;
           const velo = disciplinaBgColor ? `${disciplinaBgColor}b3` : "rgba(0,0,0,0.5)";
+          // Nutrición: la píldora es la misma superficie que la X (acuarela, borde, sin velo ni hover).
+          if (disciplinaBgColor === nutricionBg) {
+            return <BotonContinuarDisciplina onClick={onContinue} bg={nutricionBg} txt={nutricionTxt}>{continueLabel}</BotonContinuarDisciplina>;
+          }
           return (
           <Box
             as="button"

@@ -129,8 +129,6 @@ export default function MetodoPsicologiaProblema() {
                 label: `${t("metodo.psico.paso.ace")} →`,
                 onClick: irAAce,
                 // No se puede avanzar a ACE sin haber escrito algo en el box.
-                disabled: problema.trim().length === 0,
-                disabledTooltip: t("metodo.psico.faltaProblema"),
               }}
             />
           </Reveal>

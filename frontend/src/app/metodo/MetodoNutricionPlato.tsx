@@ -18,6 +18,7 @@ import { API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from 
 import { PLATO_MACROS, sectorDeAlimento, type PlatoAlimento } from "../../hardCoded/espacio/PlatoHarvard";
 import { usePlatoMacros, usePlatoMacroByKey } from "../../hardCoded/espacio/usePlatoHarvard";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 // ═════════════════════════════════════════════════════════════════════════
 // Actividad «Crea el plato de Harvard».
 //   · Izquierda: el plato = círculo dividido en sectores (un macro por sector).
@@ -340,7 +341,7 @@ export default function MetodoNutricionPlato() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">{t("metodo.nutri.platoIntro")}</Text>
           </Reveal>
 

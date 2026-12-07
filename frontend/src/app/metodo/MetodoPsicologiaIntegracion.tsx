@@ -380,8 +380,6 @@ export default function MetodoPsicologiaIntegracion() {
               next={{
                 label: `${t("metodo.psico.tusRelaciones")} →`,
                 onClick: irATusRelaciones,
-                disabled: relaciones.length === 0,
-                disabledTooltip: t("metodo.psico.faltaRelacion"),
               }}
             />
             </Reveal>

@@ -313,8 +313,6 @@ export default function MetodoPsicologiaMapa() {
   const abierta = relaciones.find((c) => c.id === abiertoId) || null;
   // No se puede avanzar a Compromiso hasta haber rellenado al menos una
   // relación (al menos una de sus preguntas respondida).
-  const algunoRelleno = relaciones.some((c) => relRespondidas(c) > 0);
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -337,8 +335,6 @@ export default function MetodoPsicologiaMapa() {
                 next={{
                   label: `${t("metodo.psico.paso.compromiso")} →`,
                   onClick: () => setFelicitarOpen(true),
-                  disabled: !algunoRelleno,
-                  disabledTooltip: t("metodo.psico.faltaMapa"),
                 }}
               />
             </Reveal>

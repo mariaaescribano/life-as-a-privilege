@@ -24,7 +24,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -39,9 +38,6 @@ import { useComic } from "../../i18n/comics";
 import { useT } from "../../i18n";
 import {
   experienciaById,
-  aceCompleto,
-  desCompleto,
-  type LineaDeVidaData,
 } from "../../components/metodo/psicologiaRecorrido";
 import {
   CEREBRO_AVISO,
@@ -52,7 +48,6 @@ import { CerebroZonaModal } from "../../components/metodo/CerebroZonaModal";
 import { glowPanel, glowHeader, azulBorde } from "../../components/metodo/psicologiaGlow";
 import { Reveal } from "../../components/global/Reveal";
 import {
-  API_URL,
   neuropsicologiaBg,
   neuropsicologiaNom,
   neuropsicologiaTxt,
@@ -104,14 +99,6 @@ export default function MetodoPsicologiaCerebro() {
         const me = await getUserMe();
         if (!me.data?.psicologia_suscrito) { navigate("/metodo/psicologia", { replace: true }); return; }
 
-        const psi = await axios.get(`${API_URL}/metodo-psicologia/${userId}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const d: LineaDeVidaData = psi.data?.data || {};
-        // Los dos tests van ANTES que esta página en el recorrido: si faltan,
-        // se vuelve a ellos. (Aquí no se leen: esta página no mide nada suyo.)
-        if (!aceCompleto(d)) { navigate(`/metodo/psicologia/${exp.id}/ace`, { replace: true }); return; }
-        if (!desCompleto(d)) { navigate(`/metodo/psicologia/${exp.id}/des`, { replace: true }); return; }
       } catch {
         // silencioso: si falla la lectura, la página se queda con lo que haya
       } finally {

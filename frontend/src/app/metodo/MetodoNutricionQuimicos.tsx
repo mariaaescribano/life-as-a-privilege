@@ -1,8 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useT } from "../../i18n";
 import { Box, Flex } from "@chakra-ui/react";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -15,10 +14,10 @@ import { Reveal } from "../../components/global/Reveal";
 import { ComicMicrobiotaModal } from "../../components/metodo/ComicMicrobiotaModal";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import {
-  API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon,
+  nutricionBg, nutricionNom, nutricionTxt, NutricionIcon,
 } from "../../GlobalVariables";
 import {
-  NUTRIENTES_MICRO, type Nutriente,
+  type Nutriente,
 } from "../../hardCoded/espacio/NutrientesNutricion";
 import { useNutrientesQuimicos } from "../../hardCoded/espacio/useNutrientes";
 
@@ -35,9 +34,7 @@ export default function MetodoNutricionQuimicos() {
   const t = useT();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
-  const [explorados, setExplorados] = useState<string[]>([]);
   const [microbiotaOpen, setMicrobiotaOpen] = useState(false); // cómic de transición a la microbiota
-  const dataRef = useRef<Record<string, any>>({});
 
   // Solo se puede entrar cuando se han REVISADO todos los micronutrientes (si
   // no, se redirige a «Micronutrientes»).
@@ -50,21 +47,6 @@ export default function MetodoNutricionQuimicos() {
       try {
         const me = await getUserMe();
         if (!me.data?.nutricion_suscrito) { navigate("/metodo/nutricion"); return; }
-        let revisados: string[] = [];
-        try {
-          const r = await axios.get(`${API_URL}/metodo-nutricion/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          dataRef.current = r.data?.data ?? {};
-          const guardados = dataRef.current?.nutrientes_explorados;
-          if (Array.isArray(guardados)) revisados = guardados;
-        } catch { /* sin fila todavía → nada revisado */ }
-        // Bloqueo secuencial: no se accede a los químicos hasta revisar TODOS
-        // los micro (evita saltar por URL directa o por el índice).
-        if (!NUTRIENTES_MICRO.every((x) => revisados.includes(x.key))) {
-          navigate("/metodo/nutricion/micronutrientes", { replace: true });
-          return;
-        }
-        setExplorados(revisados);
-
         // No mostramos la página hasta que TODAS las portadas de los grupos
         // estén descargadas, para que ninguna aparezca de golpe.
         await precargarImagenes(QUIMICOS.map((x) => x.img));
@@ -81,11 +63,6 @@ export default function MetodoNutricionQuimicos() {
   };
 
   if (loading) return <NutricionLoading />;
-
-  const exploradosSet = new Set(explorados);
-  // No se puede avanzar a la Microbiota hasta haber abierto TODOS los
-  // químicos de esta página.
-  const todosQuimicosVistos = QUIMICOS.every((n) => exploradosSet.has(n.key));
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
@@ -105,13 +82,11 @@ export default function MetodoNutricionQuimicos() {
             nom={nutricionNom}
             mb={0}
             prev={{ label: `← ${t("metodo.nutri.paso.microCorto")}`, onClick: () => navigate("/metodo/nutricion/micronutrientes") }}
-            next={{ label: `${t("metodo.nutri.paso.microbiota")} →`, onClick: () => setMicrobiotaOpen(true),
-                    disabled: !todosQuimicosVistos,
-                    disabledTooltip: t("metodo.nutri.quimicosBloqueo") }}
+            next={{ label: `${t("metodo.nutri.paso.microbiota")} →`, onClick: () => setMicrobiotaOpen(true)}}
           />
           </Reveal>
 
-          <SendaNutrientes pasos={QUIMICOS} hechos={exploradosSet} onAbrir={abrir} />
+          <SendaNutrientes pasos={QUIMICOS} onAbrir={abrir} />
         </Flex>
       </Flex>
 

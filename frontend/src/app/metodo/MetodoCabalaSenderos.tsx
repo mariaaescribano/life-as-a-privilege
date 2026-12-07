@@ -24,6 +24,7 @@ import { useT } from "../../i18n";
 import { flushSaves } from "../../utils/flushSaves";
 import { Vivo } from "../../components/metodo/CabalaVivo";
 
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 export default function MetodoCabalaSenderos() {
   const t = useT();
   const navigate = useNavigate();
@@ -123,7 +124,7 @@ export default function MetodoCabalaSenderos() {
 
           <Reveal direction="up" distance={22} delay={0.55} duration={1.3} display="flex" justifyContent="center">
             {/* Sin sombra: el texto de debajo del header va sobre el turquesa limpio. */}
-            <Text color="rgba(255,255,255,0.9)" fontSize={{ base: "md", md: "lg" }} fontStyle="italic" textAlign="center"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" textAlign="center"
                   lineHeight="1.8" maxW="600px">
               <Vivo>{t("metodo.cabala.senderos.intro")}</Vivo>
             </Text>

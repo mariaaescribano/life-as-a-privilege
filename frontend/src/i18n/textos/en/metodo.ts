@@ -1264,6 +1264,7 @@ export const metodo = {
 
   // ── Psychology · “something's missing” ─────────────────────────────────
   "metodo.psico.faltaProblema": "Write your problem first to continue",
+  "metodo.psico.sinRellenar": "You didn't fill this in; you can go back to its page and complete it whenever you like.",
   "metodo.psico.faltaAce": "Answer the 10 questions to see your result.",
   "metodo.psico.faltaAnio": "Fill in at least one year (or mark it as having no memories) to continue",
   "metodo.psico.faltaAnioCorto": "Fill in at least one year",

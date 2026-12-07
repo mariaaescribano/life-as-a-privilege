@@ -18,8 +18,9 @@ import { TarjetaNutri } from "../../components/metodo/TarjetaNutri";
 import { comicNutrienteByKey } from "../../components/metodo/comicsNutrientes";
 import { useComic } from "../../i18n/comics";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../GlobalVariables";
-import { NUTRIENTES, NUTRIENTES_MACRO, NUTRIENTES_MICRO, NUTRIENTES_QUIMICOS, esMicronutriente, esQuimico, nutrienteAlcanzable, rutaListaNutriente, type NutrienteTarjeta } from "../../hardCoded/espacio/NutrientesNutricion";
+import { API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { focoBlanco } from "../../components/global/foco";
+import { NUTRIENTES, NUTRIENTES_MACRO, NUTRIENTES_MICRO, NUTRIENTES_QUIMICOS, esMicronutriente, esQuimico, rutaListaNutriente, type NutrienteTarjeta } from "../../hardCoded/espacio/NutrientesNutricion";
 import { useNutriente, useNutrientes } from "../../hardCoded/espacio/useNutrientes";
 import { IndiceNutricion } from "../../components/metodo/IndiceNutricion";
 
@@ -153,13 +154,7 @@ export default function MetodoNutricionNutriente() {
           const r = await axios.get(`${API_URL}/metodo-nutricion/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
           const data = r.data?.data ?? {};
           dataRef.current = data;
-          // El camino también se respeta entrando por la URL: si este grupo aún
-          // no toca, de vuelta a su rejilla (ver SendaNutrientes).
           const explorados: string[] = Array.isArray(data.nutrientes_explorados) ? data.nutrientes_explorados : [];
-          if (!nutrienteAlcanzable(n.key, explorados)) {
-            navigate(rutaListaNutriente(n.key), { replace: true });
-            return;
-          }
           if (explorados.includes(n.key)) setExplorado(true);
           const previas = data.nutrientes_fichas?.[n.key];
           const vistas = Array.isArray(previas) ? previas.map(Number) : [];
@@ -401,10 +396,10 @@ export default function MetodoNutricionNutriente() {
           {anteriorNutriente && (
             <Reveal direction="right" distance={12} duration={0.5} delay={0.06} w="100%">
               <Box as="button" type="button" onClick={() => navigate(rutaListaNutriente(n.key))}
-                   color={nutricionTxt} fontSize={{ base: "md", md: "lg" }} fontWeight="700"
+                   color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontWeight="700"
                    letterSpacing="0.04em" mt={-2}
                    _hover={{ opacity: 0.8 }}
-                   _focusVisible={{ outline: "2px solid white", outlineOffset: "3px", borderRadius: "md" }}>
+                   _focusVisible={focoBlanco}>
                 {`← ${t(claveRejilla)}`}
               </Box>
             </Reveal>
@@ -507,12 +502,11 @@ export default function MetodoNutricionNutriente() {
                         return (
                           <Reveal direction="right" distance={16} duration={0.5}>
                             <Flex align="center" gap={{ base: 2.5, md: 3 }} w="100%" mb={{ base: 4, md: 5 }}>
-                              <Text color={nutricionTxt} fontWeight="800" fontSize={{ base: "md", md: "lg" }}
-                                    letterSpacing="0.08em" textTransform="uppercase" whiteSpace="nowrap"
-                                    style={{ textShadow: "0 1px 6px rgba(0,0,0,0.4)" }}>
+                              <Text color={FONDO_PAGINA_TURQUESA} fontWeight="800" fontSize={{ base: "md", md: "lg" }}
+                                    letterSpacing="0.08em" textTransform="uppercase" whiteSpace="nowrap">
                                 {nombre}
                               </Text>
-                              <Box flex="1" h="1px" bgGradient="linear(to-r, rgba(255,255,255,0.8), rgba(255,255,255,0))" />
+                              <Box flex="1" h="1px" bgGradient={`linear(to-r, ${FONDO_PAGINA_TURQUESA}cc, ${FONDO_PAGINA_TURQUESA}00)`} />
                             </Flex>
                           </Reveal>
                         );
