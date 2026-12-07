@@ -87,8 +87,10 @@ const NecesidadIcon = ({ size = 16, color = TINTA }: { size?: number; color?: st
 // Cabecera DENTRO del box (imagen propia + raya inferior).
 function ColumnaHeaderBox({ icono, titulo, apoyo }: { icono: React.ReactNode; titulo: string; apoyo?: string }) {
   return (
-    <Box flexShrink={0} position="relative" overflow="hidden" borderBottom={`1px solid ${TINTA}55`}>
+    <Box flexShrink={0} position="relative" overflow="hidden" borderBottom={`2px solid ${TINTA}`}>
       <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="0" />
+      {/* Velo claro: la cabecera se distingue del cuerpo de la columna. */}
+      <Box position="absolute" inset={0} bg="rgba(255,251,243,0.42)" pointerEvents="none" />
       <Box position="relative" zIndex={1} px={{ base: 4, md: 5 }} pt={{ base: 4, md: 5 }} pb={{ base: 3, md: 3.5 }}>
         <Flex direction="column" align="center" gap={1} textAlign="center">
           <Flex align="center" gap={2.5}>
@@ -266,7 +268,7 @@ export default function MetodoPsicologiaHuellasNudos() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 14, total: 29 }}
+              step={{ current: 14, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.paso.necesidades")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/necesidades`); } }}

@@ -22,7 +22,7 @@ import { PalabrasVivas } from "../../components/global/PalabrasVivas";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { useReservarAltura } from "../../hooks/useReservarAltura";
 import {
-  API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { SISTEMAS, type Sistema } from "../../hardCoded/espacio/SistemasFisiologia";
 import { useSistemas, useFraseOrganismo } from "../../hardCoded/espacio/SistemasFisiologia.en";
 
@@ -289,8 +289,8 @@ export default function MetodoFisiologiaOrganismo() {
                 ) : (
                   <MBox key="instr" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                         textAlign="center">
-                    <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
-                          maxW="640px" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+                    <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
+                          maxW="640px">
                       <PalabrasVivas texto={t("fisiologia.organismo.instruccion")} />
                     </Text>
                   </MBox>

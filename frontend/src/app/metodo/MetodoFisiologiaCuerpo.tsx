@@ -23,8 +23,7 @@ import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useCuerpoFisiologia } from "../../hooks/useCuerpoFisiologia";
 import { flushSaves } from "../../utils/flushSaves";
 import {
-  CandadoIcon, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx,
-} from "../../GlobalVariables";
+  CandadoIcon, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   ESTACIONES, TRAMOS, estacionAbierta, estacionActual, estacionLista, estacionesHechasSeguidas,
   type Estacion,
@@ -191,7 +190,7 @@ export default function MetodoFisiologiaCuerpo() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.12} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">
               <PalabrasVivas texto={t("fisiologia.cuerpo.intro")} />
             </Text>
@@ -205,7 +204,7 @@ export default function MetodoFisiologiaCuerpo() {
                     position={{ base: "static", lg: "sticky" }} top="24px">
               <Flex direction="column" align="center" gap={4}>
                 <SiluetaAvance hasta={hasta} maxW={{ base: "250px", lg: "330px" }} />
-                <Flex align="baseline" gap={2} color="white">
+                <Flex align="baseline" gap={2} color={FONDO_PAGINA_TURQUESA}>
                   <Contador valor={nHechas} duracion={1.2}
                             fontSize={{ base: "4xl", md: "5xl" }} fontWeight="700" lineHeight="1" />
                   <Text fontSize={{ base: "lg", md: "xl" }} fontStyle="italic" opacity={0.9}>

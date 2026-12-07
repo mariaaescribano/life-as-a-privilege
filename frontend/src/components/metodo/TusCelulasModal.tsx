@@ -162,7 +162,7 @@ export function TusCelulasModal({
           espera de Fisiología (el corazón latiendo). Luego, título + rejilla. ── */}
       {!fotosListas ? (
         <Flex position="absolute" inset={0} zIndex={2} align="center" justify="center">
-          <FisiologiaLoader />
+          <FisiologiaLoader color={FONDO_PAGINA_TURQUESA} />
         </Flex>
       ) : (
       <Box ref={visorRef} position="absolute" inset={0} zIndex={2} overflowY="auto"

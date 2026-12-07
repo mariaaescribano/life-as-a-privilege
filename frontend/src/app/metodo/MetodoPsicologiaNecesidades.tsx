@@ -24,7 +24,7 @@ import {
   type EstadoNecesidad,
 } from "../../components/metodo/psicologiaRecorrido";
 import { useEstadosNecesidad, useNecesidades, useNecesidadesIntro } from "../../components/metodo/psicologiaRecorrido.en";
-import { AZUL, glowHeader } from "../../components/metodo/psicologiaGlow";
+import { AZUL, azulBorde, glowHeader } from "../../components/metodo/psicologiaGlow";
 import { flushSaves } from "../../utils/flushSaves";
 import {
   API_URL,
@@ -123,7 +123,7 @@ export default function MetodoPsicologiaNecesidades() {
             bgColor={`${neuropsicologiaBg}f0`}
             color={neuropsicologiaTxt}
             nom={neuropsicologiaNom}
-            step={{ current: 13, total: 29 }}
+            step={{ current: 13, total: 26 }}
             mb={0}
             boxShadow={glowHeader}
             prev={{ label: `← ${t("metodo.psico.paso.nudos")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/nudos`) }}
@@ -182,7 +182,7 @@ export default function MetodoPsicologiaNecesidades() {
                   px={{ base: 5, md: 6 }}
                   py={{ base: 5, md: 6 }}
                   gap={3}
-                  border="none"
+                  border={azulBorde}
                   opacity={desbloqueada ? 1 : 0.55}
                   boxShadow={marcada ? `inset 0 0 0 9999px ${acento}14` : "none"}
                   transition="box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease"
@@ -264,7 +264,7 @@ export default function MetodoPsicologiaNecesidades() {
       <Modal isOpen={!!abierta} onClose={() => setAbierta(null)} isCentered scrollBehavior="inside" size={{ base: "sm", md: "lg" }}>
         <ModalOverlay bg="rgba(0,0,0,0.82)" sx={{ backdropFilter: "blur(6px)" }} />
         <ModalContent bg="transparent" boxShadow="none" overflow="visible" mx={4} fontFamily="'EB Garamond', serif">
-          <Box position="relative" borderRadius="2xl" overflow="hidden" boxShadow={`0 26px 70px rgba(40,18,4,0.55)`}>
+          <Box position="relative" borderRadius="2xl" overflow="hidden" border={azulBorde} boxShadow={`0 26px 70px rgba(40,18,4,0.55)`}>
             <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />
             <ModalCloseButton color={TINTA} zIndex={3} />
             <ModalBody position="relative" zIndex={1} px={{ base: 6, md: 10 }} py={{ base: 8, md: 10 }}>

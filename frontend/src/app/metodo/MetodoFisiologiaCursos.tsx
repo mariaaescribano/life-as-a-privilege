@@ -21,8 +21,7 @@ import {
   fisiologiaNom,
   fisiologiaTxt,
   FisiologiaIcon,
-  noSelectSx,
-} from "../../GlobalVariables";
+  noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 // ── Cursos para profundizar (Fisiología) ────────────────────────────────────
 // Página-hub que va DESPUÉS de La sonrisa interior. Su «siguiente» arranca la
@@ -100,7 +99,7 @@ export default function MetodoFisiologiaCursos() {
 
           {/* Texto introductorio bajo el header */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="680px">
               <PalabrasVivas texto={t("fisiologia.cursos.intro")} />
             </Text>

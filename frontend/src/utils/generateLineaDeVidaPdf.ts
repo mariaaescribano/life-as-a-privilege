@@ -17,7 +17,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 import type jsPDF from "jspdf";
 import { Taller, MARGEN, ANCHO, A4_W } from "./pdf/atelier";
-import { TEMA_PSICOLOGIA } from "./pdf/temas";
+import { TEMA_PSICOLOGIA_SENCILLO as TEMA_PSICOLOGIA } from "./pdf/temas";
 import { conAlfa } from "./pdf/formas";
 import type { RGB } from "./pdf/temas";
 import {
@@ -107,7 +107,7 @@ function laminaLinea(
 export async function generateLineaDeVidaPdf(data: LineaDeVidaData): Promise<void> {
   const t = TEMA_PSICOLOGIA;
   const exp = experienciaTraducida(EXPERIENCIAS[0].id) ?? EXPERIENCIAS[0];
-  const taller = await Taller.abrir(t, { titulo: traducir("metodo.psico.pdfLinea.titulo") });
+  const taller = await Taller.abrir(t, { titulo: traducir("metodo.psico.pdfLinea.titulo"), fondo: "/img/fondos/psciologia.webp", sencillo: { nombre: (() => { try { return (localStorage.getItem("name") ?? "").trim(); } catch { return ""; } })() } });
   const doc = taller.doc;
 
   const edad = Math.max(0, Math.floor(Number(data.edad) || 0));
@@ -173,7 +173,7 @@ export async function generateLineaDeVidaPdf(data: LineaDeVidaData): Promise<voi
   });
 
   /* ── DE UN VISTAZO ── */
-  taller.nuevaPagina();
+  if (!taller.esSencillo) taller.nuevaPagina();
   taller.capitulo(
     traducir("metodo.psico.pdf.deUnVistazo"),
     traducir("metodo.psico.pdfLinea.vistazoApoyo"),

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────
-// PÁGINA · TUS DONES (listado)  ·  21/29
+// PÁGINA · TUS DONES (listado)  ·  18/26
 //
 // El reverso del espejo: aquí la persona ve, reunidos, todos los dones que ha
 // guardado, en la misma rejilla de boxes cuadrados (cada uno de su color). El
@@ -134,10 +134,10 @@ export default function MetodoPsicologiaDonesLista() {
             bgColor={`${neuropsicologiaBg}f0`}
             color={neuropsicologiaTxt}
             nom={neuropsicologiaNom}
-            step={{ current: 21, total: 29 }}
+            step={{ current: 18, total: 26 }}
             mb={0}
             boxShadow={glowHeader}
-            prev={{ label: `← ${t("metodo.psico.paso.dones")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones-espejo`); } }}
+            prev={{ label: `← ${t("metodo.psico.paso.recuerdate")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones`); } }}
             next={{ label: `${t("metodo.psico.paso.miedos")} →`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/miedos`); } }}
           />
           </Reveal>
@@ -155,12 +155,6 @@ export default function MetodoPsicologiaDonesLista() {
                 <DonIcon color={ORO} size={30} glow={`${ORO}66`} />
                 <Text color={TINTA} fontStyle="italic" opacity={0.85} fontSize={{ base: "md", md: "lg" }}
                       style={{ textShadow: `0 1px 2px ${PAPEL}` }}>{t("metodo.psico.sinDonesLista")}</Text>
-                <Box as="button" onClick={() => navigate(`/metodo/psicologia/${exp.id}/dones-espejo`)}
-                     px={6} py={2.5} borderRadius="full" bg={TINTA} fontWeight="700" fontSize={{ base: "sm", md: "md" }}
-                     letterSpacing="0.04em" cursor="pointer" boxShadow={`0 2px 14px rgba(0,0,0,0.22), 0 0 16px ${TINTA}3a`}
-                     _hover={{ transform: "translateY(-2px)" }} transition="all 0.18s">
-                  <Box as="span" color={neuropsicologiaBg} style={{ textShadow: `0 1px 2px rgba(0,0,0,0.3)` }}>{t("metodo.psico.crearMisDones")}</Box>
-                </Box>
               </Flex>
             </Box>
             </Reveal>

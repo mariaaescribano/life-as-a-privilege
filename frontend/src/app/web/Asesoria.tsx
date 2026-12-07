@@ -5,6 +5,7 @@ import SiteHeader from "../../components/global/SiteHeader";
 import TrasCabecera from "../../components/global/TrasCabecera";
 import SiteFooter from "../../components/global/Footer";
 import { Reveal } from "../../components/global/Reveal";
+import BotonCita from "../../components/global/BotonCita";
 import WelcomeCabecera from "../../components/welcome/WelcomeCabecera";
 import { focoBlanco } from "../../components/global/foco";
 import {
@@ -18,7 +19,6 @@ import { sombraTexto } from "../../components/global/disciplinaSombras";
 import { PlataformaGaleria } from "../../components/web/PlataformaGaleria";
 import BandaFoto from "../../components/global/BandaFoto";
 import TextoRico from "../../components/global/TextoRico";
-import { MandalaTinte } from "../../components/global/MandalaTinte";
 import { FlechaBonita } from "../../components/global/FlechaBonita";
 import { glowHeader } from "../../components/metodo/FotoBox";
 import { FormacionPopup } from "../../components/web/FormacionPopup";
@@ -263,35 +263,7 @@ const Asesoria = () => {
         {/* ── El botón, en medio ── */}
         <Flex justify="center" pt={{ base: 12, md: 16 }} pb={{ base: 2, md: 4 }} px={5}>
           <Reveal activo={mounted} direction="up" distance={16} duration={0.9} delay={0.2}>
-            <Flex
-              as="button"
-              type="button"
-              onClick={() => navigate("/reservar-cita")}
-              align="center"
-              gap={{ base: 4, md: 6 }}
-              px={{ base: 6, md: 10 }}
-              py="14px"
-              maxW="100%"
-              borderRadius={{ base: "40px", md: "full" }}
-              bg="transparent"
-              border={`1.5px solid ${T}`}
-              color={T}
-              fontFamily="'EB Garamond', serif"
-              fontWeight="700"
-              fontSize={{ base: "sm", md: "lg" }}
-              letterSpacing={{ base: "0.12em", md: "0.16em" }}
-              textTransform="uppercase"
-              textAlign={{ base: "left", md: "center" }}
-              whiteSpace={{ base: "normal", md: "nowrap" }}
-              cursor="pointer"
-              transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease"
-              _hover={{ transform: "translateY(-2px)", bg: `${T}14` }}
-              _active={{ transform: "translateY(0)" }}
-              _focusVisible={focoBlanco}
-            >
-              <MandalaTinte h="26px" color={T} />
-              <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
-            </Flex>
+            <BotonCita retraso={1.2} />
           </Reveal>
         </Flex>
 

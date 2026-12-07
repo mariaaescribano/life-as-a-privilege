@@ -49,7 +49,7 @@ export const disciplinasPagina = {
   "fisioPortada.p1": "Saying that we are a body can be uncomfortable.",
   "fisioPortada.p1b": "For centuries, some religious and philosophical currents have passed on a view of the body as something inferior, the prison of the soul, something to be dominated and a source of suffering. That is why saying that we are a body can be mistaken for reducing our existence to the physical, to our needs or to our impulses.",
   "fisioPortada.p2": "I see it differently: **our body —ourselves— is one of the most complex and astonishing structures that exist.**",
-  "fisioPortada.p3": "*Knowing how your organism works* can help you **understand your needs** and make more conscious decisions to **take better care of yourself**.",
+  "fisioPortada.p3": "Knowing ***how your organism works*** can help you\nunderstand your needs and make more conscious decisions to **take better care of yourself**.",
   "fisioPortada.p4": "Knowing your cells is discovering **what happens inside you**, even when you don't have to do anything for it to happen.",
   "fisioPortada.p5": "Understanding these processes lets us look at our habits and our food from another perspective; ***what we do and what we eat becomes body***",
   "fisioPortada.nocurso": "It is not just learning physiology; it is discovering the **processes** that make your **existence** possible.",

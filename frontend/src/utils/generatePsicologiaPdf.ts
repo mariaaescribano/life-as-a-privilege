@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 import type jsPDF from "jspdf";
 import { Taller, MARGEN, ANCHO } from "./pdf/atelier";
-import { TEMA_PSICOLOGIA } from "./pdf/temas";
+import { TEMA_PSICOLOGIA_SENCILLO as TEMA_PSICOLOGIA } from "./pdf/temas";
 import { polar, conAlfa, medidorArco } from "./pdf/formas";
 import {
   aceScore,
@@ -91,7 +91,7 @@ function espiralDeRecorrido(
 
 export async function generatePsicologiaPdf(data: LineaDeVidaData): Promise<void> {
   const t = TEMA_PSICOLOGIA;
-  const taller = await Taller.abrir(t, { titulo: traducir("metodo.psico.pdf.miMapa") });
+  const taller = await Taller.abrir(t, { titulo: traducir("metodo.psico.pdf.miMapa"), fondo: "/img/fondos/psciologia.webp", sencillo: { nombre: (() => { try { return (localStorage.getItem("name") ?? "").trim(); } catch { return ""; } })() } });
   const doc = taller.doc;
 
   /* ── Se recoge todo primero: hace falta para el resumen y para la portada ── */
@@ -146,7 +146,7 @@ export async function generatePsicologiaPdf(data: LineaDeVidaData): Promise<void
   });
 
   /* ── TU MAPA DE UN VISTAZO ── */
-  taller.nuevaPagina();
+  if (!taller.esSencillo) taller.nuevaPagina();
   taller.capitulo(
     traducir("metodo.psico.pdf.deUnVistazo"),
     traducir("metodo.psico.pdf.deUnVistazoApoyo"),

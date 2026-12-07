@@ -1,3 +1,4 @@
+import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
 import React, { useEffect, useState } from "react";
 import { useT } from "../../i18n";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -189,23 +190,7 @@ export function CursosPsicologiaModal({ isOpen, onClose }: CursosPsicologiaModal
       <ModalOverlay bg="rgba(0,0,0,0.92)" sx={{ backdropFilter: "blur(20px)" }} />
       <ModalContent bg="transparent" border="none" borderRadius="0" boxShadow="none" m={0} fontFamily="'EB Garamond', serif" minH="100dvh" position="relative">
         {/* X cerrar — arriba a la derecha */}
-        <Box
-          as="button"
-          aria-label={t("comun.cerrar")}
-          onClick={onClose}
-          position="fixed"
-          top={{ base: 3, md: 5 }}
-          right={{ base: 3, md: 5 }}
-          zIndex={10}
-          p={2}
-          borderRadius="md"
-          color={C}
-          _hover={{ bg: `${C}22` }}
-        >
-          <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="26px" h="26px" fill={C}>
-            <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
-          </Box>
-        </Box>
+        <BotonCerrarDisciplina onClose={onClose} zIndex={10} />
 
         {/* Fondo de psicología a pantalla completa */}
         <Box position="fixed" inset="0" pointerEvents="none" zIndex={0} bg={neuropsicologiaBg} overflow="hidden">

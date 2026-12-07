@@ -55,7 +55,7 @@ export interface CaminoDisciplina {
  */
 export const CAMINO: Record<CaminoKey, CaminoDisciplina> = {
   metodo:     { total: 18,  ruta: "/metodo/astrologia" },
-  psicologia: { total: 29, ruta: "/metodo/psicologia" },
+  psicologia: { total: 26, ruta: "/metodo/psicologia" },
   fisiologia: { total: 12,  ruta: "/metodo/fisiologia" },
   nutricion:  { total: 16, ruta: "/metodo/nutricion" },
   ayurveda:   { total: 15, ruta: "/metodo/ayurveda" },

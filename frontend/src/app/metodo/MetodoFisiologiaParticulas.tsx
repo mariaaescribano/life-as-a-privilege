@@ -24,7 +24,7 @@ import {
   fisiologiaBg,
   fisiologiaNom,
   fisiologiaTxt,
-  FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const MBox = motion(Box);
 
@@ -401,8 +401,8 @@ export default function MetodoFisiologiaParticulas() {
           <AnimatePresence>
             {!completo && (
               <MBox key="instr" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} textAlign="center">
-                <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
-                      style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
+>
                   <PalabrasVivas texto={t("fisiologia.particulas.instruccion")} />
                 </Text>
               </MBox>

@@ -15,7 +15,7 @@ import { PalabrasVivas } from "../../components/global/PalabrasVivas";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { useT } from "../../i18n";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   TEMAS_PROFUNDIZA,
   PROFUNDIZA_LEIDAS_KEY,
@@ -112,7 +112,7 @@ export default function MetodoFisiologiaProfundiza() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.12} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">
               <PalabrasVivas texto={t("fisiologia.profundiza.intro")} />
             </Text>

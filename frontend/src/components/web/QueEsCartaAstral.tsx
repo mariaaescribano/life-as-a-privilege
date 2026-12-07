@@ -143,12 +143,12 @@ export default function QueEsCartaAstral({ activo }: { activo: boolean }) {
         {columnas.map((c, i) => (
           <Reveal key={c.frase} inView direction="up" distance={26} scaleFrom={0.97} duration={0.9} delay={i * 0.15}>
             <Flex direction="column" gap={{ base: 3, md: 5 }} align={{ base: "center", md: "stretch" }}>
-              <Text fontSize={{ base: "lg", md: "xl" }} lineHeight="1.4">
-                <PalabrasVivas texto={t(c.frase)} cursivas retraso={i * 0.15} />
-              </Text>
               <Box w="100%" maxW={{ base: "280px", md: "none" }} transition="transform 0.4s cubic-bezier(0.22,1,0.36,1)" _hover={{ transform: "translateY(-4px)" }}>
                 <CajaFotos fotos={c.fotos} activo={activo} desde={(["izq", "abajo", "der"] as const)[i]} delay={0.35 + i * 0.12} />
               </Box>
+              <Text fontSize={{ base: "lg", md: "xl" }} lineHeight="1.4">
+                <PalabrasVivas texto={t(c.frase)} cursivas retraso={i * 0.15} />
+              </Text>
             </Flex>
           </Reveal>
         ))}

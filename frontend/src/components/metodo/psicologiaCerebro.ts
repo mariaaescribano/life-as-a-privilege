@@ -64,7 +64,7 @@ export const ZONAS: ZonaCerebro[] = [
   {
     key: "biblioteca",
     nombre: "El hipocampo",
-    apodo: "La biblioteca",
+    apodo: "",
     color: "#a8452f",
     foto: `${CEREBRO_DIR}/biblioteca.webp`,
     paraQueSirve:

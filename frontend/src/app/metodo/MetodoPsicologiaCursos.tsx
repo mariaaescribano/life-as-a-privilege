@@ -18,7 +18,8 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { PsicologiaLoading, PsicologiaLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { IntroRecorrido } from "../../components/metodo/IntroRecorrido";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
@@ -79,7 +80,7 @@ export default function MetodoPsicologiaCursos() {
   // tarjetas aparecen a medio pintar.
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto).filter(Boolean) as string[]);
 
-  if (loading) return <PsicologiaLoading />;
+  if (loading) return <LifeLoading variant="private" soloFlor />;
   if (!exp) return null;
 
   return (
@@ -100,7 +101,7 @@ export default function MetodoPsicologiaCursos() {
                 bgColor={`${neuropsicologiaBg}f0`}
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}
-                step={{ current: 29, total: 29 }}
+                step={{ current: 26, total: 26 }}
                 mb={0}
                 boxShadow={glowHeader}
                 prev={{ label: `← ${t("metodo.psico.paso.emociones")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/emociones`) }}
@@ -118,7 +119,7 @@ export default function MetodoPsicologiaCursos() {
                 alrededor, que metía las fotos dentro de una caja y las apagaba. */}
             {cursosLoading || !fotosListas ? (
               <Flex minH={{ base: "220px", md: "300px" }} w="100%" align="center" justify="center">
-                <PsicologiaLoader color={FONDO_PAGINA_TURQUESA} />
+                <LifeLoader color={FONDO_PAGINA_TURQUESA} />
               </Flex>
             ) : cursos.length === 1 ? (
               <Flex

@@ -1,26 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useT } from "../../i18n";
-import { Box, Flex, Text, SimpleGrid, Image, Portal } from "@chakra-ui/react";
+import { Box, Flex, Text, Image } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { FotoBox, glowSuave } from "./FotoBox";
-import { AppleLoader } from "./AppleLoader";
-import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { nutricionBg, nutricionNom, nutricionTxt } from "../../GlobalVariables";
-import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
+import { nutricionBg, nutricionNom, nutricionTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   ORDEN_GRUPOS_MOLECULA, MACRO_COLOR, type Alimento, type Molecula,
 } from "../../hardCoded/espacio/AlimentosNutricion";
 import {
-  useAlimentos, useMolsDeAlimento, useEtiquetasAlimentos,
+  useMolsDeAlimento, useEtiquetasAlimentos,
 } from "../../hardCoded/espacio/useAlimentos";
 
 // ─────────────────────────────────────────────────────────────────────────
-// «Los materiales de los alimentos». Se abre desde la Biblioteca (popup del
-// alimento → «Los materiales…»). Muestra TODOS los alimentos juntos (sin
-// pestañas de grupo). Al pulsar uno, su detalle sale como un box tipo cómic
-// pero SIN la foto a la izquierda (solo el contenido, a todo el ancho).
-//
-// NOTA: diseño en construcción — la usuaria lo irá corrigiendo.
+// «Los materiales de los alimentos» (alimentación molecular). Piezas que usa la
+// página /metodo/nutricion/alimentos: la tarjeta de cada alimento y su detalle
+// (foto, descripción, macros y fichas de sus moléculas), todo directamente en la
+// página, sin popup.
 // ─────────────────────────────────────────────────────────────────────────
 
 // Píldora de la función de una molécula (constructora / combustible / …).
@@ -118,7 +113,7 @@ function MoleculaCard({ m, pct }: { m: Molecula; pct?: number }) {
 
 // Detalle de UN alimento: foto + nombre + descripción + macros + fichas de sus
 // moléculas (foto, %, función y qué hace).
-function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => void }) {
+export function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => void }) {
   const t = useT();
   const et = useEtiquetasAlimentos();
   const mols = useMolsDeAlimento(a);
@@ -141,8 +136,7 @@ function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => void })
 
       {/* Box tipo cómic SIN foto a la izquierda: solo el contenido, a todo el ancho. */}
       <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
-           border={`1px solid ${nutricionTxt}2e`}
-           boxShadow={glowSuave(nutricionTxt)}>
+           border={`1px solid ${FONDO_PAGINA_TURQUESA}`}>
         <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
 
         {/* Líneas de luz superior/inferior (guiño al box de cómic) */}
@@ -214,7 +208,7 @@ function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => void })
 
 // Tarjeta de un alimento en la rejilla de «todos juntos». Box por defecto
 // (FotoBox): su foto (de la Biblioteca) o el emoji de reserva, y el nombre abajo.
-function AlimentoBox({ a, onClick }: { a: Alimento; onClick: () => void }) {
+export function AlimentoBox({ a, onClick }: { a: Alimento; onClick: () => void }) {
   return (
     <FotoBox
       titulo={a.nombre}
@@ -225,77 +219,5 @@ function AlimentoBox({ a, onClick }: { a: Alimento; onClick: () => void }) {
       emoji={a.emoji}
       onClick={onClick}
     />
-  );
-}
-
-export function NutricionMaterialesModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const t = useT();
-  const alimentos = useAlimentos();
-  const [sel, setSel] = useState<Alimento | null>(null);
-
-  // No mostramos la rejilla hasta que TODAS las fotos de los alimentos estén
-  // cargadas; mientras tanto, la manzanita de Nutrición (AppleLoader). Así la
-  // cuadrícula aparece completa y no se va rellenando de fotos a trompicones.
-  const fotosListas = usePrecargarImagenes(isOpen ? alimentos.map((a) => a.foto) : []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    document.body.style.overflow = "hidden";
-    const h = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      if (sel) setSel(null); else onClose();
-    };
-    window.addEventListener("keydown", h);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", h); };
-  }, [isOpen, onClose, sel]);
-
-  // Al cerrar del todo, resetea el alimento seleccionado.
-  useEffect(() => { if (!isOpen) setSel(null); }, [isOpen]);
-
-  if (!isOpen) return null;
-
-  return (
-    <Portal>
-      {/* Portal a <body>: así el popup escapa de cualquier contexto de apilado y
-          cubre SIEMPRE toda la pantalla (por encima del header sticky). */}
-      <Box position="fixed" inset={0} w="100vw" h="100dvh" zIndex={2000} overflowY="auto"
-           bg={nutricionBg} fontFamily="'EB Garamond', serif">
-      {/* Acuarela de Nutrición con un velo NEGRO encima: que no se coma la
-          pantalla pero que la presencia siga. Los títulos van en blanco. */}
-      <DisciplinaBgLayer nom={nutricionNom} borderRadius="0" overlay="rgba(0,0,0,0.6)" />
-
-      <Box position="relative" zIndex={1} minH="100%" px={{ base: 4, md: 10, lg: 16 }} py={{ base: 8, md: 12 }}>
-        {/* Cerrar */}
-        <BotonCerrarDisciplina onClose={onClose} bg={nutricionBg} txt={nutricionTxt} zIndex={2} />
-
-        {sel ? (
-          <AlimentoDetalle a={sel} onVolver={() => setSel(null)} />
-        ) : !fotosListas ? (
-          // Página aún cargando las fotos de los alimentos: solo la manzanita.
-          <Flex minH="70vh" align="center" justify="center" w="100%">
-            <AppleLoader />
-          </Flex>
-        ) : (
-          <Flex direction="column" align="center" w="100%" maxW="1100px" mx="auto" gap={{ base: 6, md: 8 }}>
-            <Flex direction="column" align="center" gap={2} textAlign="center">
-              <Text color="white" fontSize={{ base: "2xl", md: "4xl" }} fontWeight={800}
-                    letterSpacing="0.04em" lineHeight="1.1">
-                {t("metodo.alimentos.materiales")}
-              </Text>
-              <Text color="whiteAlpha.800" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" maxW="560px">
-                {t("metodo.alimentos.elige")}
-              </Text>
-            </Flex>
-
-            <SimpleGrid columns={{ base: 2, sm: 3, md: 4 }} spacing={{ base: 4, md: 5 }} w="100%">
-              {alimentos.map((a) => (
-                <AlimentoBox key={a.key} a={a} onClick={() => { setSel(a); window.scrollTo({ top: 0 }); }} />
-              ))}
-            </SimpleGrid>
-          </Flex>
-        )}
-      </Box>
-      </Box>
-    </Portal>
   );
 }

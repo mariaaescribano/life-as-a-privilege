@@ -1,3 +1,4 @@
+import { FONDO_PAGINA_TURQUESA as CHOCO } from "../../GlobalVariables";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "../../i18n";
 import { useNavigate, useParams } from "react-router-dom";
@@ -41,7 +42,7 @@ import {
 
 const TINTA = neuropsicologiaTxt;          // #5e2d10 — marrón tinta
 const PAPEL = "#fbf4e8";                    // crema claro para el texto sobre tinta
-const CREMA = "rgba(255,255,255,0.92)";    // texto sobre el fondo teal de la página
+const CREMA = CHOCO; // (antes blanco)    // texto sobre el fondo teal de la página
 // Halo claro (crema + color de la disciplina) para despegar la tinta oscura del
 // fondo de acuarela y que se lea bien.
 const INK_SHADOW = `0 1px 2px ${PAPEL}, 0 0 6px ${PAPEL}, 0 0 13px ${neuropsicologiaBg}`;
@@ -226,7 +227,7 @@ export default function MetodoPsicologiaExperiencia() {
               <MetodoStepHeader
                 icon={<NeuropsicologiaIcon size={{ base: "38px", md: "52px" }} />}
                 title={t("metodo.psico.lineaDeVida")}
-                step={{ current: 8, total: 29 }}
+                step={{ current: 8, total: 26 }}
                 bgColor={`${neuropsicologiaBg}f0`}
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}

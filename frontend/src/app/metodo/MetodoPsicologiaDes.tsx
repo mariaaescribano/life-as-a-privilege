@@ -18,6 +18,7 @@
 //
 // Datos: data.des.respuestas = { [key]: 0..100 } (se guarda al instante).
 // ─────────────────────────────────────────────────────────────────────────
+import { FONDO_PAGINA_TURQUESA as CHOCO } from "../../GlobalVariables";
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
@@ -182,7 +183,7 @@ export default function MetodoPsicologiaDes() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 5, total: 29 }}
+              step={{ current: 5, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.paso.resultadoAce")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/ace-resultado`) }}
@@ -231,7 +232,7 @@ export default function MetodoPsicologiaDes() {
                     <Box>
                       <Text color={TINTA} fontSize={{ base: "md", md: "lg" }} fontWeight="600" lineHeight="1.5"
                             style={{ textShadow: INK_SHADOW }}>
-                        {p.pregunta}
+                        {i + 1}. {p.pregunta}
                       </Text>
                       {p.apoyo && (
                         <Text color={TINTA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.82}
@@ -290,13 +291,13 @@ export default function MetodoPsicologiaDes() {
 
                       {/* Extremos + lo elegido */}
                       <Flex align="baseline" justify="space-between" mt={2} gap={3}>
-                        <Text color={TINTA} fontSize="xs" fontStyle="italic" opacity={0.75}
+                        <Text color={TINTA} fontSize="xs" fontStyle="italic"
                               style={{ textShadow: INK_SHADOW }}>0% · {desIntro.nunca}</Text>
                         {elegido !== undefined && (
                           <Text color={TINTA} fontSize={{ base: "sm", md: "md" }} fontWeight="700"
                                 style={{ textShadow: INK_SHADOW }}>{elegido}%</Text>
                         )}
-                        <Text color={TINTA} fontSize="xs" fontStyle="italic" opacity={0.75}
+                        <Text color={TINTA} fontSize="xs" fontStyle="italic"
                               style={{ textShadow: INK_SHADOW }}>100% · {desIntro.siempre}</Text>
                       </Flex>
                     </Box>
@@ -308,11 +309,11 @@ export default function MetodoPsicologiaDes() {
           </Flex>
 
           {guardando && (
-            <Text color="rgba(255,255,255,0.7)" fontSize="xs" fontStyle="italic">{t("metodo.psico.guardando")}</Text>
+            <Text color={CHOCO} fontSize="xs" fontStyle="italic">{t("metodo.psico.guardando")}</Text>
           )}
 
           {/* Crédito del instrumento, como el ACE cita el CDC-Kaiser */}
-          <Text color="rgba(255,255,255,0.72)" fontSize="xs" fontStyle="italic" textAlign="center"
+          <Text color={CHOCO} fontSize="xs" fontStyle="italic" textAlign="center"
                 lineHeight="1.7" maxW="560px">
             {desIntro.credito}
           </Text>

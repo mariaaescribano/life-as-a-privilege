@@ -4,7 +4,8 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { TcmLoading, TcmLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { useIlustracionesTcm } from "../../components/metodo/IlustracionesTcm";
 import { BotonCompania } from "../../components/global/BotonCompania";
@@ -52,7 +53,7 @@ export default function MetodoTcmCursos() {
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto));
 
   if (loading) {
-    return <TcmLoading />;
+    return <LifeLoading variant="private" soloFlor />;
   }
 
   return (
@@ -98,7 +99,7 @@ export default function MetodoTcmCursos() {
           <Reveal inView direction="up" distance={22} duration={0.6} amount={0.15} w="100%">
           {cursosLoading || !fotosListas ? (
             <Flex direction="column" align="center" justify="center" gap={4} w="100%" minH={{ base: "260px", md: "340px" }}>
-              <TcmLoader color={FONDO_PAGINA_TURQUESA} />
+              <LifeLoader color={FONDO_PAGINA_TURQUESA} />
             </Flex>
           ) : cursos.length > 0 ? (
             cursos.length === 1 ? (

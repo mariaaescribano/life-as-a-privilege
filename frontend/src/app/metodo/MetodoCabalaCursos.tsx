@@ -5,7 +5,7 @@ import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { BotonCompania } from "../../components/global/BotonCompania";
-import { CabalaLoading } from "../../components/metodo/comicLoaders";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { CursoCardDetalle } from "../../components/aprendizaje/CursoCardDetalle";
 import { CursosGrid } from "../../components/aprendizaje/CursosGrid";
@@ -75,7 +75,7 @@ export default function MetodoCabalaCursos() {
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto));
 
   if (!accesoOk || loading || !fotosListas) {
-    return <CabalaLoading />;
+    return <LifeLoading variant="private" soloFlor />;
   }
 
   return (

@@ -6,14 +6,14 @@ import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { BotonCompania } from "../../components/global/BotonCompania";
-import { NutricionLoading } from "../../components/metodo/comicLoaders";
+import { LifeLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { IndiceNutricion } from "../../components/metodo/IndiceNutricion";
 import { Reveal } from "../../components/global/Reveal";
 import { CursoCardDetalle } from "../../components/aprendizaje/CursoCardDetalle";
 import { CursosGrid } from "../../components/aprendizaje/CursosGrid";
-import { AppleLoader } from "../../components/metodo/AppleLoader";
 import { useCursosData } from "../../data/cursosApi";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import {
@@ -75,7 +75,7 @@ export default function MetodoNutricionCursos() {
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto));
 
   if (loading) {
-    return <NutricionLoading />;
+    return <LifeLoading variant="private" soloFlor />;
   }
 
   return (
@@ -119,7 +119,7 @@ export default function MetodoNutricionCursos() {
           {cursosLoading || !fotosListas ? (
             <Flex direction="column" align="center" justify="center" gap={4} w="100%"
                   minH={{ base: "260px", md: "340px" }}>
-              <AppleLoader />
+              <LifeLoader color={FONDO_PAGINA_TURQUESA} />
             </Flex>
           ) : cursos.length === 1 ? (
             <Flex w="100%" justify="center">

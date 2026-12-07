@@ -1,9 +1,12 @@
 import React from "react";
 import { IconButton, Box } from "@chakra-ui/react";
 import { useT } from "../../i18n";
-import { fondoDeCierre } from "../../utils/fondoDisciplina";
-import { fisiologiaBg, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
-import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+
+// UNA sola superficie para TODAS las X (y las píldoras «Destino →»), sea la disciplina que sea: la misma acuarela,
+// borde y raya en chocolate, y al pasar el ratón solo cae una capa negra casi transparente. Nada depende de la disciplina.
+export const FONDO_BOTON_CIERRE = "/img/fondos/psciologia.webp";
+export const COLOR_BOTON_CIERRE = FONDO_PAGINA_TURQUESA;
 
 const X = "m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z";
 
@@ -17,25 +20,21 @@ const X = "m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 22
 // ─────────────────────────────────────────────────────────────────────────
 export function BotonCerrarDisciplina({
   onClose,
-  bg,
-  txt: txtProp,
   zIndex = 12,
   flotante = true,
   absoluta = false,
 }: {
   onClose: (e: React.MouseEvent) => void;
-  bg: string;
-  txt: string;
+  /** Ya no se usan (la X es igual en todas las disciplinas); se aceptan para no tocar a quien la llama. */
+  bg?: string;
+  txt?: string;
   zIndex?: number;
   flotante?: boolean;
   /** Dentro de un contenedor `relative` (esquina superior derecha de una caja). */
   absoluta?: boolean;
 }) {
   const t = useT();
-  // En la portada del cuerpo humano, la X lleva el mármol y la raya y la X en turquesa oscuro.
-  const marmol = useFisioMarmol() && bg === fisiologiaBg;
-  const txt = marmol ? FONDO_PAGINA_TURQUESA : txtProp;
-  const img = marmol ? MARMOL_FISIO : fondoDeCierre(bg);
+  const txt = COLOR_BOTON_CIERRE;
   return (
     <IconButton
       aria-label={t("comun.cerrar")}
@@ -52,9 +51,8 @@ export function BotonCerrarDisciplina({
       w={{ base: "42px", md: "48px" }}
       h={{ base: "42px", md: "48px" }}
       minW={{ base: "42px", md: "48px" }}
-      bg={marmol ? "transparent" : bg}
-      backgroundImage={!marmol && img ? `url('${img}')` : undefined}
-      sx={marmol ? { backdropFilter: "blur(6px)", WebkitBackdropFilter: "blur(6px)" } : undefined}
+      bg="#F4BA6F"
+      backgroundImage={`url('${FONDO_BOTON_CIERRE}')`}
       backgroundSize="cover"
       backgroundPosition="center"
       border={`2px solid ${txt}`}

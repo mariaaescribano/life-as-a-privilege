@@ -18,6 +18,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Box } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import { LifeLoading } from "./LifeLoading";
+import { FisiologiaLoading } from "../metodo/comicLoaders";
 import { esMariaMirando } from "../../api/persona";
 
 /** Prefijo de ruta → scope de la disciplina (el de `<scope>_suscrito`). */
@@ -103,7 +104,7 @@ export function GuardiaPagoRecorrido() {
   if (!comprobando) return null;
   return (
     <Box position="fixed" inset={0} zIndex={2000}>
-      <LifeLoading variant="private" />
+      {scope === "fisiologia" ? <FisiologiaLoading /> : <LifeLoading variant="private" />}
     </Box>
   );
 }

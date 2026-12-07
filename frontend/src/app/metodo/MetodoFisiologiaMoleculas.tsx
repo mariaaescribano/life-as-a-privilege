@@ -25,7 +25,7 @@ import {
   fisiologiaBg,
   fisiologiaNom,
   fisiologiaTxt,
-  FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const MBox = motion(Box);
 
@@ -465,8 +465,8 @@ export default function MetodoFisiologiaMoleculas() {
           <AnimatePresence>
             {!completo && !terminado && (
               <MBox key="instr" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} textAlign="center">
-                <Text color="white" fontSize={{ base: "lg", md: "xl" }} fontWeight="400" fontStyle="italic"
-                      letterSpacing="0.02em" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} fontWeight="400" fontStyle="italic"
+                      letterSpacing="0.02em">
                   {t("fisiologia.moleculas.instruccionGeneral", { molecula: t(mol.nombre) })}
                 </Text>
               </MBox>
@@ -474,8 +474,8 @@ export default function MetodoFisiologiaMoleculas() {
             {terminado && (
               <MBox key="cierre" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     textAlign="center" maxW="640px">
-                <Text color="white" fontSize={{ base: "lg", md: "xl" }} fontWeight="400" fontStyle="italic"
-                      letterSpacing="0.02em" lineHeight="1.35" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} fontWeight="400" fontStyle="italic"
+                      letterSpacing="0.02em" lineHeight="1.35">
                   <PalabrasVivas texto={t("fisiologia.moleculas.intro")} />
                 </Text>
               </MBox>

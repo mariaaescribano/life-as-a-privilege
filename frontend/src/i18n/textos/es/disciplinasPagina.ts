@@ -58,7 +58,7 @@ export const disciplinasPagina = {
   "fisioPortada.p2": "Yo lo veo de otra manera: **nuestro cuerpo —nosotros mismos— es una de las estructuras más complejas y asombrosas que existen.**",
   "fisioPortada.cita": "*«Hay más sabiduría en tu cuerpo que en tu mejor pensamiento».*",
   "fisioPortada.citaAutor": "**Nietzsche**, *Así habló Zaratustra*",
-  "fisioPortada.p3": "*Conocer cómo funciona tu organismo* puede ayudarte a **comprender tus necesidades** y tomar decisiones más conscientes para **cuidarte mejor**.",
+  "fisioPortada.p3": "Conocer ***cómo funciona tu organismo*** puede ayudarte\na comprender tus necesidades y tomar decisiones más conscientes para **cuidarte mejor**.",
   "fisioPortada.p4": "Conocer tus células es descubrir **lo que ocurre dentro de ti**, incluso cuando no tienes que hacer nada para que suceda.",
   "fisioPortada.sesiones": "Cuando empecemos las sesiones, tendrás materiales exclusivos sobre ti y tu cuerpo, y los revisaremos juntos las veces que necesites.",
   "fisioPortada.llamada": "Pedir mi primera llamada sin coste",

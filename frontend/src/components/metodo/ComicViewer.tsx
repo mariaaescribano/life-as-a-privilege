@@ -18,7 +18,7 @@ import { comicLoaderPorColor } from "./comicLoaders";
 import { ClavesRapidas } from "./ClavesRapidas";
 import { AvisoLeida } from "./MarcaLeido";
 import { useSinBarraDeScroll } from "../global/sinBarraDeScroll";
-import { astrologiaTxt, nutricionBg, ayurvedaBg, neuropsicologiaBg, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { astrologiaTxt, nutricionBg, ayurvedaBg, neuropsicologiaBg, FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 // Frontend único del cómic: misma vista, misma maquetación, mismas animaciones.
 // Lo que varía entre cómics son las viñetas (foto + texto) y las acciones
@@ -1211,7 +1211,10 @@ export function ComicViewer({
               // no se funda con el box.
               filter={{
                 base: "none",
-                md: luzFoto
+                md: disciplinaBgColor === nutricionBg && !luzFoto
+                  // Nutrición: un poquito de luz-sombra en marrón chocolate, ligera, solo alrededor de la foto.
+                  ? `drop-shadow(0 0 8px ${FONDO_PAGINA_TURQUESA}40) drop-shadow(0 0 22px ${FONDO_PAGINA_TURQUESA}26)`
+                  : luzFoto
                   ? `drop-shadow(0 0 10px ${luzFoto}b3) drop-shadow(0 0 26px ${luzFoto}66) drop-shadow(0 0 56px ${luzFoto}33)`
                   : `drop-shadow(0 0 10px rgba(255,255,255,0.26)) drop-shadow(0 0 26px ${themeColor}55) drop-shadow(0 0 56px ${themeColor}2b)`,
               }}

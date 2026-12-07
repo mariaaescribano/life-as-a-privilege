@@ -62,6 +62,12 @@ const POSICION: Record<ZonaKey, { x: number; y: number }> = {
   freno:      { x: 64, y: 84 },  // tronco encefálico — abajo, hacia la médula
 };
 
+// «El hipocampo» → «Hipocampo»; «El tronco y el nervio vago» → «Tronco y nervio vago».
+const nombreCorto = (n: string) => {
+  const sin = n.replace(/\b(el|la)\s+/gi, "");
+  return sin.charAt(0).toUpperCase() + sin.slice(1);
+};
+
 export interface CerebroTraumaProps {
   /** La zona abierta ahora mismo, si hay alguna. */
   activa: ZonaKey | null;
@@ -237,12 +243,10 @@ export function CerebroTrauma({ activa, onZona, tinta }: CerebroTraumaProps) {
             }}
             _hover={{ bg: "rgba(255,251,243,0.9)", transform: "translateY(-1px)" }}
           >
-            {/* Apodo y nombre anatómico JUNTOS, como ya hacía la alarma (que
-                los lleva los dos en `nombre` y va sin apodo). El texto puede
-                partirse en dos líneas. */}
+            {/* Solo el nombre, sin apodo ni artículo («Hipocampo»). */}
             <Text color={tinta} fontSize={{ base: "sm", md: "md" }} fontWeight="700"
                   textAlign="center" lineHeight="1.25">
-              {zona.apodo ? `${zona.apodo} · ${zona.nombre}` : zona.nombre}
+              {nombreCorto(zona.nombre)}
             </Text>
             <FlechaBonita size={{ base: "16px", md: "18px" }} />
           </Flex>

@@ -1,10 +1,10 @@
+import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
 import React, { useEffect, useState } from "react";
 import { useIdioma, useT, type ClaveTexto } from "../../i18n";
 import { useComic } from "../../i18n/comics";
 import {
   Box,
   Flex,
-  IconButton,
   Modal,
   ModalBody,
   ModalContent,
@@ -409,22 +409,7 @@ export function TCMIlustracionesModal({
         {fondosListos && (<>
 
         {/* X cerrar */}
-        <IconButton
-          aria-label={t("comun.cerrar")}
-          onClick={onClose}
-          position="fixed"
-          top={{ base: 3, md: 5 }}
-          right={{ base: 3, md: 5 }}
-          zIndex={10}
-          variant="ghost"
-          color={tcmTxt}
-          _hover={{ bg: `${tcmTxt}22` }}
-          icon={
-            <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="24px" h="24px" fill={tcmTxt}>
-              <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
-            </Box>
-          }
-        />
+        <BotonCerrarDisciplina onClose={onClose} zIndex={10} />
 
         {/* ── VISTA SELECTOR ── */}
         {!capitulo && (

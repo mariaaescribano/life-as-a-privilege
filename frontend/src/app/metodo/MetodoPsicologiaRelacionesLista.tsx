@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────
-// PÁGINA · TUS RELACIONES (listado)  ·  18/29
+// PÁGINA · TUS RELACIONES (listado)  ·  16/26
 //
 // El reverso de «Relación»: aquí la persona ve, reunidas, todas las relaciones
 // que ha guardado, en la misma rejilla de boxes cuadrados (cada una de su
@@ -120,10 +120,10 @@ export default function MetodoPsicologiaRelacionesLista() {
             bgColor={`${neuropsicologiaBg}f0`}
             color={neuropsicologiaTxt}
             nom={neuropsicologiaNom}
-            step={{ current: 18, total: 29 }}
+            step={{ current: 16, total: 26 }}
             mb={0}
             boxShadow={glowHeader}
-            prev={{ label: `← ${t("metodo.psico.paso.relacion")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/integracion`); } }}
+            prev={{ label: `← ${t("metodo.psico.paso.tusHeridas")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/heridas-lista`); } }}
             next={{ label: `${t("metodo.psico.paso.recuerdate")} →`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones`); } }}
           />
           </Reveal>
@@ -141,12 +141,6 @@ export default function MetodoPsicologiaRelacionesLista() {
                 <RelacionIcon size={30} color={TINTA} opacity={0.45} />
                 <Text color={TINTA} fontStyle="italic" opacity={0.85} fontSize={{ base: "md", md: "lg" }}
                       style={{ textShadow: `0 1px 2px ${PAPEL}` }}>{t("metodo.psico.sinRelacionesLista")}</Text>
-                <Box as="button" onClick={() => navigate(`/metodo/psicologia/${exp.id}/integracion`)}
-                     px={6} py={2.5} borderRadius="full" bg={TINTA} fontWeight="700" fontSize={{ base: "sm", md: "md" }}
-                     letterSpacing="0.04em" cursor="pointer" boxShadow={`0 2px 14px rgba(0,0,0,0.22), 0 0 16px ${TINTA}3a`}
-                     _hover={{ transform: "translateY(-2px)" }} transition="all 0.18s">
-                  <Box as="span" color={neuropsicologiaBg} style={{ textShadow: `0 1px 2px rgba(0,0,0,0.3)` }}>{t("metodo.psico.crearMisRelaciones")}</Box>
-                </Box>
               </Flex>
             </Box>
             </Reveal>

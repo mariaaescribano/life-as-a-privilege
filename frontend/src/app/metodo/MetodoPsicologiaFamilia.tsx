@@ -27,7 +27,6 @@ import { IntroRecorrido } from "../../components/metodo/IntroRecorrido";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { Reveal } from "../../components/global/Reveal";
 import { GenogramaMapa, SimboloImg } from "../../components/metodo/GenogramaMapa";
-import { AvatarPersona } from "../../components/metodo/AvatarPersona";
 import { useMapaFamilia } from "../../hooks/useMapaFamilia";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
 import { ComicPasoModal } from "../../components/metodo/ComicPasoModal";
@@ -127,7 +126,7 @@ export default function MetodoPsicologiaFamilia() {
               <MetodoStepHeader
                 icon={<NeuropsicologiaIcon size={{ base: "38px", md: "52px" }} />}
                 title={familia.titulo}
-                step={{ current: 9, total: 29 }}
+                step={{ current: 9, total: 26 }}
                 bgColor={`${neuropsicologiaBg}f0`}
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}
@@ -321,8 +320,6 @@ function PopupPersonaje({ p, onCampo, onEliminar, onClose }: {
                 </Box>
 
                 <Flex align="center" gap={{ base: 4, md: 5 }} mt={4}>
-                  <AvatarPersona nombre={personaLabel(p)} size={{ base: "76px", md: "92px" }}
-                                 fontSize={{ base: "3xl", md: "4xl" }} />
                   <Flex direction="column" gap={2} flex="1" minW={0}>
                     <Input
                       value={p.nombre}
@@ -385,7 +382,6 @@ function PopupPersonaje({ p, onCampo, onEliminar, onClose }: {
             ) : (
               // ── Plegado: quién es, en una línea, y el lápiz para corregirlo ──
               <Flex align="center" gap={3} pr={10}>
-                <AvatarPersona nombre={personaLabel(p)} size={{ base: "48px", md: "52px" }} fontSize="xl" />
                 <Box flex="1" minW={0}>
                   <Text color={TINTA} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" noOfLines={1}
                         style={{ textShadow: INK_SHADOW }}>

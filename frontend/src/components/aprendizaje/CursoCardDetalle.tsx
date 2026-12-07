@@ -16,6 +16,7 @@ import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer"
 import { recordarOrigenCurso } from "../global/VolverAlMapa";
 import { LifeLoader } from "../metodo/comicLoaders";
 import { useIdioma, useT } from "../../i18n";
+import { neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/14A7sEfdJbLm9E3gr22VG00";
 
@@ -87,6 +88,8 @@ export function CursoCardDetalle({
   );
   const tShadow = `0 1px 4px ${bgColor}, 0 0 10px ${bgColor}, 0 0 22px ${bgColor}`;
 
+  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom;
+
   return (
     <Flex
       role="group"
@@ -97,7 +100,9 @@ export function CursoCardDetalle({
       borderRadius="2xl"
       overflow="hidden"
       bg={bgColor}
-      boxShadow={`0 0 24px ${color}40, 0 0 60px ${color}22`}
+      // Psicología y Alimentación: borde chocolate fino y sin halo, como el resto de sus cajas.
+      border={conBordeChoco ? `1px solid ${FONDO_PAGINA_TURQUESA}` : undefined}
+      boxShadow={conBordeChoco ? "none" : `0 0 24px ${color}40, 0 0 60px ${color}22`}
     >
       {/* Fondo propio de la disciplina (con su color real, sin velo) */}
       {hasDisciplinaBg(nom) && <DisciplinaBgLayer nom={nom} borderRadius="2xl" />}

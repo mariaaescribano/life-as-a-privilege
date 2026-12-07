@@ -1,3 +1,4 @@
+import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
 import React, { useEffect, useState } from "react";
 import { useT } from "../../i18n";
 import { useComic } from "../../i18n/comics";
@@ -634,23 +635,7 @@ export function ComicAstrologiaModal({ isOpen, onClose, onComplete }: ComicAstro
         {!seccion && (
           <>
             {/* X cerrar — solo en el selector. En la vista cómic la pinta ComicViewer. */}
-            <Box
-              as="button"
-              aria-label={t("comun.cerrar")}
-              onClick={onClose}
-              position="fixed"
-              top={{ base: 3, md: 5 }}
-              right={{ base: 3, md: 5 }}
-              zIndex={10}
-              p={2}
-              borderRadius="md"
-              color={astrologiaTxt}
-              _hover={{ bg: `${astrologiaTxt}22` }}
-            >
-              <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="24px" h="24px" fill={astrologiaTxt}>
-                <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
-              </Box>
-            </Box>
+            <BotonCerrarDisciplina onClose={onClose} zIndex={10} />
 
             {/* Fondo espacial del selector: la foto a plena opacidad (como en el
                 resto de disciplinas) y solo un velo oscuro suave para que las

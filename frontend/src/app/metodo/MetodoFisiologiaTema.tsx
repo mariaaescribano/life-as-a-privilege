@@ -15,7 +15,7 @@ import { FichaExploraModal } from "../../components/metodo/FichaExploraModal";
 import { MarcaLeido } from "../../components/metodo/MarcaLeido";
 import { ComicTemaModal } from "../../components/metodo/ComicTemaModal";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { PROFUNDIZA_LEIDAS_KEY, PROFUNDIZA_COMICS_KEY, type Ficha, type TemaProfundiza } from "../../hardCoded/espacio/ProfundizaFisiologia";
 import { useTemaProfundiza } from "../../hardCoded/espacio/useTemaProfundiza";
 import { useT } from "../../i18n";
@@ -272,7 +272,7 @@ export default function MetodoFisiologiaTema() {
 
           {tema.intro && (
             <Reveal direction="up" distance={18} delay={0.12} duration={0.6} w="100%" display="flex" justifyContent="center">
-              <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                     textAlign="center" lineHeight="1.8" maxW="660px">
                 {tema.intro}
               </Text>
@@ -351,9 +351,9 @@ export default function MetodoFisiologiaTema() {
               {/* Frase de cierre: solo cuando ya se han leído todas las viñetas. */}
               {tema.cierre && fichasDelComic.every((f) => leidas.has(f.key)) && (
                 <Reveal direction="up" distance={16} duration={0.7} w="100%" display="flex" justifyContent="center">
-                  <Text color="white" fontSize={{ base: "md", md: "xl" }} fontStyle="italic" textAlign="center"
+                  <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "xl" }} fontStyle="italic" textAlign="center"
                         lineHeight="1.9" maxW="620px" mt={{ base: 4, md: 6 }}
-                        style={{ textShadow: "0 0 14px rgba(255,255,255,0.35), 0 0 30px rgba(180,255,245,0.2)" }}>
+>
                     {tema.cierre}
                   </Text>
                 </Reveal>
@@ -383,7 +383,7 @@ export default function MetodoFisiologiaTema() {
                         </Text>
                         <Box flex="1" h="1px" bg={`${fisiologiaTxt}44`} />
                       </Flex>
-                      <Text color="rgba(255,255,255,0.82)" fontSize={{ base: "xs", md: "sm" }} fontStyle="italic"
+                      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "xs", md: "sm" }} fontStyle="italic"
                             textAlign="center" lineHeight="1.7" maxW="560px">
                         {z.entradilla}
                       </Text>
@@ -396,9 +396,9 @@ export default function MetodoFisiologiaTema() {
               {/* Frase de cierre: solo cuando ya se han leído todas las fichas. */}
               {tema.cierre && completo && (
                 <Reveal direction="up" distance={16} duration={0.7} w="100%" display="flex" justifyContent="center">
-                  <Text color="white" fontSize={{ base: "md", md: "xl" }} fontStyle="italic" textAlign="center"
+                  <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "xl" }} fontStyle="italic" textAlign="center"
                         lineHeight="1.9" maxW="620px" mt={{ base: 4, md: 6 }}
-                        style={{ textShadow: "0 0 14px rgba(255,255,255,0.35), 0 0 30px rgba(180,255,245,0.2)" }}>
+>
                     {tema.cierre}
                   </Text>
                 </Reveal>

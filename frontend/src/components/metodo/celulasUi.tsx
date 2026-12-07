@@ -131,7 +131,8 @@ export function FichaFisioModal({
   const marmol = useFisioMarmol() && bgImageProp === FISIO_IMG;
   const accent = marmol ? FONDO_PAGINA_TURQUESA : accentProp;
   const txtColor = marmol ? FONDO_PAGINA_TURQUESA : txtColorProp;
-  const textShadow = marmol ? "none" : textShadowProp;
+  // Mármol: nada de sombra negra; un halo de luz beige muy suave detrás de las letras para que se lean mejor.
+  const textShadow = marmol ? "0 0 12px #F0DCC0cc, 0 0 3px #F0DCC088" : textShadowProp;
   const bgImage = marmol ? MARMOL_FISIO : bgImageProp;
   const [imgErr, setImgErr] = useState(false);
   const puedeNavegar = !!onPrev && !!onNext;
@@ -386,6 +387,29 @@ export function FichaFisioModal({
           py={{ base: 9, md: 10 }}
           sx={scrollbarSx}
         >
+          {/* Solo en la portada del cuerpo humano (mármol): el fondo del texto, ligeramente en blur para que se lea mejor.
+              Escritorio: una capa detrás de la columna del texto (foto 380 + hueco 40 + margen 40). */}
+          {marmol && (
+            <Box
+              display={{ base: "none", md: "block" }}
+              position="absolute"
+              zIndex={-1}
+              top="-10px"
+              bottom="-10px"
+              left="400px"
+              right="-10px"
+              pointerEvents="none"
+              aria-hidden="true"
+              bg="#F0DCC026"
+              // Bordes desvanecidos: se nota el efecto detrás de las letras, pero no hay un recuadro con filo.
+              sx={{
+                backdropFilter: "blur(3px)", WebkitBackdropFilter: "blur(3px)",
+                WebkitMaskImage: "radial-gradient(ellipse 62% 60% at 50% 50%, #000 40%, transparent 100%)",
+                maskImage: "radial-gradient(ellipse 62% 60% at 50% 50%, #000 40%, transparent 100%)",
+              }}
+            />
+          )}
+
           {/* Foto */}
           <Box
             w={{ base: "90%", md: "380px" }}

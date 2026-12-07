@@ -22,7 +22,6 @@ import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { IntroRecorrido } from "../../components/metodo/IntroRecorrido";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { Reveal } from "../../components/global/Reveal";
-import { AvatarPersona } from "../../components/metodo/AvatarPersona";
 import { simboloSrc, useSimbolosFamilia } from "../../components/metodo/familiaSimbolos";
 import { useMapaFamilia } from "../../hooks/useMapaFamilia";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
@@ -33,7 +32,7 @@ import {
   type PersonaGenograma,
 } from "../../components/metodo/psicologiaRecorrido";
 import { useGenograma, useGenogramaPreguntas } from "../../components/metodo/psicologiaRecorrido.en";
-import { glowHeader, scrollAcuarela } from "../../components/metodo/psicologiaGlow";
+import { azulBorde, glowHeader, scrollAcuarela } from "../../components/metodo/psicologiaGlow";
 import { flushSaves } from "../../utils/flushSaves";
 import {
   neuropsicologiaBg,
@@ -84,7 +83,7 @@ export default function MetodoPsicologiaGenograma() {
               <MetodoStepHeader
                 icon={<NeuropsicologiaIcon size={{ base: "38px", md: "52px" }} />}
                 title={genograma.titulo}
-                step={{ current: 10, total: 29 }}
+                step={{ current: 10, total: 26 }}
                 bgColor={`${neuropsicologiaBg}f0`}
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}
@@ -168,6 +167,7 @@ function TarjetaPersona({ p, onRellenar }: { p: PersonaGenograma; onRellenar: ()
       position="relative"
       overflow="hidden"
       borderRadius="xl"
+      border={azulBorde}
       transition="transform 0.2s ease"
       _hover={{ transform: "translateY(-2px)" }}
     >
@@ -175,7 +175,6 @@ function TarjetaPersona({ p, onRellenar }: { p: PersonaGenograma; onRellenar: ()
       <Flex position="relative" zIndex={1} direction="column" flex="1" p={{ base: 4, md: 4 }} gap={3}>
         {/* Foto a la izquierda, rol (y nombre) al lado */}
         <Flex align="center" gap={3}>
-          <AvatarPersona nombre={personaLabel(p)} size="52px" fontSize="xl" borde={`1.5px solid ${TINTA}66`} />
           <Box minW={0}>
             <Text color={TINTA} fontSize={{ base: "md", md: "lg" }} fontWeight="700" lineHeight="1.25"
                   noOfLines={1}>
@@ -268,7 +267,7 @@ function FichaPersona({ p, onCampo, onNota, onEliminar, onClose }: {
            // `dvh` en móvil: `vh` no descuenta la barra del navegador y el
            // popup se comía el margen de abajo.
            maxH={{ base: "calc(100dvh - 48px)", md: "calc(100vh - 120px)" }}
-           borderRadius="2xl" overflow="hidden" display="flex" flexDirection="column"
+           borderRadius="2xl" overflow="hidden" display="flex" flexDirection="column" border={azulBorde}
            boxShadow={`0 0 40px ${TINTA}66, 0 24px 70px rgba(0,0,0,0.5)`}>
         <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />
 
@@ -292,8 +291,6 @@ function FichaPersona({ p, onCampo, onNota, onEliminar, onClose }: {
             {identidadAbierta ? (
               <>
                 <Flex align="center" gap={{ base: 4, md: 5 }} pr={9}>
-                  <AvatarPersona nombre={personaLabel(p)} size={{ base: "76px", md: "92px" }}
-                                 fontSize={{ base: "3xl", md: "4xl" }} />
 
                   {/* Nombre + parentesco */}
                   <Flex direction="column" gap={2} flex="1" minW={0}>
@@ -358,7 +355,6 @@ function FichaPersona({ p, onCampo, onNota, onEliminar, onClose }: {
             ) : (
               // ── Plegada: quién es, en una línea, y el lápiz para corregirlo ──
               <Flex align="center" gap={3} pr={10}>
-                <AvatarPersona nombre={personaLabel(p)} size={{ base: "48px", md: "52px" }} fontSize="xl" />
                 <Box flex="1" minW={0}>
                   <Text color={TINTA} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" noOfLines={1}
                         style={{ textShadow: INK_SHADOW }}>

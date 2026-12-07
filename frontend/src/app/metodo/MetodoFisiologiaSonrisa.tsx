@@ -22,8 +22,7 @@ import {
   fisiologiaNom,
   fisiologiaTxt,
   FisiologiaIcon,
-  noSelectSx,
-} from "../../GlobalVariables";
+  noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   ESPEJO_FOTO,
   SONRISA_CAMPO,
@@ -250,7 +249,7 @@ export default function MetodoFisiologiaSonrisa() {
           {/* Texto bajo el header: va sobre el turquesa limpio, SIN sombra. */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
             <Flex direction="column" align="center" gap={3} maxW="760px" textAlign="center">
-              <Text color="white" fontSize={{ base: "md", md: "xl" }} fontStyle="italic" lineHeight="1.8">
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "xl" }} fontStyle="italic" lineHeight="1.8">
                 <PalabrasVivas texto={t("fisiologia.sonrisa.intro")} />
               </Text>
             </Flex>

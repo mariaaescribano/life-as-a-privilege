@@ -11,6 +11,7 @@
 //
 // NO es un diagnóstico. Si el test no está completo, se vuelve al test.
 // ─────────────────────────────────────────────────────────────────────────
+import { FONDO_PAGINA_TURQUESA as CHOCO } from "../../GlobalVariables";
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
@@ -126,7 +127,7 @@ export default function MetodoPsicologiaDesResultado() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 6, total: 29 }}
+              step={{ current: 6, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.paso.des")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/des`) }}
@@ -194,7 +195,7 @@ export default function MetodoPsicologiaDesResultado() {
 
             {/* Recordatorio honesto, entre los boxes */}
             <Reveal inView once amount={0.2} direction="up" distance={20} duration={0.7} w="100%">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} fontStyle="italic" fontWeight="600"
+            <Text color={CHOCO} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" fontWeight="600"
                   textAlign="center" lineHeight="1.7" maxW="560px" mx="auto">
               {t("metodo.psico.desSinEtiqueta")}
             </Text>

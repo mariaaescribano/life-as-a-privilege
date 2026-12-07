@@ -373,7 +373,7 @@ export default function MetodoPsicologiaSintesis() {
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}
                 maxW="100%"
-                step={{ current: 27, total: 29 }}
+                step={{ current: 24, total: 26 }}
                 mb={0}
                 boxShadow={glowHeader}
                 prev={{ label: `← ${t("metodo.psico.paso.carta")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/brujula`) }}
@@ -490,8 +490,7 @@ function CajaDescarga({ titulo, texto, boton, descargando, onClick, mt }: {
   return (
     <Reveal inView once amount={0.25} direction="up" distance={54} scaleFrom={0.9} blur duration={0.9} w="100%" mt={mt}>
       <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
-           border={`1px solid ${ORO}66`}
-           boxShadow={`0 0 0 1px ${ORO}22, 0 14px 46px rgba(94,45,16,0.28), 0 0 34px ${ORO}22`}
+           border={azulBorde}
            bgColor={neuropsicologiaBg}>
         <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />
         {/* Velo cálido para que resalte del resto de secciones */}
@@ -501,8 +500,7 @@ function CajaDescarga({ titulo, texto, boton, descargando, onClick, mt }: {
               px={{ base: 6, md: 12 }} py={{ base: 10, md: 14 }} textAlign="center">
           {/* Sello con icono de descarga */}
           <Flex align="center" justify="center" w={{ base: "60px", md: "72px" }} h={{ base: "60px", md: "72px" }}
-                borderRadius="full" bg={TINTA} border={`2px solid ${ORO}`} flexShrink={0}
-                boxShadow={`0 8px 24px rgba(94,45,16,0.4), 0 0 22px ${ORO}55`}>
+                borderRadius="full" bg={TINTA} flexShrink={0}>
             <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
                  w={{ base: "30px", md: "36px" }} h={{ base: "30px", md: "36px" }} fill={PAPEL}>
               {icono}
@@ -526,11 +524,11 @@ function CajaDescarga({ titulo, texto, boton, descargando, onClick, mt }: {
           <Box as="button" onClick={descargando ? undefined : onClick} position="relative"
                display="inline-flex" alignItems="center" justifyContent="center" gap={3}
                px={{ base: 8, md: 12 }} py={{ base: 3.5, md: 4 }} borderRadius="full"
-               bg={TINTA} color={PAPEL} border={`1px solid ${ORO}aa`}
+               bg={TINTA} color={PAPEL} border={`1px solid ${TINTA}`}
                fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "lg", md: "xl" }} letterSpacing="0.03em"
                cursor={descargando ? "wait" : "pointer"} opacity={descargando ? 0.8 : 1}
-               boxShadow={`0 10px 30px rgba(94,45,16,0.4), 0 0 26px ${ORO}44`} transition="all 0.2s"
-               _hover={descargando ? {} : { transform: "translateY(-3px)", boxShadow: `0 16px 40px rgba(94,45,16,0.5), 0 0 34px ${ORO}66` }}>
+               transition="all 0.2s"
+               _hover={descargando ? {} : { transform: "translateY(-3px)" }}>
             {!descargando && (
               <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
                    w={{ base: "22px", md: "24px" }} h={{ base: "22px", md: "24px" }} fill={PAPEL} flexShrink={0}>
@@ -612,10 +610,10 @@ function FlechaConector() {
   return (
     <Flex direction="column" align="center" justify="center" aria-hidden py={{ base: 2, md: 2.5 }}>
       <Box w="2.5px" h={{ base: "24px", md: "32px" }} borderRadius="full"
-           bgGradient={`linear(to-b, ${PAPEL}33, ${PAPEL}cc)`} />
+           bgGradient={`linear(to-b, ${TINTA}33, ${TINTA})`} />
       <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-           w={{ base: "26px", md: "30px" }} h={{ base: "26px", md: "30px" }} fill={PAPEL}
-           style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.35))", marginTop: "-5px" }}>
+           w={{ base: "26px", md: "30px" }} h={{ base: "26px", md: "30px" }} fill={TINTA}
+           style={{ marginTop: "-5px" }}>
         <path d="M480-360 280-560l56-56 144 144 144-144 56 56-200 200Z" />
       </Box>
     </Flex>

@@ -146,7 +146,7 @@ export default function MetodoPsicologiaMiedos() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 22, total: 29 }}
+              step={{ current: 19, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.tusDones")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/dones-lista`) }}

@@ -141,7 +141,7 @@ export default function MetodoNutricionUltraprocesados() {
                       style={{ textShadow: `0 2px 10px ${nutricionBg}` }}>
                   {t("metodo.nutri.ultra.ensayoDato")}
                 </Text>
-                <Box w="72px" h="1px" bg={`${nutricionTxt}55`} />
+                <Box w="72px" h="1px" bg={FONDO_PAGINA_TURQUESA} />
                 <Text color={nutricionTxt} fontSize={{ base: "sm", md: "md" }} lineHeight="1.85"
                       textAlign="center" maxW="700px"
                       style={{ textShadow: `0 1px 5px ${nutricionBg}` }}>
@@ -192,7 +192,7 @@ export default function MetodoNutricionUltraprocesados() {
                             lineHeight="1.3" style={{ textShadow: `0 1px 5px ${nutricionBg}` }}>
                         {s.titulo}
                       </Text>
-                      <Box w="44px" h="1px" bg={`${nutricionTxt}55`} />
+                      <Box w="44px" h="1px" bg={FONDO_PAGINA_TURQUESA} />
                       <Text color={nutricionTxt} fontSize={{ base: "sm", md: "md" }} lineHeight="1.8"
                             style={{ textShadow: `0 1px 4px ${nutricionBg}` }}>
                         {s.texto}
@@ -227,7 +227,7 @@ export default function MetodoNutricionUltraprocesados() {
                         letterSpacing="0.08em" textTransform="uppercase" flexShrink={0}>
                     {grupo}
                   </Text>
-                  <Box flex="1" h="1px" bg="linear-gradient(to right, rgba(255,255,255,0.55), transparent)" />
+                  <Box flex="1" h="1px" bg={`linear-gradient(to right, ${FONDO_PAGINA_TURQUESA}, transparent)`} />
                 </Flex>
               </Reveal>
 
@@ -287,16 +287,15 @@ function Separador() {
   return (
     <Reveal inView direction="up" distance={12} delay={0.1} duration={0.6} w="100%">
       <Flex align="center" justify="center" gap={{ base: 4, md: 6 }} w="100%" py={{ base: 2, md: 3 }}>
-        <Box flex="1" h="1px" bg="linear-gradient(to right, transparent, rgba(255,255,255,0.75))" />
+        <Box flex="1" h="1px" bg={`linear-gradient(to right, transparent, ${FONDO_PAGINA_TURQUESA})`} />
         <Image
           src="/img/icono/life.webp"
           alt=""
           h={{ base: "44px", md: "56px" }}
           objectFit="contain"
           flexShrink={0}
-          style={{ filter: "drop-shadow(0 0 10px rgba(255,255,255,0.5)) drop-shadow(0 0 24px rgba(180,255,245,0.28))" }}
         />
-        <Box flex="1" h="1px" bg="linear-gradient(to left, transparent, rgba(255,255,255,0.75))" />
+        <Box flex="1" h="1px" bg={`linear-gradient(to left, transparent, ${FONDO_PAGINA_TURQUESA})`} />
       </Flex>
     </Reveal>
   );

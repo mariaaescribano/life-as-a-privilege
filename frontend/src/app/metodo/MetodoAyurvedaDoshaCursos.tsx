@@ -4,7 +4,8 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { AyurvedaLoading, AyurvedaLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoader } from "../../components/metodo/comicLoaders";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { CursoCardDetalle } from "../../components/aprendizaje/CursoCardDetalle";
 import { CursosGrid } from "../../components/aprendizaje/CursosGrid";
@@ -98,7 +99,7 @@ export default function MetodoAyurvedaDoshaCursos() {
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto));
 
   if (!doshaKey) {
-    return <AyurvedaLoading />;
+    return <LifeLoading variant="private" soloFlor />;
   }
 
   return (
@@ -143,7 +144,7 @@ export default function MetodoAyurvedaDoshaCursos() {
           <Reveal inView direction="up" distance={22} duration={0.6} amount={0.15} w="100%">
           {loading || !fotosListas ? (
             <Flex direction="column" align="center" justify="center" gap={4} w="100%" minH={{ base: "260px", md: "340px" }}>
-              <AyurvedaLoader color={FONDO_PAGINA_TURQUESA} />
+              <LifeLoader color={FONDO_PAGINA_TURQUESA} />
             </Flex>
           ) : cursos.length > 0 ? (
             cursos.length === 1 ? (

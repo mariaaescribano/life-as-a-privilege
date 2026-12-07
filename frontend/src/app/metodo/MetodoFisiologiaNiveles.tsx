@@ -23,7 +23,7 @@ import {
   fisiologiaBg,
   fisiologiaNom,
   fisiologiaTxt,
-  FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 // ── Niveles del recorrido de Fisiología ──────────────────────────────────
 // «Bajar a lo más pequeño y volver a subir, nivel a nivel». No son disciplinas:
@@ -272,7 +272,7 @@ export default function MetodoFisiologiaNiveles() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.12} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="620px">
               <PalabrasVivas texto={t("fisiologia.niveles.intro")} />
             </Text>
@@ -280,9 +280,9 @@ export default function MetodoFisiologiaNiveles() {
 
           {/* Las 3 tarjetas en fila (en móvil se apilan). Entran de izquierda a
               derecha con retraso escalonado. No se salen del ancho del header:
-              mismo maxW que MetodoStepHeader (850px). */}
+              algo más anchas que el header para que respiren (960px). */}
           <Flex direction={{ base: "column", md: "row" }} align="stretch"
-                justify="center" gap={{ base: 4, md: 4 }} w="100%" maxW="850px">
+                justify="center" gap={{ base: 4, md: 4 }} w="100%" maxW="960px">
             {NIVELES.map((nivel, i) => {
               const reqs = nivel.requiere
                 ? (Array.isArray(nivel.requiere) ? nivel.requiere : [nivel.requiere])

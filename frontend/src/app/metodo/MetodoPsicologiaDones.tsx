@@ -181,7 +181,7 @@ export default function MetodoPsicologiaDones() {
   // Antes de navegar (atrás o adelante) forzamos el guardado del estado actual y
   // esperamos a que termine, para que la página destino lea datos ya escritos.
   const irATusRelaciones = async () => { guardarAhora(respuestas, sinIdeas); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/relaciones-lista`); };
-  const irAEspejo = async () => { guardarAhora(respuestas, sinIdeas); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones-espejo`); };
+  const irATusDones = async () => { guardarAhora(respuestas, sinIdeas); await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/dones-lista`); };
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
@@ -198,13 +198,13 @@ export default function MetodoPsicologiaDones() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 19, total: 29 }}
+              step={{ current: 17, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.tusRelaciones")}`, onClick: irATusRelaciones }}
               next={{
-                label: `${t("metodo.psico.paso.dones")} →`,
-                onClick: irAEspejo,
+                label: `${t("metodo.psico.tusDones")} →`,
+                onClick: irATusDones,
               }}
             />
             </Reveal>
@@ -276,10 +276,9 @@ export default function MetodoPsicologiaDones() {
                   return (
                     <Box key={q.key} as="button" onClick={() => setPaso(i)} title={t("metodo.psico.preguntaN", { n: i + 1 })}
                          w={activo ? "24px" : "10px"} h="10px" borderRadius="full"
-                         bg={activo ? PAPEL : hecha ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.28)"}
-                         boxShadow={activo ? "0 0 10px rgba(255,255,255,0.6)" : "none"}
+                         bg={activo ? TINTA : hecha ? `${TINTA}b3` : `${TINTA}40`}
                          transition="all 0.2s" cursor="pointer"
-                         _hover={{ bg: activo ? PAPEL : "rgba(255,255,255,0.85)" }} />
+                         _hover={{ bg: activo ? TINTA : `${TINTA}cc` }} />
                   );
                 })}
               </Flex>
@@ -307,9 +306,9 @@ const FlechaPagina = ({ dir, disabled, onClick }: { dir: "prev" | "next"; disabl
     w="46px"
     h="46px"
     borderRadius="full"
-    bg={`${neuropsicologiaBg}f0`}
-    border={`1px solid ${TINTA}${disabled ? "22" : "66"}`}
-    color={`${TINTA}${disabled ? "55" : "ff"}`}
+    bg={TINTA}
+    border={`1px solid ${TINTA}`}
+    color={PAPEL}
     display="flex"
     alignItems="center"
     justifyContent="center"

@@ -15,7 +15,6 @@ import React from "react";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { simboloSrc, useSimbolosFamilia } from "./familiaSimbolos";
-import { AvatarPersona } from "./AvatarPersona";
 import {
   ocupacionFamilia,
   personaEscritas,
@@ -162,29 +161,18 @@ function Celda({
            cursor={esYo ? "default" : "pointer"} transition="transform 0.16s, filter 0.16s"
            _hover={esYo ? {} : { transform: "translateY(-2px)", filter: "brightness(1.05)" }}>
         <Box position="relative" w={{ base: "64px", md: "84px" }} h={{ base: "64px", md: "84px" }} flexShrink={0}>
-          {esYo && foto ? (
-            <Box w="100%" h="100%" borderRadius="full" overflow="hidden"
-                 border={`2.5px solid ${TINTA}`} bg="rgba(255,251,243,0.82)"
-                 boxShadow={`0 0 0 4px ${TINTA}22, 0 4px 16px ${TINTA}44`}>
+          {/* Sin círculo ni foto: un cuadrado redondeado con los personajes/animales que eligió (la propia usuaria, su foto de perfil). */}
+          <Box w="100%" h="100%" borderRadius="xl" overflow="hidden" display="flex" alignItems="stretch" justifyContent="center"
+               border={esYo ? `2.5px solid ${TINTA}` : azulBorde} bg="rgba(255,251,243,0.82)"
+               boxShadow={esYo ? `0 0 0 4px ${TINTA}22, 0 4px 16px ${TINTA}44` : undefined}>
+            {esYo && foto ? (
               <Image src={foto} alt={nombre} w="100%" h="100%" objectFit="cover" />
-            </Box>
-          ) : (
-            <AvatarPersona nombre={nombre} size="100%"
-                           borde={esYo ? `2.5px solid ${TINTA}` : undefined}
-                           sombra={esYo ? `0 0 0 4px ${TINTA}22, 0 4px 16px ${TINTA}44` : undefined} />
-          )}
-
-          {/* Personaje/animal asociado (hasta dos): pegados a la foto, como si
-              esa persona «fuera» también esa imagen. */}
-          {simbolos.map((key, i) => (
-            <Box key={key} position="absolute" bottom="-4px"
-                 right={i === 0 ? "-6px" : undefined} left={i === 1 ? "-6px" : undefined}
-                 w={{ base: "26px", md: "32px" }} h={{ base: "26px", md: "32px" }}
-                 borderRadius="full" overflow="hidden" bg={PAPEL}
-                 border={`1.5px solid ${TINTA}aa`} boxShadow={`0 2px 8px ${TINTA}55`}>
-              <SimboloImg keyName={key} />
-            </Box>
-          ))}
+            ) : (
+              simbolos.map((key) => (
+                <Box key={key} flex="1" minW={0} overflow="hidden"><SimboloImg keyName={key} /></Box>
+              ))
+            )}
+          </Box>
         </Box>
 
         <Text color={TINTA} fontSize={{ base: "sm", md: "md" }} fontWeight="700" lineHeight="1.2"

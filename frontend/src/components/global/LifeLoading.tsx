@@ -25,10 +25,14 @@ function useLoaderDeDisciplina(): React.ReactNode | null {
  */
 export function LifeLoading({
   variant = "auto",
+  soloFlor = false,
 }: {
   variant?: "public" | "private" | "auto";
+  /** true = siempre la flor de la casa, aunque la ruta sea de una disciplina (las páginas de «Cursos de…»). */
+  soloFlor?: boolean;
 }) {
-  const deDisciplina = useLoaderDeDisciplina();
+  const deDisciplinaRuta = useLoaderDeDisciplina();
+  const deDisciplina = soloFlor ? null : deDisciplinaRuta;
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant={variant} />

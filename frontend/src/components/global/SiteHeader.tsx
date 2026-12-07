@@ -126,7 +126,13 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
   //     .catch(() => { /* sin red: se queda lo recordado */ });
   //   return () => { vivo = false; };
   // }, [hasSession]);
-  const isPrivate  = variant === "private" || (variant === "auto" && hasSession);
+  // Las páginas PÚBLICAS llevan SIEMPRE el header público (barra + «María Escribano»), aunque el navegador tenga una
+  // sesión guardada: nunca sale el nombre de la persona ni el menú de cuenta. Orden de María, repetido varias veces.
+  const rutaMin = location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const paginaPublica =
+    ["/", "/welcome", "/asesoria", "/materiales", "/quiensoy", "/opiniones", "/ilustraciones", "/reservar-cita", "/astrologia", "/contacto"].includes(rutaMin) ||
+    ["/disciplina/", "/ilustraciones/", "/libros", "/aprendizaje", "/recursos/", "/contacto/", "/astrologia/", "/espacio/celulas-cuerpo", "/d/"].some((p) => rutaMin.startsWith(p));
+  const isPrivate  = variant === "private" || (variant === "auto" && hasSession && !paginaPublica);
   // En el área privada (logueado: /home, /metodo, …) el header es ~10% más compacto.
   const compact = isPrivate;
   // Para admins el "home" es el panel de administración (ver rutaHome()).

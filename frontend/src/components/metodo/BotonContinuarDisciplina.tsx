@@ -1,6 +1,6 @@
 import React from "react";
 import { Box } from "@chakra-ui/react";
-import { fondoDeCierre } from "../../utils/fondoDisciplina";
+import { FONDO_BOTON_CIERRE, COLOR_BOTON_CIERRE } from "./BotonCerrarDisciplina";
 import { FlechaBonita } from "../global/FlechaBonita";
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -11,15 +11,16 @@ import { FlechaBonita } from "../global/FlechaBonita";
 // En móvil, solo la flecha.
 // ─────────────────────────────────────────────────────────────────────────
 export function BotonContinuarDisciplina({
-  onClick, bg, txt, children, zIndex = 11,
+  onClick, children, zIndex = 11,
 }: {
   onClick: () => void;
-  bg: string;
-  txt: string;
+  /** Ya no se usan (igual en todas las disciplinas). */
+  bg?: string;
+  txt?: string;
   children?: React.ReactNode;
   zIndex?: number;
 }) {
-  const img = fondoDeCierre(bg);
+  const txt = COLOR_BOTON_CIERRE;
   return (
     <Box
       as="button"
@@ -36,8 +37,8 @@ export function BotonContinuarDisciplina({
       h={{ base: "42px", md: "48px" }}
       px={{ base: 3, md: 6 }}
       borderRadius="full"
-      bg={bg}
-      backgroundImage={img ? `url('${img}')` : undefined}
+      bg="#F4BA6F"
+      backgroundImage={`url('${FONDO_BOTON_CIERRE}')`}
       backgroundSize="cover"
       backgroundPosition="center"
       border={`2px solid ${txt}`}

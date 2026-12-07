@@ -1,12 +1,10 @@
-import { MandalaTinte } from "../global/MandalaTinte";
 import React from "react";
 import { Box, Flex, Image } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 import { Reveal } from "../global/Reveal";
+import BotonCita from "../global/BotonCita";
 import { focoBlanco } from "../global/foco";
 import WelcomeCabecera from "./WelcomeCabecera";
-import { useT } from "../../i18n";
-import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 /**
  * Apertura de la portada: a la izquierda la foto de María; a la derecha, en medio,
@@ -22,7 +20,6 @@ const HALO_FOTO = "0 0 16px rgba(255,255,255,0.11), 0 0 34px rgba(255,255,255,0.
 
 const WelcomeHero = ({ activo, compacto = false }: { activo: boolean; marmol?: boolean; compacto?: boolean }) => {
   const navigate = useNavigate();
-  const t = useT();
 
   return (
     <Flex
@@ -88,34 +85,7 @@ const WelcomeHero = ({ activo, compacto = false }: { activo: boolean; marmol?: b
         {/* Pedir cita: botón turquesa oscuro, letra en el color del fondo.
             Entra cuando la frase ya está escrita; lleva a la página para reservar la cita. */}
         <Reveal activo={activo} direction="up" distance={16} duration={0.9} delay={4.4} mt={{ base: 12, md: 14 }}>
-          <Flex
-            as="button"
-            type="button"
-            onClick={() => navigate("/reservar-cita")}
-            align="center"
-            gap={{ base: 4, md: 6 }}
-            px={{ base: 6, md: 9 }}
-            py="13px"
-            maxW="100%"
-            borderRadius={{ base: "40px", md: "full" }}
-            bg="transparent"
-            border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
-            color={FONDO_PAGINA_TURQUESA}
-            fontFamily="'EB Garamond', serif"
-            fontWeight="700"
-            fontSize={{ base: "sm", md: "lg" }}
-            letterSpacing={{ base: "0.1em", md: "0.16em" }}
-            textTransform="uppercase"
-            whiteSpace={{ base: "normal", md: "nowrap" }}
-            cursor="pointer"
-            transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease"
-            _hover={{ transform: "translateY(-2px)", bg: `${FONDO_PAGINA_TURQUESA}14` }}
-            _active={{ transform: "translateY(0)" }}
-            _focusVisible={focoBlanco}
-          >
-            <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
-            <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
-          </Flex>
+          <BotonCita retraso={5.2} mt={{ base: 0, md: 0 }} />
         </Reveal>
       </Flex>
     </Flex>

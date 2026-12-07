@@ -75,7 +75,7 @@ function Opcion({ activo, label, onClick }: { activo: boolean; label: React.Reac
       px={{ base: 3, md: 4 }}
       py={2}
       borderRadius="full"
-      fontSize={{ base: "sm", md: "md" }}
+      fontSize={{ base: "md", md: "lg" }}
       fontWeight={600}
       whiteSpace="nowrap"
       color={activo ? nutricionBg : nutricionTxt}
@@ -96,7 +96,7 @@ function CampoNum({ label, sufijo, value, onChange }: {
 }) {
   return (
     <Flex direction="column" gap={1.5}>
-      <Text color={nutricionTxt} fontSize={{ base: "xs", md: "sm" }} fontWeight={600} letterSpacing="0.04em">
+      <Text color={nutricionTxt} fontSize={{ base: "sm", md: "md" }} fontWeight={600} letterSpacing="0.04em">
         {label}
       </Text>
       <Flex align="center" gap={2}>
@@ -114,7 +114,7 @@ function CampoNum({ label, sufijo, value, onChange }: {
           _focusVisible={{ borderColor: nutricionTxt, boxShadow: `0 0 0 1px ${nutricionTxt}` }}
           _placeholder={{ color: `${nutricionTxt}55` }}
         />
-        <Text color={`${nutricionTxt}aa`} fontSize={{ base: "sm", md: "md" }}>{sufijo}</Text>
+        <Text color={`${nutricionTxt}aa`} fontSize={{ base: "md", md: "lg" }}>{sufijo}</Text>
       </Flex>
     </Flex>
   );
@@ -128,7 +128,7 @@ function Stepper({ label, value, min, max, sufijo, onChange }: {
     <Box as="button" onClick={() => !disabled && onChange(Math.min(max, Math.max(min, value + delta)))}
          w="34px" h="34px" borderRadius="full" flexShrink={0}
          display="flex" alignItems="center" justifyContent="center"
-         fontSize="lg" fontWeight={700} lineHeight="1"
+         fontSize="xl" fontWeight={700} lineHeight="1"
          color={disabled ? `${nutricionTxt}33` : nutricionTxt}
          bg={`${nutricionTxt}0f`} border={`1px solid ${nutricionTxt}${disabled ? "22" : "55"}`}
          cursor={disabled ? "not-allowed" : "pointer"} transition="all 0.15s ease"
@@ -139,13 +139,13 @@ function Stepper({ label, value, min, max, sufijo, onChange }: {
   );
   return (
     <Flex direction="column" gap={1.5}>
-      <Text color={nutricionTxt} fontSize={{ base: "xs", md: "sm" }} fontWeight={600} letterSpacing="0.04em">
+      <Text color={nutricionTxt} fontSize={{ base: "sm", md: "md" }} fontWeight={600} letterSpacing="0.04em">
         {label}
       </Text>
       <Flex align="center" gap={2.5}>
         {btn("−", -1, value <= min)}
-        <Text color={nutricionTxt} fontSize={{ base: "lg", md: "xl" }} fontWeight={700} minW="70px" textAlign="center">
-          {value} <Text as="span" fontSize="sm" fontWeight={500} color={`${nutricionTxt}aa`}>{sufijo}</Text>
+        <Text color={nutricionTxt} fontSize={{ base: "xl", md: "2xl" }} fontWeight={700} minW="70px" textAlign="center">
+          {value} <Text as="span" fontSize="md" fontWeight={500} color={`${nutricionTxt}aa`}>{sufijo}</Text>
         </Text>
         {btn("+", +1, value >= max)}
       </Flex>
@@ -173,15 +173,15 @@ function MacroBox({ nombre, gramos, kcal, color }: { nombre: string; gramos: num
          transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease"
          _hover={{ transform: "translateY(-3px)",
                    boxShadow: `0 0 22px ${color}38, inset 0 1px 0 rgba(255,255,255,0.6)` }}>
-      <Text color={color} fontSize="2xs" fontWeight={700} letterSpacing="0.16em" textTransform="uppercase">
+      <Text color={color} fontSize="xs" fontWeight={700} letterSpacing="0.16em" textTransform="uppercase">
         {nombre}
       </Text>
       {/* Los gramos CUENTAN hasta su valor, y vuelven a contar cada vez que se
           toca un control del formulario: el resultado se ve reaccionar. */}
-      <Text color={nutricionTxt} fontSize={{ base: "2xl", md: "3xl" }} fontWeight={700} lineHeight="1.1" mt={1}>
+      <Text color={nutricionTxt} fontSize={{ base: "3xl", md: "4xl" }} fontWeight={700} lineHeight="1.1" mt={1}>
         <Contador valor={gramos} duracion={0.9} /> g
       </Text>
-      <Text color={`${nutricionTxt}99`} fontSize={{ base: "xs", md: "sm" }} mt={1}>
+      <Text color={`${nutricionTxt}99`} fontSize={{ base: "sm", md: "md" }} mt={1}>
         <Contador valor={kcal} duracion={0.9} /> kcal
       </Text>
     </Box>
@@ -378,7 +378,7 @@ export default function MetodoNutricionCalorias() {
           </Reveal>
 
           <Reveal direction="up" distance={18} delay={0.1} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.8" maxW="640px">
               {t("metodo.nutri.caloriasIntro")}
             </Text>
@@ -390,7 +390,7 @@ export default function MetodoNutricionCalorias() {
               <Box px={{ base: 5, md: 8 }} py={{ base: 6, md: 8 }}>
 
                 {/* Sexo */}
-                <Text color={nutricionTxt} fontSize="xs" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
+                <Text color={nutricionTxt} fontSize="sm" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
                   {t("metodo.nutri.sexo")}
                 </Text>
                 <Flex gap={3} mb={5} wrap="wrap">
@@ -406,7 +406,7 @@ export default function MetodoNutricionCalorias() {
                 </SimpleGrid>
 
                 {/* Actividad de base (día a día, sin ejercicio) */}
-                <Text color={nutricionTxt} fontSize="xs" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
+                <Text color={nutricionTxt} fontSize="sm" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
                   {t("metodo.nutri.diaADia")}
                 </Text>
                 <Flex gap={2.5} mb={5} wrap="wrap">
@@ -414,14 +414,14 @@ export default function MetodoNutricionCalorias() {
                     <Opcion key={b.key} activo={base === b.key}
                             label={<Flex direction="column" align="center" lineHeight="1.15">
                                      <Text as="span">{t(b.label)}</Text>
-                                     <Text as="span" fontSize="2xs" fontWeight={500} opacity={0.75}>{b.desc}</Text>
+                                     <Text as="span" fontSize="xs" fontWeight={500} opacity={0.75}>{b.desc}</Text>
                                    </Flex>}
                             onClick={() => setBase(b.key)} />
                   ))}
                 </Flex>
 
                 {/* Ejercicio (más específico → mejor estimación) */}
-                <Text color={nutricionTxt} fontSize="xs" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
+                <Text color={nutricionTxt} fontSize="sm" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
                   {t("metodo.nutri.ejercicio")}
                 </Text>
                 <Flex gap={2.5} mb={4} wrap="wrap">
@@ -429,7 +429,7 @@ export default function MetodoNutricionCalorias() {
                     <Opcion key={i.key} activo={ejIntensidad === i.key}
                             label={<Flex direction="column" align="center" lineHeight="1.15">
                                      <Text as="span">{t(i.label)}</Text>
-                                     <Text as="span" fontSize="2xs" fontWeight={500} opacity={0.75}>{i.desc}</Text>
+                                     <Text as="span" fontSize="xs" fontWeight={500} opacity={0.75}>{i.desc}</Text>
                                    </Flex>}
                             onClick={() => setEjIntensidad(i.key)} />
                   ))}
@@ -437,7 +437,7 @@ export default function MetodoNutricionCalorias() {
                 <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={{ base: 4, md: 6 }} mb={2}>
                   <Stepper label={t("metodo.nutri.diasSemana")} value={ejDias} min={0} max={7} sufijo={t("metodo.nutri.diasSem")} onChange={setEjDias} />
                   <Flex direction="column" gap={1.5}>
-                    <Text color={nutricionTxt} fontSize={{ base: "xs", md: "sm" }} fontWeight={600} letterSpacing="0.04em">
+                    <Text color={nutricionTxt} fontSize={{ base: "sm", md: "md" }} fontWeight={600} letterSpacing="0.04em">
                       {t("metodo.nutri.minutosSesion")}
                     </Text>
                     <Flex gap={2} wrap="wrap" opacity={ejDias === 0 ? 0.4 : 1} pointerEvents={ejDias === 0 ? "none" : "auto"}>
@@ -448,14 +448,14 @@ export default function MetodoNutricionCalorias() {
                   </Flex>
                 </SimpleGrid>
                 {ejDias === 0 && (
-                  <Text color={`${nutricionTxt}88`} fontSize="2xs" fontStyle="italic" mb={4}>
+                  <Text color={`${nutricionTxt}88`} fontSize="xs" fontStyle="italic" mb={4}>
                     {t("metodo.nutri.alMenosUnDia")}
                   </Text>
                 )}
                 <Box h={ejDias === 0 ? 1 : 5} />
 
                 {/* Objetivo */}
-                <Text color={nutricionTxt} fontSize="xs" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
+                <Text color={nutricionTxt} fontSize="sm" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase" mb={2}>
                   {t("metodo.nutri.objetivo")}
                 </Text>
                 <Flex gap={2.5} wrap="wrap">
@@ -473,23 +473,23 @@ export default function MetodoNutricionCalorias() {
               <SeccionBox>
                 <Box px={{ base: 5, md: 8 }} py={{ base: 6, md: 8 }}>
 
-                  <Text color={`${nutricionTxt}cc`} fontSize={{ base: "sm", md: "md" }} textAlign="center">
+                  <Text color={`${nutricionTxt}cc`} fontSize={{ base: "md", md: "lg" }} textAlign="center">
                     {t("metodo.nutri.objetivoDiario")}
                   </Text>
-                  <Text color={nutricionTxt} fontSize={{ base: "4xl", md: "5xl" }} fontWeight={700} textAlign="center" lineHeight="1.1">
+                  <Text color={nutricionTxt} fontSize={{ base: "5xl", md: "6xl" }} fontWeight={700} textAlign="center" lineHeight="1.1">
                     <Contador valor={resultado.kcal} duracion={1.2} />{" "}
-                    <Text as="span" fontSize={{ base: "xl", md: "2xl" }} fontWeight={600}>kcal</Text>
+                    <Text as="span" fontSize={{ base: "2xl", md: "3xl" }} fontWeight={600}>kcal</Text>
                   </Text>
-                  <Text color={`${nutricionTxt}99`} fontSize="xs" textAlign="center" mt={1}>
+                  <Text color={`${nutricionTxt}99`} fontSize="sm" textAlign="center" mt={1}>
                     Metabolismo basal ≈ {resultado.bmr} kcal · gasto total ≈ {resultado.tdee} kcal
                     {resultado.ejKcalDia > 0 && <> · ejercicio ≈ +{resultado.ejKcalDia} kcal/día</>}
                   </Text>
                   {resultado.bajoSuelo && (
-                    <Text color={`${nutricionTxt}aa`} fontSize="2xs" textAlign="center" mt={1} fontStyle="italic">
+                    <Text color={`${nutricionTxt}aa`} fontSize="xs" textAlign="center" mt={1} fontStyle="italic">
                       Ajustado al mínimo saludable ({resultado.suelo} kcal): comer por debajo no es recomendable.
                     </Text>
                   )}
-                  <Text color={nutricionTxt} fontSize="sm" textAlign="center" mt={4} fontStyle="italic">
+                  <Text color={nutricionTxt} fontSize="md" textAlign="center" mt={4} fontStyle="italic">
                     {t("metodo.nutri.guardadoSigue")}
                   </Text>
 
@@ -505,7 +505,7 @@ export default function MetodoNutricionCalorias() {
 
           {/* Nota educativa. */}
           <Reveal inView direction="up" distance={14} delay={0.05} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="660px" lineHeight="1.6">
+            <Text color={FONDO_PAGINA_TURQUESA} fontSize="sm" fontStyle="italic" textAlign="center" maxW="660px" lineHeight="1.6">
               {t("metodo.nutri.caloriasAviso")}
             </Text>
           </Reveal>

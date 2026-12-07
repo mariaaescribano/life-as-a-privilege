@@ -14,7 +14,7 @@ import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { Reveal } from "../../components/global/Reveal";
 import { glowHeader } from "../../components/metodo/FotoBox";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon } from "../../GlobalVariables";
+import { nutricionBg, nutricionNom, nutricionTxt, NutricionIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   ALIMENTOS_MACROS, RONDAS, TOPES,
   barajar, tinosDeRonda,
@@ -101,7 +101,8 @@ function Regulador({
           "&::-webkit-slider-runnable-track": {
             height: "8px",
             borderRadius: "999px",
-            background: `linear-gradient(to right, ${color} ${(valor / tope) * 100}%, ${nutricionBg}55 ${(valor / tope) * 100}%)`,
+            background: `linear-gradient(to right, ${color} ${(valor / tope) * 100}%, ${FONDO_PAGINA_TURQUESA}40 ${(valor / tope) * 100}%)`,
+            boxShadow: `inset 0 0 0 1px ${FONDO_PAGINA_TURQUESA}`,
           },
           "&::-webkit-slider-thumb": {
             WebkitAppearance: "none",
@@ -111,12 +112,13 @@ function Regulador({
             borderRadius: "999px",
             background: "#ffffff",
             border: `3px solid ${color}`,
-            boxShadow: "0 2px 8px rgba(0,0,0,0.28)",
+            boxShadow: "none",
           },
           "&::-moz-range-track": {
             height: "8px",
             borderRadius: "999px",
-            background: `${nutricionBg}55`,
+            background: `${FONDO_PAGINA_TURQUESA}40`,
+            boxShadow: `inset 0 0 0 1px ${FONDO_PAGINA_TURQUESA}`,
           },
           "&::-moz-range-progress": { height: "8px", borderRadius: "999px", background: color },
           "&::-moz-range-thumb": {
@@ -278,7 +280,7 @@ export default function MetodoNutricionMacros() {
                     textAlign="center" lineHeight="1.5">
                 {t("metodo.nutri.macros.lema")}
               </Text>
-              <Text color="rgba(255,255,255,0.92)" fontSize={{ base: "sm", md: "md" }} textAlign="center"
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} textAlign="center"
                     lineHeight="1.8">
                 {t("metodo.nutri.macros.intro")}
               </Text>
@@ -315,10 +317,9 @@ export default function MetodoNutricionMacros() {
                   {/* El alimento */}
                   <Flex direction="column" align="center" flexShrink={0} w={{ base: "100%", md: "300px" }} gap={3}>
                     <Box key={actual.key} w="100%" maxW="300px" aspectRatio={1} position="relative"
-                         animation={`${aparecer} 0.5s ease both`}
-                         filter={`drop-shadow(0 0 12px rgba(255,255,255,0.16)) drop-shadow(0 0 32px ${nutricionTxt}33)`}>
+                         animation={`${aparecer} 0.5s ease both`}>
                       <Image src={encodeURI(actual.foto)} alt={actual.nombre} w="100%" h="100%"
-                             objectFit="cover" borderRadius="xl" />
+                             objectFit="cover" borderRadius="xl" border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`} />
                     </Box>
 
                     {grupo && (
@@ -450,11 +451,11 @@ export default function MetodoNutricionMacros() {
 function Marcador({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
     <Flex direction="column" align="center" gap={0.5}>
-      <Text color="rgba(255,255,255,0.8)" fontSize="2xs" fontWeight={700} letterSpacing="0.16em"
+      <Text color={FONDO_PAGINA_TURQUESA} fontSize="2xs" fontWeight={700} letterSpacing="0.16em"
             textTransform="uppercase">
         {etiqueta}
       </Text>
-      <Text color="white" fontSize={{ base: "xl", md: "2xl" }} fontWeight={800} lineHeight="1">
+      <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "xl", md: "2xl" }} fontWeight={800} lineHeight="1">
         {valor}
       </Text>
     </Flex>

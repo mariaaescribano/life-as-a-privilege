@@ -263,6 +263,12 @@ export interface TallerOpts {
    * izquierda y el icono con el nombre de la disciplina a la derecha. El color de la letra es el del
    * tema que se pase (en los informes, el Txt de la disciplina). `disciplina` es el nombre de la derecha.
    */
+  /**
+   * MODO SENCILLO (los cuadernos que la persona se descarga): la foto de `fondo` llena la hoja; arriba a la
+   * izquierda, el mandala y, a su derecha, el nombre de la persona con «MARÍA ESCRIBANO» debajo. Sin portada,
+   * sin cajas ni adornos: la letra es la del tema y cada tema se separa del siguiente con una raya horizontal.
+   */
+  sencillo?: { nombre: string };
   informe?: { disciplina: string; /** El icono de siempre de la disciplina (PNG en base64); sin él, el emblema del taller. */ icono?: string; /** true = ni icono ni emblema: solo el nombre de la disciplina. */ sinIcono?: boolean; /** true = cabecera solo con el mandala y «María Escribano» pequeño a la derecha (sin nombre de disciplina). */ mandalaDerecha?: boolean; /** true = la foto de fondo se desenfoca (con bordes suaves) por donde va el texto, para que se lea bien. */ desenfoqueTexto?: boolean };
 }
 
@@ -302,6 +308,8 @@ export class Taller {
   /** true = la cabecera del informe lleva solo el nombre de la disciplina, sin icono ni emblema. */
   private readonly informeSinIcono: boolean;
   private readonly mandalaDerecha: boolean;
+  /** Nombre de la persona en la cabecera del modo sencillo; null = no es un cuaderno sencillo. */
+  private readonly sencillo: string | null;
   /** El mandala de la marca teñido con el acento de la disciplina (PNG en base64). */
   private readonly mandalaTenido: string | null;
 
@@ -324,7 +332,8 @@ export class Taller {
     this.informeIcono = opts.informe?.icono ?? null;
     this.informeSinIcono = !!opts.informe?.sinIcono;
     this.mandalaDerecha = !!opts.informe?.mandalaDerecha;
-    this.mandalaTenido = opts.informe && mandala ? mandalaTeñido(mandala, tema.acento) : null;
+    this.sencillo = opts.sencillo ? (opts.sencillo.nombre || "").trim() : null;
+    this.mandalaTenido = (opts.informe || opts.sencillo) && mandala ? mandalaTeñido(mandala, tema.acento) : null;
     this.papel = fondoImg ? fondoDeFoto(fondoImg, !!opts.informe?.desenfoqueTexto) : texturaPapel(tema);
     this.lavado = fondoImg ? null : lavadoCabecera(tema, img);
     this.portadaImg = lienzoPortada(tema, img);
@@ -334,7 +343,7 @@ export class Taller {
   static async abrir(tema: Tema, opts: TallerOpts): Promise<Taller> {
     const img = await cargarImagen(opts.acuarela ?? tema.acuarela);
     const fondoImg = opts.fondo ? await cargarImagen(opts.fondo) : null;
-    const mandala = opts.informe ? await cargarImagen("/img/correo/mandala-chocolate.png") : null;
+    const mandala = opts.informe || opts.sencillo ? await cargarImagen("/img/correo/mandala-chocolate.png") : null;
     return new Taller(tema, opts, img, fondoImg, mandala);
   }
 
@@ -365,6 +374,13 @@ export class Taller {
 
     doc.addImage(this.papel, "JPEG", 0, 0, A4_W, A4_H, "papel", "FAST");
     if (this.lavado) doc.addImage(this.lavado, "JPEG", 0, 0, A4_W, 28, "lavado", "FAST");
+
+    // Cuaderno sencillo: la foto, la cabecera con el mandala y el número de página. Nada más.
+    if (this.sencillo !== null) {
+      this.marcoSencillo();
+      this.y = 40;
+      return;
+    }
 
     // Informe: el marco propio (foto alrededor, píldora de cabecera y caja de papel). Nada más.
     if (this.informe) {
@@ -501,6 +517,36 @@ export class Taller {
     doc.text(String(this.pagina), A4_W - MARGEN, A4_H - 12, { align: "right" });
   }
 
+  /** true = cuaderno sencillo (sin portada ni cajas). */
+  get esSencillo(): boolean { return this.sencillo !== null; }
+
+  /** Cabecera del cuaderno sencillo: mandala a la izquierda; a su derecha, el nombre y debajo «María Escribano». */
+  private marcoSencillo(): void {
+    const doc = this.doc;
+    const t = this.tema;
+    if (this.mandalaTenido) doc.addImage(this.mandalaTenido, "PNG", MARGEN, 9, 14, 14, "mandala", "FAST");
+    const x = MARGEN + 18;
+    if (this.sencillo) {
+      this.fuente("bold", 12.5, t.tinta);
+      doc.text(this.sencillo, x, 15.2);
+    }
+    this.versalitas("María Escribano", x, this.sencillo ? 20.4 : 17.2, 7.2, t.tinta);
+    doc.setDrawColor(...t.tinta);
+    doc.setLineWidth(0.25);
+    doc.line(MARGEN, 27, A4_W - MARGEN, 27);
+    this.fuente("normal", 9, t.tinta);
+    doc.text(String(this.pagina), A4_W - MARGEN, A4_H - 12, { align: "right" });
+  }
+
+  /** Raya horizontal fina, elegante, a todo el ancho: separa un tema o un ejercicio del siguiente. */
+  private rayaTema(): void {
+    this.y += 4;
+    this.doc.setDrawColor(...this.tema.tinta);
+    this.doc.setLineWidth(0.25);
+    this.doc.line(MARGEN, this.y, A4_W - MARGEN, this.y);
+    this.y += 9;
+  }
+
   /** Título de un informe: grande, con su filete y, debajo, para quién es y la fecha. */
   tituloInforme(titulo: string, para?: string): void {
     const doc = this.doc;
@@ -553,6 +599,20 @@ export class Taller {
     const doc = this.doc;
     const t = this.tema;
     const cx = A4_W / 2;
+
+    // Cuaderno sencillo: no hay portada; la primera hoja abre directamente con el título.
+    if (this.sencillo !== null) {
+      this.nuevaPagina();
+      this.fuente("bold", 22, t.tinta);
+      (doc.splitTextToSize(o.titulo, ANCHO) as string[]).forEach((l) => { doc.text(l, MARGEN, this.y); this.y += 9.5; });
+      if (o.subtitulo) {
+        this.fuente("italic", 11.5, t.tinta);
+        (doc.splitTextToSize(o.subtitulo, ANCHO) as string[]).forEach((l) => { doc.text(l, MARGEN, this.y); this.y += 5.6; });
+      }
+      this.versalitas(this.fecha, MARGEN, this.y + 3, 7.6, t.tinta);
+      this.y += 10;
+      return;
+    }
 
     doc.addImage(this.portadaImg, "JPEG", 0, 0, A4_W, A4_H, "portada", "FAST");
 
@@ -632,6 +692,19 @@ export class Taller {
     const ac = color ?? t.acento;
     this.capituloNum++;
     this.reservar(subtitulo ? 46 : 36);
+    if (this.sencillo !== null) {
+      // Sin panel ni numeral: raya, título y (si lo hay) el subtítulo en cursiva.
+      if (this.y > 52) this.rayaTema(); else this.y += 2;
+      this.fuente("bold", 15, t.tinta);
+      doc.text(titulo, MARGEN, this.y);
+      this.y += 8;
+      if (subtitulo) {
+        this.fuente("italic", 10.5, t.tinta);
+        (doc.splitTextToSize(subtitulo, ANCHO) as string[]).forEach((x) => { this.reservar(6); doc.text(x, MARGEN, this.y); this.y += 5.4; });
+        this.y += 3;
+      }
+      return;
+    }
     this.y += 6;
 
     const alto = 15;
@@ -987,17 +1060,19 @@ export class Taller {
     this.reservar(alto + 5);
 
     const arriba = this.y - 3.5;
-    conAlfa(doc, t.oscuro ? 0.13 : 0.05, () => {
+    if (this.sencillo === null) {
+      conAlfa(doc, t.oscuro ? 0.13 : 0.05, () => {
+        doc.setFillColor(...t.acento);
+        doc.roundedRect(MARGEN, arriba, ANCHO, alto, 2.8, 2.8, "F");
+      });
+      conAlfa(doc, t.oscuro ? 0.5 : 0.35, () => {
+        doc.setDrawColor(...t.acento);
+        doc.setLineWidth(0.2);
+        doc.roundedRect(MARGEN, arriba, ANCHO, alto, 2.8, 2.8, "S");
+      });
       doc.setFillColor(...t.acento);
-      doc.roundedRect(MARGEN, arriba, ANCHO, alto, 2.8, 2.8, "F");
-    });
-    conAlfa(doc, t.oscuro ? 0.5 : 0.35, () => {
-      doc.setDrawColor(...t.acento);
-      doc.setLineWidth(0.2);
-      doc.roundedRect(MARGEN, arriba, ANCHO, alto, 2.8, 2.8, "S");
-    });
-    doc.setFillColor(...t.acento);
-    doc.roundedRect(MARGEN, arriba, 2.1, alto, 1.05, 1.05, "F");
+      doc.roundedRect(MARGEN, arriba, 2.1, alto, 1.05, 1.05, "F");
+    }
 
     let yy = arriba + 8.5;
     if (lt.length) {
@@ -1075,6 +1150,7 @@ export class Taller {
   /** Separador de aire: rombo entre dos filetes. */
   divisor(): void {
     this.reservar(14);
+    if (this.sencillo !== null) { this.rayaTema(); return; }
     this.y += 5;
     divisorRombo(this.doc, A4_W / 2, this.y, 40, this.tema.acentoSuave);
     this.y += 10;
@@ -1088,7 +1164,7 @@ export class Taller {
     this.reservar(alto + (pie ? 14 : 6));
     const arriba = this.y;
     const t = this.tema;
-    conAlfa(this.doc, t.oscuro ? 0.1 : 0.04, () => {
+    if (this.sencillo === null) conAlfa(this.doc, t.oscuro ? 0.1 : 0.04, () => {
       this.doc.setFillColor(...t.acento);
       this.doc.roundedRect(MARGEN, arriba, ANCHO, alto, 3, 3, "F");
     });
@@ -1231,9 +1307,12 @@ export class Taller {
   /** Frase de cierre, centrada y en cursiva, con su rombo encima. */
   cierre(texto: string): void {
     this.reservar(34);
-    this.y += 6;
-    divisorRombo(this.doc, A4_W / 2, this.y, 40, this.tema.acentoSuave);
-    this.y += 11;
+    if (this.sencillo !== null) { this.rayaTema(); }
+    else {
+      this.y += 6;
+      divisorRombo(this.doc, A4_W / 2, this.y, 40, this.tema.acentoSuave);
+      this.y += 11;
+    }
     this.fuente("italic", 11.5, this.tema.tintaSuave);
     const l = this.doc.splitTextToSize(texto, ANCHO - 26) as string[];
     l.forEach((x) => { this.doc.text(x, A4_W / 2, this.y, { align: "center" }); this.y += 6; });

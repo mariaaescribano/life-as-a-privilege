@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { Reveal } from "../../components/global/Reveal";
+import BotonCita from "../../components/global/BotonCita";
 import { focoBlanco } from "../../components/global/foco";
 import { BotonPaso } from "../../components/metodo/BotonPaso";
 import { DisciplinaBgLayer, hasDisciplinaBg } from "../../components/global/DisciplinaBgLayer";
@@ -46,7 +47,7 @@ import { TemaProfundizaModal } from "../../components/metodo/TemaProfundizaModal
 import { MandalaTinte } from "../../components/global/MandalaTinte";
 import { BotonesLectura } from "../../components/web/QueEsCartaAstral";
 import TituloSeccion from "../../components/global/TituloSeccion";
-import { BandaParalaje, FotoPsico, BotonReserva } from "../../components/web/PsicologiaVida";
+import { BandaParalaje, FotoPsico } from "../../components/web/PsicologiaVida";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // /disciplina/:disciplina — PORTADA COMÚN de una disciplina.
@@ -310,8 +311,8 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
 
           {/* Sobre el beige: la frase a todo lo ancho, en cursiva y negrita. */}
           <Reveal inView direction="up" distance={20} duration={1} w="100%">
-            <Text color={FONDO_PAGINA_TURQUESA} textAlign="center" fontStyle="italic" fontWeight="700" w="100%" px={{ base: 6, md: 10, lg: 16 }} py={{ base: 14, md: 20 }} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.4" letterSpacing="0.01em">
-              <PalabrasVivas texto={t("fisioPortada.p3")} total={1.6} />
+            <Text color={FONDO_PAGINA_TURQUESA} textAlign="center" whiteSpace="pre-line" fontWeight="500" w="100%" px={{ base: 6, md: 10, lg: 16 }} py={{ base: 14, md: 20 }} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.4" letterSpacing="0.01em">
+              <PalabrasVivas texto={t("fisioPortada.p3")} total={1.6} cursivas />
             </Text>
           </Reveal>
 
@@ -384,6 +385,8 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             >
               {/* El mármol de la página (el mismo de las bandas), a resolución completa; respira con un zoom lento al pasar el puntero. */}
               <Box position="absolute" inset={0} transition="transform 1.2s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "scale(1.08)" }} bgImage={`url(${MARMOL_FISIO})`} bgSize="cover" bgPosition="center" />
+              {/* Un poco de blur (~10 %) sobre el mármol: se sigue viendo, pero suave. */}
+              <Box position="absolute" inset={0} pointerEvents="none" aria-hidden="true" sx={{ backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
               <Box position="relative" zIndex={1} transition="transform 1.4s cubic-bezier(0.22,1,0.36,1)" _groupHover={{ transform: "rotate(45deg) scale(1.08)" }}>
                 <MandalaTinte h={{ base: "34px", md: "42px" }} color={FONDO_PAGINA_TURQUESA} />
               </Box>
@@ -470,36 +473,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
             pb={{ base: 20, md: 28 }}
           >
             <Reveal inView direction="up" distance={16} duration={0.9} delay={0.15}>
-              <Flex
-                as="button"
-                type="button"
-                onClick={() => navigate("/reservar-cita")}
-                align="center"
-                justify="center"
-                gap={{ base: 4, md: 6 }}
-                px={{ base: 6, md: 10 }}
-                py="14px"
-                borderRadius={{ base: "40px", md: "full" }}
-                maxW="100%"
-                bg="transparent"
-                color={FONDO_PAGINA_TURQUESA}
-                border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
-                fontFamily="'EB Garamond', serif"
-                fontWeight="700"
-                fontSize={{ base: "sm", md: "lg" }}
-                letterSpacing={{ base: "0.1em", md: "0.16em" }}
-                textTransform="uppercase"
-                textAlign="left"
-                lineHeight="1.3"
-                cursor="pointer"
-                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), background 0.3s ease"
-                _hover={{ transform: "translateY(-2px)", bg: `${FONDO_PAGINA_TURQUESA}14` }}
-                _active={{ transform: "translateY(0) scale(0.99)" }}
-                _focusVisible={focoBlanco}
-              >
-                <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
-                <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
-              </Flex>
+              <BotonCita retraso={1.2} />
             </Reveal>
           </Flex>
         </Box>
@@ -525,35 +499,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           {/* Debajo del mármol: el botón de reservar (la línea del tiempo de pensadores está quitada por ahora). */}
           <Flex direction="column" align="center" gap={{ base: 6, md: 8 }} maxW="900px" mx="auto" w="100%" px={{ base: 6, md: 10 }} pt={{ base: 14, md: 20 }} pb={{ base: 20, md: 28 }} textAlign="center">
             <Reveal inView once direction="up" distance={16} duration={0.9} delay={0.2}>
-              <Flex
-                as="button"
-                type="button"
-                onClick={() => navigate("/reservar-cita")}
-                align="center"
-                justify="center"
-                gap={{ base: 4, md: 6 }}
-                mt={{ base: 4, md: 6 }}
-                px={{ base: 8, md: 10 }}
-                py="14px"
-                borderRadius="full"
-                bg="transparent"
-                color={FONDO_PAGINA_TURQUESA}
-                border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`}
-                fontFamily="'EB Garamond', serif"
-                fontWeight="700"
-                fontSize={{ base: "md", md: "lg" }}
-                letterSpacing="0.16em"
-                textTransform="uppercase"
-                lineHeight="1.3"
-                cursor="pointer"
-                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), background 0.3s ease"
-                _hover={{ transform: "translateY(-2px)", bg: `${FONDO_PAGINA_TURQUESA}14` }}
-                _active={{ transform: "translateY(0) scale(0.99)" }}
-                _focusVisible={focoBlanco}
-              >
-                <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
-                {t("welcome.hero.pedirCita")}
-              </Flex>
+              <BotonCita retraso={1.2} mt={{ base: 4, md: 6 }} />
             </Reveal>
           </Flex>
         </Box>
@@ -602,12 +548,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
           {/* Abajo del todo: el botón de reservar la primera sesión. */}
           <Flex direction="column" align="center" maxW="1180px" mx="auto" w="100%" px={{ base: 6, md: 10, lg: 16 }} pb={{ base: 20, md: 28 }}>
             <Reveal inView direction="up" distance={16} duration={0.9}>
-              <BotonReserva onClick={() => navigate("/reservar-cita")} color={FONDO_PAGINA_TURQUESA} ancho="auto">
-                <Flex align="center" gap={{ base: 3, md: 5 }}>
-                  <MandalaTinte h="26px" color={FONDO_PAGINA_TURQUESA} />
-                  <Box as="span" textAlign={{ base: "left", md: "center" }} sx={{ textWrap: "balance" }}>{t("welcome.hero.pedirCita")}</Box>
-                </Flex>
-              </BotonReserva>
+              <BotonCita retraso={1.2} />
             </Reveal>
           </Flex>
         </Box>

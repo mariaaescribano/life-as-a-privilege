@@ -328,7 +328,7 @@ export default function MetodoPsicologiaMapa() {
                 bgColor={`${neuropsicologiaBg}f0`}
                 color={neuropsicologiaTxt}
                 nom={neuropsicologiaNom}
-                step={{ current: 24, total: 29 }}
+                step={{ current: 21, total: 26 }}
                 mb={0}
                 boxShadow={glowHeader}
                 prev={{ label: `← ${t("metodo.psico.paso.atrevete")}`, onClick: () => ir("miedos-preguntas") }}
@@ -352,10 +352,6 @@ export default function MetodoPsicologiaMapa() {
                 <Flex position="relative" zIndex={1} direction="column" align="center" gap={4}
                       px={{ base: 7, md: 11 }} py={{ base: 12, md: 16 }} textAlign="center">
                   <Text color={TINTA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" lineHeight="1.7" style={{ textShadow: INK_SHADOW }}>{t("metodo.psico.sinRelaciones")}</Text>
-                  <Box as="button" onClick={() => ir("integracion")} px={6} py={2.5} borderRadius="full" bg={TINTA} color={PAPEL}
-                       fontWeight="700" fontSize={{ base: "sm", md: "md" }} letterSpacing="0.04em" cursor="pointer"
-                       boxShadow={`0 2px 14px rgba(0,0,0,0.22), 0 0 16px ${TINTA}3a`} transition="all 0.18s"
-                       _hover={{ transform: "translateY(-2px)" }}>{t("metodo.psico.irARelacion")}</Box>
                 </Flex>
               </Box>
             ) : (

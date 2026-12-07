@@ -175,12 +175,9 @@ const MetodoPsicologiaHuellas = lazyConMetodo(() => import("./app/metodo/MetodoP
 const MetodoPsicologiaNudos = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaNudos"));
 const MetodoPsicologiaHuellasNudos = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaHuellasNudos"));
 const MetodoPsicologiaHeridasLista = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaHeridasLista"));
-const MetodoPsicologiaIntegracion = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaIntegracion"));
 const MetodoPsicologiaRelacionesLista = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaRelacionesLista"));
 const MetodoPsicologiaMapa = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaMapa"));
-const MetodoPsicologiaRegulacion = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaRegulacion"));
 const MetodoPsicologiaDones = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaDones"));
-const MetodoPsicologiaDonesEspejo = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaDonesEspejo"));
 const MetodoPsicologiaDonesLista = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaDonesLista"));
 const MetodoPsicologiaMiedos = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaMiedos"));
 const MetodoPsicologiaMiedosPreguntas = lazyConMetodo(() => import("./app/metodo/MetodoPsicologiaMiedosPreguntas"));
@@ -306,8 +303,15 @@ import { RegistroActividad } from "./components/global/RegistroActividad";
 // Va EAGER a propósito: es justo lo que hay que poder pintar antes de que llegue
 // lo demás.
 import { LifeLoading } from "./components/global/LifeLoading";
+import { FisiologiaLoading } from "./components/metodo/comicLoaders";
 import TituloPestana from "./components/global/TituloPestana";
 import LimpiarRastroLectura from "./components/global/LimpiarRastroLectura";
+
+// Espera de la descarga de cada página: en el recorrido de Fisiología SIEMPRE el corazón (nunca el mandala).
+function CargandoRuta() {
+  const { pathname } = useLocation();
+  return /^\/(metodo|recorrido|espacio)\/fisiologia(\/|$)/i.test(pathname) ? <FisiologiaLoading /> : <LifeLoading />;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -419,7 +423,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
         cuando se entra en ella. Mientras llega, se ve la pantalla de carga de la
         casa. Antes todo iba en un unico bundle de 6 MB que habia que bajar
         entero para ver la portada. */}
-    <Suspense fallback={<LifeLoading />}>
+    <Suspense fallback={<CargandoRuta />}>
     {/* En /antigua todo va detrás de GuardiaAntigua (solo la cuenta de ANTIGUA_EMAILS) y sin registro. */}
     {(antigua ? (c: React.ReactNode) => <GuardiaAntigua>{c}</GuardiaAntigua> : (c: React.ReactNode) => <>{c}</>)(
     <Routes>
@@ -581,12 +585,9 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/metodo/psicologia/:experienciaId/nudos" element={<PrivateRoute><MetodoPsicologiaNudos /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/huellas-nudos" element={<PrivateRoute><MetodoPsicologiaHuellasNudos /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/heridas-lista" element={<PrivateRoute><MetodoPsicologiaHeridasLista /></PrivateRoute>} />
-      <Route path="/metodo/psicologia/:experienciaId/integracion" element={<PrivateRoute><MetodoPsicologiaIntegracion /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/relaciones-lista" element={<PrivateRoute><MetodoPsicologiaRelacionesLista /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/mapa" element={<PrivateRoute><MetodoPsicologiaMapa /></PrivateRoute>} />
-      <Route path="/metodo/psicologia/:experienciaId/regulacion" element={<PrivateRoute><MetodoPsicologiaRegulacion /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/dones" element={<PrivateRoute><MetodoPsicologiaDones /></PrivateRoute>} />
-      <Route path="/metodo/psicologia/:experienciaId/dones-espejo" element={<PrivateRoute><MetodoPsicologiaDonesEspejo /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/dones-lista" element={<PrivateRoute><MetodoPsicologiaDonesLista /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/miedos" element={<PrivateRoute><MetodoPsicologiaMiedos /></PrivateRoute>} />
       <Route path="/metodo/psicologia/:experienciaId/miedos-preguntas" element={<PrivateRoute><MetodoPsicologiaMiedosPreguntas /></PrivateRoute>} />

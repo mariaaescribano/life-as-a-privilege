@@ -120,7 +120,7 @@ export default function MetodoPsicologiaHeridasLista() {
             bgColor={`${neuropsicologiaBg}f0`}
             color={neuropsicologiaTxt}
             nom={neuropsicologiaNom}
-            step={{ current: 15, total: 29 }}
+            step={{ current: 15, total: 26 }}
             mb={0}
             boxShadow={glowHeader}
             prev={{ label: `← ${t("metodo.psico.paso.heridas")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/huellas-nudos`); } }}
@@ -161,11 +161,11 @@ export default function MetodoPsicologiaHeridasLista() {
       {/* Cómic «Narrar» — se muestra entre Tus heridas y Narra: ya tiene sus
           heridas con nombre, y aquí se explica por qué contarlas cambia algo
           aunque no cambie los hechos. Al terminarlo (o pulsar «Continuar →»)
-          avanza a /regulacion. */}
+          avanza a /relaciones-lista. */}
       <ComicPasoModal
         isOpen={comicOpen}
         onClose={() => setComicOpen(false)}
-        onContinue={async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/regulacion`); }}
+        onContinue={async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/relaciones-lista`); }}
         vinetas={comicVinetas}
         continueLabel={t("comun.continuar")}
         botonNitido

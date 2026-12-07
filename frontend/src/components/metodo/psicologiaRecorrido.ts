@@ -108,7 +108,7 @@ export interface PasoRecorrido {
   bloqueado?: boolean;
 }
 
-/** Los 29 pasos del recorrido, con los títulos ya en el idioma activo.
+/** Los 26 pasos del recorrido, con los títulos ya en el idioma activo.
  *  Es una FUNCIÓN y no un array: un array de nivel de módulo se calcula una vez
  *  al importar el fichero y se quedaría con los títulos congelados en el idioma
  *  de arranque. Quien lo pinte tiene que llamar a `useIdioma()` para volver a
@@ -129,20 +129,17 @@ export const psicologiaIndice = (): PasoRecorrido[] => [
   { n: 13, titulo: traducir("metodo.psico.paso.necesidades"),   ruta: (id) => `/metodo/psicologia/${id}/necesidades` },
   { n: 14, titulo: traducir("metodo.psico.paso.heridas"),       ruta: (id) => `/metodo/psicologia/${id}/huellas-nudos` },
   { n: 15, titulo: traducir("metodo.psico.paso.tusHeridas"),    ruta: (id) => `/metodo/psicologia/${id}/heridas-lista` },
-  { n: 16, titulo: traducir("metodo.psico.narra"),              ruta: (id) => `/metodo/psicologia/${id}/regulacion` },
-  { n: 17, titulo: traducir("metodo.psico.paso.relacion"),      ruta: (id) => `/metodo/psicologia/${id}/integracion` },
-  { n: 18, titulo: traducir("metodo.psico.tusRelaciones"),      ruta: (id) => `/metodo/psicologia/${id}/relaciones-lista` },
-  { n: 19, titulo: traducir("metodo.psico.paso.recuerdate"),    ruta: (id) => `/metodo/psicologia/${id}/dones` },
-  { n: 20, titulo: traducir("metodo.psico.paso.dones"),         ruta: (id) => `/metodo/psicologia/${id}/dones-espejo` },
-  { n: 21, titulo: traducir("metodo.psico.tusDones"),           ruta: (id) => `/metodo/psicologia/${id}/dones-lista` },
-  { n: 22, titulo: traducir("metodo.psico.paso.miedos"),        ruta: (id) => `/metodo/psicologia/${id}/miedos` },
-  { n: 23, titulo: traducir("metodo.psico.paso.atrevete"),      ruta: (id) => `/metodo/psicologia/${id}/miedos-preguntas` },
-  { n: 24, titulo: traducir("metodo.psico.paso.integracion"),   ruta: (id) => `/metodo/psicologia/${id}/mapa` },
-  { n: 25, titulo: traducir("metodo.psico.paso.compromiso"),    ruta: (id) => `/metodo/psicologia/${id}/compromiso` },
-  { n: 26, titulo: traducir("metodo.psico.paso.carta"),         ruta: (id) => `/metodo/psicologia/${id}/brujula` },
-  { n: 27, titulo: traducir("metodo.psico.paso.sintesis"),      ruta: (id) => `/metodo/psicologia/${id}/sintesis` },
-  { n: 28, titulo: traducir("metodo.psico.paso.emociones"),     ruta: (id) => `/metodo/psicologia/${id}/emociones` },
-  { n: 29, titulo: traducir("metodo.psico.paso.cursosCorto"),   ruta: (id) => `/metodo/psicologia/${id}/cursos` },
+  { n: 16, titulo: traducir("metodo.psico.tusRelaciones"),      ruta: (id) => `/metodo/psicologia/${id}/relaciones-lista` },
+  { n: 17, titulo: traducir("metodo.psico.paso.recuerdate"),    ruta: (id) => `/metodo/psicologia/${id}/dones` },
+  { n: 18, titulo: traducir("metodo.psico.tusDones"),           ruta: (id) => `/metodo/psicologia/${id}/dones-lista` },
+  { n: 19, titulo: traducir("metodo.psico.paso.miedos"),        ruta: (id) => `/metodo/psicologia/${id}/miedos` },
+  { n: 20, titulo: traducir("metodo.psico.paso.atrevete"),      ruta: (id) => `/metodo/psicologia/${id}/miedos-preguntas` },
+  { n: 21, titulo: traducir("metodo.psico.paso.integracion"),   ruta: (id) => `/metodo/psicologia/${id}/mapa` },
+  { n: 22, titulo: traducir("metodo.psico.paso.compromiso"),    ruta: (id) => `/metodo/psicologia/${id}/compromiso` },
+  { n: 23, titulo: traducir("metodo.psico.paso.carta"),         ruta: (id) => `/metodo/psicologia/${id}/brujula` },
+  { n: 24, titulo: traducir("metodo.psico.paso.sintesis"),      ruta: (id) => `/metodo/psicologia/${id}/sintesis` },
+  { n: 25, titulo: traducir("metodo.psico.paso.emociones"),     ruta: (id) => `/metodo/psicologia/${id}/emociones` },
+  { n: 26, titulo: traducir("metodo.psico.paso.cursosCorto"),   ruta: (id) => `/metodo/psicologia/${id}/cursos` },
 ];
 
 /** Total de pasos del recorrido (para las etiquetas X/total). */
@@ -1618,7 +1615,6 @@ export const DES_ESPERANZA = {
 };
 
 /** Ruta pública del audio de estimulación bilateral (auriculares recomendados). */
-export const REGULACION_AUDIO_SRC = "/audio/estimulacion-bilateral.mp3";
 
 export const REGULACION = {
   titulo: "Narra",

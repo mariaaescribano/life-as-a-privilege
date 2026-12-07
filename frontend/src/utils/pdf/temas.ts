@@ -77,6 +77,17 @@ export const TEMA_PSICOLOGIA: Tema = {
   veloPortada: ["rgba(44,20,8,0.58)", "rgba(44,20,8,0.34)", "rgba(44,20,8,0.72)"],
 };
 
+/* ── Psicología · cuaderno sencillo: toda la letra y los filetes en marrón chocolate ── */
+const CHOCO: RGB = [59, 36, 24];
+export const TEMA_PSICOLOGIA_SENCILLO: Tema = {
+  ...TEMA_PSICOLOGIA,
+  tinta: CHOCO,
+  tintaSuave: CHOCO,
+  apagado: CHOCO,
+  acento: CHOCO,
+  acentoSuave: CHOCO,
+};
+
 /* ── Nutrición ────────────────────────────────────────────────────────────── */
 export const TEMA_NUTRICION: Tema = {
   disciplina: "Alimentación",

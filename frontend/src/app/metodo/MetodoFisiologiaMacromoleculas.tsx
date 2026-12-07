@@ -27,7 +27,7 @@ import {
   fisiologiaBg,
   fisiologiaNom,
   fisiologiaTxt,
-  FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const MBox = motion(Box);
 
@@ -658,8 +658,8 @@ export default function MetodoFisiologiaMacromoleculas() {
 
           {!activa && (
             <MBox initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} textAlign="center">
-              <Text color="white" fontSize={{ base: "xl", md: "2xl" }} fontWeight="400" fontStyle="italic" mt={1}
-                    letterSpacing="0.02em" maxW="640px" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "xl", md: "2xl" }} fontWeight="400" fontStyle="italic" mt={1}
+                    letterSpacing="0.02em" maxW="640px">
                 <PalabrasVivas texto={t("fisiologia.macro.intro")} />
               </Text>
             </MBox>

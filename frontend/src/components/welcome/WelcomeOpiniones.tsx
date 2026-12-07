@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { keyframes } from "@emotion/react";
-import { Box, Flex, Text } from "@chakra-ui/react";
+import { Box, Flex, Grid, Text, useBreakpointValue } from "@chakra-ui/react";
 import { Reveal } from "../global/Reveal";
 import { API_URL, FONDO_PAGINA_TURQUESA as T } from "../../GlobalVariables";
 import type { Opinion } from "../../dtos/opinion.type";
@@ -51,6 +51,8 @@ const WelcomeOpiniones = () => {
   const [opiniones, setOpiniones] = useState<Opinion[]>([]);
   const [cargando, setCargando] = useState(true);
   const [index, setIndex] = useState(0);
+  // Ordenador: 3 experiencias a la vez; móvil: 1 con las flechas a los lados.
+  const porVista = useBreakpointValue({ base: 1, md: 3 }) ?? 1;
 
   useEffect(() => {
     fetch(`${API_URL}/opinion`)
@@ -75,15 +77,43 @@ const WelcomeOpiniones = () => {
   if (opiniones.length === 0) return null;
 
   const total = opiniones.length;
-  const indice = Math.min(index, total - 1);
-  const actual = opiniones[indice];
-  const mover = (sentido: 1 | -1) => setIndex((i) => (i + sentido + total) % total);
+  const visibles = Math.min(porVista, total);
+  const paginas = Math.ceil(total / visibles);
+  const pagina = Math.min(Math.floor(index / visibles), paginas - 1);
+  const inicio = pagina * visibles;
+  const grupo = Array.from({ length: visibles }, (_, k) => opiniones[(inicio + k) % total]);
+  const mover = (sentido: 1 | -1) => setIndex((((pagina + sentido + paginas) % paginas) * visibles));
+
+  const tarjeta = (o: Opinion, k: number) => (
+    <Flex
+      key={`${inicio}-${k}`}
+      direction="column"
+      gap={4}
+      w="100%"
+      h="100%"
+      minW={0}
+      px={{ base: 6, md: 7, lg: 8 }}
+      py={{ base: 7, md: 8 }}
+      borderRadius="2xl"
+      bg="transparent"
+      border={`1.5px solid ${T}55`}
+      animation={`${fundido} 0.45s ease`}
+    >
+      <Text color={T} fontFamily="'EB Garamond', serif" fontSize={{ base: "md", md: "lg", lg: "xl" }} lineHeight="1.65" fontStyle="italic" flex="1">
+        {o.texto}
+      </Text>
+      <Box h="1px" w="64px" bgGradient={`linear(to-r, ${T}cc, ${T}00)`} />
+      <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.06em">
+        {o.nombre}
+      </Text>
+    </Flex>
+  );
 
   return (
     <Box w="100%">
       {/* Tercer apartado: con la foto de mármol de fondo. */}
       <BandaFoto>
-      <Flex direction="column" align="center" maxW="1180px" mx="auto" px={{ base: 5, md: 10, lg: 16 }} gap={{ base: 6, md: 8 }}>
+      <Flex direction="column" align="center" maxW="1180px" w="100%" mx="auto" px={{ base: 4, md: 10, lg: 16 }} gap={{ base: 6, md: 8 }}>
         <Reveal inView direction="up" distance={20} blur duration={1}>
           <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" textAlign="center" fontSize={{ base: "md", md: "lg", lg: "xl" }} letterSpacing="0.04em">
             {t("opiniones.titulo")}
@@ -92,37 +122,30 @@ const WelcomeOpiniones = () => {
 
         <Reveal inView direction="up" distance={30} scaleFrom={0.97} duration={1.1} delay={0.15} w="100%">
           <Flex direction="column" align="center" gap={{ base: 5, md: 6 }} w="100%">
-            {/* Una experiencia cada vez; key={indice} repite el fundido al cambiar. */}
-            <Flex
-              key={indice}
-              direction="column"
-              gap={4}
-              w="100%"
-              maxW="720px"
-              px={{ base: 6, md: 10 }}
-              py={{ base: 7, md: 10 }}
-              borderRadius="2xl"
-              bg="transparent"
-              border={`1.5px solid ${T}55`}
-              animation={`${fundido} 0.45s ease`}
-            >
-              <Text color={T} fontFamily="'EB Garamond', serif" fontSize={{ base: "md", md: "xl" }} lineHeight="1.65" fontStyle="italic">
-                {actual.texto}
-              </Text>
-              <Box h="1px" w="64px" bgGradient={`linear(to-r, ${T}cc, ${T}00)`} />
-              <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.06em">
-                {actual.nombre}
-              </Text>
-            </Flex>
+            {visibles === 1 ? (
+              // Móvil: las flechas a los lados de la tarjeta.
+              <Flex align="center" gap={2} w="100%">
+                {total > 1 && <Flecha dir="izq" onClick={() => mover(-1)} label="‹" />}
+                <Box flex="1" minW={0}>{tarjeta(grupo[0], 0)}</Box>
+                {total > 1 && <Flecha dir="dcha" onClick={() => mover(1)} label="›" />}
+              </Flex>
+            ) : (
+              // Ordenador: tres a la vez, todas del mismo alto (la fila se iguala sola).
+              <Grid templateColumns={`repeat(${visibles}, 1fr)`} gap={6} w="100%" alignItems="stretch">
+                {grupo.map(tarjeta)}
+              </Grid>
+            )}
 
-            {/* Flechas debajo y el contador 1/15 en medio. */}
-            <Flex align="center" justify="center" gap={5}>
-              <Flecha dir="izq" onClick={() => mover(-1)} label="‹" />
-              <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.1em" minW="64px" textAlign="center">
-                {indice + 1}/{total}
-              </Text>
-              <Flecha dir="dcha" onClick={() => mover(1)} label="›" />
-            </Flex>
+            {/* Solo ordenador: flechas debajo y el contador en medio. */}
+            {visibles > 1 && paginas > 1 && (
+              <Flex align="center" justify="center" gap={5}>
+                <Flecha dir="izq" onClick={() => mover(-1)} label="‹" />
+                <Text color={T} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.1em" minW="64px" textAlign="center">
+                  {pagina + 1}/{paginas}
+                </Text>
+                <Flecha dir="dcha" onClick={() => mover(1)} label="›" />
+              </Flex>
+            )}
           </Flex>
         </Reveal>
       </Flex>

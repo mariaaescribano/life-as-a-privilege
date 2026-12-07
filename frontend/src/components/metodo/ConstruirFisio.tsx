@@ -17,7 +17,7 @@ import { IndiceFisiologia } from "./IndiceFisiologia";
 import { BotonCompania } from "../global/BotonCompania";
 import { Reveal } from "../global/Reveal";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Componente reutilizable de "ensamblar el siguiente nivel": arrastras unas
@@ -286,10 +286,9 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
           <AnimatePresence>
             {!completo && (
               <MBox key="instr" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} textAlign="center">
-                <Text color={fisiologiaTxt} fontSize={{ base: "lg", md: "xl" }} fontWeight="600"
-                      style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}>{props.introTitulo ? <LetrasVivas texto={props.introTitulo} entrada onda={false} pasoEntrada={0.035} /> : props.introTitulo}</Text>
-                <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
-                      maxW="620px" style={{ textShadow: "0 1px 10px rgba(0,0,0,0.35)" }}><PalabrasVivas texto={props.instruccion} retraso={0.35} /></Text>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "lg", md: "xl" }} fontWeight="600">{props.introTitulo ? <LetrasVivas texto={props.introTitulo} entrada onda={false} pasoEntrada={0.035} /> : props.introTitulo}</Text>
+                <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" mt={1}
+                      maxW="620px"><PalabrasVivas texto={props.instruccion} retraso={0.35} /></Text>
               </MBox>
             )}
           </AnimatePresence>

@@ -4,7 +4,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { IndiceAstrologia } from "../../components/metodo/IndiceAstrologia";
-import { RecorridoLoading } from "../../components/metodo/RecorridoLoading";
+import { LifeLoading } from "../../components/global/LifeLoading";
 import { MetodoStepHeader, glowHeaderDisciplina } from "../../components/metodo/MetodoStepHeader";
 import { CursoCardDetalle } from "../../components/aprendizaje/CursoCardDetalle";
 import { CursosGrid } from "../../components/aprendizaje/CursosGrid";
@@ -76,7 +76,7 @@ export default function MetodoAstrologiaCursos() {
   // fondo difuminado + spinner blanco), en vez de un spinner suelto que chocaba
   // con el header. La página no se muestra hasta estar todo listo.
   if (loading || !fotosListas) {
-    return <RecorridoLoading />;
+    return <LifeLoading variant="private" soloFlor />;
   }
 
   return (

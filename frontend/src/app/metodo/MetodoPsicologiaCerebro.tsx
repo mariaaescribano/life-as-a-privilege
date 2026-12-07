@@ -21,6 +21,7 @@
 // El aviso de que esto NO es un escáner va en la página, en su caja, no en letra
 // pequeña (ver CEREBRO_AVISO).
 // ─────────────────────────────────────────────────────────────────────────
+import { FONDO_PAGINA_TURQUESA as CHOCO } from "../../GlobalVariables";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
@@ -128,7 +129,7 @@ export default function MetodoPsicologiaCerebro() {
               bgColor={`${neuropsicologiaBg}f0`}
               color={neuropsicologiaTxt}
               nom={neuropsicologiaNom}
-              step={{ current: 7, total: 29 }}
+              step={{ current: 7, total: 26 }}
               mb={0}
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.paso.desResultado")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/des-resultado`) }}
@@ -151,7 +152,7 @@ export default function MetodoPsicologiaCerebro() {
 
             {/* ── El aviso, a la vista y no en letra pequeña ── */}
             <Reveal inView once amount={0.2} direction="up" distance={20} duration={0.7} w="100%">
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
+            <Text color={CHOCO} fontSize={{ base: "sm", md: "md" }} fontStyle="italic"
                   textAlign="center" lineHeight="1.7" maxW="620px" mx="auto">
               {CEREBRO_AVISO}
             </Text>

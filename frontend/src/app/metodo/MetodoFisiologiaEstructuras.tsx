@@ -28,7 +28,7 @@ import {
   fisiologiaBg,
   fisiologiaNom,
   fisiologiaTxt,
-  FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+  FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const MBox = motion(Box);
 const PRE = "/recorrido/fisiologia/pre";
@@ -568,7 +568,7 @@ export default function MetodoFisiologiaEstructuras() {
 
           {!activa && (
             <MBox initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} textAlign="center">
-              <Text color="white" fontSize={{ base: "md", md: "lg" }} fontStyle="italic" mt={1}
+              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" mt={1}
                     maxW="640px">
                 <PalabrasVivas texto={t("fisiologia.estructuras.intro")} />
               </Text>

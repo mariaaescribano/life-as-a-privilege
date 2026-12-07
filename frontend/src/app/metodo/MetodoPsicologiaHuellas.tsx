@@ -1,3 +1,4 @@
+import { FONDO_PAGINA_TURQUESA as CHOCO } from "../../GlobalVariables";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text, useBreakpointValue } from "@chakra-ui/react";
@@ -34,7 +35,7 @@ import {
 } from "../../GlobalVariables";
 
 const TINTA = neuropsicologiaTxt;
-const CREMA = "rgba(255,255,255,0.92)";    // texto sobre el fondo teal de la página
+const CREMA = CHOCO; // (antes blanco)    // texto sobre el fondo teal de la página
 const INK_SHADOW = `0 1px 2px #fbf4e8, 0 0 6px #fbf4e8, 0 0 13px ${neuropsicologiaBg}`;
 
 export default function MetodoPsicologiaHuellas() {
@@ -141,7 +142,7 @@ export default function MetodoPsicologiaHuellas() {
           <MetodoStepHeader
             icon={<NeuropsicologiaIcon size={{ base: "38px", md: "52px" }} />}
             title={t("metodo.psico.paso.huellas")}
-            step={{ current: 11, total: 29 }}
+            step={{ current: 11, total: 26 }}
             bgColor={`${neuropsicologiaBg}f0`}
             color={neuropsicologiaTxt}
             nom={neuropsicologiaNom}
@@ -256,7 +257,7 @@ export default function MetodoPsicologiaHuellas() {
               <Reveal inView once amount={0.2} direction="up" distance={30} scaleFrom={0.97} duration={0.7} w="100%" display="flex" justifyContent="center">
               <Flex align="center" justify="center" gap={6} mt={1}>
                 <FlechaPagina dir="prev" disabled={spreadActual === 0} onClick={() => setSpread((s) => Math.max(0, s - 1))} />
-                <Text color={CREMA} fontSize="sm" opacity={0.9} letterSpacing="0.06em" minW="60px" textAlign="center">
+                <Text color={TINTA} fontSize="sm" letterSpacing="0.06em" minW="60px" textAlign="center">
                   {spreadActual + 1} / {totalSpreads}
                 </Text>
                 <FlechaPagina dir="next" disabled={spreadActual >= totalSpreads - 1} onClick={() => setSpread((s) => Math.min(totalSpreads - 1, s + 1))} />
@@ -541,9 +542,9 @@ const FlechaPagina = ({ dir, disabled, onClick }: { dir: "prev" | "next"; disabl
     w="46px"
     h="46px"
     borderRadius="full"
-    bg={`${neuropsicologiaBg}f0`}
-    border={`1px solid ${TINTA}${disabled ? "22" : "66"}`}
-    color={`${TINTA}${disabled ? "55" : "ff"}`}
+    bg={TINTA}
+    border={`1px solid ${TINTA}`}
+    color="#fbf4e8"
     display="flex"
     alignItems="center"
     justifyContent="center"
