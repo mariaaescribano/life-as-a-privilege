@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
-import { FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { FONDO_PAGINA_BEIGE, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 // ─────────────────────────────────────────────────────────────────────────
 // LAS 3 CLAVES · cajas beige apiladas con un punto del color de la letra.
@@ -18,6 +18,7 @@ export function ClavesRapidas({
   claves,
   tinta = "#1a1a1a",
   mb = { base: 5, md: 6 },
+  invertido = false,
 }: {
   /** Las pocas cosas (tres, normalmente) que hay que llevarse de la ficha. */
   claves?: string[];
@@ -28,7 +29,11 @@ export function ClavesRapidas({
    *  en Nutrición el fondo de la disciplina es casi blanco). */
   tinta?: string;
   mb?: any;
+  /** Disciplinas claras (Hinduismo, Psicología, Alimentación): fondo chocolate y letra beige, al revés que el resto. */
+  invertido?: boolean;
 }) {
+  const fondo = invertido ? FONDO_PAGINA_TURQUESA : FONDO_PAGINA_BEIGE;
+  const letra = invertido ? FONDO_PAGINA_BEIGE : tinta;
   if (!claves || claves.length === 0) return null;
   return (
     <Flex direction="column" gap={{ base: 2, md: 2.5 }} mb={mb} w="100%">
@@ -37,7 +42,7 @@ export function ClavesRapidas({
           key={i}
           align="center"
           gap={3}
-          bg={FONDO_PAGINA_BEIGE}
+          bg={fondo}
           borderRadius="lg"
           px={{ base: 3.5, md: 4 }}
           py={{ base: 2, md: 2.5 }}
@@ -46,8 +51,8 @@ export function ClavesRapidas({
           {/* El punto va LIMPIO, sin halo: el glow del color de la disciplina
               está pensado para brillar sobre fondo oscuro, y aquí la caja es
               blanca — se veía como una mancha sucia alrededor del punto. */}
-          <Box flexShrink={0} w="8px" h="8px" borderRadius="full" bg={tinta} />
-          <Text color={tinta} fontWeight={700} fontSize={{ base: "sm", md: "md" }}
+          <Box flexShrink={0} w="8px" h="8px" borderRadius="full" bg={letra} />
+          <Text color={letra} fontWeight={700} fontSize={{ base: "sm", md: "md" }}
                 lineHeight="1.3" letterSpacing="0.01em" fontFamily="'EB Garamond', serif"
                 textAlign="left">
             {c}

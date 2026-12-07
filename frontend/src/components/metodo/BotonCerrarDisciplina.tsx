@@ -44,7 +44,10 @@ export function BotonCerrarDisciplina({
       top={flotante || absoluta ? { base: 3, md: 5 } : undefined}
       right={flotante || absoluta ? { base: 3, md: 5 } : undefined}
       zIndex={zIndex}
-      variant="ghost"
+      variant="unstyled"
+      display="inline-flex"
+      alignItems="center"
+      justifyContent="center"
       borderRadius="full"
       w={{ base: "42px", md: "48px" }}
       h={{ base: "42px", md: "48px" }}
@@ -57,8 +60,9 @@ export function BotonCerrarDisciplina({
       border={`2px solid ${txt}`}
       boxShadow={`0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)`}
       // Siempre igual: sin crecer ni cambiar la luz al pasar el ratón o pulsar.
-      _hover={{ bg: marmol ? "transparent" : bg }}
-      _active={{ bg: marmol ? "transparent" : bg }}
+      // La foto de atrás no cambia nunca: al pasar el ratón solo cae una capa negra muy ligera.
+      _after={{ content: '""', position: "absolute", inset: 0, borderRadius: "full", bg: "transparent", pointerEvents: "none", transition: "background 0.15s ease" }}
+      _hover={{ _after: { bg: "rgba(0,0,0,0.12)" } }}
       _focus={{ boxShadow: `0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)` }}
       _focusVisible={{ boxShadow: `0 0 0 2px ${txt}` }}
       icon={

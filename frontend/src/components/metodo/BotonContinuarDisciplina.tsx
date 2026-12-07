@@ -49,6 +49,8 @@ export function BotonContinuarDisciplina({
       whiteSpace="nowrap"
       cursor="pointer"
       boxShadow={`0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)`}
+      _after={{ content: '""', position: "absolute", inset: 0, borderRadius: "full", bg: "transparent", pointerEvents: "none", transition: "background 0.15s ease" }}
+      _hover={{ _after: { bg: "rgba(0,0,0,0.12)" } }}
       _focus={{ boxShadow: `0 0 12px ${txt}55, 0 2px 10px rgba(0,0,0,0.4)` }}
       _focusVisible={{ boxShadow: `0 0 0 2px ${txt}` }}
     >

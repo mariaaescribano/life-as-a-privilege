@@ -18,7 +18,7 @@ import { comicLoaderPorColor } from "./comicLoaders";
 import { ClavesRapidas } from "./ClavesRapidas";
 import { AvisoLeida } from "./MarcaLeido";
 import { useSinBarraDeScroll } from "../global/sinBarraDeScroll";
-import { astrologiaTxt, nutricionBg, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
+import { astrologiaTxt, nutricionBg, ayurvedaBg, neuropsicologiaBg, FONDO_PAGINA_BEIGE } from "../../GlobalVariables";
 
 // Frontend único del cómic: misma vista, misma maquetación, mismas animaciones.
 // Lo que varía entre cómics son las viñetas (foto + texto) y las acciones
@@ -1354,7 +1354,8 @@ export function ComicViewer({
               {/* Las claves de la viñeta: cajas blancas ENCIMA del texto, para
                   leerse lo esencial en tres segundos. Mismo bloque que las
                   fichas de Fisiología. */}
-              <ClavesRapidas claves={current.claves} accent={themeColor} tinta={clavesTinta} />
+              <ClavesRapidas claves={current.claves} accent={themeColor} tinta={clavesTinta}
+                invertido={disciplinaBgColor === nutricionBg || disciplinaBgColor === ayurvedaBg || disciplinaBgColor === neuropsicologiaBg} />
 
               {/* Cada bloque se pinta con separación (línea en blanco) respecto
                   al anterior. Con `separarFrases`, además, cada frase (tras un
