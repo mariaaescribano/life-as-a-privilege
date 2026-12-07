@@ -19,7 +19,7 @@ import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { TcmLoader } from "../../components/metodo/comicLoaders";
 import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
-  ELEMENTOS, ORDEN_ELEMENTOS, elementoDesbloqueado, elementoLeido, elementosTestsCompletos,
+  ELEMENTOS, ORDEN_ELEMENTOS, elementoDesbloqueado, elementoLeido,
   type DatosTcm, type Elemento,
 } from "../../components/metodo/tcmRecorrido";
 import { tieneContenido, COMIC_INTRO_ELEMENTOS, ICONO_ELEMENTO } from "../../components/metodo/tcmElementosContenido";
@@ -185,8 +185,6 @@ export default function MetodoTcmElementos() {
             next={{
               label: `${t("metodo.tcm.paso.constitucion")} →`,
               onClick: () => navigate("/metodo/tcm/constitucion"),
-              disabled: !elementosTestsCompletos(data),
-              disabledTooltip: t("metodo.tcm.elementos.testsPendientes"),
             }}
           />
           </Reveal>

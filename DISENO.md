@@ -457,8 +457,7 @@ vuelve pinchando el icono del header.
 **Entrada y cabecera (2026-11-05):** dentro de la sesión, pulsar una disciplina abierta de `/home` lleva
 DIRECTO a `/camino/<slug>` (se quitó la portada intermedia de Ilustraciones · Cursos · El Recorrido para
 quien ya ha entrado). Arriba el header de la casa (icono + nombre con la foto de la disciplina) y
-bajo él la barra de avance (`BarraAvance`: se llena con muelle, un brillo la recorre, el % cuenta con
-`Contador`); misma medida que «Tu camino». Astrología (`conInicio`) abre el camino con una casilla **START** (punta de «play» en
+bajo él una frase épica de bienvenida a la disciplina (`metodo.camino.epica.<clave>`, chocolate, cursiva, sin sombra; ya NO hay barra de avance). Astrología (`conInicio`) abre el camino con una casilla **START** (punta de «play» en
 vez de número) que lleva al primer paso.
 
 ## 15. Astrología para la persona de lectura (nov-2026)

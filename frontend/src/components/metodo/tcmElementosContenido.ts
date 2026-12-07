@@ -529,13 +529,13 @@ export const CONTENIDO_ELEMENTOS: Record<Elemento, ContenidoElementoRico> = {
 };
 
 // Fotos artísticas de cada elemento (/public/recorrido/tcm/fondos). Se usan como
-// fondo de las viñetas del cómic de cada elemento. Madera = verde.png.
+// fondo de las viñetas del cómic de cada elemento. Son la foto de TCM (img/fondos/tcm.webp) teñida con el color de cada elemento.
 export const FOTO_ELEMENTO: Record<Elemento, string> = {
-  madera: "/recorrido/tcm/fondos/verde.webp",
-  fuego: "/recorrido/tcm/fondos/fuego.webp",
-  tierra: "/recorrido/tcm/fondos/tierra.webp",
-  metal: "/recorrido/tcm/fondos/metal.webp",
-  agua: "/recorrido/tcm/fondos/agua.webp",
+  madera: "/recorrido/tcm/fondos/tcm-madera.webp",
+  fuego: "/recorrido/tcm/fondos/tcm-fuego.webp",
+  tierra: "/recorrido/tcm/fondos/tcm-tierra.webp",
+  metal: "/recorrido/tcm/fondos/tcm-metal.webp",
+  agua: "/recorrido/tcm/fondos/tcm-agua.webp",
 };
 
 // Iconos circulares de cada elemento (/public/recorrido/tcm/icons). Van dentro de

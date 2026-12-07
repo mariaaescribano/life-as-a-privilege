@@ -13,7 +13,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { useIdioma, useT } from "../../i18n";
+import { useIdioma, useT, type ClaveTexto } from "../../i18n";
 import { API_URL } from "../../GlobalVariables";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
 import { CAMINO, rutaVista, type CaminoKey } from "../../data/camino";
@@ -72,13 +72,16 @@ function usePorPasoMax(disciplina: string, userId: string | undefined, tramos: {
   };
 }
 
-/** Las Historias de Cultura como pasos (1…6, en su orden). */
-const pasosCultura = (): PasoRecorrido[] =>
-  Object.keys(HISTORIAS_CULTURA).map((k, i) => ({
-    n: i + 1,
+/** Cultura: primero la página donde salen todas las Historias (1) y luego cada Historia,
+ *  una detrás de otra (2…). Pulsar una Historia entra directa: se salta la página de elegir. */
+const pasosCultura = (t: (k: ClaveTexto) => string): PasoRecorrido[] => [
+  { n: 1, titulo: t("metodo.cultura.paso.historias" as ClaveTexto), ruta: () => "/metodo/cultura/historias" } as PasoRecorrido,
+  ...Object.keys(HISTORIAS_CULTURA).map((k, i) => ({
+    n: i + 2,
     titulo: tituloHistoria(k),
     ruta: () => `/metodo/cultura/historia/${k}`,
-  } as PasoRecorrido));
+  } as PasoRecorrido)),
+];
 
 function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
   // Los hooks de abajo se llaman SIEMPRE (reglas de React); cada uno solo hace
@@ -100,7 +103,7 @@ function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
   const nutri = usePorPasoMax(esNutri ? "nutricion" : "", userId, esNutri ? [{ pasos: nutricionIndice() }] : []);
   const tcm = usePorPasoMax(esTcm ? "tcm" : "", userId, esTcm ? [{ pasos: tcmIndice() }] : []);
 
-  const cultura = usePorPasoMax(esCultura ? "cultura" : "", userId, esCultura ? [{ pasos: pasosCultura() }] : []);
+  const cultura = usePorPasoMax(esCultura ? "cultura" : "", userId, esCultura ? [{ pasos: pasosCultura(t as (k: ClaveTexto) => string) }] : []);
 
   // Ayurveda: el mapa común (sin techo) y el submapa de su doṣha (con techo).
   const [dosha, setDosha] = useState<string | null>(null);

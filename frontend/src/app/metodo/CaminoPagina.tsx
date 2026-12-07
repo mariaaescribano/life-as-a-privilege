@@ -5,79 +5,34 @@
 // desbloqueado) entra a donde quiera.
 //
 // De arriba abajo: el header de la casa (icono + nombre con la foto de la
-// disciplina), la barra de avance (el número CUENTA hasta su valor y la barra se
-// llena con un brillo que la recorre) y el camino.
+// disciplina), una frase épica de bienvenida a esa disciplina (sin barra de avance:
+// la persona no necesita medirse) y el camino.
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import { Navigate, useParams } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { CaminoCargando } from "../../components/metodo/CaminoCargando";
-import { Contador, Reveal } from "../../components/global/Reveal";
+import { Reveal } from "../../components/global/Reveal";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
-import { esSoloLectura, rutaHome } from "../../api/sesion";
-import { useT } from "../../i18n";
+import { rutaHome } from "../../api/sesion";
+import { useT, type ClaveTexto } from "../../i18n";
 import { nombreDisciplina } from "../../i18n/nombreDisciplina";
 import { esMariaMirando, personaActiva } from "../../api/persona";
-import { claveDeSlug, porcentajeCamino } from "../../data/camino";
+import { claveDeSlug } from "../../data/camino";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
-import { API_URL, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import CaminoDisciplina from "../../components/metodo/CaminoDisciplina";
-
-/** La barra de avance: se llena con un muelle suave y sin brillo. */
-function BarraAvance({ pct, color }: { pct: number; color: string }) {
-  const [ancho, setAncho] = useState(0);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setAncho(Math.max(0, Math.min(100, pct))));
-    return () => cancelAnimationFrame(id);
-  }, [pct]);
-
-  return (
-    <Box
-      w="100%"
-      h="8px"
-      borderRadius="full"
-      bg={`${color}33`}
-      overflow="hidden"
-      position="relative"
-    >
-      <Box
-        h="100%"
-        w={`${ancho}%`}
-        borderRadius="full"
-        position="relative"
-        overflow="hidden"
-        bg={color}
-        transition="width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s"
-      >
-      </Box>
-    </Box>
-  );
-}
 
 export default function CaminoPagina() {
   const { disciplina } = useParams();
   const clave = claveDeSlug(disciplina);
   const t = useT();
   const [cargando, setCargando] = useState(true);
-  // Por dónde va la persona (el mismo progreso que mide «Tu camino» de /home).
-  const [progreso, setProgreso] = useState<Record<string, number> | null>(null);
-  // La persona de lectura no tiene progreso que medir: ni barra ni llamada al servidor.
-  const sinProgreso = esSoloLectura();
-  useEffect(() => {
-    if (sinProgreso) { setProgreso({}); return; }
-    let cancel = false;
-    axios.get<Record<string, number>>(`${API_URL}/recorrido-progreso`)
-      .then((r) => { if (!cancel) setProgreso(r.data ?? {}); })
-      .catch(() => { if (!cancel) setProgreso({}); });
-    return () => { cancel = true; };
-  }, [disciplina, sinProgreso]);
-
-  const listo = !cargando && progreso !== null;
-  // EL ORDEN DE ENTRADA, uno detrás de otro: 0 = el header; 1 = la barra (cuando el header ha
-  // acabado de entrar y de escribir su título); 2 = el camino (cuando la barra se ha llenado).
+  const listo = !cargando;
+  // EL ORDEN DE ENTRADA, uno detrás de otro: 0 = el header; 1 = la frase (cuando el header ha
+  // acabado de entrar y de escribir su título); 2 = el camino.
   const reducir = useReducedMotion();
   const [fase, setFase] = useState(0);
   useEffect(() => {
@@ -91,8 +46,7 @@ export default function CaminoPagina() {
   if (!clave) return <Navigate to={rutaHome()} replace />;
   const disc = disciplinaByKey(disciplina === "medicinachina" ? "tcm" : disciplina ?? "");
   const tinta = FONDO_PAGINA_TURQUESA;
-  const pct = progreso ? porcentajeCamino(progreso, clave) : 0;
-  // Hasta tener el camino Y el progreso no se pinta nada de la página: solo el header de la casa
+  // Hasta tener el camino no se pinta nada de la página: solo el header de la casa
   // y, en el centro, el loader de ESTA disciplina (nada de mandala genérico ni de cabecera que
   // entra por su cuenta).
 
@@ -123,28 +77,20 @@ export default function CaminoPagina() {
           </Reveal>
         )}
 
-        {/* La persona de lectura: una frase bajo el header, con aire por encima y por debajo. Fuera de las cajas: turquesa oscuro. */}
-        {listo && sinProgreso && disciplina === "astrologia" && fase >= 1 && (
+        {/* Frase bajo el header. Fuera de las cajas: turquesa oscuro y sin sombra de texto.
+            Astrología lleva siempre la de la lectura; el resto, su frase épica de bienvenida. */}
+        {listo && fase >= 1 && (
           <Reveal direction="up" distance={14} duration={0.6} w="100%" maxW="680px" mt={{ base: 8, md: 10 }} mb={{ base: 10, md: 14 }}>
             <Text color={tinta} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8" textAlign="center" fontStyle="italic">
-              {t("metodo.camino.astro.lectura", { nombre: (localStorage.getItem("name") ?? "").trim().split(/\s+/)[0] ?? "" })}
+              {disciplina === "astrologia"
+                ? t("metodo.camino.astro.lectura", { nombre: (localStorage.getItem("name") ?? "").trim().split(/\s+/)[0] ?? "" })
+                : t(`metodo.camino.epica.${clave}` as ClaveTexto)}
             </Text>
           </Reveal>
         )}
 
-        {/* La barra de avance. Fuera de las cajas: turquesa oscuro y sin sombra de texto. */}
-        {listo && !sinProgreso && disciplina !== "psicologia" && fase >= 1 && <Reveal direction="up" distance={14} duration={0.45} w="100%" display="flex" justifyContent="center"
-                mt={{ base: 7, md: 9 }} mb={{ base: 9, md: 12 }}>
-          <Flex align="center" gap={4} w={{ base: "86%", md: "460px" }} maxW="100%">
-            <Box flex="1" minW={0}><BarraAvance pct={pct} color={tinta} /></Box>
-            <Text color={tinta} fontSize={{ base: "xl", md: "2xl" }} fontWeight="700" minW="64px" textAlign="right" lineHeight="1">
-              <Contador valor={pct} sufijo="%" duracion={0.9} />
-            </Text>
-          </Flex>
-        </Reveal>}
-
         {/* María, dentro del camino de la persona, ve además los botones para abrirle pasos. */}
-        <Box mt={disciplina === "psicologia" ? { base: 9, md: 12 } : 0} w="100%"><CaminoDisciplina mostrar={fase >= 2} clave={clave} userId={personaActiva()?.id} esAdmin={esMariaMirando()} onCargando={setCargando} /></Box>
+        <Box w="100%"><CaminoDisciplina mostrar={fase >= 2} clave={clave} userId={personaActiva()?.id} esAdmin={esMariaMirando()} onCargando={setCargando} /></Box>
       </Flex>
 
       <SiteFooter />

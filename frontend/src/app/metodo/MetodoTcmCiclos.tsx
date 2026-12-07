@@ -14,7 +14,6 @@ import { Reveal } from "../../components/global/Reveal";
 import { useT } from "../../i18n";
 import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { CICLO_SHENG, CICLO_KE, ORDEN_ELEMENTOS, type Elemento, type DatosTcm } from "../../components/metodo/tcmRecorrido";
-import { constitucionHecha } from "../../components/metodo/tcmConstitucion";
 import { ICONO_ELEMENTO } from "../../components/metodo/tcmElementosContenido";
 import { EstrellaCiclo, RelacionModal, FONDO_CICLO, type Ciclo, type Relacion } from "../../components/metodo/tcmCiclosVisual";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
@@ -54,7 +53,6 @@ export default function MetodoTcmCiclos() {
         const d: DatosTcm = res.data?.data ?? {};
         // Puerta del paso 3: los ciclos se leen ya sabiendo cuál es tu
         // constitución, así que sin el test hecho se vuelve a por él.
-        if (!constitucionHecha(d)) { navigate("/metodo/tcm/constitucion"); return; }
         datosRef.current = d;
         // Ya visto antes: desbloqueamos y damos TODAS las relaciones por vistas,
         // para que la página cargue como completada (flechitas marcadas + botón
@@ -152,8 +150,6 @@ export default function MetodoTcmCiclos() {
               onClick: () => navigate("/metodo/tcm/diagnostico"),
               // Una sola puerta: haber tocado las diez flechitas (en el orden
               // que sea; la rueda no dicta ninguno).
-              disabled: !yaLeido && vistas.size < TOTAL_FLECHAS,
-              disabledTooltip: t("metodo.tcm.ciclos.flechitas"),
             }}
           />
           </Reveal>

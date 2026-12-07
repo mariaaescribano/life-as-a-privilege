@@ -137,8 +137,8 @@ export function ElementoComicModal({
               // FONDO de detrás sube (0,45 → 0,7): el box destaca sobre un
               // fondo apagado, y la letra blanca sigue leyéndose gracias a
               // su sombra y a los paneles oscuros de las opciones.
-              veloOscuro={0.2}
-              veloFondo={0.7}
+              veloOscuro={0.1}
+              veloFondo={0.4}
               // Sin `fondoNitido`: usamos EXACTAMENTE el mismo box, estructura y
               // fondo que las Ilustraciones de TCM (mismo glow de color, mismo
               // velo y desenfoque), por coherencia. Solo cambian la foto y el

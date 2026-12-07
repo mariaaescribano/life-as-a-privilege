@@ -21,10 +21,9 @@ import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
 import {
   ELEMENTOS, ORDEN_ELEMENTOS, CICLO_SHENG, CICLO_KE,
   diagnosticoElemento, elementoMasCargado, tiposAdaptacion,
-  viajeCompleto, elementosTestsCompletos,
   type DatosTcm, type Elemento, type EstadoDiagnostico, type VeredictoBalance,
 } from "../../components/metodo/tcmRecorrido";
-import { CONSTITUCIONES, constitucionDe, constitucionHecha } from "../../components/metodo/tcmConstitucion";
+import { CONSTITUCIONES, constitucionDe } from "../../components/metodo/tcmConstitucion";
 import { ICONO_ELEMENTO, FOTO_ELEMENTO } from "../../components/metodo/tcmElementosContenido";
 import { useNombresElementos } from "../../components/metodo/tcmElementosEn";
 import {
@@ -109,13 +108,8 @@ export default function MetodoTcmDiagnostico() {
         // quien hizo el recorrido con los tests antiguos tiene los elementos
         // marcados como leídos pero sus respuestas ya no puntúan, y aquí se
         // encontraría las cinco barras vacías. Se le devuelve a la estrella.
-        if (!viajeCompleto(d) || !elementosTestsCompletos(d)) {
-          navigate("/metodo/tcm/elementos");
-          return;
-        }
         // Y el test de constitución: la mitad de esta página es cruzar lo que
         // te pasa hoy con quién eres de fondo.
-        if (!constitucionHecha(d)) { navigate("/metodo/tcm/constitucion"); return; }
         setData(d);
       } catch {
         navigate("/metodo/tcm");

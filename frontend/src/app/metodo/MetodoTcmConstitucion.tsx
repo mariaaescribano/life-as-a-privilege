@@ -162,9 +162,7 @@ export default function MetodoTcmConstitucion() {
               label: `${t("metodo.tcm.paso.ciclos")} →`,
               // Sin el test hecho no se pasa: los ciclos y todo lo que viene
               // después se leen ya sabiendo cuál es tu elemento de fondo.
-              onClick: () => { if (completo) void irAlSiguiente(); },
-              disabled: !completo,
-              disabledTooltip: t("metodo.tcm.constitucion.bloqueo"),
+              onClick: () => { void irAlSiguiente(); },
             }}
           />
           </Reveal>

@@ -35,7 +35,7 @@ import {
 import { tituloHistoria } from "../../components/metodo/culturaHistorias";
 import { disciplinaBgImg } from "../../components/global/DisciplinaBgLayer";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { culturaBg, culturaNom, culturaTxt, CulturaIcon } from "../../GlobalVariables";
+import { culturaBg, culturaNom, culturaTxt, CulturaIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 
 // Mismo halo que el header de la página (regla de la casa: nada de sombras
 // oscuras propias, el brillo de la disciplina y punto).
@@ -123,13 +123,13 @@ export default function MetodoCulturaApuntes() {
 
           {eligiendo ? (
             <>
-              {/* Sobre el turquesa: blanco y sin sombra (regla de la casa). */}
+              {/* Sobre el turquesa: chocolate y sin sombra (regla de la casa). */}
               <Reveal direction="up" distance={20} delay={0.1} duration={0.65} display="flex" justifyContent="center">
                 <Flex direction="column" align="center" gap={2} maxW="680px">
-                  <Text color="white" fontSize={{ base: "md", md: "lg" }} lineHeight="1.9" textAlign="center">
+                  <Text color={TEXTO_PAGINA} fontSize={{ base: "md", md: "lg" }} lineHeight="1.9" textAlign="center">
                     {t("metodo.cultura.apuntes.intro1")}
                   </Text>
-                  <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.9}
+                  <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.9}
                         textAlign="center">
                     {t("metodo.cultura.apuntes.intro2")}
                   </Text>
@@ -155,7 +155,7 @@ export default function MetodoCulturaApuntes() {
                         vivo
                       />
                       {/* Cuánto trae dentro, para decidir sin entrar. */}
-                      <Text color="white" fontSize="sm" textAlign="center" mt={2.5} opacity={0.9}>
+                      <Text color={TEXTO_PAGINA} fontSize="sm" textAlign="center" mt={2.5} opacity={0.9}>
                         {t(h.etapas === 1 ? "metodo.cultura.apuntes.etapa" : "metodo.cultura.apuntes.etapas", { n: h.etapas })}
                         {" · "}
                         {t("metodo.cultura.apuntes.momentos", { n: h.momentos })}

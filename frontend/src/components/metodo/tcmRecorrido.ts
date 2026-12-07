@@ -1411,9 +1411,9 @@ export function elementoLeido(data: DatosTcm | null | undefined, el: Elemento): 
  * está disponible si es el primero o si el anterior ya se ha leído.
  */
 export function elementoDesbloqueado(data: DatosTcm | null | undefined, el: Elemento): boolean {
-  const i = ORDEN_ELEMENTOS.indexOf(el);
-  if (i <= 0) return true;
-  return elementoLeido(data, ORDEN_ELEMENTOS[i - 1]);
+  // Todo abierto: los cinco elementos se pueden abrir en cualquier orden.
+  void data; void el;
+  return true;
 }
 
 /** ¿Están los 5 elementos leídos? (habilita el paso 9 "Tu perfil completo"). */
