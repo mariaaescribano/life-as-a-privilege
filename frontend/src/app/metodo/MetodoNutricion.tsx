@@ -121,8 +121,7 @@ export default function MetodoNutricion() {
             color={nutricionTxt}
             nom={nutricionNom}
             mb={0}
-            prev={{ label: `← ${t("disciplina.fisiologia")}`, onClick: () => navigate("/metodo/fisiologia/cursos") }}
-            extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
+            prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/nutricion") }}
             next={{ label: `${t("fisiologia.comenzar")} →`, onClick: comenzar }}
           />
           </Reveal>
@@ -135,7 +134,7 @@ export default function MetodoNutricion() {
             <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={CAJA_GLOW}>
               {/* La foto de la disciplina se ve tal cual, sin velo oscuro: nutri.png
                   es clara y el texto va en nutricionTxt (verde oscuro). */}
-              <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+              <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
               <Box position="relative" zIndex={1} px={{ base: 7, md: 12 }} pt={{ base: 8, md: 10 }} pb={{ base: 10, md: 14 }} textAlign="center">
                 {[
                   t("metodo.gate.nutri.intro1"),
@@ -203,7 +202,7 @@ export default function MetodoNutricion() {
         <ModalOverlay bg="rgba(0,0,0,0.82)" sx={{ backdropFilter: "blur(6px)" }} />
         <ModalContent bg="transparent" boxShadow="none" overflow="visible" mx={4} fontFamily="'EB Garamond', serif">
           <Box position="relative" borderRadius="2xl" overflow="hidden" boxShadow="0 26px 70px rgba(0,0,0,0.4)">
-            <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+            <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
             {/* X del aviso: la de la casa (acuarela de Nutrición, X en su Txt). */}
             <BotonCerrarDisciplina absoluta onClose={() => setAvisoOpen(false)} bg={nutricionBg} txt={nutricionTxt} zIndex={3} />
             <ModalBody position="relative" zIndex={1} px={{ base: 6, md: 9 }} py={{ base: 8, md: 10 }}>

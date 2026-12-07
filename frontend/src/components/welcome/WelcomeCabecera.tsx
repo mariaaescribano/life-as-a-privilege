@@ -17,7 +17,7 @@ const WelcomeCabecera = ({
   activo,
   titulo: tituloTexto,
   subtitulo,
-  mayusculas = false,
+  mayusculas: _mayusculas = false,
   sinFrase = false,
   sinSeparador = false,
   izquierda = false,
@@ -94,7 +94,7 @@ const WelcomeCabecera = ({
           letterSpacing="0.03em"
           lineHeight="1.15"
           maxW={izquierda ? "640px" : "1000px"}
-          textTransform={mayusculas ? "uppercase" : undefined}
+          // Títulos siempre en minúscula (capitalizados): la prop `mayusculas` ya no hace nada (dic-2026).
           opacity={tituloListo ? 1 : 0}
           transition="opacity 0.9s ease"
         >

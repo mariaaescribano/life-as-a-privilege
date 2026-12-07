@@ -154,7 +154,6 @@ export default function QueEsCartaAstral({ activo }: { activo: boolean }) {
         ))}
       </Grid>
 
-      <BotonesLectura />
     </Flex>
   );
 }

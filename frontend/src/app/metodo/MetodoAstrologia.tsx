@@ -19,7 +19,6 @@ import { VINETAS_CARTA, CARTA_MAPA_IMGS } from "../../components/metodo/comicCar
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal, RevealStagger, RevealItem } from "../../components/global/Reveal";
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll";
-import { rutaHome } from "../../api/sesion";
 import {
   API_URL,
   astrologiaBg,
@@ -367,7 +366,7 @@ export default function MetodoAstrologia() {
   const camposCompletos = !!dia && !!mes && !!anio && !!hora && !!pais.trim() && !!lugar.trim() && !!region.trim();
   // «Home» = la casa de quien mira: el panel si es admin, el home del recorrido
   // si no (rutaHome()). Antes iba siempre al del recorrido.
-  const headerPrev = { label: "← Home", onClick: () => navigate(rutaHome()) };
+  const headerPrev = { label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/astrologia") };
   // Mientras está CORRIGIENDO, la puerta de delante se cierra: los datos con los
   // que se calculó la carta están mal (por eso los corrige), así que no tiene
   // sentido dejarle seguir leyéndola. Vuelve a abrirse al reenviarlos.

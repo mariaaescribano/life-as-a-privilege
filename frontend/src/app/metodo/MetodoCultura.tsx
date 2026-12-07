@@ -86,7 +86,7 @@ export default function MetodoCultura() {
               color={culturaTxt}
               nom={culturaNom}
               mb={0}
-              prev={{ label: `← ${t("disciplina.cabala")}`, onClick: () => navigate("/metodo/cabala/cursos") }}
+              prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/cultura") }}
               next={{ label: `${t("metodo.cultura.paso.historias")} →`, onClick: () => {
                 if (!suscrito) { /* pago desactivado */ return; }
                 navigate("/metodo/cultura/historias");

@@ -62,7 +62,7 @@ function BibliotecaCard({
         _active={{ transform: "translateY(-2px) scale(0.985)" }}
       >
         {/* NutriImg de fondo, clara y nítida (sin velo ni difuminado). */}
-        <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+        <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
 
         <Flex position="relative" zIndex={1} direction="column" align="center" justify="center"
               gap={{ base: 3, md: 3.5 }} px={{ base: 6, md: 7 }} py={{ base: 8, md: 10 }} h="100%" textAlign="center">
@@ -173,7 +173,7 @@ export default function MetodoNutricionAlimentos() {
               color={nutricionTxt}
               nom={nutricionNom}
               mb={0}
-              prev={{ label: `← ${t("comun.volver")}`, onClick: () => navigate(-1) }}
+              prev={{ label: `← ${t("metodo.nutri.paso.cursosProfundizar")}`, onClick: () => navigate("/metodo/nutricion/cursos") }}
             />
           </Reveal>
 

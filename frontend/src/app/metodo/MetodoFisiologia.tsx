@@ -107,7 +107,7 @@ export default function MetodoFisiologia() {
             color={fisiologiaTxt}
             nom={fisiologiaNom}
             mb={0}
-            prev={{ label: `← ${t("disciplina.psicologia")}`, onClick: () => navigate("/metodo/psicologia/linea-de-Vida/cursos") }}
+            prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/fisiologia") }}
             extra={celulasBtn}
             next={{ label: `${t("fisiologia.comenzar")} →`, onClick: comenzar }}
           />

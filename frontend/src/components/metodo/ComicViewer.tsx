@@ -1,5 +1,5 @@
 import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
-import { fondoDeDisciplina, txtDeDisciplina } from "../../utils/fondoDisciplina";
+import { txtDeCierre } from "../../utils/fondoDisciplina";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LetrasVivas } from "../global/LetrasVivas";
 import { PalabrasVivas } from "../global/PalabrasVivas";
@@ -843,45 +843,16 @@ export function ComicViewer({
           continuar que lleva al lado.
           zIndex 12: por encima del loader de espera de fondo (11) para poder
           cerrar aunque la foto aún no haya cargado. */}
-      {!soloFlechas && (fondoDeDisciplina(disciplinaBgColor) && txtDeDisciplina(disciplinaBgColor) ? (
-        // Fisiología y Nutrición: la X de la casa (acuarela de la disciplina,
-        // borde y X en su Txt).
-        <BotonCerrarDisciplina onClose={onClose} bg={disciplinaBgColor!} txt={cerrarColor ?? txtDeDisciplina(disciplinaBgColor)!} zIndex={12} />
-      ) : (
-      <IconButton
-        aria-label={t("comun.cerrar")}
-        onClick={onClose}
-        position="fixed"
-        top={{ base: 3, md: 5 }}
-        right={{ base: 3, md: 5 }}
-        zIndex={12}
-        variant="ghost"
-        borderRadius="full"
-        w={{ base: "42px", md: "48px" }}
-        h={{ base: "42px", md: "48px" }}
-        minW={{ base: "42px", md: "48px" }}
-        bg={cerrarColor ? `${disciplinaBgColor ?? "#ffffff"}d9` : "rgba(0,0,0,0.5)"}
-        border={cerrarColor ? `2px solid ${cerrarColor}` : `1px solid ${themeColor}aa`}
-        boxShadow="0 2px 12px rgba(0,0,0,0.45)"
-        sx={sinParcheAlPulsar}
-        _hover={cerrarColor
-          ? { bg: disciplinaBgColor ?? "#ffffff", transform: "translateY(-1px)" }
-          : { bg: "rgba(0,0,0,0.7)", borderColor: themeColor }}
-        _focus={{ boxShadow: "0 2px 12px rgba(0,0,0,0.45)" }}
-        _focusVisible={{ boxShadow: "0 2px 12px rgba(0,0,0,0.45)" }}
-        icon={
-          <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="26px" h="26px"
-            fill={cerrarColor ?? FONDO_PAGINA_BEIGE}
-            style={{
-              filter: cerrarColor
-                ? undefined
-                : `drop-shadow(0 0 5px ${themeColor}) drop-shadow(0 1px 2px rgba(0,0,0,0.8))`,
-            }}>
-            <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
-          </Box>
-        }
-      />
-      ))}
+      {/* LA MISMA X en todos los cómics inmersivos (la de la casa: acuarela de la disciplina, borde y X en su Txt).
+          Si el cómic no es de una disciplina conocida, el mismo botón con color liso. */}
+      {!soloFlechas && (
+        <BotonCerrarDisciplina
+          onClose={onClose}
+          bg={disciplinaBgColor ?? "#1a1a1a"}
+          txt={cerrarColor ?? txtDeCierre(disciplinaBgColor) ?? FONDO_PAGINA_BEIGE}
+          zIndex={12}
+        />
+      )}
 
       {siguienteArriba && (
         <IconButton

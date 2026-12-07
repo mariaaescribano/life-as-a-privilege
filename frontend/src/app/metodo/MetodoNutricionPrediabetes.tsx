@@ -50,7 +50,7 @@ function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
   return (
     <Box position="relative" overflow="hidden" w="100%" borderRadius="2xl"
          boxShadow={glowHeader(nutricionTxt)} {...rest}>
-      <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
+      <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
       <Box position="relative" zIndex={1}>{children}</Box>
     </Box>
   );
@@ -266,7 +266,6 @@ export default function MetodoNutricionPrediabetes() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.calorias")}`, onClick: () => navigate("/metodo/nutricion/calorias") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.dia")} →`, onClick: () => navigate("/metodo/nutricion/dia") }}
             />
           </Reveal>

@@ -128,7 +128,9 @@ export function FotoBox({
   // tarjeta. En Nutrición porque el fondo claro hace cantar cualquier línea; en
   // Cultura y Fisiología porque así se pidió (mantener el glow, quitar los
   // border line).
-  const sinLineas = nom === nutricionNom || nom === culturaNom || nom === fisiologiaNom;
+  const sinLineas = nom === culturaNom || nom === fisiologiaNom;
+  // Alimentación: borde chocolate en todas sus tarjetas (pedido por María, dic-2026).
+  const bordeChoco = nom === nutricionNom;
 
   return (
     <Box
@@ -148,14 +150,14 @@ export function FotoBox({
       borderRadius="2xl"
       cursor="pointer"
       fontFamily="'EB Garamond', serif"
-      border={marmol ? `1px solid ${tinta}55` : sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
+      border={bordeChoco ? `1.5px solid ${FONDO_PAGINA_TURQUESA}` : marmol ? `1px solid ${tinta}55` : sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
       boxShadow={glow ?? (visto ? glowSuaveVisto(tinta) : glowSuave(tinta))}
       transition={vivo
         ? "transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease, border-color 0.22s ease"
         : "all 0.22s ease"}
       _hover={{
         transform: vivo ? "translateY(-6px)" : "translateY(-4px)",
-        ...(sinLineas ? {} : { borderColor: `${tinta}88` }),
+        ...(sinLineas || bordeChoco ? {} : { borderColor: `${tinta}88` }),
         // El refuerzo del hover en modo vivo va en BLANCO, no con la tinta: la
         // tinta de Nutrición (#2b362a) es casi negra y su halo salía como una
         // sombra oscura alrededor de la tarjeta.

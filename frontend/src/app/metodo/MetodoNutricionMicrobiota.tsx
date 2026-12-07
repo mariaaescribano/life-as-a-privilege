@@ -102,7 +102,6 @@ export default function MetodoNutricionMicrobiota() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.quimicos")}`, onClick: () => navigate("/metodo/nutricion/quimicos") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.hambre")} →`, onClick: () => setComicHambreOpen(true) }}
             />
           </Reveal>

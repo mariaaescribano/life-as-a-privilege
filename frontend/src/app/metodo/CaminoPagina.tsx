@@ -19,12 +19,12 @@ import { Contador, Reveal } from "../../components/global/Reveal";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { esSoloLectura, rutaHome } from "../../api/sesion";
 import { useT } from "../../i18n";
+import { nombreDisciplina } from "../../i18n/nombreDisciplina";
 import { esMariaMirando, personaActiva } from "../../api/persona";
 import { claveDeSlug, porcentajeCamino } from "../../data/camino";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
 import { API_URL, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import CaminoDisciplina from "../../components/metodo/CaminoDisciplina";
-import LineaDeVidaCamino from "../../components/metodo/LineaDeVidaCamino";
 
 /** La barra de avance: se llena con un muelle suave y sin brillo. */
 function BarraAvance({ pct, color }: { pct: number; color: string }) {
@@ -109,15 +109,16 @@ export default function CaminoPagina() {
         {disc && listo && (
           <Reveal direction="down" distance={18} duration={0.7} w="100%" maxW="850px">
             <MetodoStepHeader
-              // Astrología y Psicología van sin icono en el header del camino.
-              icon={disciplina === "astrologia" || disciplina === "psicologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
+              // Astrología va sin icono (Psicoeducación lo lleva a la izquierda del título) en el header del camino.
+              icon={disciplina === "astrologia" ? null : <disc.Icon size={{ base: "40px", md: "52px" }} />}
               // La persona de lectura ve en el título a qué ha venido: «Astrología · Tu Carta Astral».
-              title={disciplina === "psicologia" ? t("home.cajas.vida").toUpperCase() : disciplina === "astrologia" && esSoloLectura() ? `${disc.nombre} · ${t("metodo.astro.paso.introduccion")}` : disc.nombre}
+              title={disciplina === "psicologia" ? t("disciplina.psicologia") : disciplina === "astrologia" ? t("metodo.astro.paso.introduccion") : nombreDisciplina(disc.nombre)}
               nom={disc.nombre}
               bgColor={`${disc.bg}dd`}
               color={disc.txt}
               fondoFoto={disciplina === "astrologia" ? "/img/fondos/astrologia-marmol.webp" : undefined}
               mb={0}
+              hideCursos
             />
           </Reveal>
         )}
@@ -132,7 +133,7 @@ export default function CaminoPagina() {
         )}
 
         {/* La barra de avance. Fuera de las cajas: turquesa oscuro y sin sombra de texto. */}
-        {listo && !sinProgreso && fase >= 1 && <Reveal direction="up" distance={14} duration={0.45} w="100%" display="flex" justifyContent="center"
+        {listo && !sinProgreso && disciplina !== "psicologia" && fase >= 1 && <Reveal direction="up" distance={14} duration={0.45} w="100%" display="flex" justifyContent="center"
                 mt={{ base: 7, md: 9 }} mb={{ base: 9, md: 12 }}>
           <Flex align="center" gap={4} w={{ base: "86%", md: "460px" }} maxW="100%">
             <Box flex="1" minW={0}><BarraAvance pct={pct} color={tinta} /></Box>
@@ -142,15 +143,8 @@ export default function CaminoPagina() {
           </Flex>
         </Reveal>}
 
-        {/* Psicología: la línea de vida (escribes edad o año y se coloca sola) antes de las cajitas. */}
-        {listo && disciplina === "psicologia" && !sinProgreso && fase >= 1 && (
-          <Reveal direction="up" distance={14} duration={0.6} w="100%" display="flex" justifyContent="center" mt={{ base: 7, md: 9 }} mb={{ base: 9, md: 12 }}>
-            <LineaDeVidaCamino />
-          </Reveal>
-        )}
-
         {/* María, dentro del camino de la persona, ve además los botones para abrirle pasos. */}
-        <CaminoDisciplina mostrar={fase >= 2} clave={clave} userId={personaActiva()?.id} esAdmin={esMariaMirando()} onCargando={setCargando} />
+        <Box mt={disciplina === "psicologia" ? { base: 9, md: 12 } : 0} w="100%"><CaminoDisciplina mostrar={fase >= 2} clave={clave} userId={personaActiva()?.id} esAdmin={esMariaMirando()} onCargando={setCargando} /></Box>
       </Flex>
 
       <SiteFooter />

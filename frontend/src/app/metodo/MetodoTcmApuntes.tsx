@@ -33,16 +33,6 @@ import type { DatosTcm } from "../../components/metodo/tcmRecorrido";
 
 const CAJA_GLOW = "none";
 
-// Candado blanco con brillo (mismo que el resto de botones de disciplina
-// bloqueada). Estaba en «Cursos», que era el último paso; ahora el último es
-// este, así que el enlace a la Fisiología —y su candado— viven aquí.
-const Candado = ({ size }: { size: any }) => (
-  <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-       w={size} h={size} fill={tcmTxt}
-       style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,0.55)) drop-shadow(0 1px 3px rgba(0,0,0,0.6))" }}>
-    <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
-  </Box>
-);
 
 export default function MetodoTcmApuntes() {
   const t = useT();
@@ -51,7 +41,7 @@ export default function MetodoTcmApuntes() {
   const [datos, setDatos] = useState<DatosTcm>({});
   const [nombre, setNombre] = useState("");
   // ¿Ha pagado ya la Fisiología? (la disciplina que se aconseja después).
-  const [cabalaSuscrito, setCabalaSuscrito] = useState(false);
+  const [_cabalaSuscrito, setCabalaSuscrito] = useState(false);
   const { extra: ilustracionesBtn, modal: ilustracionesModal } = useIlustracionesTcm();
 
   useEffect(() => {
@@ -122,9 +112,6 @@ export default function MetodoTcmApuntes() {
             mb={0}
             prev={{ label: `← ${t("metodo.tcm.paso.cursos")}`, onClick: () => navigate("/metodo/tcm/cursos") }}
             extra={ilustracionesBtn}
-            next={cabalaSuscrito
-              ? { label: `${t("disciplina.cabala")} →`, onClick: () => navigate("/metodo/cabala") }
-              : { label: `${t("disciplina.cabala")} →`, icon: <Candado size="15px" />, onClick: () => navigate("/metodo/cabala") }}
           />
           </Reveal>
 

@@ -117,7 +117,7 @@ export default function MetodoPsicologia() {
               nom={neuropsicologiaNom}
               mb={0}
               boxShadow={glowHeader}
-              prev={{ label: `← ${t("disciplina.astrologia")}`, onClick: () => navigate("/camino/astrologia") }}
+              prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/psicologia") }}
               next={{
                 label: `${t("metodo.psico.paso.problemas")} →`,
                 onClick: irAProblema,

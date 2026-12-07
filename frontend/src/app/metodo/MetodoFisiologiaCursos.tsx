@@ -34,14 +34,6 @@ import {
 // preparando los cursos» aunque el catálogo ya tuviera los suyos. Al publicar
 // uno nuevo aparece solo, sin tocar este archivo.
 
-// SVG candado (mismo que usa la caja de disciplina bloqueada).
-const Candado = ({ size }: { size: any }) => (
-  <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-       w={size} h={size} fill={fisiologiaTxt}
-       style={{ filter: "drop-shadow(0 0 6px rgba(255,255,255,0.55)) drop-shadow(0 1px 3px rgba(0,0,0,0.6))" }}>
-    <path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z" />
-  </Box>
-);
 
 // ═════════════════════════════════════════════════════════════════════════
 export default function MetodoFisiologiaCursos() {
@@ -49,7 +41,7 @@ export default function MetodoFisiologiaCursos() {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   // ¿Ha pagado ya la Nutrición? (6ª disciplina, el siguiente paso tras Fisiología).
-  const [nutriSuscrito, setNutriSuscrito] = useState(false);
+  const [_nutriSuscrito, setNutriSuscrito] = useState(false);
   const { extra: celulasBtn, modal: celulasModal } = useTusCelulas();
   const { cursosData, loading: cursosLoading } = useCursosData();
 
@@ -103,9 +95,6 @@ export default function MetodoFisiologiaCursos() {
               mb={0}
               prev={{ label: `← ${t("fisiologia.sonrisa.titulo")}`, onClick: () => navigate("/metodo/fisiologia/sonrisa") }}
               extra={celulasBtn}
-              next={nutriSuscrito
-                ? { label: `${t("disciplina.nutricion")} →`, onClick: () => navigate("/metodo/nutricion") }
-                : { label: t("disciplina.nutricion"), icon: <Candado size="15px" />, arrow: "next", onClick: () => navigate("/metodo/nutricion") }}
             />
           </Reveal>
 

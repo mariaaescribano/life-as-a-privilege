@@ -62,12 +62,15 @@ export function FotoViva({
   const imgX = useTransform(sx, [-0.5, 0.5], [7, -7]);
   const imgY = useTransform(sy, [-0.5, 0.5], [7, -7]);
 
-  const mover = (e: React.MouseEvent<HTMLElement>) => {
+  const apuntar = (el: HTMLElement, x: number, y: number) => {
     if (reduce || !inclina) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
+    const r = el.getBoundingClientRect();
+    mx.set(Math.max(-0.5, Math.min(0.5, (x - r.left) / r.width - 0.5)));
+    my.set(Math.max(-0.5, Math.min(0.5, (y - r.top) / r.height - 0.5)));
   };
+  const mover = (e: React.MouseEvent<HTMLElement>) => apuntar(e.currentTarget, e.clientX, e.clientY);
+  // En móvil: el dedo también mueve la foto.
+  const tocar = (e: React.TouchEvent<HTMLElement>) => apuntar(e.currentTarget, e.touches[0].clientX, e.touches[0].clientY);
   const soltar = () => { mx.set(0); my.set(0); };
 
   if (reduce) {
@@ -80,7 +83,7 @@ export function FotoViva({
 
   return (
     // La perspectiva va en el contenedor; lo que se inclina es la foto.
-    <Box ref={ref} style={{ perspective: 900 }} onMouseMove={mover} onMouseLeave={soltar} {...rest} border="none" bg="transparent" borderRadius={0} overflow="visible" p={0}>
+    <Box ref={ref} style={{ perspective: 900 }} onMouseMove={mover} onMouseLeave={soltar} onTouchStart={tocar} onTouchMove={tocar} onTouchEnd={soltar} {...rest} border="none" bg="transparent" borderRadius={0} overflow="visible" p={0}>
       <MotionBox
         position="relative"
         overflow="hidden"

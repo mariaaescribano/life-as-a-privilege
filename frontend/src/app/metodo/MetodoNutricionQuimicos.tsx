@@ -105,7 +105,6 @@ export default function MetodoNutricionQuimicos() {
             nom={nutricionNom}
             mb={0}
             prev={{ label: `← ${t("metodo.nutri.paso.microCorto")}`, onClick: () => navigate("/metodo/nutricion/micronutrientes") }}
-            extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
             next={{ label: `${t("metodo.nutri.paso.microbiota")} →`, onClick: () => setMicrobiotaOpen(true),
                     disabled: !todosQuimicosVistos,
                     disabledTooltip: t("metodo.nutri.quimicosBloqueo") }}

@@ -106,7 +106,7 @@ function SeccionBox({ children, imageSrc, ...rest }: React.ComponentProps<typeof
   return (
     <Box position="relative" overflow="hidden" borderRadius="2xl"
          boxShadow={glowHeader(nutricionTxt)} {...rest}>
-      <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}88`} imageSrc={imageSrc} />
+      <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}88`} imageSrc={imageSrc} />
       <Box position="relative" zIndex={1} h="100%">{children}</Box>
     </Box>
   );
@@ -327,7 +327,6 @@ export default function MetodoNutricionPlato() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.ultraCorto")}`, onClick: () => navigate("/metodo/nutricion/ultraprocesados") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{
                 label: `${t("metodo.nutri.paso.calorias")} →`,
                 // Esperamos a que el guardado del plato llegue al servidor antes

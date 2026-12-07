@@ -392,7 +392,8 @@ export function MetodoStepHeader({
   // abre la pantalla completa con los cursos orientativos de la disciplina.
   const isPsico = headerNom === neuropsicologiaNom;
   // El botón "Cursos" de Psicología puede ocultarse en páginas concretas.
-  const showPsicoCursos = isPsico && !hideCursos;
+  // (dic-2026) El botón «Cursos» ya no sale en ningún header de Psicoeducación, a petición de María.
+  const showPsicoCursos = false && isPsico && !hideCursos;
   const [cursosOpen, setCursosOpen] = useState(false);
   // El botón «Ilustraciones» YA NO sale en ningún header del recorrido (dic-2026): quedan anterior, el de en medio
   // (Cómic, Cursos…) y siguiente. Las páginas aún lo pasan; aquí se descarta.
@@ -567,7 +568,7 @@ export function MetodoStepHeader({
       borderRadius="2xl"
       overflow="hidden"
       bg={useDiscBg ? "transparent" : bgColor}
-      border={isPsico ? `1px solid ${FONDO_PAGINA_TURQUESA}` : useDiscBg ? "none" : `1px solid ${color}33`}
+      border={isPsico || headerNom === nutricionNom ? `1px solid ${FONDO_PAGINA_TURQUESA}` : useDiscBg ? "none" : `1px solid ${color}33`}
       boxShadow={
         // Astrología, por ahora, SIN LUZ: ni halo alrededor de la caja ni brillo en sus botones.
         sinLuz ? "none" :

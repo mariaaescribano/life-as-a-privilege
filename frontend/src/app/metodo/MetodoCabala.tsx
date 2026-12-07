@@ -117,7 +117,7 @@ export default function MetodoCabala() {
               color={cabalaTxt}
               nom={cabalaNom}
               mb={0}
-              prev={{ label: `← ${t("disciplina.medicinaChina")}`, onClick: () => navigate("/metodo/tcm/apuntes") }}
+              prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/cabala") }}
               // Ilustraciones de Cábala: abre el popup con la galería (de momento,
               // estado vacío con las ilustraciones que llegarán).
               extra={{ label: t("metodo.ilustraciones"), onClick: () => setIlustracionesOpen(true)}}

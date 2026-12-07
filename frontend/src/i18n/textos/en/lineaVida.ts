@@ -1,8 +1,11 @@
 export const lineaVida = {
   "lineaVida.titulo": "Your life line",
+  "lineaVida.anadir": "Add",
+  "lineaVida.escribe": "Write here what you remember from this year…",
+  "lineaVida.header": "Life Line",
   "lineaVida.intro": "A river that begins the day you arrived and runs to today. Tap a year to leave a stone: what you remember, what you felt and who was there.",
-  "lineaVida.sinCrear": "Your life line is not ready yet. María will open it with you as soon as you begin.",
-  "lineaVida.sinCrearMaria": "This person has no life line yet. Set their age in “Data” (Life line) and the river is created by itself.",
+  "lineaVida.sinCrear": "Not available yet.",
+  "lineaVida.sinCrearMaria": "Not available yet. The river is created by itself from the birth date of the person's birth chart, or by setting their age in “Data” (Life line).",
   "lineaVida.sinTabla": "The life line tables are missing (backend/sql/linea-vida.sql).",
   "lineaVida.cargando": "Loading…",
   "lineaVida.nacimiento": "Born",

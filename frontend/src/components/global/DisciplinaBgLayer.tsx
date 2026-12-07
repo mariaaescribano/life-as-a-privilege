@@ -1,6 +1,7 @@
 import React from "react";
 import { Box } from "@chakra-ui/react";
 import {
+  FONDO_PAGINA_TURQUESA,
   astrologiaNom,
   ayurvedaBg,
   ayurvedaNom,
@@ -170,6 +171,7 @@ export const DisciplinaBgLayer = ({
   blur,
   imageSrc,
   talCual,
+  borde,
 }: {
   nom: string;
   borderRadius?: any;
@@ -182,6 +184,8 @@ export const DisciplinaBgLayer = ({
    *  tratamiento de blur/overlay). Útil cuando un layout concreto pide una
    *  variante (p.ej. TCM vertical en los boxes de los tests). */
   imageSrc?: string;
+  /** Marco de color chocolate (1,5 px) pintado dentro de la caja; lo piden Psicoeducación y Alimentación. */
+  borde?: boolean;
 }) => {
   // Astrología no tiene imagen por defecto: su fondo es el cielo estrellado.
   // Pero un `imageSrc` explícito manda (p. ej. space.webp en el resultado del
@@ -191,7 +195,7 @@ export const DisciplinaBgLayer = ({
   }
   const src = imageSrc ?? DISCIPLINA_BG_IMG[nom];
   if (!src) return null;
-  return (
+  const capa = (
     <ImageBgLayer
       src={src}
       borderRadius={borderRadius}
@@ -200,5 +204,12 @@ export const DisciplinaBgLayer = ({
       fallbackBg={DISCIPLINA_FALLBACK_BG[nom]}
       talCual={talCual}
     />
+  );
+  if (!borde) return capa;
+  return (
+    <>
+      {capa}
+      <Box position="absolute" inset={0} borderRadius={borderRadius} border={`1.5px solid ${FONDO_PAGINA_TURQUESA}`} pointerEvents="none" />
+    </>
   );
 };

@@ -267,7 +267,6 @@ export default function MetodoNutricionMacros() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.dia")}`, onClick: () => navigate("/metodo/nutricion/dia") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.mitos")} →`, onClick: () => navigate("/metodo/nutricion/mitos") }}
             />
           </Reveal>
@@ -299,7 +298,7 @@ export default function MetodoNutricionMacros() {
           {!terminada && actual && (
             <Reveal inView direction="up" distance={22} scaleFrom={0.98} duration={0.65} amount={0.15} w="100%">
               <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={glowHeader(nutricionTxt)}>
-                <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
+                <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
 
                 <Box position="absolute" top="-1px" left="15%" right="15%" h="1px" zIndex={2}
                      bgGradient={`linear(to-r, transparent, ${nutricionTxt}aa, transparent)`} />
@@ -416,7 +415,7 @@ export default function MetodoNutricionMacros() {
             <Reveal direction="up" distance={22} scaleFrom={0.98} duration={0.7} w="100%">
               <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
                    boxShadow={`${glowHeader(nutricionTxt)}, 0 0 40px ${nutricionTxt}33`}>
-                <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
+                <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
                 {/* Sin puntuación, sin récord y sin racha: solo que se ha
                     terminado la vuelta y la invitación a otra. */}
                 <Flex position="relative" zIndex={1} direction="column" align="center" gap={4}

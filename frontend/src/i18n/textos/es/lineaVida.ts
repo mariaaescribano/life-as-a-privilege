@@ -1,9 +1,12 @@
 /** «Tu línea de vida» (el río): página propia de la persona asesorada. Textos propuestos por Claude, a revisar por María. */
 export const lineaVida = {
   "lineaVida.titulo": "Tu línea de vida",
-  "lineaVida.intro": "Un río que nace el día que llegaste y llega hasta hoy. Toca un año para dejar una piedra: lo que recuerdas, lo que sentiste y quién estaba.",
-  "lineaVida.sinCrear": "Tu línea de vida aún no está preparada. María la abrirá contigo en cuanto empecéis.",
-  "lineaVida.sinCrearMaria": "Esta persona aún no tiene línea de vida. Fija su edad en «Datos» (Línea de vida) y el río se crea solo.",
+  "lineaVida.anadir": "Añadir",
+  "lineaVida.escribe": "Escribe aquí lo que recuerdes de este año…",
+  "lineaVida.header": "Línea de Vida",
+  "lineaVida.intro": "",
+  "lineaVida.sinCrear": "Todavía no está disponible.",
+  "lineaVida.sinCrearMaria": "Todavía no está disponible. El río se crea solo con la fecha de nacimiento de la carta astral de la persona, o fijando su edad en «Datos» (Línea de vida).",
   "lineaVida.sinTabla": "Falta crear las tablas de la línea de vida (backend/sql/linea-vida.sql).",
   "lineaVida.cargando": "Cargando…",
   "lineaVida.nacimiento": "Nací",

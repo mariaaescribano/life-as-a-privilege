@@ -102,7 +102,6 @@ export default function MetodoNutricionMicronutrientes() {
             nom={nutricionNom}
             mb={0}
             prev={{ label: `← ${t("metodo.nutri.paso.macroCorto")}`, onClick: () => navigate("/metodo/nutricion/macronutrientes") }}
-            extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
             next={{ label: `${t("metodo.nutri.paso.quimicos")} →`, onClick: () => navigate("/metodo/nutricion/quimicos"),
                     disabled: !todosMicroVistos,
                     disabledTooltip: t("metodo.nutri.microBloqueo") }}

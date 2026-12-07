@@ -21,7 +21,6 @@ import { useCaminoVistos } from "../../hooks/useCaminoVistos";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
-import { CaminoIndice } from "./CaminoIndice";
 import { CaminoVista, type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 import { psicologiaIndice } from "./psicologiaRecorrido";
@@ -171,7 +170,8 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
   const vistas = useCaminoVistos(clave, userId);
   const secciones = datos.secciones.map((s) => ({
     ...s,
-    pasos: s.pasos.map((p) => ({ ...p, visto: vistas.has(rutaVista(p.ruta)) })),
+    // Todo abierto: la persona entra a donde quiera (sin candados por orden).
+    pasos: s.pasos.map((p) => ({ ...p, bloqueado: false, visto: vistas.has(rutaVista(p.ruta)) })),
   }));
   const disc = disciplinaByKey(ADMIN_KEY[clave]);
 
@@ -187,31 +187,15 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
     navigate(ruta);
   };
 
-  // Astrología conserva el camino de siempre: una cajita por página unidas por flechas (4 por fila en escritorio).
-  if (clave === "metodo") {
-    return (
-      <CaminoVista
-        nom={disc.nombre}
-        bg={disc.bg}
-        txt={disc.txt}
-        secciones={secciones}
-        conInicio="/metodo/astrologia/origen"
-        entraAunCerrado={esAdmin}
-        admin={admin}
-        onIr={irA}
-      />
-    );
-  }
-
+  // Todas las disciplinas usan el mismo camino que Astrología: una cajita por página unidas por flechas
+  // (4 por fila en escritorio, una columna en móvil), con la casilla EMPEZAR delante.
   return (
-    <CaminoIndice
+    <CaminoVista
       nom={disc.nombre}
       bg={disc.bg}
       txt={disc.txt}
       secciones={secciones}
-      // Todas las disciplinas empiezan con la casilla EMPEZAR (START): lleva a la entrada de la
-      // disciplina (su cómic de origen).
-      conInicio={CAMINO[clave].ruta}
+      conInicio={clave === "metodo" ? "/metodo/astrologia/origen" : CAMINO[clave].ruta}
       entraAunCerrado={esAdmin}
       admin={admin}
       onIr={irA}

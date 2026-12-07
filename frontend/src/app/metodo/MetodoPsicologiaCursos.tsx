@@ -104,7 +104,6 @@ export default function MetodoPsicologiaCursos() {
                 mb={0}
                 boxShadow={glowHeader}
                 prev={{ label: `← ${t("metodo.psico.paso.emociones")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/emociones`) }}
-                next={{ label: `${t("disciplina.fisiologia")} →`, onClick: () => navigate("/metodo/fisiologia") }}
               />
             </Reveal>
 

@@ -34,6 +34,7 @@ export const disciplinasPagina = {
   "astroAutores.defensores": "DEFENSORES",
   "astroAutores.criticos": "CRÍTICOS",
   "astroAutores.acuerdo": "Yo estoy de acuerdo con la defensa de la responsabilidad, cada persona debe asumir las consecuencias de sus actos. No podemos justificarnos culpando a las estrellas. Pero entender la versión que cuentan de nosotros nos ayuda a asumir esa responsabilidad.",
+  "astroCamino.titulo": "EL CAMINO DE TU LECTURA",
   "astroArte.titulo": "ASTROLOGÍA EN EL ARTE",
   /** Página «Cómo veo la Astrología» (/astrologia): frase bajo el titular. La 2.ª línea (entre **) sale en negrita. */
   "astroVision.frase": "La Astrología acompaña a la humanidad desde hace 4.000 años.\n**Descubre qué puede aportarte a ti.**",
@@ -49,6 +50,7 @@ export const disciplinasPagina = {
   "psicoPortada.origen": "Las heridas que nos habitan",
   "psicoPortada.llamada": "Reserva mi primera sesión",
   /** Portada de Fisiología (/disciplina/fisiologia): frase bajo el titular y texto de apertura. */
+  "fisioPortada.titulo": "Cuerpo humano",
   "fisioPortada.frase": "No tenemos un cuerpo, **somos un cuerpo**, somos polvo de estrellas.",
   "fisioPortada.p1": "Decir que somos un cuerpo puede incomodar.",
   "fisioPortada.p1b": "Durante siglos, algunas corrientes religiosas y filosóficas han transmitido una visión del cuerpo como algo inferior, como la cárcel del alma, algo que debía ser dominado y que era fuente de sufrimiento. Por eso, afirmar que somos un cuerpo puede confundirse con reducir nuestra existencia a lo físico, a nuestras necesidades o a nuestros impulsos.",

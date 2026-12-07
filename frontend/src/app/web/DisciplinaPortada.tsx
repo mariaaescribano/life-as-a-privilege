@@ -13,6 +13,8 @@ import { TusCelulasModal } from "../../components/metodo/TusCelulasModal";
 import FotoDisciplina from "../../components/web/FotoDisciplina";
 import LineaTiempoAstrologia from "../../components/web/LineaTiempoAstrologia";
 import QueEsCartaAstral from "../../components/web/QueEsCartaAstral";
+import { CAMINO_LECTURA } from "../../data/astrologiaCamino";
+import CaminoLectura from "../../components/web/CaminoLectura";
 import AutoresAstrologia from "../../components/web/AutoresAstrologia";
 import ArteAstrologia from "../../components/web/ArteAstrologia";
 import { AUTORES_ASTROLOGIA, CRITICOS_ASTROLOGIA } from "../../data/autoresAstrologia";
@@ -252,7 +254,7 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
       <SiteHeader variant="auto" />
 
       {/* ── CABECERA: mandala, nombre de la disciplina, su frase y la línea con el mandala pequeño ── */}
-      <WelcomeCabecera activo={mounted} titulo={esFilo ? t("header.filosofia") : nombreDe(d.nom)} subtitulo={esAstro ? t("astroVision.frase") : esPsico ? t("psicoPortada.frase") : esFisio ? t("fisioPortada.frase") : esFilo ? t("filoPortada.frase") : segunIdioma(d.gancho)} mayusculas sinSeparador={esAstro || esFisio || esFilo || esPsico} />
+      <WelcomeCabecera activo={mounted} titulo={esFilo ? t("header.filosofia") : esFisio ? t("fisioPortada.titulo") : nombreDe(d.nom)} subtitulo={esAstro ? t("astroVision.frase") : esPsico ? t("psicoPortada.frase") : esFisio ? t("fisioPortada.frase") : esFilo ? t("filoPortada.frase") : segunIdioma(d.gancho)} sinSeparador={esAstro || esFisio || esFilo || esPsico} />
 
       {/* Fisiología: los tres primeros bloques sobre la foto de la disciplina (difuminada arriba y abajo, letra
           de la disciplina con su sombra) y el resto debajo, en grande, sobre el beige (letra chocolate). */}
@@ -725,6 +727,21 @@ function Portada({ d, modo = "portada" }: { d: PresentacionDisciplina; modo?: "p
         <Box pb={{ base: 20, md: 28 }}>
           <QueEsCartaAstral activo={banda} />
         </Box>
+      )}
+      {/* Mármol azul oscuro: «El camino de tu lectura» (foto elegida + resto en pequeño, cada una con su frase). Vacío hasta tener fotos. */}
+      {esAstro && CAMINO_LECTURA.length > 0 && (
+        <Box position="relative" mb={{ base: "40px", md: "88px" }} pt={{ base: "64px", md: "96px" }} pb={{ base: "64px", md: "96px" }}>
+          <FondoBanda nom={d.nom} visible={banda} src="/img/fondos/astrologia-marmol.webp" />
+          <Box position="relative" zIndex={1} w="100%" px={{ base: 5, md: 10, lg: 14 }}>
+            <CaminoLectura />
+          </Box>
+        </Box>
+      )}
+      {/* Bajo «El camino de tu lectura»: los dos botones de la lectura. */}
+      {esAstro && (
+        <Flex justify="center" px={{ base: 5, md: 10 }} pb={{ base: 20, md: 28 }}>
+          <BotonesLectura mt={0} />
+        </Flex>
       )}
       {/* Tercera sección, con OTRO fondo de estrellas: los autores de la historia de la Astrología, de dos en dos. */}
       {esAstro && (

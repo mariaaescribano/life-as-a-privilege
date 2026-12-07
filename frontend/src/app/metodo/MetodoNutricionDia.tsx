@@ -450,7 +450,6 @@ export default function MetodoNutricionDia() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.azucar")}`, onClick: () => navigate("/metodo/nutricion/prediabetes") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.macros")} →`, onClick: () => navigate("/metodo/nutricion/macros") }}
             />
           </Reveal>
@@ -497,7 +496,7 @@ export default function MetodoNutricionDia() {
                   <Box flex={{ md: "1" }} minW={0} position="relative" overflow="hidden" borderRadius="2xl"
                        border={`1px solid ${nutricionTxt}33`} style={{ boxShadow: `0 0 16px ${nutricionTxt}16` }}>
                     {/* Acuarela de Nutrición de fondo (claramente visible, velo suave) */}
-                    <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
+                    <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
                     <Flex direction="column" gap={3} position="relative" zIndex={1} p={{ base: 3, md: 3.5 }}>
                     {/* Total del día + cambiar nº de comidas */}
                     <Flex justify="space-between" align="center" gap={3} wrap="wrap"
@@ -701,7 +700,7 @@ export default function MetodoNutricionDia() {
           <Box onClick={(e) => e.stopPropagation()} position="relative" w="100%" maxW="480px" borderRadius="2xl" overflow="hidden"
                bg={nutricionBg} border={`1px solid ${nutricionTxt}44`} style={{ boxShadow: glowHeader(nutricionTxt) }}>
             {/* Acuarela de Nutrición de fondo, con velo claro para leer el texto oscuro */}
-            <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+            <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
             <Box px={{ base: 5, md: 7 }} py={{ base: 5, md: 6 }} position="relative" zIndex={1}>
               <Flex justify="flex-end">
                 <Box as="button" onClick={() => setInfoKey(null)} w="30px" h="30px" borderRadius="full"
@@ -795,7 +794,7 @@ export default function MetodoNutricionDia() {
           <Box onClick={(e) => e.stopPropagation()} position="relative" w="100%" maxW="440px" borderRadius="2xl"
                overflow="hidden" bg={nutricionBg} border={`1px solid ${nutricionTxt}44`}
                style={{ boxShadow: glowHeader(nutricionTxt) }}>
-            <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+            <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
             <Box position="relative" zIndex={1} px={{ base: 5, md: 7 }} py={{ base: 5, md: 6 }}>
               <Flex justify="flex-end">
                 <Box as="button" onClick={() => setElegirKey(null)} w="30px" h="30px" borderRadius="full"
@@ -852,7 +851,7 @@ export default function MetodoNutricionDia() {
                border={`1px solid ${nutricionTxt}44`} style={{ boxShadow: glowHeader(nutricionTxt) }}>
             {/* Fondo con la acuarela de Nutrición (nutri.webp) + velo claro,
                 como el resto de cajas de la disciplina: antes iba en verde liso. */}
-            <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
+            <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}4d`} />
             <Box position="relative" zIndex={1}>
             <Text color={nutricionTxt} fontSize={{ base: "xl", md: "2xl" }} fontWeight={700} textAlign="center">{t("metodo.nutri.crearAlimento")}</Text>
             <Text color={`${nutricionTxt}aa`} fontSize="sm" textAlign="center" mt={1} mb={5}>
@@ -905,7 +904,7 @@ export default function MetodoNutricionDia() {
                bg={nutricionBg}
                border={`1px solid ${nutricionTxt}44`} style={{ boxShadow: glowHeader(nutricionTxt) }}>
             {/* Acuarela de Nutrición de fondo, con velo claro para leer el texto oscuro */}
-            <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" />
+            <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" />
             <Box position="relative" zIndex={1} px={{ base: 5, md: 8 }} py={{ base: 6, md: 8 }}>
             <Text color={nutricionTxt} fontSize={{ base: "xl", md: "2xl" }} fontWeight={700} textAlign="center">
               {t("metodo.dia.cuantasComidas")}

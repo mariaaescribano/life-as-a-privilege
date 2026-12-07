@@ -1,30 +1,29 @@
 import React from "react";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
-import { useNavigate } from "react-router-dom";
 import { Reveal } from "../global/Reveal";
 import BandaFoto from "../global/BandaFoto";
+import FotoViva from "../global/FotoViva";
 import { FONDO_PAGINA_BEIGE as T } from "../../GlobalVariables";
 import { useT, type ClaveTexto } from "../../i18n";
 
 /**
  * Segundo apartado de la portada: sobre el mármol chocolate (que hace de separación), la entradilla y cuatro fotos en cuadrícula
- * (cuatro en horizontal en escritorio; una debajo de otra en móvil). Cada foto entra al llegar a ella, con un fundido
- * que sube y se enfoca; al pasar el ratón la foto hace zoom.
+ * (cuatro en horizontal en escritorio; una debajo de otra en móvil). Cada foto es una `FotoViva` (se descorre al llegar y se inclina con el puntero o el dedo); no lleva a ninguna página.
  *
  * Cada foto tiene hueco para su texto DEBAJO (`titulo` y `texto`); mientras no haya texto,
  * no se pinta nada.
  */
-type Perspectiva = { foto: string; alt: string; ruta: string; titulo?: ClaveTexto; texto?: ClaveTexto };
+type Perspectiva = { foto: string; alt: string; titulo?: ClaveTexto; texto?: ClaveTexto };
 
 const PERSPECTIVAS: Perspectiva[] = [
-  { foto: "/img/welcome/perspectiva-mente.webp", alt: "", ruta: "/disciplina/psicologia", titulo: "welcome.persp.1.titulo" },
-  { foto: "/img/welcome/perspectiva-astrologia.webp", alt: "", ruta: "/disciplina/astrologia", titulo: "welcome.persp.3.titulo" },
-  { foto: "/img/welcome/perspectiva-acompanar.webp", alt: "", ruta: "/disciplina/fisiologia", titulo: "welcome.persp.4.titulo" },
+  { foto: "/img/welcome/perspectiva-mente.webp", alt: "", titulo: "welcome.persp.1.titulo" },
+  { foto: "/img/welcome/perspectiva-filosofia.webp", alt: "", titulo: "welcome.persp.2.titulo" },
+  { foto: "/img/welcome/perspectiva-astrologia.webp", alt: "", titulo: "welcome.persp.3.titulo" },
+  { foto: "/img/welcome/perspectiva-acompanar.webp", alt: "", titulo: "welcome.persp.4.titulo" },
 ];
 
 const WelcomePerspectivas = () => {
   const t = useT();
-  const navigate = useNavigate();
   return (
     <Box w="100%">
       {/* El mármol chocolate hace de separación entre secciones: se funde arriba y abajo con el beige. */}
@@ -51,38 +50,19 @@ const WelcomePerspectivas = () => {
         {/* Las cuatro EN HORIZONTAL en escritorio (cuatro columnas anchas); en móvil, una debajo de otra. */}
         <Box
           w="100%"
-          maxW={{ base: "420px", md: "1100px" }}
+          maxW={{ base: "420px", md: "1240px" }}
           display="grid"
-          gridTemplateColumns={{ base: "1fr", md: "repeat(3, 1fr)" }}
+          gridTemplateColumns={{ base: "1fr", md: "repeat(4, 1fr)" }}
           gap={{ base: 10, md: 6, lg: 8 }}
           px={{ base: 6, md: 0 }}
         >
           {PERSPECTIVAS.map((p, i) => (
             <Reveal key={p.foto} inView direction="up" distance={34} scaleFrom={0.96} blur duration={1.1} delay={i * 0.15}>
-              <Flex
-                as="button"
-                type="button"
-                direction="column"
-                gap={4}
-                role="group"
-                w="100%"
-                cursor="pointer"
-                borderRadius="18px"
-                onClick={() => navigate(p.ruta)}
-                _focusVisible={{ outline: `2px solid ${T}`, outlineOffset: "4px" }}
-              >
-                <Box borderRadius="18px" overflow="hidden" border={`1px solid ${T}40`} sx={{ aspectRatio: "1 / 1" }}>
-                  <Image
-                    src={p.foto}
-                    alt={p.alt}
-                    w="100%"
-                    h="100%"
-                    objectFit="cover"
-                    display="block"
-                    transition="transform 1s cubic-bezier(0.22,1,0.36,1)"
-                    _groupHover={{ transform: "scale(1.05)" }}
-                  />
-                </Box>
+              <Flex direction="column" gap={4} w="100%">
+                {/* La foto no lleva a ninguna página: al pulsarla o pasar el ratón se inclina y se desplaza. */}
+                <FotoViva desde="abajo" delay={i * 0.15} radio="18px" border={`1px solid ${T}40`} lineHeight={0} cursor="grab" sx={{ aspectRatio: "1 / 1" }}>
+                  <Image src={p.foto} alt={p.alt} w="100%" h="100%" objectFit="cover" display="block" draggable={false} />
+                </FotoViva>
                 {(p.titulo || p.texto) && (
                   <Box textAlign="center" color={T} fontFamily="'EB Garamond', serif">
                     {p.titulo && <Text fontWeight="700" fontSize={{ base: "md", md: "lg" }} lineHeight="1.3">{t(p.titulo)}</Text>}

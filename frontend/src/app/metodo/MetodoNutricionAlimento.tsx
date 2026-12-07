@@ -26,7 +26,7 @@ function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
          // Glow claro (blanco + menta), nunca sombra negra: es el mismo halo de
          // los paneles del resto de la disciplina.
          boxShadow="0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09)" {...rest}>
-      <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
+      <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
       <Box position="relative" zIndex={1}>{children}</Box>
     </Box>
   );
@@ -133,7 +133,7 @@ function MoleculaModal({ m, onClose }: { m: Molecula | null; onClose: () => void
       <Box onClick={(e: React.MouseEvent) => e.stopPropagation()} position="relative" w="100%" maxW="440px"
            borderRadius="2xl" overflow="hidden" border={`1px solid ${nutricionTxt}33`}
            boxShadow="0 20px 60px rgba(0,0,0,0.45)">
-        <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}dd`} />
+        <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}dd`} />
         <Flex position="relative" zIndex={1} direction="column" gap={3} px={{ base: 6, md: 7 }} py={{ base: 6, md: 7 }}>
           <Text color={`${nutricionTxt}99`} fontSize="2xs" fontWeight={700} letterSpacing="0.14em" textTransform="uppercase">
             {et.grupoMolecula(m.grupo)}

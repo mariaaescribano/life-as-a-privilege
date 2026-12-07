@@ -112,7 +112,7 @@ export default function MetodoAyurveda() {
             color={ayurvedaTxt}
             nom={ayurvedaNom}
             mb={0}
-            prev={{ label: `← ${t("disciplina.nutricion")}`, onClick: () => navigate("/metodo/nutricion/cursos") }}
+            prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/ayurveda") }}
             extra={ilustracionesBtn}
             next={{
               label: "Test →",

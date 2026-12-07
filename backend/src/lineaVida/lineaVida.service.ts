@@ -1,7 +1,7 @@
 import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
 import { DatabaseService } from '../database.service';
 
-const MAX_TEXTO = 2000;
+const MAX_TEXTO = 20000; // la lista de un año va en un solo texto, una línea por apunte
 const TIPOS = ['recuerdo', 'cambio', 'semilla'];
 
 const entero = (v: unknown, min: number, max: number, campo: string): number => {
@@ -33,20 +33,46 @@ export class LineaVidaService {
     throw new ConflictException('No se pudo guardar (¿falta correr backend/sql/linea-vida.sql?)');
   }
 
+  /** Edad que sale de la fecha de nacimiento de la carta astral de la persona (null si aún no la ha dado). */
+  private async nacimientoDeCarta(userId: string): Promise<{ edad: number; anio: number } | null> {
+    const r = await this.db.from('metodo_astrologia').select('fecha_nacimiento').eq('user_id', userId).maybeSingle();
+    const f = (r.data as { fecha_nacimiento?: string | null } | null)?.fecha_nacimiento;
+    const m = typeof f === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(f) : null;
+    if (!m) return null;
+    const hoy = new Date();
+    let e = hoy.getUTCFullYear() - Number(m[1]);
+    if (hoy.getUTCMonth() + 1 < Number(m[2]) || (hoy.getUTCMonth() + 1 === Number(m[2]) && hoy.getUTCDate() < Number(m[3]))) e -= 1;
+    return e >= 0 && e <= 120 ? { edad: e, anio: Number(m[1]) } : null;
+  }
+
+  private async edadDeCarta(userId: string): Promise<number | null> {
+    return (await this.nacimientoDeCarta(userId))?.edad ?? null;
+  }
+
+  /** La edad del río: la que fijó María en «Datos» y, si no hay, la de la fecha de nacimiento de la carta astral. */
+  private async edadEfectiva(userId: string): Promise<number | null> {
+    const r = await this.db.from('linea_vida').select('edad').eq('user_id', userId).maybeSingle();
+    const fijada = (r.data as { edad: number } | null)?.edad;
+    return typeof fijada === 'number' ? fijada : this.edadDeCarta(userId);
+  }
+
   /** El río entero de una persona. Sin tabla o sin edad: `edad: null` (el río aún no existe). */
-  async leer(userId: string): Promise<{ edad: number | null; hitos: Hito[]; mareas: Marea[]; sinTabla?: boolean }> {
+  async leer(userId: string): Promise<{ edad: number | null; anioNacimiento: number | null; hitos: Hito[]; mareas: Marea[]; sinTabla?: boolean }> {
     const r = await this.db.from('linea_vida').select('edad').eq('user_id', userId).maybeSingle();
     if (r.error) {
       console.warn('[lineaVida.leer] error:', r.error.message);
-      return { edad: null, hitos: [], mareas: [], sinTabla: true };
+      return { edad: null, anioNacimiento: null, hitos: [], mareas: [], sinTabla: true };
     }
-    if (!r.data) return { edad: null, hitos: [], mareas: [] };
+    const carta = await this.nacimientoDeCarta(userId);
+    const edad = (r.data as { edad: number } | null)?.edad ?? carta?.edad ?? null;
+    if (edad === null) return { edad: null, anioNacimiento: carta?.anio ?? null, hitos: [], mareas: [] };
     const [h, m] = await Promise.all([
       this.db.from('linea_vida_hito').select('edad, tipo, recuerdo, sintio, con_quien, tono').eq('user_id', userId).order('edad'),
       this.db.from('linea_vida_marea').select('id, desde, hasta, nota').eq('user_id', userId).order('desde'),
     ]);
     return {
-      edad: (r.data as { edad: number }).edad,
+      edad,
+      anioNacimiento: carta?.anio ?? null,
       hitos: (h.data as Hito[] | null) ?? [],
       mareas: (m.data as Marea[] | null) ?? [],
     };
@@ -65,9 +91,9 @@ export class LineaVidaService {
   }
 
   async guardarHito(userId: string, b: Record<string, unknown>) {
-    const actual = await this.db.from('linea_vida').select('edad').eq('user_id', userId).maybeSingle();
-    if (!actual.data) throw new BadRequestException('Tu línea de vida aún no está creada');
-    const edad = entero(b?.edad, 0, (actual.data as { edad: number }).edad, 'El año');
+    const max = await this.edadEfectiva(userId);
+    if (max === null) throw new BadRequestException('Tu línea de vida aún no está disponible');
+    const edad = entero(b?.edad, 0, max, 'El año');
     const tipo = typeof b?.tipo === 'string' && TIPOS.includes(b.tipo) ? b.tipo : 'recuerdo';
     const fila = {
       user_id: userId,
@@ -91,9 +117,8 @@ export class LineaVidaService {
   }
 
   async crearMarea(userId: string, b: Record<string, unknown>) {
-    const actual = await this.db.from('linea_vida').select('edad').eq('user_id', userId).maybeSingle();
-    if (!actual.data) throw new BadRequestException('Tu línea de vida aún no está creada');
-    const max = (actual.data as { edad: number }).edad;
+    const max = await this.edadEfectiva(userId);
+    if (max === null) throw new BadRequestException('Tu línea de vida aún no está disponible');
     const desde = entero(b?.desde, 0, max, 'El inicio');
     const hasta = entero(b?.hasta, 0, max, 'El final');
     if (hasta < desde) throw new BadRequestException('El final va después del inicio');

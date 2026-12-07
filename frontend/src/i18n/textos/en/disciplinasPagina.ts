@@ -31,6 +31,7 @@ export const disciplinasPagina = {
   "astroAutores.defensores": "DEFENDERS",
   "astroAutores.criticos": "CRITICS",
   "astroAutores.acuerdo": "I agree with the defence of responsibility: each person must bear the consequences of their actions. We cannot justify our actions by blaming the stars.",
+  "astroCamino.titulo": "THE PATH OF YOUR READING",
   "astroArte.titulo": "ASTROLOGY IN ART",
   // Self-knowledge page (/disciplina/psicologia).
   "psicoPortada.frase": "Understanding your story can help you make sense of the difficulties of the present.",
@@ -42,6 +43,7 @@ export const disciplinasPagina = {
   "psicoPortada.p6": "*This is a space to* ***look at your story, understand yourself and build new ways of living.***",
   "psicoPortada.origen": "The wounds that live in us",
   "psicoPortada.llamada": "Book my first session",
+  "fisioPortada.titulo": "Human body",
   "fisioPortada.frase": "We don't have a body, ***we are a body***, we are stardust.",
   "fisioPortada.p1": "Saying that we are a body can be uncomfortable.",
   "fisioPortada.p1b": "For centuries, some religious and philosophical currents have passed on a view of the body as something inferior, the prison of the soul, something to be dominated and a source of suffering. That is why saying that we are a body can be mistaken for reducing our existence to the physical, to our needs or to our impulses.",

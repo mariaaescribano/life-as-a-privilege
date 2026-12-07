@@ -58,7 +58,7 @@ function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
          // disciplina), en vez del glow suave solo-color.
          boxShadow={`0 0 20px ${nutricionTxt}1a, 0 0 48px ${nutricionTxt}10`}
          {...rest}>
-      <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
+      <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}55`} />
       <Box position="relative" zIndex={1}>{children}</Box>
     </Box>
   );
@@ -386,7 +386,6 @@ export default function MetodoNutricionNutriente() {
               prev={anteriorNutriente
                 ? { label: `← ${nombreDe(anteriorNutriente)}`, onClick: () => navigate(`/metodo/nutricion/nutrientes/${anteriorNutriente.key}`) }
                 : { label: `← ${t("comun.volver")}`, onClick: () => navigate(rutaListaNutriente(n.key)) }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{
                 label: `${siguienteNutriente ? nombreDe(siguienteNutriente) : t(claveRejilla)} →`,
                 onClick: irSiguiente,

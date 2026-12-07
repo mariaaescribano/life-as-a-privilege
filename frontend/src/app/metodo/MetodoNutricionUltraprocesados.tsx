@@ -102,7 +102,6 @@ export default function MetodoNutricionUltraprocesados() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.hambre")}`, onClick: () => navigate("/metodo/nutricion/hambre") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.platoCrear")} →`, onClick: () => setComicIntegralOpen(true) }}
             />
           </Reveal>
@@ -129,7 +128,7 @@ export default function MetodoNutricionUltraprocesados() {
               {/* La acuarela de Nutrición se VE: el velo es fino (antes casi
                   opaco, y la caja parecía un rectángulo verde plano). La foto
                   es clara y uniforme, así que el texto oscuro se lee igual. */}
-              <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
+              <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
               <Flex position="relative" zIndex={1} direction="column" align="center" gap={{ base: 3, md: 4 }}
                     px={{ base: 5, md: 10 }} py={{ base: 7, md: 10 }}>
                 <Text color={`${nutricionTxt}cc`} fontSize="2xs" fontWeight={700} letterSpacing="0.14em"
@@ -177,7 +176,7 @@ export default function MetodoNutricionUltraprocesados() {
                 <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
                      boxShadow={glowSuave(nutricionTxt)} transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease"
                      _hover={{ transform: "translateY(-4px)", boxShadow: glowSuaveHover(nutricionTxt) }}>
-                  <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}59`} />
+                  <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}59`} />
                   <Flex position="relative" zIndex={1} direction="row" gap={{ base: 3.5, md: 4 }}
                         px={{ base: 5, md: 6 }} py={{ base: 5, md: 6 }} h="100%">
                     {/* El número de la señal: la etiqueta se lee en orden. */}

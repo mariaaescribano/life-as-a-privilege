@@ -1,7 +1,7 @@
 import React from "react";
 import { IconButton, Box } from "@chakra-ui/react";
 import { useT } from "../../i18n";
-import { fondoDeDisciplina } from "../../utils/fondoDisciplina";
+import { fondoDeCierre } from "../../utils/fondoDisciplina";
 import { fisiologiaBg, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { useFisioMarmol, MARMOL_FISIO } from "./fisioMarmol";
 
@@ -35,7 +35,7 @@ export function BotonCerrarDisciplina({
   // En la portada del cuerpo humano, la X lleva el mármol y la raya y la X en turquesa oscuro.
   const marmol = useFisioMarmol() && bg === fisiologiaBg;
   const txt = marmol ? FONDO_PAGINA_TURQUESA : txtProp;
-  const img = marmol ? MARMOL_FISIO : fondoDeDisciplina(bg);
+  const img = marmol ? MARMOL_FISIO : fondoDeCierre(bg);
   return (
     <IconButton
       aria-label={t("comun.cerrar")}

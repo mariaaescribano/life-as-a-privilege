@@ -288,6 +288,10 @@ Una sola pieza para casi todo: **`FotoBox`** (con `TarjetaNutri` como ejemplo de
   del overlay del modal, no de las fotos), `ModalContent` transparente, `motionPreset="none"`.
 - Colores del visor: `themeColor={<disc>Bg}` + `textColor={<disc>Txt}`; la X, «continuar» y
   «Saltar »» con la imagen de la disciplina de fondo, velo y letra `Txt`.
+- **La X de cerrar es LA MISMA en todos los cómics** (dic-2026): `BotonCerrarDisciplina` (acuarela o mármol de la disciplina, borde y X en su `Txt`); si el cómic no es de una disciplina conocida, el mismo botón con color liso. `ComicViewer` ya no tiene el chip oscuro antiguo.
+- **Borde chocolate** (`FONDO_PAGINA_TURQUESA`, 1,5 px) en headers y cajas de **Psicoeducación y Alimentación** (solo ellas): `MetodoStepHeader`, `CaminoVista`, `FotoBox` y `DisciplinaBgLayer borde`.
+- **La X de cerrar es LA MISMA en todos los cómics** (dic-2026): `BotonCerrarDisciplina` (acuarela o mármol de la disciplina, borde y X en su `Txt`); si el cómic no es de una disciplina conocida, el mismo botón con color liso. `ComicViewer` ya no tiene el chip oscuro antiguo.
+- **Borde chocolate** (`FONDO_PAGINA_TURQUESA`, 1,5 px) en headers y cajas de **Psicoeducación y Alimentación** (solo ellas): `MetodoStepHeader`, `CaminoVista`, `FotoBox` y `DisciplinaBgLayer borde`.
 - Cómics de Psicología: sin título (`titulo: ""`), voz «nosotros» para lo general y «tú» para su
   historia, sin marca de género.
 - **Popups normales:** centrados, **altura = contenido** con tope cuadrado y scroll vertical

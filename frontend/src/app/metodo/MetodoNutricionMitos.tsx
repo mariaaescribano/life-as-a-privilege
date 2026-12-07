@@ -86,7 +86,6 @@ export default function MetodoNutricionMitos() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.macros")}`, onClick: () => navigate("/metodo/nutricion/macros") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.origen")} →`, onClick: () => navigate("/metodo/nutricion/origen") }}
             />
           </Reveal>

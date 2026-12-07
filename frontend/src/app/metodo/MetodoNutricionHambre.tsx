@@ -90,7 +90,6 @@ export default function MetodoNutricionHambre() {
               nom={nutricionNom}
               mb={0}
               prev={{ label: `← ${t("metodo.nutri.paso.microbiota")}`, onClick: () => navigate("/metodo/nutricion/microbiota") }}
-              extra={{ label: t("metodo.nutri.paso.biblioteca"), onClick: () => navigate("/metodo/nutricion/alimentos") }}
               next={{ label: `${t("metodo.nutri.paso.ultraCorto")} →`, onClick: () => navigate("/metodo/nutricion/ultraprocesados") }}
             />
           </Reveal>

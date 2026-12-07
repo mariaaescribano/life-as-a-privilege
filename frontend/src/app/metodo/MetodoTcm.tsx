@@ -50,7 +50,7 @@ export default function MetodoTcm() {
   const [comicElementosOpen, setComicElementosOpen] = useState(false);
   // Al volver a Ayurveda, aterrizamos en su ÚLTIMA página (la de cursos del
   // dosha del usuario), no en el inicio. Se resuelve con el dosha guardado.
-  const [volverAyurvedaUrl, setVolverAyurvedaUrl] = useState("/metodo/ayurveda");
+  const [_volverAyurvedaUrl, setVolverAyurvedaUrl] = useState("/metodo/ayurveda");
   const { extra: ilustracionesBtn, modal: ilustracionesModal } = useIlustracionesTcm();
   const intro = useIntroComic("metodo-tcm"); // cómic del Origen (taoísmo), 1ª vez
 
@@ -135,7 +135,7 @@ export default function MetodoTcm() {
             color={tcmTxt}
             nom={tcmNom}
             mb={0}
-            prev={{ label: "← Ayurveda", onClick: () => navigate(volverAyurvedaUrl) }}
+            prev={{ label: `← ${t("portada.recorrido")}`, onClick: () => navigate("/camino/tcm") }}
             extra={ilustracionesBtn}
             next={{ label: "Los 5 elementos →", onClick: comenzar }}
           />

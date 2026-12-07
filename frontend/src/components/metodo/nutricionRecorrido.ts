@@ -33,6 +33,7 @@ const PASOS: { clave: ClaveTexto; path: string }[] = [
   { clave: "metodo.nutri.paso.mitos",              path: "/metodo/nutricion/mitos" },
   { clave: "metodo.nutri.paso.origen",             path: "/metodo/nutricion/origen" },
   { clave: "metodo.nutri.paso.cursosProfundizar",  path: "/metodo/nutricion/cursos" },
+  { clave: "metodo.nutri.paso.bibliotecaTitulo",    path: "/metodo/nutricion/alimentos" },
 ];
 
 export const NUTRICION_TOTAL = PASOS.length;
