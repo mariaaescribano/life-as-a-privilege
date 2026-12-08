@@ -12,7 +12,7 @@ export const NUTRICION_INTRO: Vineta[] = [
     paragraphs: [
       "Todo lo que está vivo está formado por átomos, moléculas y células.",
       "El universo invierte cierta cantidad de partículas para experimentarse de forma supuestamente individual.",
-      "Cuando esa forma se descompone, las partículas se reutilizan para seguir creando Vida."
+      "Cuando esa forma se descompone, las partículas se reutilizan para seguir creando vida."
     ],
   },
   {

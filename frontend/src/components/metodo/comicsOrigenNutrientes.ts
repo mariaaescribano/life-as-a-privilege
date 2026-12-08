@@ -175,7 +175,7 @@ export const NUTRICION_HOJA: Vineta[] = [
       "Ahora la hoja tiene energía de la luz e hidrógeno del agua. Le falta el esqueleto: el carbono. Y lo coge del aire, del dióxido de carbono que entró por los estomas.",
       "Con esas tres cosas —aire, agua y luz— monta una molécula de glucosa. Ahí, en ese punto exacto, es donde una piedra, un charco y un rayo de sol se convierten en comida. Es la única puerta de entrada: toda la energía y todo el carbono que circulan por el mundo vivo entraron por aquí.",
       "Después la planta encadena esas glucosas y hace almidón para guardar y celulosa para sostenerse, y con los minerales que subieron por el xilema fabrica aminoácidos, grasas y vitaminas. El pan, el aceite, la fruta, la lenteja. Y también el filete, el queso y el huevo, porque el animal comió planta.",
-      "La glucosa que tienes ahora mismo en la sangre era dióxido de carbono flotando en el aire hace unos meses. La hoja es la puerta por la que la Vida entra en el mundo, y tú estás al otro lado de esa puerta.",
+      "La glucosa que tienes ahora mismo en la sangre era dióxido de carbono flotando en el aire hace unos meses. La hoja es la puerta por la que la vida entra en el mundo, y tú estás al otro lado de esa puerta.",
     ],
   },
 ];

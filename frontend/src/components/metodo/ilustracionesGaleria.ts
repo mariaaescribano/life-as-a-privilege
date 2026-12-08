@@ -217,7 +217,7 @@ export const ILUSTRACIONES: IlustracionEntry[] = [
   {
     id: "fisio-celula",
     comicKey: "fisiologia-celula-viva",
-    titulo: "La Vida secreta de la célula",
+    titulo: "La vida secreta de la célula",
     disciplina: "Fisiología",
     cover: "/viñetas/fisiologia/celulacomic/celula1.webp",
     vinetas: CELULA_VIVA,

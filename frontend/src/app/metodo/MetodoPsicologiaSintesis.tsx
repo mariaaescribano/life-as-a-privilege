@@ -415,7 +415,7 @@ export default function MetodoPsicologiaSintesis() {
 
                 {/* ── Descargas en PDF · dos cuadernos, mismo envase ──
                     Arriba el mapa entero (el recorrido completo) y debajo la
-                    línea de Vida año a año, que es el documento más largo y no
+                    línea de vida año a año, que es el documento más largo y no
                     cabía dentro del otro. */}
                 <CajaDescarga
                   titulo={t("metodo.psico.llevateMapa")}

@@ -76,7 +76,7 @@ export const recorridoContenido: Record<DisciplinaClave, DisciplinaContenido> = 
       {
         titulo: "Acompañamiento personal: No estás solo",
         items: [
-          "Si quieres profundizar, puedes agendar sesiones conmigo para lo que necesites. Comprenderás mejor tu carta y aprenderás a utilizarla como una herramienta de autoconocimiento para toda tu Vida.",
+          "Si quieres profundizar, puedes agendar sesiones conmigo para lo que necesites. Comprenderás mejor tu carta y aprenderás a utilizarla como una herramienta de autoconocimiento para toda tu vida.",
         ],
         aviso: "Opcional. Se cobra aparte",
       },
@@ -134,7 +134,7 @@ export const recorridoContenido: Record<DisciplinaClave, DisciplinaContenido> = 
       ],
     },
     modalDesc:
-      "El ayurveda es la medicina tradicional india. No mira síntomas aislados: lee a la persona entera. Tu constitución (Doṣha) determina cómo piensas, cómo enfermas y qué te sienta bien comer. Entender tu Doṣha es entender por qué dos personas con la misma Vida tienen problemas distintos.",
+      "El ayurveda es la medicina tradicional india. No mira síntomas aislados: lee a la persona entera. Tu constitución (Doṣha) determina cómo piensas, cómo enfermas y qué te sienta bien comer. Entender tu Doṣha es entender por qué dos personas con la misma vida tienen problemas distintos.",
     contenido: [
       {
         titulo: "Los Doṣhas",

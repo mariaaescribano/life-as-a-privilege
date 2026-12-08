@@ -41,7 +41,7 @@ export const CELULA_VIVA: Vineta[] = [
     src: "/viñetas/fisiologia/celulacomic/celula5.webp",
     titulo: "",
     paragraphs: [
-      "Las enzimas son las trabajadoras de la célula. Aceleran miles de reacciones químicas y hacen posible que la Vida ocurra.",
+      "Las enzimas son las trabajadoras de la célula. Aceleran miles de reacciones químicas y hacen posible que la vida ocurra.",
       "Sin ellas, muchas reacciones tardarían años o incluso siglos en producirse.",
     ],
   },
@@ -59,7 +59,7 @@ export const CELULA_VIVA: Vineta[] = [
     titulo: "",
     paragraphs: [
       "Ninguna estructura podría mantener viva la célula por sí sola.",
-      "Solo cuando todas trabajan juntas aparece aquello que llamamos Vida.",
+      "Solo cuando todas trabajan juntas aparece aquello que llamamos vida.",
     ],
   },
   {
@@ -68,7 +68,7 @@ export const CELULA_VIVA: Vineta[] = [
     src: "/viñetas/fisiologia/celulacomic/celula1.webp",
     paragraphs: [
       "En una sola célula ocurren millones de reacciones cada segundo. Y tu cuerpo está formado por billones de ellas.",
-      "Mientras lees estas palabras, un universo entero trabaja en silencio para mantenerte con Vida.",
+      "Mientras lees estas palabras, un universo entero trabaja en silencio para mantenerte con vida.",
     ],
   },
 ];

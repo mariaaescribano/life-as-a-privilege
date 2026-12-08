@@ -153,7 +153,7 @@ export const modulosChakras: ModuloContenido[] = [
         link: `${basePath}/ayu-ch9`,
         linkAnterior: `${basePath}/ayu-ch8`,
         linkNext: "",
-        descripcion: "Tu Vida tiene sentido, no eres un gasto.",
+        descripcion: "Tu vida tiene sentido, no eres un gasto.",
         video: "Eq7ySNNiS7o",
         letra: letraCh9,
         cursoId: "ayu-curso-2",

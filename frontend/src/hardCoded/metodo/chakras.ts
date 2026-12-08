@@ -256,7 +256,7 @@ export const CHAKRAS: Record<ChakraKey, Chakra> = {
         titulo: "",
         paragraphs: [
           "Maṇipūra representa la voluntad, la identidad, el poder personal, la autoestima y la capacidad de actuar.",
-          "Si Mūlādhāra pregunta «¿estoy a salvo?» y Svādhiṣṭhāna «¿me permito sentir?», Maṇipūra pregunta: «¿quién soy y qué hago con mi Vida?».",
+          "Si Mūlādhāra pregunta «¿estoy a salvo?» y Svādhiṣṭhāna «¿me permito sentir?», Maṇipūra pregunta: «¿quién soy y qué hago con mi vida?».",
           "Es el impulso de pasar de experimentar el mundo a tomar decisiones, establecer límites y construir nuestra propia dirección.",
         ],
       },

@@ -49,7 +49,7 @@ export const landing = {
   // El nombre se pinta en mayúsculas (igual que en la portada del proyecto),
   // así que aquí va escrito normal: de las mayúsculas se encarga el diseño.
   "landing.nombre.elMapa": "El Mapa",
-  "landing.lema.elMapa": "El dolor es inevitable, el sufrimiento es opcional. Dale un sentido a tu Vida.",
+  "landing.lema.elMapa": "El dolor es inevitable, el sufrimiento es opcional. Dale un sentido a tu vida.",
   "landing.desc.elMapa":
     "Viaje interactivo a través de 8 disciplinas para comprender tu mente, tu cuerpo y tu historia.",
 

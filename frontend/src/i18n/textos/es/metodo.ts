@@ -209,7 +209,7 @@ export const metodo = {
   "metodo.nutri.platoVaciar": "Vaciar plato",
   "metodo.nutri.platoArrastra": "Arrastra estos alimentos al plato",
   /** «Valores nutricionales». */
-  "metodo.nutri.macros.lema": "Aprende lo que de verdad te ayudará a ser tu mejor versión...",
+  "metodo.nutri.macros.lema": "Aprende lo que de verdad te ayudará a cuidarte mejor...",
   "metodo.nutri.macros.intro":
     "Siempre nos han dicho que las calorías es lo importante, pero en verdad lo importante son los valores nutricionales.",
   "metodo.nutri.macros.cuantosGramos": "¿Cuántos gramos crees que lleva esta ración?",
@@ -261,7 +261,7 @@ export const metodo = {
   "metodo.crearCelula": "Crea la célula",
 
   // ── Biblioteca de alimentos (nutrición) ────────────────────────────────
-  "metodo.alimentos.materiales": "Los nutrientes de los alimentos",
+  "metodo.alimentos.materiales": "Biblioteca de Alimentación",
   "metodo.alimentos.elige": "Elige un alimento y descubre de qué moléculas está hecho.",
   "metodo.alimentos.todos": "Todos los alimentos",
   "metodo.alimentos.deQueEstaHecho": "De qué está hecho",
@@ -458,13 +458,13 @@ export const metodo = {
   "metodo.gate.importante": "Importante",
 
   "metodo.gate.psico.intro":
-    "Nuestra historia marca nuestra Vida, todo lo que no hemos gestionado o que hemos callado sigue pulsando y guiando nuestro pensamiento. En este mapa te conocerás en profundidad y verás con claridad dónde estás, por qué y para qué. El propósito es volver a unir tus fragmentaciones.",
+    "Nuestra historia marca nuestra vida, todo lo que no hemos gestionado o que hemos callado sigue pulsando y guiando nuestro pensamiento. En este mapa te conocerás en profundidad y verás con claridad dónde estás, por qué y para qué. El propósito es volver a unir tus fragmentaciones.",
   "metodo.gate.psico.noIndividual": "Se recomienda no hacer este mapa de manera individual.",
   "metodo.gate.psico.noIndividualTexto":
     "Aunque si llevas años en terapia y trabajando en ti, es posible. Sea como sea, siempre tendrás el botón abajo a la derecha por si necesitas mi ayuda.",
   "metodo.gate.psico.aviso1": "Este mapa no sustituye una terapia psicológica ni una evaluación profesional.",
   "metodo.gate.psico.aviso2":
-    "Su propósito es ayudarte a ordenar tu historia, comprender mejor tus patrones y construir una narrativa más consciente sobre tu Vida.",
+    "Su propósito es ayudarte a ordenar tu historia, comprender mejor tus patrones y construir una narrativa más consciente sobre tu vida.",
   "metodo.gate.psico.aviso3":
     "Si estás atravesando un momento de sufrimiento importante o necesitas apoyo especializado, te recomiendo buscar ayuda profesional.",
   "metodo.gate.psico.titulo": "Vuelve a ti",
@@ -680,7 +680,7 @@ export const metodo = {
   "metodo.tcm.el.frasesHechas": "respondidas",
   "metodo.tcm.el.guiaNutricion": "Nutrición",
   "metodo.tcm.el.guiaEvitar": "Evita",
-  "metodo.tcm.el.guiaEstiloDeVida": "Estilo de Vida",
+  "metodo.tcm.el.guiaEstiloDeVida": "Estilo de vida",
   "metodo.tcm.el.guiaEjercicio": "Ejercicio",
   "metodo.tcm.el.guiaTerapia": "Terapia",
   "metodo.tcm.el.guiaDescanso": "Mejor momento para descansar",
@@ -783,7 +783,7 @@ export const metodo = {
   "metodo.tcm.diag.tipoPrimario": "Principal",
   "metodo.tcm.diag.tipoSecundario": "Secundario",
   "metodo.tcm.diag.tiposTexto":
-    "Cuando la Vida te exige, tu cuerpo y tu ánimo responden sobre todo a través de estos dos elementos: son los que hoy soportan más carga.",
+    "Cuando la vida te exige, tu cuerpo y tu ánimo responden sobre todo a través de estos dos elementos: son los que hoy soportan más carga.",
   /** Box de la constitución: quién eres de fondo, cruzado con la carga de hoy.
    *  {el}, {fondo} y {hoy} se sustituyen por el nombre del elemento. */
   "metodo.tcm.diag.constitucion": "Y de fondo, tu constitución",
@@ -886,7 +886,7 @@ export const metodo = {
   "metodo.ayur.paso.cuerpo": "Cuerpo",
   "metodo.ayur.paso.equilibrio": "Equilibrio",
   "metodo.ayur.paso.cuidarte": "Cuidarte",
-  "metodo.ayur.paso.estilo": "Estilo de Vida",
+  "metodo.ayur.paso.estilo": "Estilo de vida",
   "metodo.ayur.paso.tuDia": "Tu día",
   "metodo.ayur.paso.tuMapa": "Tu Mapa",
   "metodo.ayur.paso.resultado": "Resultado",
@@ -952,7 +952,7 @@ export const metodo = {
   // ── Ayurveda · «Crea tu día equilibrado» ───────────────────────────────
   "metodo.ayurDia.titulo": "Crea tu día equilibrado",
   "metodo.ayurDia.intro":
-    "Diseña tu propio día, a tu manera. Añade los momentos que quieras —cuándo te levantas, cuándo respiras, tus comidas, tu descanso— con la hora que mejor encaje en tu Vida. Cada momento te llega con recomendaciones para tu Doṣha, pero el día lo escribes tú.",
+    "Diseña tu propio día, a tu manera. Añade los momentos que quieras —cuándo te levantas, cuándo respiras, tus comidas, tu descanso— con la hora que mejor encaje en tu vida. Cada momento te llega con recomendaciones para tu Doṣha, pero el día lo escribes tú.",
   "metodo.ayurDia.tuDia": "Tu día",
   "metodo.ayurDia.verEjemplo": "Ver ejemplo",
   "metodo.ayurDia.anadirMomento": "Añadir momento",
@@ -1127,19 +1127,19 @@ export const metodo = {
   "metodo.cabala.dias.omerTitulo": "Una tradición: la Cuenta del Omer (Sefirat HaOmer)",
   /** Las **negritas** se pintan en cursiva aquí: es el nombre de la práctica. */
   "metodo.cabala.dias.omerTexto":
-    "En la Cábala existe una práctica milenaria en la que, día a día, uno se centra en un atributo concreto del alma: la **Cuenta del Omer** (Sefirat HaOmer). Dura 49 días (siete semanas por siete sefirot) y cada jornada trabaja una combinación —por ejemplo, «Gevurah dentro de Chesed»—. Este trabajo de 10 días es una adaptación más breve: una sefirá por día, para que empieces a reconocer cada energía en tu Vida cotidiana.",
+    "En la Cábala existe una práctica milenaria en la que, día a día, uno se centra en un atributo concreto del alma: la **Cuenta del Omer** (Sefirat HaOmer). Dura 49 días (siete semanas por siete sefirot) y cada jornada trabaja una combinación —por ejemplo, «Gevurah dentro de Chesed»—. Este trabajo de 10 días es una adaptación más breve: una sefirá por día, para que empieces a reconocer cada energía en tu vida cotidiana.",
   "metodo.cabala.dias.dia": "Día {n}",
   "metodo.cabala.dias.reflexiona": "Reflexiona a lo largo del día",
   "metodo.cabala.dias.cierre":
     "“Al décimo día, el Árbol ya no está fuera de ti: lo reconoces en tu forma de vivir.”",
 
   // ── Psicología · Línea de Vida ─────────────────────────────────────────
-  "metodo.psico.lineaEnhorabuena": "Has reconstruido tu Vida entera. Enhorabuena por no abandonarte.",
-  "metodo.psico.buscaFotos": "Se recomienda buscar fotos de todas las edades de tu Vida.",
+  "metodo.psico.lineaEnhorabuena": "Has reconstruido tu vida entera. Enhorabuena por no abandonarte.",
+  "metodo.psico.buscaFotos": "Se recomienda buscar fotos de todas las edades de tu vida.",
   "metodo.psico.miLinea": "Mi línea de tiempo",
   "metodo.psico.antesDeContinuar": "Antes de continuar",
   "metodo.psico.cuantoMasCompletes":
-    "Cuanto más completes tu línea de Vida, más fácil será el proceso después.",
+    "Cuanto más completes tu línea de vida, más fácil será el proceso después.",
   "metodo.psico.rellenaEntera": "Rellénala entera, o todo lo que puedas.",
   "metodo.psico.siRemueve":
     "Si te resulta muy difícil, no tienes que hacerlo solo: puedes pedir una llamada y lo hacemos juntos.",
@@ -1151,7 +1151,7 @@ export const metodo = {
   "metodo.psico.guardarCerrar": "Guardar y cerrar",
   "metodo.psico.lineaDeVida": "Línea de Vida",
   "metodo.psico.recorreLinea":
-    "Recorre tu línea de Vida conmigo. Agenda una llamada · horario peninsular España",
+    "Recorre tu línea de vida conmigo. Agenda una llamada · horario peninsular España",
   "metodo.psico.quitar": "Quitar",
 
   // ── Psicología · regulación ────────────────────────────────────────────
@@ -1313,7 +1313,7 @@ export const metodo = {
   "metodo.psico.crearMisHeridas": "← Crear mis heridas",
   "metodo.psico.huellasIntro": "Recorre tu historia. Marca con ◈ los recuerdos que dejaron huella en ti.",
   "metodo.psico.sinRecuerdos":
-    "Todavía no has escrito recuerdos en tu línea de Vida. Vuelve atrás y visita los años que quieras recordar.",
+    "Todavía no has escrito recuerdos en tu línea de vida. Vuelve atrás y visita los años que quieras recordar.",
   "metodo.psico.sinRecuerdosAnio": "Sin recuerdos escritos este año.",
   "metodo.psico.marcarHuella": "Marcar que dejó huella",
   "metodo.psico.heridasIntro":
@@ -1386,7 +1386,7 @@ export const metodo = {
   "metodo.psico.sintesisVacia":
     "Aún no hay nada que sintetizar. A medida que recorras el camino, aquí aparecerá todo lo que escribas.",
   "metodo.psico.llevateMapa": "Llévate todo tu mapa",
-  "metodo.psico.llevateLinea": "Llévate tu línea de Vida",
+  "metodo.psico.llevateLinea": "Llévate tu línea de vida",
   "metodo.psico.descargaCuaderno":
     "Descárgalo en un cuaderno en PDF, cuidado y bonito, para releerlo siempre que lo necesites.",
   "metodo.psico.volverArriba": "Volver arriba",
@@ -1446,7 +1446,7 @@ export const metodo = {
   // ── Psicología · las tres columnas con las que se forma una herida ─────
   "metodo.psico.tusHuellas": "Tus huellas",
   "metodo.psico.tusHuellasApoyo": "Las experiencias que marcaste.",
-  "metodo.psico.sinHuellasAun": "Aún no has marcado huellas en tu línea de Vida.",
+  "metodo.psico.sinHuellasAun": "Aún no has marcado huellas en tu línea de vida.",
   "metodo.psico.irAHuellas": "Ir a Huellas →",
   "metodo.psico.necesidadesNoCubiertas": "Necesidades no cubiertas",
   "metodo.psico.necesidadesNoCubiertasApoyo": "Lo que necesitabas y no recibiste.",
@@ -1505,7 +1505,7 @@ export const metodo = {
   "metodo.psico.sin.miCarta": "Mi carta",
   "metodo.psico.sin.miCompromiso": "Mi compromiso conmigo mismo",
   "metodo.psico.sin.descargarMapa": "Descargar mi mapa",
-  "metodo.psico.sin.descargarLinea": "Descargar mi línea de Vida",
+  "metodo.psico.sin.descargarLinea": "Descargar mi línea de vida",
   "metodo.psico.sin.preparandoPdf": "Preparando tu PDF…",
 
   // ── Psicología · las cuatro preguntas de la brújula ────────────────────
@@ -1546,16 +1546,16 @@ export const metodo = {
   "metodo.psico.pdf.archivo": "mi-mapa-psicologia.pdf",
 
   // ── Psicología · el cuaderno «Mi línea de Vida» (PDF) ──────────────────
-  "metodo.psico.pdfLinea.titulo": "Mi línea de Vida",
+  "metodo.psico.pdfLinea.titulo": "Mi línea de vida",
   "metodo.psico.pdfLinea.subtitulo": "Autoconocimiento · Año a año, contado por ti",
   "metodo.psico.pdfLinea.recorridos": "{n} de {total} años recorridos",
   "metodo.psico.pdfLinea.huellaUna": ". {n} recuerdo dejó huella.",
   "metodo.psico.pdfLinea.huellaVarias": ". {n} recuerdos dejaron huella.",
   "metodo.psico.pdfLinea.miHistoria": "Mi historia",
   "metodo.psico.pdfLinea.vistazoApoyo":
-    "Cuánta Vida hay escrita aquí dentro. Los años en blanco no son un fallo: son sitio que dejaste para cuando vuelvas.",
+    "Cuánta vida hay escrita aquí dentro. Los años en blanco no son un fallo: son sitio que dejaste para cuando vuelvas.",
   "metodo.psico.pdfLinea.aniosEscritos": "Años escritos",
-  "metodo.psico.pdfLinea.aniosDeVida": "Años de Vida",
+  "metodo.psico.pdfLinea.aniosDeVida": "Años de vida",
   "metodo.psico.pdfLinea.vidaRecorrida": "Vida recorrida",
   "metodo.psico.pdfLinea.entera": "entera",
   "metodo.psico.pdfLinea.loEscribisteTu":
@@ -1573,9 +1573,9 @@ export const metodo = {
   "metodo.psico.pdfLinea.enBlancoCierre": " Dejarlos en blanco también es contar tu historia.",
   "metodo.psico.pdfLinea.vaciaTitulo": "Tu línea, todavía en blanco",
   "metodo.psico.pdfLinea.vaciaTexto":
-    "Aún no hay ningún año escrito. En cuanto empieces a recorrer tu línea de Vida, cada año que cuentes aparecerá aquí, con sus preguntas y tus palabras.",
+    "Aún no hay ningún año escrito. En cuanto empieces a recorrer tu línea de vida, cada año que cuentes aparecerá aquí, con sus preguntas y tus palabras.",
   "metodo.psico.pdfLinea.cierre":
-    "Esta es tu Vida contada por ti, que es la única versión que importa. Vuelve cuando quieras: siempre queda un año por escribir.",
+    "Esta es tu vida contada por ti, que es la única versión que importa. Vuelve cuando quieras: siempre queda un año por escribir.",
   "metodo.psico.pdfLinea.archivo": "mi-linea-de-vida.pdf",
 
   // ── Cultura · nombres de paso ──────────────────────────────────────────

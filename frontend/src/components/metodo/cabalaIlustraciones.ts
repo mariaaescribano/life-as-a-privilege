@@ -20,7 +20,7 @@ export const CABALA_ILUSTRACIONES: Record<CabalaPageKey, Vineta[]> = {
     {
       src: "/recorrido/cabala/sefirot/keter.webp",
       paragraphs: [
-        "Keter es el origen de toda la existencia y representa la voluntad divina, el potencial infinito y el propósito que da sentido a la Vida.",
+        "Keter es el origen de toda la existencia y representa la voluntad divina, el potencial infinito y el propósito que da sentido a la vida.",
         "En el plano personal, invita a descubrir los principios que guían nuestras decisiones y a vivir desde la coherencia, más allá del reconocimiento o del ego.",
       ],
     },
@@ -102,7 +102,7 @@ export const CABALA_ILUSTRACIONES: Record<CabalaPageKey, Vineta[]> = {
       src: "/recorrido/cabala/sefirot/yesod.webp",
       paragraphs: [
         "Yesod es el puente entre el mundo espiritual y el material, donde las ideas se convierten en realidad.",
-        "En el ámbito personal, simboliza la construcción de hábitos y acciones coherentes que transforman los valores con los que estamos de acuerdo en una forma de Vida consistente.",
+        "En el ámbito personal, simboliza la construcción de hábitos y acciones coherentes que transforman los valores con los que estamos de acuerdo en una forma de vida consistente.",
       ],
     },
   ],

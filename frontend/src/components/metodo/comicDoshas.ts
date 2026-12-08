@@ -139,7 +139,7 @@ export const COMIC_KAPHA: Vineta[] = [
       "Hay personas a las que los demás acuden cuando el suelo se mueve.",
       "Ella es una de ellas. Escucha antes de hablar. No se altera. Está cuando dice que va a estar, y eso hace que la gente respire distinto a su lado.",
       "Cuida, sostiene, acompaña. Su casa es un sitio donde apetece quedarse.",
-      "Eso es Kapha: el Agua y la Tierra manteniendo unido lo que la Vida ha construido.",
+      "Eso es Kapha: el Agua y la Tierra manteniendo unido lo que la vida ha construido.",
       "Donde hay estabilidad, nutrición y cuidado, está actuando Kapha.",
     ],
   },
@@ -172,7 +172,7 @@ export const COMIC_KAPHA: Vineta[] = [
       "Sigue siendo tranquila. Sigue siendo el sitio al que los demás acuden. No ha perdido nada.",
       "Pero ya no confunde quedarse con estar a salvo.",
       "Su calma se ha vuelto presencia; su constancia, fortaleza; y su manera de cuidar ha dejado de ser sacrificio para convertirse en una forma consciente de amar.",
-      "No necesitas perder tu calma. Necesitas recordar que la Vida también crece cuando cambia.",
+      "No necesitas perder tu calma. Necesitas recordar que la vida también crece cuando cambia.",
     ],
   },
 ];

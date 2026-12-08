@@ -30,7 +30,7 @@ export const VINETAS_CARTA: Vineta[] = [
   {
     src: MAPA1,
     paragraphs: [
-      "Tu carta astral te muestra dónde se encuentran tus mayores capacidades, tus dones, tus dificultades y cuál es el propósito de tu Vida.",
+      "Tu carta astral te muestra dónde se encuentran tus mayores capacidades, tus dones, tus dificultades y cuál es el propósito de tu vida.",
       "También revela tus heridas más profundas y dónde fueron creadas.",
     ],
   },

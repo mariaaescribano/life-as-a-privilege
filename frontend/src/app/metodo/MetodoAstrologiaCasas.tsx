@@ -26,7 +26,7 @@ import { useT } from "../../i18n";
 // llamada): explica esta página del recorrido. Edítalo libremente.
 const QUE_ES_ESTO = {
   parrafos: [
-    "Las Casas son las distintas áreas de tu Vida. En cada una de ellas se despliega una versión de ti, y aquí verás el conjunto de características que usas en cada una.",
+    "Las Casas son las distintas áreas de tu vida. En cada una de ellas se despliega una versión de ti, y aquí verás el conjunto de características que usas en cada una.",
     "Recuerda que nada de esto es juzgable: todo tiene un propósito y un para qué.",
     "Ninguna de estos arquetipos puede ser eliminado, pero sí puedes vivir la mejor versión si haces un trabajo de consciencia.",
   ],

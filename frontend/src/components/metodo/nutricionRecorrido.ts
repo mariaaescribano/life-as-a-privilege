@@ -63,7 +63,7 @@ export function puedeAvanzarNutricion(data: any, n: number): boolean {
     // ficha, y no se pasa de página hasta tenerlos todos.
     // (dic-2026) Los tres pasos de nutrientes (2, 3 y 4) ya no piden haber revisado nada.
     case 8: return !!d.plato_hecho;                            // El plato: montado
-    case 9: return !!d.calorias?.hecho;                        // Tus calorías: calculadas
+    // (dic-2026) Tus calorías (9) ya no pide haberlas calculado para seguir.
     default: return true;                                      // el resto: sin requisito
   }
 }

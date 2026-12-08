@@ -25,7 +25,7 @@ export const RECONSTRUCCION: Vineta[] = [
       "Imagina una ciudad en la que cada edificio se estuviera reparando al mismo tiempo, pero cada uno siguiera un calendario distinto.",
       "Eso es exactamente lo que hace tu cuerpo.",
       "El intestino renueva gran parte de sus células cada 2-5 días. La piel tarda unas 3-4 semanas. Los glóbulos rojos viven alrededor de 120 días. El hígado puede regenerar gran parte de su tejido durante meses y tu esqueleto se remodela continuamente, renovándose en gran medida a lo largo de unos 10 años.",
-      "Sin embargo, muchas neuronas de la corteza cerebral pueden acompañarte prácticamente toda la Vida.",
+      "Sin embargo, muchas neuronas de la corteza cerebral pueden acompañarte prácticamente toda la vida.",
       "No existe un momento en el que tu cuerpo deje de reconstruirse. Solo cambia el ritmo al que lo hace cada órgano.",
     ],
   },

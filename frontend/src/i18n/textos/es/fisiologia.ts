@@ -169,13 +169,13 @@ export const fisiologia = {
 
   // ── Moléculas (3/5) ────────────────────────────────────────────────────
   "fisiologia.moleculas.intro":
-    "Las moléculas son la unión de varios átomos. Son el fundamento de la Vida y forman parte de ti.",
-  "fisiologia.moleculas.bloqueo": "Primero forma las tres moléculas de la Vida",
+    "Las moléculas son la unión de varios átomos. Son el fundamento de la vida y forman parte de ti.",
+  "fisiologia.moleculas.bloqueo": "Primero forma las tres moléculas de la vida",
   "fisiologia.moleculas.zona": "zona de enlace",
   "fisiologia.moleculas.enlazando": "…enlazando…",
   /** Botón que pasa a la molécula siguiente. */
   "fisiologia.moleculas.ahora": "Ahora, {molecula} →",
-  "fisiologia.moleculas.verLasTres": "Ver las moléculas de la Vida →",
+  "fisiologia.moleculas.verLasTres": "Ver las moléculas de la vida →",
   "fisiologia.moleculas.instruccionGeneral":
     "Una molécula es la unión de átomos. Forma una molécula de {molecula}.",
   "fisiologia.pieza.hidrogeno": "hidrógeno",
@@ -186,22 +186,22 @@ export const fisiologia = {
   "fisiologia.moleculas.agua.instruccion": "Une un oxígeno y dos hidrógenos dentro de la zona de enlace.",
   "fisiologia.moleculas.agua.hecho": "¡Has formado una molécula de agua!",
   "fisiologia.moleculas.agua.p1":
-    "El agua es la **molécula de la Vida**: disuelve, transporta y hace posible casi todo lo que ocurre dentro de tus células. Alrededor del **60% de tu cuerpo es agua**. En buena parte, eres agua.",
+    "El agua es la **molécula de la vida**: disuelve, transporta y hace posible casi todo lo que ocurre dentro de tus células. Alrededor del **60% de tu cuerpo es agua**. En buena parte, eres agua.",
   "fisiologia.moleculas.co2": "dióxido de carbono",
   "fisiologia.moleculas.co2.articulo": "el dióxido de carbono",
   "fisiologia.moleculas.co2.instruccion": "Une un carbono y dos oxígenos dentro de la zona de enlace.",
   "fisiologia.moleculas.co2.hecho": "¡Has formado dióxido de carbono!",
   "fisiologia.moleculas.co2.p1":
-    "Tus células lo liberan al obtener energía, y las plantas lo capturan para crecer. Es una pieza clave del **ciclo de la Vida**.",
+    "Tus células lo liberan al obtener energía, y las plantas lo capturan para crecer. Es una pieza clave del **ciclo de la vida**.",
   "fisiologia.moleculas.o2": "oxígeno",
   "fisiologia.moleculas.o2.articulo": "el oxígeno",
   "fisiologia.moleculas.o2.instruccion": "Une dos oxígenos dentro de la zona de enlace.",
   "fisiologia.moleculas.o2.hecho": "¡Has formado una molécula de oxígeno!",
   "fisiologia.moleculas.o2.p1":
-    "Cada célula lo necesita para **transformar los alimentos en energía**. Sin él, la Vida tal como la conoces no existiría.",
+    "Cada célula lo necesita para **transformar los alimentos en energía**. Sin él, la vida tal como la conoces no existiría.",
 
   // ── Macromoléculas (4/5) ───────────────────────────────────────────────
-  "fisiologia.macro.intro": "Las grandes moléculas de la Vida.",
+  "fisiologia.macro.intro": "Las grandes moléculas de la vida.",
   "fisiologia.macro.bloqueo": "Primero forma las cuatro macromoléculas",
   "fisiologia.macro.volver": "Las 4 macromoléculas",
   "fisiologia.macro.explicacion": "",
@@ -284,7 +284,7 @@ export const fisiologia = {
   "fisiologia.est.nucleo.r1":
     "El ADN se enrolla sobre sí mismo y se compacta dentro de una envoltura de membrana: así nace el núcleo.",
   "fisiologia.est.nucleo.r2":
-    "Es la sala de control de la célula: ahí se guardan, letra a letra, las instrucciones para fabricar cada una de tus proteínas: es donde vive tu manual de la Vida.",
+    "Es la sala de control de la célula: ahí se guardan, letra a letra, las instrucciones para fabricar cada una de tus proteínas: es donde vive tu manual de la vida.",
   "fisiologia.est.membrana": "Membrana",
   "fisiologia.est.membrana.desc": "Envuelve la célula y decide qué entra y qué sale.",
   "fisiologia.est.membrana.r1":
@@ -320,7 +320,7 @@ export const fisiologia = {
   "fisiologia.celula.zona": "el citoplasma",
   "fisiologia.celula.hecho": "¡Has construido una célula!",
   "fisiologia.celula.p1":
-    "Una **célula** es la unidad más pequeña con Vida propia: dentro de su membrana, el núcleo guarda el ADN con las instrucciones, los ribosomas fabrican proteínas y las mitocondrias generan energía.",
+    "Una **célula** es la unidad más pequeña con vida propia: dentro de su membrana, el núcleo guarda el ADN con las instrucciones, los ribosomas fabrican proteínas y las mitocondrias generan energía.",
   "fisiologia.celula.p2":
     "Todo funciona a la vez, como una ciudad diminuta. Tu cuerpo tiene alrededor de **37 billones** de ellas.",
   "fisiologia.celula.bloqueo": "Primero crea la célula",

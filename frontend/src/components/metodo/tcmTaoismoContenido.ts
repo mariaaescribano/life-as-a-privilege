@@ -68,7 +68,7 @@ export const LEYES_TAO: LeyTao[] = [
     pinyin: "Tao",
     hanzi: "道",
     parrafos: [
-      "El Tao es el orden profundo de la naturaleza: no una figura que manda, premia o castiga, sino la forma en que la Vida se mueve.",
+      "El Tao es el orden profundo de la naturaleza: no una figura que manda, premia o castiga, sino la forma en que la vida se mueve.",
       "No todos estamos hechos para el mismo ritmo. Eres un pequeño universo dentro de otro mucho mayor, y tu salud depende, en parte, de aprender a reconocer tu propio ciclo.",
     ],
   },
@@ -78,7 +78,7 @@ export const LEYES_TAO: LeyTao[] = [
     pinyin: "Yin Yang",
     hanzi: "陰陽",
     parrafos: [
-      "Yin y Yang no son enemigos. Son dos movimientos complementarios que se necesitan para que la Vida pueda tener una manifestación tangible.",
+      "Yin y Yang no son enemigos. Son dos movimientos complementarios que se necesitan para que la vida pueda tener una manifestación tangible.",
       "Yang expresa calor, movimiento, expansión y actividad. Yin expresa frío, quietud, interiorización y nutrición. Ninguno es absoluto: en el Yin existe Yang y en el Yang existe Yin.",
       "La medicina china observa constantemente estas relaciones: calor y frío, exceso y vacío, actividad y reposo. La salud no consiste en eliminar uno de los dos, sino en permitir que se regulen entre sí.",
       "En otras palabras, todos inherentemente tenemos un ciclo natural, el cual tenemos que permitirnos escuchar y seguir. No debemos dejarnos llevar por la quietud cuando deseamos movernos, ni por la sobreexigencia cuando necesitamos descansar."

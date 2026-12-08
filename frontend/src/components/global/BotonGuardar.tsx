@@ -62,6 +62,7 @@ export function BotonGuardar({
   const montado = useRef(true);
 
   useEffect(() => {
+    montado.current = true; // StrictMode: monta → limpia → monta; sin esto se quedaba en false
     return () => {
       montado.current = false;
       if (okTimer.current) clearTimeout(okTimer.current);

@@ -112,7 +112,7 @@ export const COMICS_NUTRIENTES: Record<string, Vineta[]> = {
       src: src("proteinas", 4),
       paragraphs: [
         "Una enzima no aporta energía. Tampoco se consume. Simplemente acerca las moléculas adecuadas y hace posible que la reacción ocurra millones de veces más rápido.",
-        "Gracias a las enzimas podemos digerir alimentos, copiar el ADN, fabricar ATP, reparar tejidos y realizar prácticamente todas las funciones necesarias para vivir. Sin ellas, la Vida sería demasiado lenta para existir.",
+        "Gracias a las enzimas podemos digerir alimentos, copiar el ADN, fabricar ATP, reparar tejidos y realizar prácticamente todas las funciones necesarias para vivir. Sin ellas, la vida sería demasiado lenta para existir.",
         "Cada proteína que comes termina convertida en aminoácidos. Y con esos mismos aminoácidos tu cuerpo fabrica músculo, piel, hormonas, anticuerpos... e incluso las enzimas que hacen funcionar todas tus células.",
         "Una vez más, lo que comes acaba literalmente convirtiéndose en ti.",
       ],
@@ -130,7 +130,7 @@ export const COMICS_NUTRIENTES: Record<string, Vineta[]> = {
     {
       src: src("vitaminas", 2),
       paragraphs: [
-        "Las vitaminas activan a las enzimas. Sin las vitaminas, las enzimas se quedarían apagadas, «sin Vida».",
+        "Las vitaminas activan a las enzimas. Sin las vitaminas, las enzimas se quedarían apagadas, «sin vida».",
         "Aunque solo las necesitamos en cantidades muy pequeñas... participan en miles de procesos distintos. Fabricar energía, reparar tejidos, producir ADN o proteger nuestras células.",
         "Nuestro cuerpo es sabio y las reutiliza una y otra vez mientras pueda.",
       ],
@@ -155,7 +155,7 @@ export const COMICS_NUTRIENTES: Record<string, Vineta[]> = {
     {
       src: src("minerales", 1),
       paragraphs: [
-        "Ya conocemos los carbohidratos, las grasas, las proteínas y las vitaminas. Pero todavía falta una pieza. Los minerales. Y sin ellos, la Vida tampoco sería posible.",
+        "Ya conocemos los carbohidratos, las grasas, las proteínas y las vitaminas. Pero todavía falta una pieza. Los minerales. Y sin ellos, la vida tampoco sería posible.",
         "Los minerales son elementos químicos. Nuestro cuerpo no puede fabricarlos. Cada átomo de calcio, hierro o magnesio que tienes llegó algún día a través de los alimentos o del agua.",
       ],
     },
@@ -176,7 +176,7 @@ export const COMICS_NUTRIENTES: Record<string, Vineta[]> = {
     {
       src: src("minerales", 4),
       paragraphs: [
-        "Los minerales permiten que las células, los órganos y, por extensión, tú, funcionen. Los minerales permiten la Vida.",
+        "Los minerales permiten que las células, los órganos y, por extensión, tú, funcionen. Los minerales permiten la vida.",
       ],
     },
   ],

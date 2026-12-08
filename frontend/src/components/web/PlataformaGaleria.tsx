@@ -40,7 +40,7 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
 
           {subtitulo && (
             <Reveal inView amount={0.5} direction="up" distance={14} duration={0.9} delay={0.3}>
-              <Text color={BEIGE} textAlign="center" maxW="820px" mx="auto" mt={{ base: 5, md: 7 }} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.6" letterSpacing="0.01em">
+              <Text color={BEIGE} textAlign="center" maxW="820px" mx="auto" mt={{ base: 5, md: 7 }} fontSize={{ base: "lg", md: "xl", lg: "2xl" }} lineHeight="1.6" letterSpacing="0.01em" fontStyle="italic">
                 <TextoRico texto={subtitulo} />
               </Text>
             </Reveal>
@@ -130,13 +130,8 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
             </Reveal>
           </Flex>
 
-          {/* El nombre de la elegida (solo móvil: en escritorio cada caja lleva el suyo). */}
-          <Text display={{ base: "block", md: "none" }} mt={7} textAlign="center" color={BEIGE} fontWeight="700" fontSize="xl" letterSpacing="0.04em" aria-live="polite">
-            {nombreDe(d.nom)}
-          </Text>
-
           {/* Las ocho disciplinas: icono, fondo y nombre. Se pulsan para cambiar las fotos. */}
-          <Box role="tablist" mt={{ base: 4, md: 12 }} display="grid" gridTemplateColumns={{ base: "repeat(4, 1fr)", md: "repeat(4, 1fr)" }} gap={{ base: 3, md: 5 }}>
+          <Box role="tablist" mt={{ base: 8, md: 12 }} display="grid" gridTemplateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={{ base: 3, md: 5 }}>
             {lista.map((p, i) => {
               const activo = i === disc;
               return (
@@ -152,12 +147,12 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
                     position="relative"
                     overflow="hidden"
                     w="100%"
-                    h={{ base: "64px", md: "92px" }}
+                    h={{ base: "72px", md: "92px" }}
                     display="flex"
                     alignItems="center"
                     justifyContent="center"
-                    gap={3}
-                    px={{ base: 1, md: 4 }}
+                    gap={{ base: 2.5, md: 3 }}
+                    px={{ base: 3, md: 4 }}
                     borderRadius={{ base: "xl", md: "2xl" }}
                     bg={p.bg}
                     border={`${activo ? 2 : 1.5}px solid ${activo ? BEIGE : `${BEIGE}55`}`}
@@ -171,13 +166,12 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
                       <p.Icon size={{ base: "30px", md: "34px" }} />
                     </Box>
                     <Text
-                      display={{ base: "none", md: "block" }}
                       position="relative"
                       zIndex={1}
                       color={p.txt}
                       textShadow={sombraTexto(p.nom, p.bg)}
                       fontWeight={activo ? "700" : "600"}
-                      fontSize="lg"
+                      fontSize={{ base: "md", md: "lg" }}
                       letterSpacing="0.03em"
                       lineHeight="1.2"
                       noOfLines={2}

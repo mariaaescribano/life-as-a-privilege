@@ -6,6 +6,7 @@ import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { NutricionLoading } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
+import { VolverBajoHeader } from "../../components/metodo/VolverBajoHeader";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal } from "../../components/global/Reveal";
@@ -29,26 +30,6 @@ function SeccionBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
          boxShadow="0 0 16px rgba(255,255,255,0.16), 0 0 34px rgba(255,255,255,0.08), 0 0 60px rgba(180,255,245,0.09)" {...rest}>
       <DisciplinaBgLayer borde nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
       <Box position="relative" zIndex={1}>{children}</Box>
-    </Box>
-  );
-}
-
-// Botón «← Volver» a la biblioteca.
-function VolverNutri({ onClick }: { onClick: () => void }) {
-  const t = useT();
-  return (
-    <Box as="button" onClick={onClick} alignSelf="flex-start"
-         display="inline-flex" alignItems="center" gap={2}
-         px={{ base: 4, md: 5 }} py={{ base: 2, md: 2.5 }} borderRadius="full"
-         bg={`${nutricionBg}e6`} border={`1px solid ${nutricionTxt}55`} color={nutricionTxt}
-         fontFamily="'EB Garamond', serif" fontWeight="600" fontSize={{ base: "sm", md: "md" }}
-         letterSpacing="0.03em" cursor="pointer" boxShadow="0 0 12px rgba(255,255,255,0.18)"
-         transition="all 0.18s" _hover={{ bg: nutricionBg, transform: "translateY(-1px)" }}>
-      <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-           w={{ base: "16px", md: "18px" }} h={{ base: "16px", md: "18px" }} fill="currentColor" flexShrink={0}>
-        <path d="M480-160 160-480l320-320 56 57-223 223h487v80H313l224 224-57 56Z" />
-      </Box>
-      {t("metodo.nutri.paso.biblioteca")}
     </Box>
   );
 }
@@ -222,9 +203,8 @@ export default function MetodoNutricionAlimento() {
             />
           </Reveal>
 
-          <Reveal direction="up" distance={12} delay={0.08} duration={0.5} w="100%" display="flex">
-            <VolverNutri onClick={() => navigate("/metodo/nutricion/alimentos")} />
-          </Reveal>
+          <VolverBajoHeader label={t("metodo.nutri.paso.biblioteca")}
+                            onClick={() => navigate("/metodo/nutricion/alimentos")} />
 
           {/* Cabecera del alimento: emoji + nombre + resumen + barra de macros */}
           <Reveal inView direction="up" distance={20} delay={0.12} duration={0.6} w="100%">

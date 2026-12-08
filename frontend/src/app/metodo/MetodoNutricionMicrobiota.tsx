@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useT } from "../../i18n";
-import { Box, Flex, Image, SimpleGrid, Text, useBreakpointValue } from "@chakra-ui/react";
+import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -20,6 +20,7 @@ import { MICROBIOTA_BACTERIAS, MICROBIOTA_TARJETAS } from "../../hardCoded/espac
 import { useMicrobiotaBacterias, useMicrobiotaTarjetas } from "../../hardCoded/espacio/useMicrobiota";
 
 import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { MandalaTurquesa } from "../admin/PildorasAdmin";
 // ═════════════════════════════════════════════════════════════════════════
 // Apartado «Microbiota» del recorrido de Nutrición. Se llega desde Los
 // nutrientes (botón «Microbiota →» → cómic de transición → aquí). Primero las
@@ -131,19 +132,12 @@ export default function MetodoNutricionMicrobiota() {
           {/* ── Separador horizontal con el mandala en medio ── */}
           <Reveal inView amount={0.3} direction="up" distance={12} duration={0.6} w="100%">
             <Flex align="center" justify="center" gap={{ base: 4, md: 6 }} w="100%" py={{ base: 2, md: 3 }}>
-              <Box flex="1" h="1px" bg="linear-gradient(to right, transparent, rgba(255,255,255,0.75))" />
+              <Box flex="1" h="1px" bg={`linear-gradient(to right, transparent, ${FONDO_PAGINA_TURQUESA})`} />
               {/* El mandala flota despacio, como en las cesuras de /elMetodo. */}
               <Float amplitude={4} duration={6.5} flexShrink={0}>
-                <Image
-                  src="/img/icono/life.webp"
-                  alt=""
-                  h={{ base: "44px", md: "56px" }}
-                  objectFit="contain"
-                  flexShrink={0}
-                  style={{ filter: "drop-shadow(0 0 10px rgba(255,255,255,0.5)) drop-shadow(0 0 24px rgba(180,255,245,0.28))" }}
-                />
+                <MandalaTurquesa tam={{ base: "44px", md: "56px" } as any} color={FONDO_PAGINA_TURQUESA} />
               </Float>
-              <Box flex="1" h="1px" bg="linear-gradient(to left, transparent, rgba(255,255,255,0.75))" />
+              <Box flex="1" h="1px" bg={`linear-gradient(to left, transparent, ${FONDO_PAGINA_TURQUESA})`} />
             </Flex>
           </Reveal>
 

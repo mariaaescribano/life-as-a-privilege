@@ -34,7 +34,7 @@ export const MEDITACION_CEREBRO: Vineta[] = [
     src: `${PRE}/3.webp`,
     titulo: "Meditar cambia físicamente el cerebro",
     paragraphs: [
-      "El cerebro tiene una enorme capacidad para cambiar a lo largo de toda la Vida. Esta propiedad se llama neuroplasticidad.",
+      "El cerebro tiene una enorme capacidad para cambiar a lo largo de toda la vida. Esta propiedad se llama neuroplasticidad.",
       "La práctica continuada de la meditación fortalece las conexiones neuronales entre áreas relacionadas con la atención, la memoria, la regulación emocional y el autocontrol. Además, hace que el cerebro sea más eficiente, ya que necesita menos esfuerzo para mantener la concentración.",
       "Gracias a estos cambios, las personas que meditan con regularidad suelen distraerse menos, recuperar antes la atención cuando la pierden y responder de forma más reflexiva ante los problemas cotidianos.",
     ],

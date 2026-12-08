@@ -156,7 +156,7 @@ export interface ContenidoElemento {
   sentido: string;
   fortalezas: string[];
   desequilibrios: string[];      // señales de exceso / deficiencia
-  diaADia: string;               // cómo aparece en la Vida cotidiana
+  diaADia: string;               // cómo aparece en la vida cotidiana
   ejercicio: string;             // práctica corporal / respiración
   habitos: string[];             // hábitos de sostén (dieta, ritmo, estación)
   reflexion: string;             // pregunta de cierre para "Mis notas"
@@ -190,7 +190,7 @@ export const ELEMENTOS: Record<Elemento, ContenidoElemento> = {
       "Aparece en cómo empiezas los proyectos, cómo reaccionas cuando algo bloquea tu camino y en tu capacidad de fluir con los cambios en lugar de luchar contra ellos.",
     ejercicio: "Estiramientos suaves de costados y respiración diafragmática lenta para liberar la tensión del hígado.",
     habitos: ["Dormir antes de medianoche (el hígado se regenera de 1 a 3 h)", "Movimiento diario que libere tensión", "Reducir alcohol y fritos", "Expresar la frustración en vez de tragarla"],
-    reflexion: "¿Dónde en tu Vida sientes que quieres avanzar y algo te lo impide?",
+    reflexion: "¿Dónde en tu vida sientes que quieres avanzar y algo te lo impide?",
     miniTest: [
       {
         key: "madera-tension",
@@ -278,7 +278,7 @@ export const ELEMENTOS: Record<Elemento, ContenidoElemento> = {
     nombre: "Fuego",
     color: "#a02237",
     significado:
-      "El Fuego es la plenitud del verano: calor, alegría, conexión. Es la energía del corazón, la que nos permite disfrutar, relacionarnos y dar sentido a la Vida. En equilibrio hay entusiasmo sereno; en exceso, agitación; en defecto, apatía.",
+      "El Fuego es la plenitud del verano: calor, alegría, conexión. Es la energía del corazón, la que nos permite disfrutar, relacionarnos y dar sentido a la vida. En equilibrio hay entusiasmo sereno; en exceso, agitación; en defecto, apatía.",
     organos: "corazón (yin) e intestino delgado (yang)",
     tejido: "Los vasos sanguíneos; se refleja en la tez",
     emocion: "En equilibrio: alegría y calidez. En desequilibrio: ansiedad, euforia inestable o apatía.",
@@ -291,7 +291,7 @@ export const ELEMENTOS: Record<Elemento, ContenidoElemento> = {
       "Deficiencia: apatía, tristeza, falta de chispa, dificultad para conectar",
     ],
     diaADia:
-      "Se nota en tu capacidad de disfrutar del presente, en cómo duermes, en tu Vida social y en si tu entusiasmo es sostenible o te quema.",
+      "Se nota en tu capacidad de disfrutar del presente, en cómo duermes, en tu vida social y en si tu entusiasmo es sostenible o te quema.",
     ejercicio: "Coherencia cardíaca: inspirar 5 segundos, espirar 5 segundos, durante 5 minutos.",
     habitos: ["Proteger el sueño", "Momentos reales de alegría y risa", "Evitar la sobreexcitación (pantallas de noche)", "Descanso al mediodía"],
     reflexion: "¿Cuándo fue la última vez que sentiste alegría verdadera, sin prisa?",
@@ -743,7 +743,7 @@ export const KE_EXPLICACION: Record<Elemento, string[]> = {
   ],
   // El Metal controla la Madera (pulmón → hígado)
   metal: [
-    "El Metal controla la Madera, lo que significa que los pulmones controlan al hígado, y que un exceso de dolor generará falta de dirección en la Vida y enfado.",
+    "El Metal controla la Madera, lo que significa que los pulmones controlan al hígado, y que un exceso de dolor generará falta de dirección en la vida y enfado.",
     "La velocidad y el cómo respiramos afecta inmediatamente a nuestro cuerpo a través del sistema nervioso.",
     "Si respiramos de forma irregular o intranquila, esto genera estrés, lo que hace que nuestro hígado tenga que trabajar más para gestionar todo ese cortisol y adrenalina. Esta manifestación de confusión mental retroalimentará nuestro deterioro físico.",
     "Una respiración sostenida, constante y hecha por la nariz permite que le recordemos a nuestro cuerpo que estamos a salvo.",
@@ -909,8 +909,8 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Cambios en la libido",
     ]),
     c2("fuego", [
-      "Me cuesta verle el lado divertido a la Vida y reírme de los problemas.",
-      "No soy muy apasionado con la Vida, con las relaciones ni con el trabajo.",
+      "Me cuesta verle el lado divertido a la vida y reírme de los problemas.",
+      "No soy muy apasionado con la vida, con las relaciones ni con el trabajo.",
       "No soy optimista por naturaleza.",
       "Una vez he empezado un proyecto, me cuesta mantener el entusiasmo.",
       "Tengo cambios de humor importantes.",
@@ -920,7 +920,7 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Me cuesta compartir lo que siento por dentro.",
       "Es muy importante para mí gustarle a la gente.",
       "Puedo ser demasiado melodramático.",
-      "Me siento bastante ansioso en muchas áreas de mi Vida.",
+      "Me siento bastante ansioso en muchas áreas de mi vida.",
       "Me abruma tener demasiadas opciones entre las que elegir.",
       "Cuando algo me altera, tengo problemas de sueño.",
       "A menudo me siento agotado, sobre todo después de un disgusto emocional.",
@@ -935,7 +935,7 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Soy una persona segura, generosa y cálida.",
       "Se me da bien comunicarme.",
       "Soy apasionado y expreso el afecto.",
-      "Me mantengo alegre, ligero y juguetón: le veo el humor a la Vida incluso estresado.",
+      "Me mantengo alegre, ligero y juguetón: le veo el humor a la vida incluso estresado.",
       "Disfruto de la intimidad emocional y puedo compartir lo que siento más adentro.",
       "Se me da bien priorizar.",
       "Se me da bien ordenar la información sin titubear.",
@@ -957,11 +957,11 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Mal descanso",
     ]),
     c2("tierra", [
-      "No me siento satisfecho ni a gusto con mi Vida ni conmigo mismo.",
+      "No me siento satisfecho ni a gusto con mi vida ni conmigo mismo.",
       "Me encuentro siendo el cuidador en mis relaciones.",
       "No me gusta que me compadezcan cuando tengo un problema.",
       "Me siento inseguro por dentro.",
-      "La comida y el comer ocupan un papel demasiado grande en mi Vida.",
+      "La comida y el comer ocupan un papel demasiado grande en mi vida.",
       "He tenido problemas de peso.",
       "Le doy demasiadas vueltas a los problemas.",
       "Mi madre no me dio suficiente espacio y a menudo me sentí ahogado.",
@@ -1008,7 +1008,7 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Me cuesta estar a la altura de mis propias expectativas.",
       "Me altera no tener pautas claras en el trabajo o en mis relaciones.",
       "No expreso las emociones con facilidad.",
-      "Tengo muchos arrepentimientos sobre mi Vida.",
+      "Tengo muchos arrepentimientos sobre mi vida.",
       "Estoy triste o melancólico con frecuencia.",
       "Soy rígido e inflexible una vez he tomado una decisión.",
       "Me cuesta sentirme bien conmigo mismo.",
@@ -1027,7 +1027,7 @@ export const TESTS_ELEMENTO: Record<Elemento, TestElemento[]> = {
       "Soy muy fiable en los momentos de estrés.",
       "No me aferro a los rencores, a los disgustos ni a las emociones negativas.",
       "No me quedo rumiando pérdidas ni arrepentimientos.",
-      "Prefiero una Vida ordenada, pulcra y bien definida.",
+      "Prefiero una vida ordenada, pulcra y bien definida.",
       "Valoro la virtud, un código moral firme y los principios por encima de la satisfacción o el placer.",
       "A menudo prefiero gestionar las situaciones de estrés por mi cuenta.",
       "Mantengo mis emociones bajo control cuando estoy estresado.",

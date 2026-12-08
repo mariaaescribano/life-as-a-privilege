@@ -213,7 +213,7 @@ export const DAO_YIN_VINETAS: Vineta[] = [
     titulo: "",
     paragraphs: [
       "Cuando Lao-Tse tiene que decir qué es el Dao, no le sale una figura de padre ni de rey. Le sale una madre, un valle, un útero, una hondonada.",
-      "Lo que recibe, lo que sostiene, lo que da Vida sin quedarse con nada.",
+      "Lo que recibe, lo que sostiene, lo que da vida sin quedarse con nada.",
     ],
   },
   {

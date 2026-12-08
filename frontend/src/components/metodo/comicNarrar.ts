@@ -25,7 +25,7 @@ export const COMIC_NARRAR: Vineta[] = [
     src: `${P}/narrar1.webp`,
     titulo: "",
     paragraphs: [
-      "A lo largo de nuestra Vida vivimos experiencias que pueden ser difíciles de comprender. Algunas son agradables, otras dolorosas y otras son enterradas bajo el silencio.",
+      "A lo largo de nuestra vida vivimos experiencias que pueden ser difíciles de comprender. Algunas son agradables, otras dolorosas y otras son enterradas bajo el silencio.",
       "Nuestra mente no almacena nuestras experiencias como una lista de hechos.",
       "Solemos recordar fragmentos, las interpretamos según nuestro estado físico y mental, y les damos un significado nuevo cada vez.",
     ],

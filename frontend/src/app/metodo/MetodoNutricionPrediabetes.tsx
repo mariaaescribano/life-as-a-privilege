@@ -160,12 +160,8 @@ export default function MetodoNutricionPrediabetes() {
           dataRef.current = r.data?.data ?? {};
         } catch { /* sin fila todavía */ }
 
-        // El test necesita edad, peso y altura: sin las calorías hechas no hay
-        // de dónde sacarlas, así que se vuelve a esa página.
-        if (!dataRef.current?.calorias?.hecho) {
-          navigate("/metodo/nutricion/calorias", { replace: true });
-          return;
-        }
+        // (dic-2026) Ya no rebota a «Tus calorías» si no las calculó: el test se
+        // rellena a mano (edad, peso y altura salen vacíos).
 
         // Prerrellenado: primero lo que ya guardó en el test, y si no, lo que
         // dio en «Tus calorías». Nadie vuelve a escribir su peso.

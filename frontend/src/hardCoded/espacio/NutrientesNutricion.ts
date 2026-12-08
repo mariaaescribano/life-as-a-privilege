@@ -593,7 +593,7 @@ export const NUTRIENTES: Nutriente[] = [
           "Puesto sobre una enzima, la enciende o la apaga",
         ],
         parrafos: [
-          "El fosfato es uno de los componentes más importantes de la Vida.",
+          "El fosfato es uno de los componentes más importantes de la vida.",
           "Forma parte del ATP, donde almacena la energía química; del ADN y el ARN, donde une los nucleótidos formando su estructura; y de los fosfolípidos, que construyen las membranas celulares.",
           "Además, las enzimas cambian completamente de rol o misión si se le añade un fosfato. Por eso, también se considera un interruptor molecular.",
           "Esto lo logra gracias a los 'dedos de zinc', unas estructuras que se acoplan directamente al ADN para activar o desactivar su lectura, y a su capacidad para actuar como un director de orquesta en nuestras defensas, regulando la maduración de los linfocitos T y frenando la inflamación exagerada.",
@@ -907,7 +907,7 @@ export const NUTRIENTES: Nutriente[] = [
     label: "Agua",
     color: "#4aa3c7",
     img: "/recorrido/nutricion/portadas/agua.webp",
-    resumen: "El medio donde ocurre toda la Vida.",
+    resumen: "El medio donde ocurre toda la vida.",
     descripcion: [
       "El agua es una molécula asimétrica: dos hidrógenos unidos a un oxígeno formando una uve. Como el oxígeno tira más de los electrones, un extremo queda con carga negativa y el otro positiva, así que cada molécula funciona como un imán diminuto. De esa asimetría sale todo lo demás: por eso rodea a las sales y los azúcares y los mantiene disueltos y en movimiento, y por eso no puede agarrar a las grasas, que al huir de ella forman las membranas de tus células.",
       "En el cuerpo hace tres trabajos a la vez: es el medio donde ocurren todas las reacciones químicas (y participa en muchas de ellas), es el sistema de transporte, porque la sangre es agua con cosas dentro, y es el regulador de la temperatura. Además lubrica articulaciones y ojos y amortigua el cerebro.",

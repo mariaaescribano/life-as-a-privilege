@@ -115,7 +115,7 @@ const KETER: SefiraContenido = {
   equilibrado: {
     intro: "Una persona con un Keter fuerte suele:",
     items: [
-      "Tiene claridad sobre los principios que guían su Vida.",
+      "Tiene claridad sobre los principios que guían su vida.",
       "Sus decisiones mantienen coherencia incluso cuando son difíciles.",
       "No necesita demostrar constantemente su valor.",
       "Tolera mejor la incertidumbre porque sabe hacia dónde camina.",
@@ -142,13 +142,13 @@ const KETER: SefiraContenido = {
       "¿Qué haría si dejara de preocuparme por la opinión de los demás?",
       "¿Qué tipo de persona quiero ser más allá de lo que logro?",
       "¿Qué actividades me hacen sentir profundamente alineado conmigo mismo?",
-      "¿Qué parte de mi Vida hoy no está al servicio de lo que considero esencial?",
+      "¿Qué parte de mi vida hoy no está al servicio de lo que considero esencial?",
     ],
   },
   autoevaluacion: {
     intro: "Valora cada afirmación del 1 (nunca) al 10 (siempre):",
     items: [
-      "Tengo claro qué principios orientan mi Vida.",
+      "Tengo claro qué principios orientan mi vida.",
       "Mis decisiones reflejan esos principios.",
       "No necesito demostrar constantemente mi valor.",
       "Encuentro sentido en lo que hago.",
@@ -169,7 +169,7 @@ const CHOKHMAH: SefiraContenido = {
   intro: [
     "Chokhmah es la capacidad de percibir la realidad con claridad, antes de que nuestras creencias, emociones o experiencias pasadas la transformen en una interpretación.",
     "Cultivar Chokhmah implica aprender a detener el impulso de reaccionar automáticamente para observar con apertura, curiosidad y honestidad.",
-    "Es una habilidad que permite responder a la Vida desde la comprensión, en lugar de hacerlo desde el miedo, la costumbre o las heridas del pasado.",
+    "Es una habilidad que permite responder a la vida desde la comprensión, en lugar de hacerlo desde el miedo, la costumbre o las heridas del pasado.",
   ],
   equilibrado: {
     intro: "Una persona con una buena capacidad de percepción suele:",
@@ -257,7 +257,7 @@ const BINAH: SefiraContenido = {
     intro: "Una persona con una buena capacidad de integración:",
     items: [
       "Aprende de sus experiencias, incluso de las difíciles.",
-      "Reconoce los patrones que se repiten en su Vida.",
+      "Reconoce los patrones que se repiten en su vida.",
       "Está dispuesta a revisar sus creencias cuando descubre nueva información.",
       "Tolera la complejidad sin buscar respuestas simplistas.",
       "Comprende que puede cambiar la forma en que interpreta su historia.",
@@ -277,7 +277,7 @@ const BINAH: SefiraContenido = {
   },
   preguntas: {
     items: [
-      "¿Qué patrón se ha repetido varias veces en mi Vida?",
+      "¿Qué patrón se ha repetido varias veces en mi vida?",
       "¿Qué aprendizaje aún no he integrado de esa experiencia?",
       "¿Qué creencia sobre mí o sobre los demás podría necesitar ser revisada?",
       "¿Qué interpretación sigo manteniendo porque me resulta familiar, aunque ya no me ayude?",
@@ -287,7 +287,7 @@ const BINAH: SefiraContenido = {
   },
   ejercicio: {
     titulo: "Descubriendo el patrón",
-    intro: "Piensa en una situación que se haya repetido en diferentes momentos de tu Vida.",
+    intro: "Piensa en una situación que se haya repetido en diferentes momentos de tu vida.",
     promptsIntro: "Escribe:",
     prompts: [
       "¿Qué ocurrió?",
@@ -303,7 +303,7 @@ const BINAH: SefiraContenido = {
     intro: "Valora cada afirmación del 1 (nunca) al 10 (siempre):",
     items: [
       "Reflexiono sobre mis experiencias para aprender de ellas.",
-      "Identifico patrones que se repiten en mi Vida.",
+      "Identifico patrones que se repiten en mi vida.",
       "Estoy dispuesto a cuestionar mis propias creencias.",
       "Transformo los errores en oportunidades de crecimiento.",
       "Mis experiencias amplían mi manera de comprender el mundo.",
@@ -394,7 +394,7 @@ const CHESED: SefiraContenido = {
   titulo: "Chesed",
   frase: "¿Cómo comparto lo que soy con los demás?",
   intro: [
-    "Chesed no es simplemente «dar». Es la capacidad de generar Vida en otros desde una sensación de abundancia interior, sin convertir el amor en una estrategia para obtener aceptación.",
+    "Chesed no es simplemente «dar». Es la capacidad de generar vida en otros desde una sensación de abundancia interior, sin convertir el amor en una estrategia para obtener aceptación.",
     "Chesed es la capacidad de ofrecer lo mejor de uno mismo desde la libertad, no desde la necesidad. Comprendemos que compartir puede contribuir al bienestar de otros, sin esperar que ese acto defina nuestro valor personal.",
     "Chesed nos recuerda que ayudar no consiste en hacer más por los demás, sino en ofrecer aquello que realmente puede nutrirlos, respetando sus tiempos, sus decisiones y sus propios límites.",
   ],
@@ -468,7 +468,7 @@ const GEVURAH: SefiraContenido = {
   titulo: "Gevurah",
   frase: "¿Qué necesito proteger?",
   intro: [
-    "Gevurah es la capacidad de proteger aquello que da sentido y equilibrio a tu Vida.",
+    "Gevurah es la capacidad de proteger aquello que da sentido y equilibrio a tu vida.",
     "Decir «no» no es rechazar a los demás; es afirmar aquello que consideramos importante. Cada vez que decimos «sí» a algo, también estamos diciendo «no» a otra cosa.",
     "Gevurah nos ayuda a actuar con discernimiento. Nos permite reconocer cuándo una oportunidad nos acerca a nuestro propósito y cuándo nos aleja de él, cuándo una relación nos nutre y cuándo nos desgasta.",
   ],
@@ -510,7 +510,7 @@ const GEVURAH: SefiraContenido = {
       "¿Qué «sí» estoy dando que en realidad quisiera transformar en un «no»?",
       "¿Qué me impide establecer ese límite?",
       "¿Confundo el cuidado de los demás con el abandono de mí mismo?",
-      "¿En qué áreas de mi Vida necesito más disciplina y en cuáles más flexibilidad?",
+      "¿En qué áreas de mi vida necesito más disciplina y en cuáles más flexibilidad?",
       "¿Qué personas o situaciones consumen una energía que necesito para aquello que considero esencial?",
     ],
   },
@@ -541,7 +541,7 @@ const GEVURAH: SefiraContenido = {
     ],
   },
   clave: [
-    "Cada vez que dices «no» a aquello que te aleja de tus valores, estás diciendo «sí» a la Vida que deseas construir. La verdadera fortaleza no consiste en resistirlo todo, sino en proteger con sabiduría aquello que hace posible vivir con integridad.",
+    "Cada vez que dices «no» a aquello que te aleja de tus valores, estás diciendo «sí» a la vida que deseas construir. La verdadera fortaleza no consiste en resistirlo todo, sino en proteger con sabiduría aquello que hace posible vivir con integridad.",
   ],
 };
 
@@ -563,7 +563,7 @@ const TIFERET: SefiraContenido = {
   },
   intro: [
     "Tiferet es la capacidad de encontrar equilibrio entre las distintas fuerzas que habitan en nosotros.",
-    "A lo largo de la Vida convivimos con impulsos que parecen opuestos: queremos cuidar de los demás, pero también necesitamos cuidarnos. El equilibrio no consiste en eliminar una parte de nosotros, sino en aprender cuándo y cómo darle espacio.",
+    "A lo largo de la vida convivimos con impulsos que parecen opuestos: queremos cuidar de los demás, pero también necesitamos cuidarnos. El equilibrio no consiste en eliminar una parte de nosotros, sino en aprender cuándo y cómo darle espacio.",
     "Tiferet representa ese lugar interno desde el que dejamos de actuar por impulso y comenzamos a responder con conciencia y de la manera más adecuada para cada situación.",
     "La madurez emocional nace cuando dejamos de preguntarnos «¿quién tiene razón?» y empezamos a preguntarnos «¿qué necesita esta situación de mí?».",
   ],
@@ -593,7 +593,7 @@ const TIFERET: SefiraContenido = {
   },
   preguntas: {
     items: [
-      "¿En qué área de mi Vida tiendo a moverme entre extremos?",
+      "¿En qué área de mi vida tiendo a moverme entre extremos?",
       "¿Qué parte de mí suele dominar cuando enfrento un conflicto?",
       "¿Qué emoción me cuesta más sostener sin reaccionar?",
       "¿Estoy actuando desde el equilibrio o desde una reacción automática?",
@@ -829,7 +829,7 @@ const YESOD: SefiraContenido = {
       "Empezar proyectos que rara vez se sostienen.",
       "Actuar de forma distinta a los propios valores.",
       "Vivir reaccionando a las circunstancias en lugar de actuar con intención.",
-      "Sentir que la Vida está desorganizada o sin una estructura clara.",
+      "Sentir que la vida está desorganizada o sin una estructura clara.",
       "Depender de la motivación para mantener hábitos importantes.",
     ],
   },
@@ -867,7 +867,7 @@ const YESOD: SefiraContenido = {
       "Cumplo los compromisos que asumo conmigo mismo.",
       "Organizo mi tiempo de acuerdo con mis prioridades.",
       "Soy consistente incluso cuando disminuye la motivación.",
-      "Mi Vida diaria refleja aquello que considero importante.",
+      "Mi vida diaria refleja aquello que considero importante.",
     ],
   },
   clave: [
@@ -881,7 +881,7 @@ const MALKHUT: SefiraContenido = {
   titulo: "Malkhut",
   frase: "¿Qué realidad estoy creando con la persona que soy ahora mismo?",
   intro: [
-    "Malkhut es la capacidad de convertir tu mundo interior en una realidad visible. Es la coherencia entre quién eres y la Vida que construyes.",
+    "Malkhut es la capacidad de convertir tu mundo interior en una realidad visible. Es la coherencia entre quién eres y la vida que construyes.",
     "Manifestar no significa controlar todo lo que ocurre. Significa asumir la responsabilidad de la parte de realidad que sí depende de ti.",
     "Muchas personas esperan que el cambio ocurra antes de empezar a vivir de otra manera. Pero la transformación comienza cuando actuamos como la persona que queremos llegar a ser, incluso antes de sentirnos completamente preparados.",
   ],
@@ -891,42 +891,42 @@ const MALKHUT: SefiraContenido = {
       "Vive de acuerdo con sus valores de forma natural.",
       "Asume responsabilidad por sus decisiones y sus consecuencias.",
       "Es posible que incomode a las personas que se han acomodado en el sufrimiento.",
-      "Mantiene coherencia entre su mundo interior y su Vida cotidiana.",
+      "Mantiene coherencia entre su mundo interior y su vida cotidiana.",
       "Se adapta a los cambios sin perder su esencia.",
       "Recibe tanto los desafíos como las oportunidades con presencia y responsabilidad.",
-      "Construye una Vida que refleja aquello que considera importante.",
+      "Construye una vida que refleja aquello que considera importante.",
     ],
   },
   desequilibrado: {
     intro: "Cuando esta dimensión necesita fortalecerse es frecuente:",
     items: [
-      "Sentir que la Vida no refleja el propio potencial.",
+      "Sentir que la vida no refleja el propio potencial.",
       "Culpar constantemente a factores externos por la situación personal.",
       "Vivir con una sensación de desconexión entre lo que se piensa y lo que se hace.",
       "Tener claridad sobre el camino, pero no dar los pasos necesarios.",
       "Esperar que las circunstancias cambien antes de actuar.",
-      "Sentir que la Vida ocurre «por accidente» en lugar de construirla conscientemente.",
+      "Sentir que la vida ocurre «por accidente» en lugar de construirla conscientemente.",
     ],
   },
   preguntas: {
     items: [
-      "Si alguien observara mi Vida durante una semana, ¿qué diría que es realmente importante para mí?",
-      "¿Qué aspectos de mi Vida reflejan con claridad mis valores?",
+      "Si alguien observara mi vida durante una semana, ¿qué diría que es realmente importante para mí?",
+      "¿Qué aspectos de mi vida reflejan con claridad mis valores?",
       "¿Qué áreas aún no expresan la persona que quiero ser?",
       "¿Qué impacto estoy teniendo en las personas que me rodean?",
       "¿Qué decisión concreta acercaría mi realidad a mi propósito?",
-      "¿Estoy esperando sentirme preparado o estoy construyendo activamente la Vida que deseo?",
+      "¿Estoy esperando sentirme preparado o estoy construyendo activamente la vida que deseo?",
     ],
   },
   ejercicio: {
-    titulo: "Mi Vida como espejo",
-    intro: "Imagina que un desconocido observa tu Vida durante los próximos treinta días. No puede escuchar tus pensamientos, solo puede ver tus acciones.",
+    titulo: "Mi vida como espejo",
+    intro: "Imagina que un desconocido observa tu vida durante los próximos treinta días. No puede escuchar tus pensamientos, solo puede ver tus acciones.",
     promptsIntro: "Después responde:",
     prompts: [
       "¿Qué concluiría sobre mis prioridades?",
       "¿Qué valores identificaría en mi forma de vivir?",
       "¿Qué hábitos confirmarían quién soy?",
-      "¿Qué aspectos de mi Vida transmitirían un mensaje diferente al que realmente quiero expresar?",
+      "¿Qué aspectos de mi vida transmitirían un mensaje diferente al que realmente quiero expresar?",
     ],
     cierreIntro: "Finalmente escribe: «La realidad que quiero construir durante la próxima semana es…». Y completa la frase con acciones concretas, no con deseos. Si consigues cumplirlo, extiéndelo a mes y luego a año. Por ejemplo:",
     cierrePreguntas: [
@@ -940,7 +940,7 @@ const MALKHUT: SefiraContenido = {
   autoevaluacion: {
     intro: "Valora cada afirmación del 1 (nunca) al 10 (siempre):",
     items: [
-      "Mi Vida refleja los valores que considero importantes.",
+      "Mi vida refleja los valores que considero importantes.",
       "Asumo la responsabilidad por mis decisiones y sus consecuencias.",
       "Mis acciones generan el impacto que deseo tener en los demás.",
       "Vivo con coherencia entre lo que pienso, siento y hago.",
@@ -949,8 +949,8 @@ const MALKHUT: SefiraContenido = {
     ],
   },
   clave: [
-    "Desarrollar Malkhut es comprender que tu Vida es la expresión visible de tu mundo interior. No se trata de alcanzar una versión perfecta de ti mismo, sino de reducir, poco a poco, la distancia entre lo que sabes, lo que valoras y la manera en que eliges vivir.",
-    "Al final, el verdadero mapa de autoconocimiento no termina con una comprensión más profunda de uno mismo. Termina cuando esa comprensión se convierte en presencia, en acción y en una Vida que refleja, de manera auténtica, aquello que has descubierto sobre quién eres.",
+    "Desarrollar Malkhut es comprender que tu vida es la expresión visible de tu mundo interior. No se trata de alcanzar una versión perfecta de ti mismo, sino de reducir, poco a poco, la distancia entre lo que sabes, lo que valoras y la manera en que eliges vivir.",
+    "Al final, el verdadero mapa de autoconocimiento no termina con una comprensión más profunda de uno mismo. Termina cuando esa comprensión se convierte en presencia, en acción y en una vida que refleja, de manera auténtica, aquello que has descubierto sobre quién eres.",
   ],
 };
 

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { useT } from "../../i18n";
-import { Box, Flex, Text, Image } from "@chakra-ui/react";
+import { Box, Flex, Text, Image, SimpleGrid } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { FotoBox, glowSuave } from "./FotoBox";
+import { VolverBajoHeader } from "./VolverBajoHeader";
 import { nutricionBg, nutricionNom, nutricionTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import {
   ORDEN_GRUPOS_MOLECULA, MACRO_COLOR, type Alimento, type Molecula,
@@ -78,7 +79,10 @@ function MoleculaCard({ m, pct }: { m: Molecula; pct?: number }) {
   const [imgErr, setImgErr] = useState(false);
   return (
     <Flex w="100%" gap={{ base: 3, md: 4 }} align="flex-start" borderRadius="xl"
-          bg={`${nutricionBg}e6`} border={`1px solid ${nutricionTxt}22`}
+          // Transparente, con la foto de fondo asomando y desenfocada detrás de
+          // la tarjeta (el blur es del fondo de la tarjeta, no de la foto).
+          bg="rgba(255,255,255,0.18)" border={`1px solid ${nutricionTxt}33`}
+          sx={{ backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
           p={{ base: 3, md: 3.5 }} boxShadow={glowSuave(nutricionTxt)}>
       {/* Foto de la molécula (o icono de marcador si aún no hay imagen) */}
       <Flex flexShrink={0} w={{ base: "58px", md: "68px" }} h={{ base: "58px", md: "68px" }}
@@ -122,22 +126,16 @@ export function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => 
     .filter((s) => s.items.length > 0);
 
   return (
-    <Flex direction="column" gap={5} w="100%" maxW="760px" mx="auto">
-      <Box as="button" onClick={onVolver} alignSelf="flex-start" display="inline-flex" alignItems="center"
-           gap={2} px={{ base: 4, md: 5 }} py={{ base: 2, md: 2.5 }} borderRadius="full"
-           bg={`${nutricionBg}e6`} border={`1px solid ${nutricionTxt}55`} color={nutricionTxt}
-           fontWeight={600} fontSize={{ base: "sm", md: "md" }} cursor="pointer"
-           transition="all 0.18s" _hover={{ bg: nutricionBg, transform: "translateY(-1px)" }}>
-        <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="16px" h="16px" fill="currentColor">
-          <path d="M480-160 160-480l320-320 56 57-223 223h487v80H313l224 224-57 56Z" />
-        </Box>
-        {t("metodo.alimentos.todos")}
-      </Box>
+    <Flex direction="column" gap={5} w="100%" maxW="1000px" mx="auto">
+      <VolverBajoHeader label={t("metodo.alimentos.todos")} onClick={onVolver} />
 
       {/* Box tipo cómic SIN foto a la izquierda: solo el contenido, a todo el ancho. */}
       <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
            border={`1px solid ${FONDO_PAGINA_TURQUESA}`}>
-        <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" overlay={`${nutricionBg}66`} />
+        {/* La foto de Alimentación tal cual (apaisada, 1536×1024): sin velo y sin
+            ampliar. La ficha es ancha y las moléculas van en dos columnas para
+            que el box sea apaisado como la foto y no haya que estirarla. */}
+        <DisciplinaBgLayer nom={nutricionNom} borderRadius="2xl" talCual />
 
         {/* Líneas de luz superior/inferior (guiño al box de cómic) */}
         <Box position="absolute" top="-1px" left="15%" right="15%" h="1px" zIndex={2}
@@ -195,9 +193,9 @@ export function AlimentoDetalle({ a, onVolver }: { a: Alimento; onVolver: () => 
               <Text color={nutricionTxt} fontSize={{ base: "md", md: "lg" }} fontWeight={800} mb={2.5}>
                 {et.grupoMolecula(s.grupo)}
               </Text>
-              <Flex direction="column" gap={{ base: 2.5, md: 3 }}>
+              <SimpleGrid columns={{ base: 1, md: 2 }} spacing={{ base: 2.5, md: 3 }}>
                 {s.items.map(({ m, pct }) => <MoleculaCard key={m.key} m={m} pct={pct} />)}
-              </Flex>
+              </SimpleGrid>
             </Box>
           ))}
         </Flex>

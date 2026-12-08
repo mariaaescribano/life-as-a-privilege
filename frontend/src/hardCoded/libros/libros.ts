@@ -71,7 +71,7 @@ export const librosPago: LibroPago[] = [
   {
     id: "life-as-a-privilege",
     titulo: "Life as a Privilege",
-    descripcion: "El libro fundacional del método. Una invitación a entender la Vida como un camino de despertar.",
+    descripcion: "El libro fundacional del método. Una invitación a entender la vida como un camino de despertar.",
     link: DONATION_LINK,
     pdfLink: drivePdf("1YKcYYSjxZudK112Ohsn4pSK449nCwLgk"),
     img: "/libros/img/book.webp",
@@ -103,7 +103,7 @@ export const librosPago: LibroPago[] = [
   {
     id: "the-kabbalah",
     titulo: "The Kabbalah",
-    descripcion: "Una introducción a los misterios de la Cábala: el árbol de la Vida y las sefirot.",
+    descripcion: "Una introducción a los misterios de la Cábala: el árbol de la vida y las sefirot.",
     link: DONATION_LINK,
     pdfLink: drivePdf("1hFXw_92WF82V0kS6C1nlkW6ZR0zpixKX"),
     img: "/libros/img/cabala.webp",

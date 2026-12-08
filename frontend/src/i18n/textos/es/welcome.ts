@@ -37,7 +37,7 @@ export const welcome = {
 
   // ── Descripción del modal de cada disciplina ───────────────────────────
   "welcome.desc.astrologia":
-    "Los arquetipos que actúan en cada área de tu Vida. Entiende cómo funcionan en ti y deja de pelearte contigo.",
+    "Los arquetipos que actúan en cada área de tu vida. Entiende cómo funcionan en ti y deja de pelearte contigo.",
   "welcome.desc.psicologia":
     "El porqué de tus hábitos, tus enfados y tus repeticiones. No para justificarlos: para dejar de necesitarlos.",
   "welcome.desc.hinduismo":

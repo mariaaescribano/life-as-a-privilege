@@ -364,10 +364,9 @@ export default function MetodoNutricionCalorias() {
               prev={{ label: `← ${t("metodo.nutri.paso.plato")}`, onClick: () => navigate("/metodo/nutricion/plato") }}
               next={{
                 label: `${t("metodo.nutri.paso.test")} →`,
-                disabled: !resultado,
-                disabledTooltip: t("metodo.nutri.calculaParaSeguir"),
+                // Se puede seguir sin calcular nada (dic-2026): si hay resultado
+                // se guarda antes de navegar; si no, se pasa tal cual.
                 onClick: async () => {
-                  if (!resultado) return;
                   await guardarCaloriasAhora(); // flush antes de navegar (evita el candado por debounce)
                   // El cómic de la diabetes se interpone: al terminarlo (o al
                   // saltarlo con su botón) se navega al test.

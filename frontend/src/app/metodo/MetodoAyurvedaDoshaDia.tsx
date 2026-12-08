@@ -224,7 +224,7 @@ export default function MetodoAyurvedaDoshaDia() {
             nom={ayurvedaNom}
             step={{ current: 7, total: 7 }}
             mb={0}
-            prev={{ label: "← Estilo de Vida", onClick: () => navigate(`/metodo/ayurveda/dosha/${doshaKey}/estilo`) }}
+            prev={{ label: "← Estilo de vida", onClick: () => navigate(`/metodo/ayurveda/dosha/${doshaKey}/estilo`) }}
             extra={ilustracionesBtn}
             next={{ label: `${t("metodo.ayur.paso.tuMapa")} →`, onClick: irRecorrido, disabled: !guardado, disabledTooltip: "Guarda tu día para continuar." }}
           />

@@ -137,8 +137,9 @@ export default function MetodoPsicologiaHuellasNudos() {
   const montado = useRef(true);
   useLockBodyScroll(nombreOpen);
 
-  useEffect(() => () => {
-    montado.current = false;
+  useEffect(() => {
+    montado.current = true; // StrictMode: monta → limpia → monta; sin esto se quedaba en false
+    return () => { montado.current = false; };
   }, []);
 
   useEffect(() => {

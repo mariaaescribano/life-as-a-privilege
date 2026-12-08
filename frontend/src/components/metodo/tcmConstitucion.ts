@@ -124,7 +124,7 @@ export const CONSTITUCIONES: Record<Elemento, Constitucion> = {
     arquetipo: "El Mago",
     lema: "Enciende lo que toca.",
     texto: [
-      "El Fuego es el mediodía del año: el momento en que la Vida se expande del todo y se gasta sin reservarse nada. Si es tu constitución, vives hacia fuera. Sientes rápido, contagias lo que sientes, y el contacto con los demás no es un lujo: es alimento.",
+      "El Fuego es el mediodía del año: el momento en que la vida se expande del todo y se gasta sin reservarse nada. Si es tu constitución, vives hacia fuera. Sientes rápido, contagias lo que sientes, y el contacto con los demás no es un lujo: es alimento.",
       "Sabes lo que le pasa a alguien antes de que lo diga, y cuando alguien te importa te metes entero, sin capas intermedias. Tu medida del tiempo no son los logros, sino la intensidad: un día en el que no has sentido nada es un día que no cuenta.",
       "El Fuego no sabe regularse solo: prende con todo y no tiene botón de apagado. Por eso el Mago acaba teniendo que aprender justo lo que menos le sale —decir que no, quedarse solo, dormir—, porque su problema casi nunca es la falta de energía, sino no saber dónde para.",
     ],

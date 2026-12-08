@@ -218,7 +218,7 @@ export function AstrologiaIcon({ size = { base: "24px", md: "24px" } }: { size?:
     </Box>
   );
 }
-export const astrologiaDescrip =  "Entiende los arquetipos que actúan en cada área de tu Vida, comprende sus propósitos y utilízalos conscientemente para dejar de hacerte daño."
+export const astrologiaDescrip =  "Entiende los arquetipos que actúan en cada área de tu vida, comprende sus propósitos y utilízalos conscientemente para dejar de hacerte daño."
 
 // TCM
 export const tcmNom = "Medicina China";

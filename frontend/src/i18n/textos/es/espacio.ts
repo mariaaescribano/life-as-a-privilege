@@ -61,7 +61,7 @@ export const espacio = {
   "espacio.cons.hierbas": "Hierbas",
   "espacio.cons.nutricion": "Nutrición",
   "espacio.cons.alimentacion": "Alimentación",
-  "espacio.cons.estiloDeVida": "Estilo de Vida",
+  "espacio.cons.estiloDeVida": "Estilo de vida",
   "espacio.cons.evitar": "Evitar",
 
   // ── Medicina China · Mi Espacio y los tres test ────────────────────────
@@ -75,7 +75,7 @@ export const espacio = {
   "espacio.tcm.recomendaciones": "Recomendaciones",
   "espacio.tcm.rec.infusiones": "Infusiones y Tés",
   "espacio.tcm.rec.hierbas": "Hierbas Medicinales",
-  "espacio.tcm.rec.estiloDeVida": "Estilo de Vida",
+  "espacio.tcm.rec.estiloDeVida": "Estilo de vida",
   "espacio.tcm.rec.nutricion": "Nutrición",
   "espacio.tcm.saberMas": "Quiero saber más",
   "espacio.tcm.rehacer": "Rehacer test",
@@ -96,7 +96,7 @@ export const espacio = {
   // Test 1 · «Conoce tu constitución»
   "espacio.tcm.t1.instruccionesTitulo": "Instrucciones",
   "espacio.tcm.t1.instrucciones":
-    "Responde cada afirmación eligiendo la opción que mejor te describa en este momento de tu Vida. Suma los puntos de cada patrón: el que mayor puntaje obtenga indica tu constitución predominante.",
+    "Responde cada afirmación eligiendo la opción que mejor te describa en este momento de tu vida. Suma los puntos de cada patrón: el que mayor puntaje obtenga indica tu constitución predominante.",
   "espacio.tcm.t1.nota":
     "Los resultados son orientativos, no diagnósticos. Si hay empates, puede indicar constituciones mixtas, lo cual es muy común.",
   "espacio.tcm.t1.escala1": "Rara vez",
@@ -109,7 +109,7 @@ export const espacio = {
   // Test 2 · «Tu elemento predominante»
   "espacio.tcm.t2.instruccionesTitulo": "Terreno Constitucional",
   "espacio.tcm.t2.instrucciones":
-    "Evaluación de Tendencia Energética Base según los Cinco Movimientos. Responde según cómo ha sido la mayor parte de tu Vida adulta, no según el estado actual.",
+    "Evaluación de Tendencia Energética Base según los Cinco Movimientos. Responde según cómo ha sido la mayor parte de tu vida adulta, no según el estado actual.",
   "espacio.tcm.t2.escala1": "No me describe",
   "espacio.tcm.t2.escala2": "Leve tendencia",
   "espacio.tcm.t2.escala3": "Moderadamente característico",

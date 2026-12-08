@@ -64,7 +64,14 @@ function usePrecargaPorTandas() {
   const [cargando, setCargando] = useState(false);
   const token = useRef(0);
   const vivo = useRef(true);
-  useEffect(() => () => { vivo.current = false; }, []);
+  // ⚠ Hay que volver a poner `true` al montar: con React.StrictMode (desarrollo)
+  // el efecto se monta, se limpia y se vuelve a montar, y si solo se apagaba en
+  // la limpieza `vivo` se quedaba en false PARA SIEMPRE → al pasar de página las
+  // fotos cargaban pero el resultado se descartaba y la espera no terminaba.
+  useEffect(() => {
+    vivo.current = true;
+    return () => { vivo.current = false; };
+  }, []);
 
   const pedir = (fotos: Array<string | null>, alEstarListas: () => void) => {
     const mio = ++token.current;

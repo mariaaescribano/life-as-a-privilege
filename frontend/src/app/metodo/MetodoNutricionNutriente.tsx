@@ -19,10 +19,10 @@ import { comicNutrienteByKey } from "../../components/metodo/comicsNutrientes";
 import { useComic } from "../../i18n/comics";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { API_URL, nutricionBg, nutricionNom, nutricionTxt, NutricionIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
-import { focoBlanco } from "../../components/global/foco";
 import { NUTRIENTES, NUTRIENTES_MACRO, NUTRIENTES_MICRO, NUTRIENTES_QUIMICOS, esMicronutriente, esQuimico, rutaListaNutriente, type NutrienteTarjeta } from "../../hardCoded/espacio/NutrientesNutricion";
 import { useNutriente, useNutrientes } from "../../hardCoded/espacio/useNutrientes";
 import { IndiceNutricion } from "../../components/metodo/IndiceNutricion";
+import { VolverBajoHeader } from "../../components/metodo/VolverBajoHeader";
 
 // ═════════════════════════════════════════════════════════════════════════
 // Página de detalle de UN grupo de nutrientes (Carbohidratos, Grasas…).
@@ -389,21 +389,11 @@ export default function MetodoNutricionNutriente() {
             />
           </Reveal>
 
-          {/* Atajo a la rejilla: quien va de grupo en grupo solo tiene en el
-              header el anterior y el siguiente, así que aquí tiene la vuelta
-              directa a la lista («← Macronutrientes»). En el primer grupo no
-              se pinta: su «← Volver» del header ya hace exactamente eso. */}
-          {anteriorNutriente && (
-            <Reveal direction="right" distance={12} duration={0.5} delay={0.06} w="100%">
-              <Box as="button" type="button" onClick={() => navigate(rutaListaNutriente(n.key))}
-                   color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontWeight="700"
-                   letterSpacing="0.04em" mt={-2}
-                   _hover={{ opacity: 0.8 }}
-                   _focusVisible={focoBlanco}>
-                {`← ${t(claveRejilla)}`}
-              </Box>
-            </Reveal>
-          )}
+          {/* La vuelta a la lista («← Macronutrientes») va SIEMPRE aquí, bajo el
+              header, en todos los grupos (también en el primero) y en el mismo
+              sitio que en el resto de páginas de detalle de Nutrición. */}
+          <VolverBajoHeader label={t(claveRejilla)}
+                            onClick={() => navigate(rutaListaNutriente(n.key))} />
 
           {/* 2 · Box de lectura con la MISMA estética que las ilustraciones
               (ComicViewer en modo disciplina): foto grande `contain` con glow a

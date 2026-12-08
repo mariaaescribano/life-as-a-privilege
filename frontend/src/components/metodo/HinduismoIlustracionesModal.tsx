@@ -110,7 +110,7 @@ export const VINETAS_ELEMENTOS: Vineta[] = [
     src: "/viñetas/hinduismo/elementos/aire.webp",
     paragraphs: [
       "El Aire es el movimiento.",
-      "La respiración, los pensamientos y el cambio constante de la Vida.",
+      "La respiración, los pensamientos y el cambio constante de la vida.",
     ],
   },
   {

@@ -54,7 +54,7 @@ export const COMIC_INTRO_ELEMENTOS: VinetaIntro[] = [
     src: "/recorrido/tcm/elementos/elementos1.webp",
     texto: [
       "Los Cinco Elementos (Wu Xing) —Madera, Fuego, Tierra, Metal y Agua— constituyen una de las bases teóricas fundamentales de la Medicina Tradicional China.",
-      "No son «cosas» literales ni meros símbolos: describen procesos dinámicos de la Vida y la manera en que el Qi se transforma y se expresa en la naturaleza y en el ser humano.",
+      "No son «cosas» literales ni meros símbolos: describen procesos dinámicos de la vida y la manera en que el Qi se transforma y se expresa en la naturaleza y en el ser humano.",
     ],
   },
   {
@@ -84,7 +84,7 @@ const madera: ContenidoElementoRico = {
     "La Madera representa el crecimiento, el ascenso, la dispersión y la fluidez.",
     "Es la energía de la primavera: todo lo que brota, se expande y busca moverse con libertad pertenece a la Madera.",
     "Sus palabras clave son crecimiento, dirección y renovación.",
-    "Cuando la Madera está en equilibrio, todo circula sin obstáculos, permitiendo que el Qi fluya de forma armoniosa y que la Vida siga su curso natural.",
+    "Cuando la Madera está en equilibrio, todo circula sin obstáculos, permitiendo que el Qi fluya de forma armoniosa y que la vida siga su curso natural.",
   ],
   rige: [
     { clave: "Órgano Zang (Yin)", valor: "el hígado" },
@@ -293,7 +293,7 @@ const tierra: ContenidoElementoRico = {
     "Cuando la Tierra está deficiente, disminuye la capacidad de nutrir, transformar y sostener: músculos débiles, fatiga después de comer, hinchazón abdominal, heces blandas y antojo intenso de dulce.",
     "A nivel emocional puede aparecer falta de autoestima o pérdida del propio centro; la persona tiende a ser complaciente, absorbiendo la energía y las necesidades de los demás y olvidándose de sí misma.",
   ],
-  cierre: "La Tierra revela nuestra capacidad para recibir nutrición, no solo de los alimentos, sino también del afecto, el cuidado y todo lo que la Vida nos ofrece.",
+  cierre: "La Tierra revela nuestra capacidad para recibir nutrición, no solo de los alimentos, sino también del afecto, el cuidado y todo lo que la vida nos ofrece.",
   equilibrar: [
     "El sabor dulce, asociado al color amarillo, suplementa el Qi y el Yin. Hablamos del dulce natural y moderado de los alimentos, no del azúcar en exceso, que debilita el bazo y favorece la humedad.",
     "La humedad es el principal enemigo del bazo: conviene moderar lácteos, azúcares, harinas refinadas y fritos, y facilitar la correcta transformación de nutrientes y líquidos.",
@@ -379,7 +379,7 @@ const metal: ContenidoElementoRico = {
     },
   ],
   equilibrio: [
-    "Un Metal en equilibrio es disciplinado, organizado y con gran claridad moral. Sabe establecer límites sanos, ordenar su Vida y soltar aquello que ya cumplió su función.",
+    "Un Metal en equilibrio es disciplinado, organizado y con gran claridad moral. Sabe establecer límites sanos, ordenar su vida y soltar aquello que ya cumplió su función.",
     "A nivel físico suele haber una respiración profunda, buena capacidad pulmonar y un sistema inmunitario fuerte.",
   ],
   exceso: [
@@ -390,7 +390,7 @@ const metal: ContenidoElementoRico = {
     "Cuando el Metal está deficiente, aparece una profunda tristeza y dificultad para dejar ir personas, situaciones o experiencias. Sistema inmunitario debilitado, respiración superficial y sensación de desorganización.",
     "También puede haber poco amor propio, excesiva influencia del entorno y descuido de los propios límites. A nivel físico, problemas de piel y de los senos paranasales.",
   ],
-  cierre: "El Metal nos enseña el valor del equilibrio: una rigidez excesiva termina por romper lo que intenta proteger, mientras que la ausencia de estructura hace que la Vida pierda dirección y sentido.",
+  cierre: "El Metal nos enseña el valor del equilibrio: una rigidez excesiva termina por romper lo que intenta proteger, mientras que la ausencia de estructura hace que la vida pierda dirección y sentido.",
   equilibrar: [
     "El sabor picante, asociado al color blanco, promueve la circulación del Qi y la Sangre. Es el sabor que abre, moviliza y favorece la circulación de la energía.",
     "La piel es la primera barrera defensiva y la principal puerta de entrada de patógenos hacia el pulmón: mantenerla sana fortalece el Metal y el Wei Qi.",
@@ -418,7 +418,7 @@ const metal: ContenidoElementoRico = {
     descanso: "Dormir en una habitación profundamente oscura y silenciosa, favoreciendo una respiración tranquila.",
     ejercicio: ["Pilates", "Trabajo postural", "Ejercicio de fuerza", "Senderismo a buen ritmo"],
     terapia: ["Procesamiento del duelo", "Prácticas de respiración consciente"],
-    afirmacion: "Suelto el pasado y respiro Vida nueva.",
+    afirmacion: "Suelto el pasado y respiro vida nueva.",
   },
 };
 
@@ -428,7 +428,7 @@ const agua: ContenidoElementoRico = {
   hanzi: "水",
   intro: [
     "El Agua representa la capacidad de humedecer, descender, enfriar y almacenar.",
-    "Es la energía del invierno: la reserva profunda, aquello que se conserva para que la Vida pueda continuar y renovarse cuando llegue el momento.",
+    "Es la energía del invierno: la reserva profunda, aquello que se conserva para que la vida pueda continuar y renovarse cuando llegue el momento.",
     "En el cuerpo, el Agua es la raíz del organismo. Representa la esencia, la herencia y la base sobre la que se desarrolla todo crecimiento físico, mental y espiritual.",
     "Sus palabras clave son reservas, restauración y poder interior.",
   ],
@@ -455,7 +455,7 @@ const agua: ContenidoElementoRico = {
     {
       titulo: "Gobierna el crecimiento, el desarrollo y la reproducción",
       texto:
-        "La Esencia del riñón es el motor de todas las etapas de la Vida: el crecimiento, el desarrollo, la maduración, la fertilidad, la reproducción y el proceso natural de envejecimiento.",
+        "La Esencia del riñón es el motor de todas las etapas de la vida: el crecimiento, el desarrollo, la maduración, la fertilidad, la reproducción y el proceso natural de envejecimiento.",
     },
     {
       titulo: "Gobierna el metabolismo del agua",
@@ -475,7 +475,7 @@ const agua: ContenidoElementoRico = {
   ],
   equilibrio: [
     "Un Agua en equilibrio aporta quietud interior, una voluntad fuerte y una profunda estabilidad. La persona dispone de reservas de energía sólidas, con capacidad de recuperación y calma bajo presión.",
-    "Suele desarrollar una marcada intuición y confianza para afrontar los desafíos de la Vida.",
+    "Suele desarrollar una marcada intuición y confianza para afrontar los desafíos de la vida.",
   ],
   exceso: [
     "Cuando el Agua está en exceso, el miedo puede llegar a ser paralizante, favoreciendo la evitación, el aislamiento y la dificultad para avanzar. Es frecuente la retención de líquidos, la hinchazón, el frío crónico y una preocupación constante por la supervivencia.",
@@ -744,7 +744,7 @@ const comicMetal: PasoComic[] = [
     src: FOTOS_METAL.intro,
     paragraphs: [
       "El Metal representa la capacidad de purificar, descender y astringir. En el cuerpo, el Metal gobierna el intercambio con el exterior: gracias a él respiramos, filtramos y dejamos ir, tanto a nivel físico como emocional. Rige el pulmón, el intestino grueso, la piel y la nariz.",
-      "Un Metal en equilibrio es disciplinado, organizado y posee una gran claridad moral. La persona sabe establecer límites sanos, ordenar su Vida y soltar aquello que ya ha cumplido su función.",
+      "Un Metal en equilibrio es disciplinado, organizado y posee una gran claridad moral. La persona sabe establecer límites sanos, ordenar su vida y soltar aquello que ya ha cumplido su función.",
     ],
   },
   {
@@ -758,7 +758,7 @@ const comicMetal: PasoComic[] = [
     tipo: "vineta",
     src: FOTOS_METAL.deficiencia,
     paragraphs: [
-      "Cuando el Metal está deficiente, aparece una profunda tristeza y dificultad para dejar ir personas, situaciones o experiencias del pasado. Puede manifestarse con un sistema inmunitario debilitado, respiración superficial, falta de orden y sensación de desorganización en la Vida cotidiana.",
+      "Cuando el Metal está deficiente, aparece una profunda tristeza y dificultad para dejar ir personas, situaciones o experiencias del pasado. Puede manifestarse con un sistema inmunitario debilitado, respiración superficial, falta de orden y sensación de desorganización en la vida cotidiana.",
     ],
   },
   {

@@ -49,7 +49,7 @@ const lineaDeVida: ExperienciaPsicologia = {
   titulo: "Línea de Vida",
   subtitulo: "Tu historia, contada por ti",
   intro:
-    "Antes de comprender la mente, hay que recordar la Vida que la formó. Esta primera experiencia es para reconstruir tu historia: no como un cuestionario, sino como quien escribe las primeras páginas de su propio libro. Nadie más leerá esto. Es para ti.",
+    "Antes de comprender la mente, hay que recordar la vida que la formó. Esta primera experiencia es para reconstruir tu historia: no como un cuestionario, sino como quien escribe las primeras páginas de su propio libro. Nadie más leerá esto. Es para ti.",
 
   problemaInicial: {
     key: "problema-actual",
@@ -61,7 +61,7 @@ const lineaDeVida: ExperienciaPsicologia = {
   preguntaEdad: {
     key: "edad",
     pregunta: "¿Cuántos años tienes?",
-    apoyo: "Con tu edad dibujaremos tu línea de Vida, desde que naciste hasta hoy.",
+    apoyo: "Con tu edad dibujaremos tu línea de vida, desde que naciste hasta hoy.",
     placeholder: "Tu edad",
   },
 
@@ -608,8 +608,8 @@ export const NUDOS = {
   titulo: "Nudos",
   intro: [] as string[],
   apoyo:
-    "Un nudo puede ser un miedo, una herida, una creencia, un conflicto repetido o una dificultad que parece acompañarte desde hace años. No busques explicaciones perfectas. Simplemente observa aquello que sientes presente en tu Vida hoy.",
-  pregunta: "¿Qué nudos dirigen tu Vida y te impiden avanzar?",
+    "Un nudo puede ser un miedo, una herida, una creencia, un conflicto repetido o una dificultad que parece acompañarte desde hace años. No busques explicaciones perfectas. Simplemente observa aquello que sientes presente en tu vida hoy.",
+  pregunta: "¿Qué nudos dirigen tu vida y te impiden avanzar?",
   ejemplos: [
     "Miedo al abandono",
     "Necesidad de aprobación",
@@ -630,7 +630,7 @@ export const INTEGRACION = {
   principal: [
     "Has recorrido tu historia.",
     "Has identificado las experiencias que dejaron huella.",
-    "Has comenzado a reconocer los nudos que siguen presentes en tu Vida.",
+    "Has comenzado a reconocer los nudos que siguen presentes en tu vida.",
     "Ahora llega el momento de unir las piezas.",
   ],
   secundario: [
@@ -638,7 +638,7 @@ export const INTEGRACION = {
     "En esta sesión exploraremos juntos la relación entre tu historia personal, tus patrones psicológicos y los arquetipos presentes en tu carta astral.",
   ],
   exploraremos: [
-    "Los nudos que aparecen en tu Vida actual.",
+    "Los nudos que aparecen en tu vida actual.",
     "Las experiencias que contribuyeron a formarlos.",
     "La forma en que esos patrones siguen repitiéndose hoy.",
     "Los mecanismos psicológicos que los mantienen activos.",
@@ -932,7 +932,7 @@ export const DONES_PREGUNTAS: PreguntaDon[] = [
   { key: "don-habilidades-dificil", pregunta: "¿Qué habilidades has desarrollado gracias a experiencias difíciles?" },
   { key: "don-compania",           pregunta: "¿Qué tipo de personas disfrutan más de tu compañía y por qué?" },
   { key: "don-facil-para-ti",      pregunta: "¿Qué haces que parece fácil para ti, pero otros encuentran complicado?" },
-  { key: "don-mas-orgulloso",      pregunta: "¿Cuál ha sido el momento de tu Vida en el que te has sentido más orgulloso de ti mismo?" },
+  { key: "don-mas-orgulloso",      pregunta: "¿Cuál ha sido el momento de tu vida en el que te has sentido más orgulloso de ti mismo?" },
   { key: "don-huella-mundo",       pregunta: "Si pudieras dejar una huella en el mundo, ¿qué te gustaría que la gente recordara de ti?" },
 ];
 
@@ -1066,8 +1066,8 @@ export const MIEDOS_PREGUNTAS: PreguntaMiedo[] = [
   },
   {
     key: "cambio",
-    pregunta: "Si ocurriera, ¿cómo cambiaría de verdad tu Vida?",
-    placeholder: "Mi Vida cambiaría en que…",
+    pregunta: "Si ocurriera, ¿cómo cambiaría de verdad tu vida?",
+    placeholder: "Mi vida cambiaría en que…",
     ejemplos: [
       "Dolería, pero seguiría siendo yo",
       "Tendría que empezar de nuevo",
@@ -1151,7 +1151,7 @@ export const ACE_INTRO = {
   subtitulo: "El test ACE",
   // Texto del popup «¿Qué es esto?».
   que: [
-    "«ACE» son las siglas en inglés de Adverse Childhood Experiences: experiencias adversas en la infancia. Nace de uno de los mayores estudios de salud jamás realizados (CDC-Kaiser, más de 17.000 personas), que descubrió algo tan sencillo como revelador: lo que vivimos de niños deja una huella real en la salud y en la Vida adulta.",
+    "«ACE» son las siglas en inglés de Adverse Childhood Experiences: experiencias adversas en la infancia. Nace de uno de los mayores estudios de salud jamás realizados (CDC-Kaiser, más de 17.000 personas), que descubrió algo tan sencillo como revelador: lo que vivimos de niños deja una huella real en la salud y en la vida adulta.",
     "El test son 10 preguntas de sí o no sobre lo que ocurrió en tu hogar antes de los 18 años: maltrato, abandono y disfunción familiar. Cada «sí» suma un punto, del 0 al 10. No mide quién eres ni cuánto vales: solo pone nombre a lo que cargaste.",
     "Responde con calma y con honestidad. Nadie más lo verá. Y recuerda algo antes de empezar: una puntuación alta no es una condena — es, precisamente, el punto de partida de este mapa.",
   ],
@@ -1206,7 +1206,7 @@ export const ACE_PREGUNTAS: PreguntaAce[] = [
   {
     key: "ace-9-enfermedad-mental",
     categoria: "Salud mental en el hogar",
-    pregunta: "¿Viviste con alguien que sufriera depresión u otra enfermedad mental, o que intentara quitarse la Vida?",
+    pregunta: "¿Viviste con alguien que sufriera depresión u otra enfermedad mental, o que intentara quitarse la vida?",
   },
   {
     key: "ace-10-carcel",
@@ -1245,7 +1245,7 @@ export const ACE_BANDAS: AceBanda[] = [
     titulo: "Sin experiencias adversas registradas",
     color: "#3f9d6b",
     texto:
-      "Según el test, tu infancia estuvo relativamente libre de estas adversidades concretas. Es una base valiosa. Aun así, ninguna Vida está libre de heridas: este mapa sigue siendo para ti, porque el dolor no siempre cabe en diez preguntas.",
+      "Según el test, tu infancia estuvo relativamente libre de estas adversidades concretas. Es una base valiosa. Aun así, ninguna vida está libre de heridas: este mapa sigue siendo para ti, porque el dolor no siempre cabe en diez preguntas.",
   },
   {
     min: 1, max: 3,

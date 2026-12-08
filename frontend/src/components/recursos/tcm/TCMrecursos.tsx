@@ -118,7 +118,7 @@ export const ELEMENTS: TCMElementData[] = [
 
       { label: "Desequilibrio", value: "Distensión abdominal · Insuficiente producción de chi o sangre · Diarrea o retención · Edema · Boca o garganta secas · Falta de apetito · Náuseas · Vómitos · Frío y dolor estomacal" },
 
-      { label: "Balanceado", value: "Digestiones armónicas · Energía estable · Responsabilidad · Confianza en la Vida· Practicidad" },
+      { label: "Balanceado", value: "Digestiones armónicas · Energía estable · Responsabilidad · Confianza en la vida· Practicidad" },
 
       { label: "Exceso", value: "Sobreprotección · Necesidad de control y rutina · Sobre reacción · Aumento de peso rápido · Ruido mental" },
 
@@ -304,7 +304,7 @@ const KE_RELATIONS: Record<string, ArrowRelation> = {
     cycleLabel: "Ciclo Controlador 相克",
     verb: "controla",
     video: "PNqzu2Y2a9M",
-    description: "Cada respiración consciente es un abrazo a nuestro interior y un agradecimiento a la Vida.",
+    description: "Cada respiración consciente es un abrazo a nuestro interior y un agradecimiento a la vida.",
   },
 };
 

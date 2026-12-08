@@ -213,7 +213,7 @@ export default function MetodoAyurvedaDoshaEstilo() {
                 {t("metodo.ayur.preparando")}
               </Text>
               <Text color={`${TINTA}cc`} fontSize={{ base: "lg", md: "xl" }} textAlign="center" lineHeight="1.8">
-                Tu estilo de Vida ideal para {meta.label} estará disponible muy pronto.
+                Tu estilo de vida ideal para {meta.label} estará disponible muy pronto.
               </Text>
             </Panel>
           </Flex>

@@ -67,7 +67,7 @@ export const VINETAS_ORIGEN: Vineta[] = [
     src: "/viñetas/tcm/origen/origentcm4.webp",
     paragraphs: [
       "La esencia (Jing) es la manifestación individualizada de la energía primordial, del Qi.",
-      "Es la porción del Dao, la esencia infinita, que se condensa para dar origen al cuerpo, sostener la Vida y expresar la singularidad de cada ser.",
+      "Es la porción del Dao, la esencia infinita, que se condensa para dar origen al cuerpo, sostener la vida y expresar la singularidad de cada ser.",
     ],
   },
   {
@@ -79,7 +79,7 @@ export const VINETAS_ORIGEN: Vineta[] = [
   {
     src: "/viñetas/tcm/origen/origentcm6.webp",
     paragraphs: [
-      "El taoísmo enseña que el sentido de la Vida es recordar que somos una manifestación del Dao.",
+      "El taoísmo enseña que el sentido de la vida es recordar que somos una manifestación del Dao.",
       "Al cultivar el Jing, equilibrar el Qi y aclarar el Shen, dejamos de luchar contra la corriente de la existencia y aprendemos a vivir con naturalidad, armonía y plenitud.",
     ],
   },
@@ -98,7 +98,7 @@ export const VINETAS_ELEMENTOS: Vineta[] = [
     paragraphs: [
       "La Tierra es el suelo sobre el que todo se construye.",
       "Representa nuestra capacidad para nutrirnos y transformarnos, tanto a nivel físico como emocional",
-      "Cuando la Tierra está fuerte, somos capaces de aprovechar aquello que recibimos de la Vida y convertirlo en raíces, aprendizaje y nutrición.",
+      "Cuando la Tierra está fuerte, somos capaces de aprovechar aquello que recibimos de la vida y convertirlo en raíces, aprendizaje y nutrición.",
     ],
   },
   {
@@ -113,7 +113,7 @@ export const VINETAS_ELEMENTOS: Vineta[] = [
     src: "/viñetas/tcm/elementos/aguatcm.webp",
     paragraphs: [
       "Cuando aprendemos a soltar, aparece el Agua. Es la profundidad, la introspección y la conexión con nuestros recursos internos.",
-      "Nos invita a mirar hacia dentro, encontrar paz y desarrollar la confianza necesaria para fluir con los cambios de la Vida.",
+      "Nos invita a mirar hacia dentro, encontrar paz y desarrollar la confianza necesaria para fluir con los cambios de la vida.",
     ],
   },
   {
@@ -126,7 +126,7 @@ export const VINETAS_ELEMENTOS: Vineta[] = [
   {
     src: "/viñetas/tcm/elementos/fuegotcm.webp",
     paragraphs: [
-      "El Fuego es la expresión de la Vida en movimiento.",
+      "El Fuego es la expresión de la vida en movimiento.",
       "Representa la alegría, la vitalidad, la pasión y la capacidad de conectar con los demás.",
       "Nos aporta entusiasmo, inspiración y el impulso necesario para compartir aquello que hemos creado.",
     ],
@@ -153,7 +153,7 @@ export const VINETAS_YIN_YANG: Vineta[] = [
     paragraphs: [
       "Nada es completamente Yin ni completamente Yang. Cada uno contiene la semilla del otro.",
       "El Yang transforma la materia en energía. El Yin transforma la energía en materia.",
-      "La salud y la Vida dependen del equilibrio dinámico entre Yin y Yang.",
+      "La salud y la vida dependen del equilibrio dinámico entre Yin y Yang.",
     ],
   },
 ];
@@ -163,7 +163,7 @@ export const VINETAS_ALMA: Vineta[] = [
     src: "/viñetas/tcm/alma/alma1.webp",
     paragraphs: [
       "Para la Medicina Tradicional China, el ser humano es una unidad. Cuerpo, Qi y espíritu forman un todo inseparable.",
-      "El cuerpo (Xing) es la forma. El Qi es la energía vital. El Shen es el principio que da Vida, conciencia y presencia.",
+      "El cuerpo (Xing) es la forma. El Qi es la energía vital. El Shen es el principio que da vida, conciencia y presencia.",
     ],
   },
   {
@@ -186,7 +186,7 @@ export const VINETAS_ALMA: Vineta[] = [
     paragraphs: [
       "Po (pulmones)",
       "Es el alma corpórea.",
-      "Gobierna los instintos, las sensaciones físicas y la respuesta inmediata a la Vida.",
+      "Gobierna los instintos, las sensaciones físicas y la respuesta inmediata a la vida.",
     ],
   },
   {

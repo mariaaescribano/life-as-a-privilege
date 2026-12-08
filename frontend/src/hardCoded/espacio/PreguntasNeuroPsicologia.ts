@@ -30,7 +30,7 @@ export const preguntasNeuroPsicologia: Bloque[] = [
       },
       { 
         idPregunta:"npmn6",
-        pregunta: "¿Tu madre se vive como alguien insuficiente? ¿Tu madre se ama y se valora todos los días de su Vida? Si no es así, ¿cómo se autodestruye?",
+        pregunta: "¿Tu madre se vive como alguien insuficiente? ¿Tu madre se ama y se valora todos los días de su vida? Si no es así, ¿cómo se autodestruye?",
       },
     ],
   },
@@ -69,7 +69,7 @@ export const preguntasNeuroPsicologia: Bloque[] = [
       },
        { 
         idPregunta:"npf8",
-        pregunta: "¿Tu figura de apego de energía masculina (padre) te transmitió que tienes derecho a la existencia, que eres valioso y que estás a la altura de la Vida?",
+        pregunta: "¿Tu figura de apego de energía masculina (padre) te transmitió que tienes derecho a la existencia, que eres valioso y que estás a la altura de la vida?",
       },
       { 
         idPregunta:"npf9",
@@ -209,15 +209,15 @@ export const preguntasNeuroPsicologia: Bloque[] = [
       },
       { 
         idPregunta:"npta2",
-        pregunta: "¿Te valoras y respetas todos los días de tu Vida? Si no es así, ¿de verdad esperas que alguien lo haga? ",
+        pregunta: "¿Te valoras y respetas todos los días de tu vida? Si no es así, ¿de verdad esperas que alguien lo haga? ",
       },
       { 
         idPregunta:"npta3",
-        pregunta: "¿Valoras tu sabiduría y tu experiencia? ¿Usas el conocimiento adquirido para mejorar tu Vida día tras dia?",
+        pregunta: "¿Valoras tu sabiduría y tu experiencia? ¿Usas el conocimiento adquirido para mejorar tu vida día tras dia?",
       },
       { 
         idPregunta:"npta4",
-        pregunta: "¿Estás cansado de tu Vida? ¿Estás cansado de ti? ",
+        pregunta: "¿Estás cansado de tu vida? ¿Estás cansado de ti? ",
       },
       { 
         idPregunta:"npta5",
@@ -229,7 +229,7 @@ export const preguntasNeuroPsicologia: Bloque[] = [
       },
       { 
         idPregunta:"npta7",
-        pregunta: "¿Qué patrones se te repiten cada día? ¿De verdad los quieres en tu Vida? Si no es así, ¿qué te detiene para quitarlos, de qué tienes miedo?",
+        pregunta: "¿Qué patrones se te repiten cada día? ¿De verdad los quieres en tu vida? Si no es así, ¿qué te detiene para quitarlos, de qué tienes miedo?",
       },
       { 
         idPregunta:"npta8",
@@ -237,13 +237,13 @@ export const preguntasNeuroPsicologia: Bloque[] = [
       },
       { 
         idPregunta:"npta9",
-        pregunta: "¿Hay algo de tu Vida que te gustaría olvidar? ¿Eres capaz de acordarte de qué hiciste ayer? ¿Y antesdeayer?",
+        pregunta: "¿Hay algo de tu vida que te gustaría olvidar? ¿Eres capaz de acordarte de qué hiciste ayer? ¿Y antesdeayer?",
         consejo: "Vivimos muy desconectados del presente, por esto, antes de dormir, repasa todo lo que has hecho a lo largo del día."
       },
       { 
         idPregunta:"npta10",
         pregunta: "¿Ves el paso del tiempo equivalente a la decadencia?",
-        consejo: "Cada etapa de la Vida tiene sus retos, la pregunta que importa es: ¿eres capaz de ser tu mejor versión ahora mismo?"
+        consejo: "Cada etapa de la vida tiene sus retos, la pregunta que importa es: ¿eres capaz de ser tu mejor versión ahora mismo?"
       },
     ],
   },

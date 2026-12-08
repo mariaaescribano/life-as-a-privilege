@@ -44,7 +44,7 @@ export const VINETAS_PLANETAS: Vineta[] = [
   {
     src: "/viñetas/astrologia/planetas/luna.webp",
     paragraphs: [
-      "La Luna fue lo que nos cobijó los primeros años de Vida.",
+      "La Luna fue lo que nos cobijó los primeros años de vida.",
       "Nuestra más sensible vulnerabilidad, nuestra seguridad, nuestro punto de inicio y dónde descansamos.",
     ],
   },
@@ -59,7 +59,7 @@ export const VINETAS_PLANETAS: Vineta[] = [
     src: "/viñetas/astrologia/planetas/venus.webp",
     paragraphs: [
       "Venus es la energía que nos abre el corazón.",
-      "Cómo disfrutamos de la Vida, dónde y cómo deseamos ser amados.",
+      "Cómo disfrutamos de la vida, dónde y cómo deseamos ser amados.",
     ],
   },
   {
@@ -73,7 +73,7 @@ export const VINETAS_PLANETAS: Vineta[] = [
     src: "/viñetas/astrologia/planetas/jupiter.webp",
     paragraphs: [
       "Júpiter es la expansión, la abundancia, las bendiciones que recibimos, los estudios y la alta consciencia.",
-      "Nuestro estilo de crecimiento, nuestro deseo de trascender los límites y dónde buscamos el sentido de nuestra Vida.",
+      "Nuestro estilo de crecimiento, nuestro deseo de trascender los límites y dónde buscamos el sentido de nuestra vida.",
     ],
   },
   {
@@ -107,7 +107,7 @@ export const VINETAS_PLANETAS: Vineta[] = [
   {
     src: "/viñetas/astrologia/planetas/nodoSur.webp",
     paragraphs: [
-      "El Nodo Sur es lo que debemos dejar atrás en nuestra Vida porque ya no tiene más para nosotros.",
+      "El Nodo Sur es lo que debemos dejar atrás en nuestra vida porque ya no tiene más para nosotros.",
       "Pero es lo que nos resulta fácil y cómodo, dónde queremos permanecer por miedo a lo desconocido y a la incomodidad.",
     ],
   },
@@ -215,7 +215,7 @@ export const VINETAS_SIGNOS: Vineta[] = [
     src: "/viñetas/astrologia/signos/sagitario.webp",
     paragraphs: [
       "SAGITARIO",
-      "El filósofo. Busca el sentido de la Vida. Encuentra el para qué de sus experiencias.",
+      "El filósofo. Busca el sentido de la vida. Encuentra el para qué de sus experiencias.",
       "Nómada por naturaleza. La libertad no se negocia.",
       "El maestro. El que va más allá.",
     ],

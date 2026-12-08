@@ -82,7 +82,7 @@ export const ORIGEN_ESPIRITUALIDAD: Vineta[] = [
     paragraphs: [
       "Ese polvo estelar se reunió para formar planetas. Uno de ellos fue la Tierra, donde se dieron las condiciones necesarias para que surgiera la vida.",
       "A lo largo de la historia, distintas culturas han explicado el mundo a través de los elementos.",
-      "Tierra, agua, fuego y aire; y, en algunas tradiciones, también el éter o la energía. Diferentes formas de hablar de las fuerzas que participan en la creación de la Vida.",
+      "Tierra, agua, fuego y aire; y, en algunas tradiciones, también el éter o la energía. Diferentes formas de hablar de las fuerzas que participan en la creación de la vida.",
     ],
   },
   {

@@ -88,7 +88,7 @@ const BLOQUES: {
   {
     key: "coste",
     pregunta: "¿Qué coste tiene mantener este patrón?",
-    apoyo: "Toma conciencia de las consecuencias que tiene hoy en tu Vida.",
+    apoyo: "Toma conciencia de las consecuencias que tiene hoy en tu vida.",
     ejemplos: [
       "Ansiedad", "Agotamiento", "Soledad", "Reprimir lo que siento",
       "Relaciones superficiales", "Falta de autenticidad", "Miedo constante", "Perder oportunidades",
