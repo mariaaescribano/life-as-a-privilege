@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import axios from "axios";
@@ -110,6 +111,7 @@ export default function MetodoAyurvedaTest() {
               borderRadius="2xl"
               overflow="hidden"
               boxShadow={`0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`}
+              border={`1px solid ${TEXTO_PAGINA}`}
             >
               <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
               <Flex position="relative" zIndex={1} direction="column" align="center" textAlign="center"
@@ -180,9 +182,8 @@ export default function MetodoAyurvedaTest() {
         prevLabel="← Equilibra"
         pageLabel="2/4"
         onComplete={async () => { navigate("/metodo/ayurveda/resultado"); }}
-        headerNext={doshaGuardada
-          ? { label: `${t("metodo.ayur.paso.resultado")} →`, onClick: () => navigate("/metodo/ayurveda/resultado") }
-          : { label: `${t("metodo.ayur.paso.resultado")} →`, onClick: () => {}, disabled: true, disabledTooltip: "Completa el test para ver tu resultado." }}
+        // Nada obligatorio: se puede pasar al resultado aunque no se haya hecho el test.
+        headerNext={{ label: `${t("metodo.ayur.paso.resultado")} →`, onClick: () => navigate("/metodo/ayurveda/resultado") }}
         // Repitiendo (ya hay resultado): se puede cancelar y volver al aviso,
         // conservando la Doṣha guardada. La primera vez no hay cancelar.
         onCancel={doshaGuardada ? () => { setRepetir(false); window.scrollTo({ top: 0, behavior: "auto" }); } : undefined}

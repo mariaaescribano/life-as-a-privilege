@@ -1,7 +1,7 @@
 import React from "react";
 import { Box } from "@chakra-ui/react";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
-import { ayurvedaBg, ayurvedaNom } from "../../GlobalVariables";
+import { ayurvedaBg, ayurvedaNom, TEXTO_PAGINA } from "../../GlobalVariables";
 
 interface AyurvedaPanelProps {
   children: React.ReactNode;
@@ -71,7 +71,8 @@ export function AyurvedaPanel({
   // Caja estática: sin balanceo, sin hover. La entrada la aporta el Reveal que la
   // envuelve; una vez colocada, se queda quieta para poder leerla.
   return (
-    <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={baseShadow}>
+    <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={baseShadow}
+         border={`1px solid ${TEXTO_PAGINA}`}>
       {contenido}
     </Box>
   );

@@ -38,16 +38,16 @@ export function BotonAviso({ onClick }: { onClick: () => void }) {
       px={6}
       py={2.5}
       borderRadius="full"
-      bg="rgba(255,255,255,0.08)"
-      border="1px solid rgba(255,255,255,0.4)"
-      color="rgba(255,255,255,0.92)"
+      bg="rgba(59,36,24,0.06)"
+      border="1px solid #3B2418"
+      color="#3B2418"
       fontFamily="'EB Garamond', serif"
       fontWeight="600"
       fontSize={{ base: "sm", md: "md" }}
       letterSpacing="0.04em"
       cursor="pointer"
       transition="all 0.2s"
-      _hover={{ bg: "rgba(255,255,255,0.16)", transform: "translateY(-1px)" }}
+      _hover={{ bg: "rgba(59,36,24,0.12)", transform: "translateY(-1px)" }}
     >
       <Box as="span" fontSize="md">⚠</Box> {t("metodo.gate.avisoImportante")}
     </Box>

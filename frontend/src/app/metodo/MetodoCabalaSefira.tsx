@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -27,23 +26,15 @@ import {
   type SefiraContenido,
   type CabalaPageKey,
 } from "../../components/metodo/cabalaSefirot";
-import { NUM_PREGUNTAS, TEST_MAX, normalizarEscalaTest, type DimensionTest } from "../../components/metodo/cabalaTest";
-import { useSefira, useTestCabala, useVinetasSefirot } from "../../components/metodo/cabalaEn";
-import { sefirotContenidoCompleto } from "../../components/metodo/cabalaDiagnostico";
-import { useT, TextoRico } from "../../i18n";
-import { API_URL, cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
+import { useSefira, useVinetasSefirot } from "../../components/metodo/cabalaEn";
+import { useT } from "../../i18n";
+import { cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 
 // Sombra OSCURA (casi negra), no del color del fondo: da contraste real al
 // texto ámbar (cabalaTxt) sobre el fondo marrón, para que se lea bien.
 const INK_SHADOW = "0 1px 4px rgba(0,0,0,0.9), 0 2px 12px rgba(0,0,0,0.72), 0 0 22px rgba(0,0,0,0.5)";
 // El glow vive en cabalaGlow.ts: TODO el recorrido comparte el halo del header.
-
-// Puerta de progreso: si es true, no se puede pasar a la siguiente sefirá hasta
-// completar TODO lo que se pide en la dimensión (preguntas de reflexión +
-// autoevaluación + test). Activada: el recorrido de Cábala es secuencial, no se
-// avanza sin rellenar la sefirá actual.
-const SEFIROT_GATE = true;
 
 /* ── Separador horizontal: línea completa, de la misma opacidad en todo el
    ancho (sin degradado que se desvanezca por los extremos) ── */
@@ -112,105 +103,6 @@ const ItemLista = ({ children }: { children: React.ReactNode }) => (
   </RevealItem>
 );
 
-/* ── Autoevaluación (local, no se persiste): la frase y un único box lateral
-   donde el usuario escribe su nota del 1 al 10 ── */
-function EscalaAutoeval({ statement, value, onChange, max = 10 }: { statement: string; value: number; onChange: (v: number) => void; max?: number }) {
-  const puesta = value >= 1;
-  return (
-    <Flex align="center" gap={{ base: 3, md: 5 }}>
-      <Box flex="1" minW={0}>
-        <Text color={`${cabalaTxt}dd`} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.6" style={{ textShadow: INK_SHADOW }}>
-          <Vivo>{statement}</Vivo>
-        </Text>
-        {/* La nota se VE, no solo se lee en la casilla: la barra crece hasta la
-            puntuación dada. Es el feedback que faltaba al responder (antes se
-            escribía un número y no pasaba nada). */}
-        <Box mt={2} h="3px" w="100%" borderRadius="full" bg={`${cabalaTxt}1f`} overflow="hidden">
-          <Box
-            h="100%" borderRadius="full" bg={cabalaTxt}
-            w={`${Math.min(100, (value / max) * 100)}%`}
-            transition="width 0.45s cubic-bezier(0.22,1,0.36,1)"
-            boxShadow={puesta ? `0 0 10px ${cabalaTxt}` : "none"}
-          />
-        </Box>
-      </Box>
-      {/* type="text" + filtro de dígitos, NO type="number": el input numérico del
-          navegador deja teclear «e», «+», «-» o «,», y esas letras se quedan
-          pintadas en la caja aunque el valor que llega al onChange sea vacío. */}
-      <Box
-        as="input"
-        type="text"
-        inputMode="numeric"
-        pattern="[0-9]*"
-        maxLength={String(max).length}
-        value={value ? String(value) : ""}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-          const digitos = e.target.value.replace(/\D/g, "");
-          if (!digitos) { onChange(0); return; }
-          onChange(Math.max(1, Math.min(max, parseInt(digitos, 10))));
-        }}
-        placeholder="—"
-        flexShrink={0}
-        w={{ base: "50px", md: "58px" }}
-        h={{ base: "42px", md: "46px" }}
-        textAlign="center"
-        borderRadius="lg"
-        bg={`${cabalaBg}e6`}
-        color={cabalaTxt}
-        // Respondida: el borde se cierra en ámbar pleno y la casilla se enciende.
-        border={`1px solid ${puesta ? cabalaTxt : `${cabalaTxt}44`}`}
-        boxShadow={puesta ? `0 0 12px ${cabalaTxt}55` : "none"}
-        transition="border-color 0.25s, box-shadow 0.25s"
-        fontFamily="'EB Garamond', serif"
-        fontSize={{ base: "md", md: "lg" }}
-        fontWeight="700"
-        sx={{
-          "::placeholder": { color: `${cabalaTxt}44` },
-          ":focus": { outline: "none", borderColor: cabalaTxt, boxShadow: `0 0 0 1px ${cabalaTxt}66` },
-        }}
-      />
-    </Flex>
-  );
-}
-
-/* ── Test de la sefirá (Escala de Equilibrio, 1-10 como la autoevaluación) ── */
-function TestBox({ dim, answers, onAnswer }: { dim: DimensionTest; answers: number[]; onAnswer: (idx: number, valor: number) => void }) {
-  const t = useT();
-  return (
-    <Caja>
-      <Flex align="baseline" justify="space-between" gap={3} wrap="wrap">
-        <TituloCaja>{t("metodo.cabala.sefira.escala")}</TituloCaja>
-        <Text color={`${cabalaTxt}88`} fontSize="xs" letterSpacing="0.12em" textTransform="uppercase" style={{ textShadow: INK_SHADOW }}>
-          {dim.etiqueta}
-        </Text>
-      </Flex>
-      <Divisor mt={3} mb={4} />
-
-      {/* Con diez notas, la lista de etiquetas no cabe: se dicen los extremos.
-          La frase va entera en el diccionario (con sus **negritas**): en inglés
-          el énfasis no cae en el mismo sitio, así que trocearla la rompería. El
-          `sx` deja las negritas del color de la disciplina, como estaban. */}
-      <Text color={`${cabalaTxt}bb`} fontSize="sm" mb={5} style={{ textShadow: INK_SHADOW }}
-            sx={{ b: { fontWeight: 800, color: cabalaTxt } }}>
-        <TextoRico>{t("metodo.cabala.sefira.puntua")}</TextoRico>
-      </Text>
-
-      <RevealStagger inView display="flex" flexDirection="column" gap={5}>
-        {dim.preguntas.map((p, qi) => (
-          <RevealItem key={qi}>
-            <EscalaAutoeval
-              statement={p.texto}
-              value={answers[qi] ?? 0}
-              max={TEST_MAX}
-              onChange={(v) => onAnswer(qi, v)}
-            />
-          </RevealItem>
-        ))}
-      </RevealStagger>
-    </Caja>
-  );
-}
-
 /* ── Flecha del carrusel ── */
 const FlechaCarrusel = ({ dir, onClick }: { dir: "left" | "right"; onClick: () => void }) => (
   <Box
@@ -248,7 +140,6 @@ export default function MetodoCabalaSefira() {
   // fichero español, así que `cabalaSefirotMap` se usa para los NOMBRES de las
   // sefirot vecinas, que no se traducen.
   const sefira: SefiraContenido | undefined = useSefira(key);
-  const testCabala = useTestCabala();
   const vinetasSefirot = useVinetasSefirot();
 
   const [loading, setLoading] = useState(true);
@@ -260,16 +151,7 @@ export default function MetodoCabalaSefira() {
   // Hacia dónde se ha movido el carrusel: la frase nueva entra por el lado del
   // que viene (antes todas entraban igual y no se sentía el movimiento).
   const [carruselDir, setCarruselDir] = useState<1 | -1>(1);
-  const [autoeval, setAutoeval] = useState<number[]>([]);
   const [notaOpen, setNotaOpen] = useState(false);
-  // Estado del guardado: solo se enseña si algo falla (el "se guarda solo" ya no
-  // se pinta, el cierre de la página va limpio).
-  const [guardando, setGuardando] = useState(false);
-  const [errorGuardado, setErrorGuardado] = useState(false);
-  const [testAnswers, setTestAnswers] = useState<number[]>(() => new Array(NUM_PREGUNTAS).fill(0));
-  // Copia local del `data` de metodo_cabala para poder mergear al guardar el test.
-  const dataRef = useRef<any>({});
-
   // Navegación prev/next dentro del recorrido de sefirot.
   const { prevKey, nextKey } = useMemo(() => {
     const i = key ? CABALA_SEFIROT_ORDEN.indexOf(key) : -1;
@@ -282,11 +164,6 @@ export default function MetodoCabalaSefira() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
     setCarruselIdx(0);
-    setTestAnswers(new Array(NUM_PREGUNTAS).fill(0));
-    if (sefira) {
-      setAutoeval(new Array(sefira.autoevaluacion.items.length).fill(0));
-    }
-
     const userId = localStorage.getItem("userId");
     const token = localStorage.getItem("token");
     if (!userId || !token) { navigate("/welcome"); return; }
@@ -297,38 +174,6 @@ export default function MetodoCabalaSefira() {
         const me = await getUserMe();
         if (!me.data?.cabala_suscrito) { navigate("/metodo/cabala"); return; }
 
-        // Cargamos el progreso guardado (sefirot vistas + respuestas del test) y
-        // marcamos esta sefirá como vista.
-        try {
-          const res = await axios.get(`${API_URL}/metodo-cabala/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          const bruto = res.data?.data ?? {};
-          // Migración de escala ANTES de nada: si el test venía en 1-5, se pasa
-          // ENTERO a 1-10 (todas las sefirot) y se guarda ya marcado. Si se
-          // dejara para el primer guardado, ese guardado marcaría el blob como
-          // 1-10 habiendo convertido solo esta sefirá, y las demás se leerían
-          // como respuestas bajísimas.
-          const prevData = normalizarEscalaTest(bruto);
-          const migrado = prevData !== bruto;
-          dataRef.current = prevData;
-
-          // Respuestas del test ya guardadas para esta dimensión (ya en 1-10).
-          const saved = prevData?.test?.[sefira.key];
-          if (Array.isArray(saved) && saved.length === NUM_PREGUNTAS) setTestAnswers(saved.map((n: any) => Number(n) || 0));
-
-          // Autoevaluación guardada.
-          const savedAuto = prevData?.autoeval?.[sefira.key];
-          if (Array.isArray(savedAuto) && savedAuto.length === sefira.autoevaluacion.items.length) {
-            setAutoeval(savedAuto.map((n: any) => Number(n) || 0));
-          }
-
-          const vistas: string[] = Array.isArray(prevData.sefirotVistas) ? prevData.sefirotVistas : [];
-          const marcarVista = !vistas.includes(sefira.key);
-          if (migrado || marcarVista) {
-            const next = marcarVista ? { ...prevData, sefirotVistas: [...vistas, sefira.key] } : prevData;
-            dataRef.current = next;
-            await axios.patch(`${API_URL}/metodo-cabala/${userId}`, { data: next }, { headers: { Authorization: `Bearer ${token}` } });
-          }
-        } catch { /* si falla el guardado, no bloqueamos la lectura */ }
       } catch {
         navigate("/metodo/cabala");
         return;
@@ -383,60 +228,6 @@ export default function MetodoCabalaSefira() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nIntroTotal, ilusOpen, fotoOpen, notaOpen]);
 
-  // Guarda una respuesta del test en BD (merge dentro de data.test[key]).
-  /**
-   * ÚNICO sitio por el que pasan los guardados de esta página. Antes cada uno
-   * lanzaba su PATCH por su cuenta y se comía el error; ahora todos pasan por
-   * aquí, que es lo que permite decir abajo si está guardado de verdad — si no,
-   * el mensaje mentiría en cuanto un guardado fallara.
-   */
-  const persistir = async (nextData: Record<string, any>) => {
-    const userId = localStorage.getItem("userId");
-    const token = localStorage.getItem("token");
-    if (!userId || !token) return;
-    setGuardando(true);
-    setErrorGuardado(false);
-    try {
-      await axios.patch(
-        `${API_URL}/metodo-cabala/${userId}`,
-        // `escalaTest` marca que lo guardado va en 1-10. Sin esa marca, al leer
-        // se entiende que son respuestas viejas (1-5) y se reescalan.
-        { data: { ...nextData, escalaTest: TEST_MAX } },
-        { headers: { Authorization: `Bearer ${token}` } },
-      );
-    } catch {
-      setErrorGuardado(true);
-    } finally {
-      setGuardando(false);
-    }
-  };
-
-  const guardarTest = (idx: number, valor: number) => {
-    if (!key) return;
-    const nuevas = [...testAnswers];
-    nuevas[idx] = valor;
-    setTestAnswers(nuevas);
-    const prev = dataRef.current ?? {};
-    const nextData = { ...prev, test: { ...(prev.test ?? {}), [key]: nuevas } };
-    dataRef.current = nextData;
-    void persistir(nextData);
-  };
-
-  // Guarda la autoevaluación en BD (merge en data.autoeval[key]). Cuenta también
-  // para el Diagnóstico final, igual que el test.
-  const guardarAutoeval = (idx: number, valor: number) => {
-    if (!key) return;
-    setAutoeval((prev) => {
-      const nuevas = [...prev];
-      nuevas[idx] = valor;
-      const prevData = dataRef.current ?? {};
-      const nextData = { ...prevData, autoeval: { ...(prevData.autoeval ?? {}), [key]: nuevas } };
-      dataRef.current = nextData;
-      void persistir(nextData);
-      return nuevas;
-    });
-  };
-
   if (loading || !sefira) {
     return <CabalaLoading />;
   }
@@ -444,67 +235,11 @@ export default function MetodoCabalaSefira() {
   const tieneContenido = sefira.intro.length > 0;
   const nIntro = sefira.intro.length;
 
-  // ¿Está relleno todo lo que se pide en la dimensión? (autoevaluación + escala).
-  const autoevalCompleta = sefira.autoevaluacion.items.length === 0
-    || (autoeval.length === sefira.autoevaluacion.items.length && autoeval.every((v) => v >= 1));
-  const testDim = testCabala[sefira.key];
-  const testCompletado = !testDim || (testAnswers.length === NUM_PREGUNTAS && testAnswers.every((v) => v >= 1 && v <= TEST_MAX));
-  const dimensionCompleta = autoevalCompleta && testCompletado;
-  const bloquearSiguiente = SEFIROT_GATE && !dimensionCompleta;
-
-  // En la última sefirá (malkuth) el botón «Diagnóstico →» sólo se habilita
-  // cuando TODO el contenido de las sefirot está relleno (test/autoevaluación de
-  // cada dimensión). Se combina el progreso ya guardado (dataRef) con lo que la
-  // usuaria acaba de responder en esta dimensión (estado en vivo).
-  const contenidoSefirot = sefirotContenidoCompleto(
-    { ...(dataRef.current?.test ?? {}), ...(key ? { [key]: testAnswers } : {}) },
-    { ...(dataRef.current?.autoeval ?? {}), ...(key ? { [key]: autoeval } : {}) },
-  );
-
-  // El «siguiente» vive en un solo sitio: lo usan la cabecera y el pie de la
-  // página, así no pueden acabar llevando a destinos distintos.
+  // Recorrido abierto: no se guarda nada ni se pide rellenar nada. El «siguiente» vive en un
+  // solo sitio (lo usan la cabecera y el pie).
   const siguiente = nextKey
-    ? {
-        label: `${cabalaSefirotMap[nextKey].titulo} →`,
-        onClick: () => navigate(`/metodo/cabala/sefira/${nextKey}`),
-        disabled: bloquearSiguiente,
-        disabledTooltip: t("metodo.cabala.sefira.completaDimension"),
-      }
-    : {
-        label: `${t("metodo.cabala.paso.diagnostico")} →`,
-        onClick: () => navigate("/metodo/cabala/diagnostico"),
-        disabled: bloquearSiguiente || !contenidoSefirot,
-        disabledTooltip: !contenidoSefirot
-          ? t("metodo.cabala.sefira.rellenaTodas")
-          : t("metodo.cabala.sefira.completaDimension"),
-      };
-
-  /** Lo que falta para poder seguir, dicho con nombres, no con un «completa todo». */
-  const queFalta = [
-    !autoevalCompleta && t("metodo.cabala.sefira.faltaAutoeval"),
-    !testCompletado && t("metodo.cabala.sefira.faltaEscala"),
-  ].filter(Boolean) as string[];
-
-  /** Progreso de la dimensión, en números: se pinta al pie con sus barras para
-   *  que en todo momento se vea cuánto queda (antes solo se decía «te falta X»). */
-  const progresoDimension = [
-    sefira.autoevaluacion.items.length > 0 && {
-      etiqueta: t("metodo.cabala.sefira.autoevalCorto"),
-      hechas: sefira.autoevaluacion.items.filter((_, i) => (autoeval[i] ?? 0) >= 1).length,
-      total: sefira.autoevaluacion.items.length,
-    },
-    testDim && {
-      etiqueta: t("metodo.cabala.sefira.escala"),
-      hechas: testAnswers.filter((v) => v >= 1).length,
-      total: NUM_PREGUNTAS,
-    },
-  ].filter(Boolean) as { etiqueta: string; hechas: number; total: number }[];
-
-  /** Guarda lo que quede pendiente y solo entonces navega (ver flushSaves). */
-  const seguir = async () => {
-    if (siguiente.disabled) return;
-    siguiente.onClick();
-  };
+    ? { label: `${cabalaSefirotMap[nextKey].titulo} →`, onClick: () => navigate(`/metodo/cabala/sefira/${nextKey}`) }
+    : { label: `${t("metodo.cabala.paso.senderos")} →`, onClick: () => navigate("/metodo/cabala/senderos") };
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column" fontFamily="'EB Garamond', serif"
@@ -755,39 +490,6 @@ export default function MetodoCabalaSefira() {
               quitado del recorrido: la dimensión se cierra con la
               autoevaluación y la escala. El contenido sigue en cabalaSefirot.ts
               porque de él vive la página «Diez días» (una jornada por sefirá). */}
-          {/* Autoevaluación (1-10) */}
-          {sefira.autoevaluacion.items.length > 0 && (
-            <Reveal inView once amount={0.15} direction="up" distance={30} scaleFrom={0.97} delay={0.1} duration={0.7} w="100%">
-              <Caja>
-                <TituloCaja>{t("metodo.cabala.sefira.autoevaluacion")}</TituloCaja>
-                <Divisor mt={3} mb={4} />
-                {sefira.autoevaluacion.intro && (
-                  <Text color={`${cabalaTxt}cc`} fontSize={{ base: "lg", md: "xl" }} fontStyle="italic" mb={5} lineHeight="1.6" style={{ textShadow: INK_SHADOW }}>
-                    <Vivo>{sefira.autoevaluacion.intro}</Vivo>
-                  </Text>
-                )}
-                <RevealStagger inView display="flex" flexDirection="column" gap={5}>
-                  {sefira.autoevaluacion.items.map((st, i) => (
-                    <RevealItem key={i}>
-                      <EscalaAutoeval
-                        statement={st}
-                        value={autoeval[i] ?? 0}
-                        onChange={(v) => guardarAutoeval(i, v)}
-                      />
-                    </RevealItem>
-                  ))}
-                </RevealStagger>
-              </Caja>
-            </Reveal>
-          )}
-
-          {/* Test de la dimensión (Escala de Equilibrio) */}
-          {testCabala[sefira.key] && (
-            <Reveal inView once amount={0.15} direction="up" distance={30} scaleFrom={0.97} delay={0.1} duration={0.7} w="100%">
-              <TestBox dim={testCabala[sefira.key]} answers={testAnswers} onAnswer={guardarTest} />
-            </Reveal>
-          )}
-
           {/* Clave de desarrollo — SIEMPRE lo último del recorrido de la sefirá */}
           {sefira.clave.length > 0 && (
             <Reveal inView once amount={0.15} direction="up" distance={30} scaleFrom={0.97} delay={0.1} duration={0.7} w="100%">
@@ -811,109 +513,31 @@ export default function MetodoCabalaSefira() {
             </Reveal>
           )}
 
-          {/* ── Cierre de la página: si está guardado y por dónde seguir ──
-                Las respuestas se guardan solas al salir de cada campo, pero eso
-                no se veía en ninguna parte y había que subir hasta la cabecera
-                para pasar a la sefirá siguiente. */}
-          <Reveal inView once amount={0.2} direction="up" distance={18} delay={0.1} duration={0.6} w="100%">
-            <Caja>
-              {/* Progreso de la dimensión: cuánto llevas de cada bloque. Las
-                  barras crecen a la vez que se responde, así que la página
-                  responde a cada nota que se escribe. */}
-              {progresoDimension.length > 0 && (
-                <Flex direction={{ base: "column", md: "row" }} gap={{ base: 3, md: 8 }}>
-                  {progresoDimension.map((p) => {
-                    const completo = p.hechas >= p.total;
-                    return (
-                      <Box key={p.etiqueta} flex="1" minW={0}>
-                        <Flex align="baseline" justify="space-between" gap={2}>
-                          <Text color={`${cabalaTxt}bb`} fontSize={{ base: "xs", md: "sm" }}
-                                letterSpacing="0.12em" textTransform="uppercase"
-                                style={{ textShadow: INK_SHADOW }}>
-                            {p.etiqueta}
-                          </Text>
-                          <Text color={completo ? cabalaTxt : `${cabalaTxt}aa`}
-                                fontSize={{ base: "xs", md: "sm" }} fontWeight="700"
-                                style={{ textShadow: INK_SHADOW }}>
-                            {completo ? `${p.total}/${p.total} ✓` : `${p.hechas}/${p.total}`}
-                          </Text>
-                        </Flex>
-                        <Box mt={1.5} h="4px" w="100%" borderRadius="full" bg={`${cabalaTxt}1f`} overflow="hidden">
-                          <Box
-                            h="100%" borderRadius="full" bg={cabalaTxt}
-                            w={`${(p.hechas / p.total) * 100}%`}
-                            transition="width 0.5s cubic-bezier(0.22,1,0.36,1)"
-                            boxShadow={p.hechas > 0 ? `0 0 10px ${cabalaTxt}aa` : "none"}
-                          />
-                        </Box>
-                      </Box>
-                    );
-                  })}
-                </Flex>
-              )}
-
-            </Caja>
-          </Reveal>
-
           {/* El botón de seguir vive FUERA del box, abajo a la derecha; a su
               izquierda, solo los avisos (qué falta o un fallo al guardar). */}
           <Reveal inView once amount={0.2} direction="up" distance={14} delay={0.15} duration={0.55} w="100%">
             <Flex align="center" justify="space-between" gap={4} wrap="wrap" w="100%">
-              <Flex direction="column" gap={1.5} minW={0} flex="1">
-                {errorGuardado && (
-                  <Text color="#ffb3b3" fontSize={{ base: "sm", md: "md" }} fontStyle="italic">
-                    {t("metodo.cabala.sefira.noGuardado")}
-                  </Text>
-                )}
-                {/* Si el paso está bloqueado, se dice QUÉ falta por nombre. */}
-                {siguiente.disabled && queFalta.length > 0 && (
-                  <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic">
-                    {t("metodo.cabala.sefira.teQueda", { falta: queFalta.join(", ") })}
-                  </Text>
-                )}
-                {siguiente.disabled && queFalta.length === 0 && !contenidoSefirot && (
-                  <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic">
-                    {t("metodo.cabala.sefira.faltaOtra")}
-                  </Text>
-                )}
-              </Flex>
+              <Flex flex="1" />
 
               <Flex gap={3} wrap="wrap" ml="auto">
-                {errorGuardado && (
-                  <Box as="button"
-                       onClick={guardando ? undefined : () => void persistir(dataRef.current ?? {})}
-                       position="relative" overflow="hidden"
-                       px={6} py={2.5} borderRadius="full"
-                       border={`1.5px solid ${cabalaTxt}88`} color={cabalaTxt}
-                       fontWeight="700" fontSize={{ base: "sm", md: "md" }} letterSpacing="0.04em"
-                       cursor={guardando ? "wait" : "pointer"} opacity={guardando ? 0.6 : 1}
-                       boxShadow={CAJA_GLOW} transition="all 0.2s"
-                       _hover={{ borderColor: cabalaTxt }}
-                       style={{ textShadow: INK_SHADOW }}>
-                    <DisciplinaBgLayer nom={cabalaNom} borderRadius="full" overlay={CAJA_OVERLAY} />
-                    <Box as="span" position="relative" zIndex={1}>{t("comun.reintentar")}</Box>
-                  </Box>
-                )}
                 <Box as="button"
-                     onClick={siguiente.disabled ? undefined : () => void seguir()}
-                     title={siguiente.disabled ? siguiente.disabledTooltip : undefined}
+                     onClick={siguiente.onClick}
                      position="relative" overflow="hidden"
                      px={7} py={2.5} borderRadius="full"
-                     border={`1.5px solid ${siguiente.disabled ? `${cabalaTxt}44` : cabalaTxt}`}
-                     color={siguiente.disabled ? `${cabalaTxt}66` : cabalaTxt}
+                     border={`1.5px solid ${cabalaTxt}`}
+                     color={cabalaTxt}
                      // Bloqueado: el mismo botón, apagado. No hace falta quitarle
                      // el fondo para que se note que no se puede pulsar.
-                     opacity={siguiente.disabled ? 0.45 : 1}
+                     opacity={1}
                      fontWeight="700" fontSize={{ base: "sm", md: "md" }} letterSpacing="0.04em"
-                     cursor={siguiente.disabled ? "not-allowed" : "pointer"}
-                     boxShadow={siguiente.disabled ? "none" : CAJA_GLOW} transition="all 0.2s"
-                     _hover={siguiente.disabled ? {} : { transform: "translateY(-1px)", boxShadow: `0 0 26px ${cabalaTxt}88` }}
-                     _active={siguiente.disabled ? {} : { transform: "scale(0.97)" }}
+                     cursor="pointer"
+                     boxShadow={CAJA_GLOW} transition="all 0.2s"
+                     _hover={{ transform: "translateY(-1px)", boxShadow: `0 0 26px ${cabalaTxt}88` }}
+                     _active={{ transform: "scale(0.97)" }}
                      // Al quedar la dimensión completa, el botón late: se ve que
                      // se acaba de desbloquear sin tener que leer nada.
                      style={{
                        textShadow: INK_SHADOW,
-                       ...(siguiente.disabled ? {} : { animation: "cabalaListo 2.4s ease-in-out infinite" }),
                      }}>
                   {/* El cielo de Cábala de fondo, igual que las cajas de la
                       página (mismo velo, así el ámbar se sigue leyendo). */}

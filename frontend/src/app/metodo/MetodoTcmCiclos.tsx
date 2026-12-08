@@ -12,7 +12,7 @@ import { BotonCompania } from "../../components/global/BotonCompania";
 import { IndiceTcm } from "../../components/metodo/IndiceTcm";
 import { Reveal } from "../../components/global/Reveal";
 import { useT } from "../../i18n";
-import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA, TEXTO_PAGINA } from "../../GlobalVariables";
 import { CICLO_SHENG, CICLO_KE, ORDEN_ELEMENTOS, type Elemento, type DatosTcm } from "../../components/metodo/tcmRecorrido";
 import { ICONO_ELEMENTO } from "../../components/metodo/tcmElementosContenido";
 import { EstrellaCiclo, RelacionModal, FONDO_CICLO, type Ciclo, type Relacion } from "../../components/metodo/tcmCiclosVisual";
@@ -155,7 +155,7 @@ export default function MetodoTcmCiclos() {
           </Reveal>
 
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} display="flex" justifyContent="center">
-          <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+          <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                 textAlign="center" maxW="640px">
             {t("metodo.tcm.ciclos.intro")}
           </Text>

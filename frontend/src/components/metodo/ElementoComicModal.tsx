@@ -143,11 +143,7 @@ export function ElementoComicModal({
               // fondo que las Ilustraciones de TCM (mismo glow de color, mismo
               // velo y desenfoque), por coherencia. Solo cambian la foto y el
               // color de acento de cada elemento.
-              bloqueado={(i) => {
-                if (pasos[i]?.tipo !== "test") return false;
-                const t = testDePaso(i);
-                return !t || !testCompleto(t, respuestasTest);
-              }}
+              // Los tests NO son obligatorios: se puede pasar sin responderlos.
               sinFoto={(i) => pasos[i]?.tipo === "test"}
               separarFrases
               pageExtra={(i, api) => {
@@ -186,7 +182,7 @@ export function ElementoComicModal({
 // rótulo de la escala se enseña arriba una sola vez y en el botón elegido, para
 // no repetir cinco palabras largas en cada frase.
 function TestEscalaComic({
-  test, testNum, testTotal, cabecera, respuestas, onElegir, color, completo, onContinuar,
+  test, testNum, testTotal, cabecera, respuestas, onElegir, color, onContinuar,
 }: {
   test: TestElemento;
   testNum: number;
@@ -302,13 +298,13 @@ function TestEscalaComic({
         {/* Cada respuesta se guarda sola al marcarla, así que el botón único es
             «Continuar →»: se enciende al completar las frases y avanza el cómic. */}
         <Box as="button"
-          onClick={() => { if (completo) onContinuar(); }}
-          opacity={completo ? 1 : 0.45}
-          cursor={completo ? "pointer" : "not-allowed"}
+          onClick={() => onContinuar()}
+          opacity={1}
+          cursor="pointer"
           px={{ base: 9, md: 10 }} py={3.5} borderRadius="full" bg={color} border="2px solid rgba(255,255,255,0.85)"
           color="white" fontFamily="'EB Garamond', serif" fontSize={{ base: "lg", md: "xl" }} fontWeight="800"
           letterSpacing="0.1em" transition="all 0.18s ease" boxShadow={`0 0 22px ${color}, 0 4px 18px rgba(0,0,0,0.5)`}
-          _hover={completo ? { bg: color, transform: "translateY(-2px)", boxShadow: `0 0 34px ${color}, 0 6px 24px rgba(0,0,0,0.55)` } : {}}
+          _hover={{ bg: color, transform: "translateY(-2px)", boxShadow: `0 0 34px ${color}, 0 6px 24px rgba(0,0,0,0.55)` }}
           style={{ textShadow: "0 1px 5px rgba(0,0,0,0.95), 0 0 3px rgba(0,0,0,0.9)" }}>
           Continuar →
         </Box>

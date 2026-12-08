@@ -13,7 +13,7 @@ import { DisciplinaBgLayer, disciplinaBgImg } from "../../components/global/Disc
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { Reveal, Breathe } from "../../components/global/Reveal";
 import { QigongComicModal } from "../../components/metodo/QigongComicModal";
-import { tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
+import { tcmBg, tcmNom, tcmTxt, TCMIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 import {
   FOTO_LEY, LEYES_TAO, LEYES_TAO_VINETAS, type LeyTao,
 } from "../../components/metodo/tcmTaoismoContenido";
@@ -94,13 +94,13 @@ export default function MetodoTcmTaoismo() {
           {/* La cita entra con un enfoque suave y el autor llega después. */}
           <Flex direction="column" align="center" gap={2} maxW="680px">
             <Reveal direction="up" distance={20} blur delay={0.12} duration={0.8}>
-            <Text color="white" fontStyle="italic" fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8"
+            <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8"
                   textAlign="center">
               {t("metodo.tcm.tao.citaApertura")}
             </Text>
             </Reveal>
             <Reveal direction="up" distance={12} delay={0.55} duration={0.65}>
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} fontWeight={600} letterSpacing="0.06em"
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "md", md: "lg" }} fontWeight={600} letterSpacing="0.06em"
                   textAlign="center" opacity={0.85}>
               {t("metodo.tcm.tao.citaAperturaAutor")}
             </Text>
@@ -133,7 +133,7 @@ export default function MetodoTcmTaoismo() {
               María): en su lugar, UNA frase blanca, abajo del todo, sobre el
               turquesa limpio (fuera de caja = sin sombra). */}
           <Reveal inView direction="up" distance={16} duration={0.6} amount={0.4} display="flex" justifyContent="center">
-          <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+          <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                 textAlign="center" maxW="680px">
             {t("metodo.tcm.tao.cierreFrase")}
           </Text>

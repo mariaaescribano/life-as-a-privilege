@@ -13,8 +13,8 @@ import { CABALA_SENDEROS } from "./cabalaSenderos";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { useT } from "../../i18n";
 
-/** Pasos del recorrido: Cábala + Árbol + las sefirot + Diagnóstico + Los Senderos + los 22 senderos + su diagnóstico + Final. */
-export const CABALA_TOTAL = 2 + CABALA_SEFIROT.length + 2 + CABALA_SENDEROS.length + 2;
+/** Pasos del recorrido: Cábala + Árbol + las sefirot + Los Senderos + los 22 senderos. */
+export const CABALA_TOTAL = 2 + CABALA_SEFIROT.length + 1 + CABALA_SENDEROS.length;
 
 /** `activo` false = no pide nada (quien lo llama sin necesitarlo, para respetar las reglas de los hooks). */
 export function useCabalaIndice(userIdProp?: string | null, activo = true) {
@@ -36,13 +36,10 @@ export function useCabalaIndice(userIdProp?: string | null, activo = true) {
     { titulo: t("disciplina.cabala"), path: "/metodo/cabala" },
     { titulo: t("metodo.cabala.paso.arbol"), path: "/metodo/cabala/arbol" },
     ...CABALA_SEFIROT.map((s) => ({ titulo: s.titulo, path: `/metodo/cabala/sefira/${s.key}` })),
-    { titulo: t("metodo.cabala.paso.diagnostico"), path: "/metodo/cabala/diagnostico" },
     { titulo: t("metodo.cabala.paso.senderos"), path: "/metodo/cabala/senderos" },
     // Los 22 senderos, uno a uno: forman parte de la misma cuenta del índice
     // (no reinician la numeración), justo detrás de «Los Senderos».
     ...CABALA_SENDEROS.map((s) => ({ titulo: `${s.letra} (${s.hebreo})`, path: `/metodo/cabala/sendero/${s.num}` })),
-    { titulo: t("metodo.cabala.paso.senderosDiag"), path: "/metodo/cabala/senderos/diagnostico" },
-    { titulo: t("metodo.cabala.paso.final"), path: "/metodo/cabala/final" },
     // APARCADO · «10 días con tus dimensiones»: fuera del recorrido.
   ];
 

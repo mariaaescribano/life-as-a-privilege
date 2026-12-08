@@ -1,5 +1,4 @@
 import { BotonCerrarDisciplina } from "./BotonCerrarDisciplina";
-import { txtDeCierre } from "../../utils/fondoDisciplina";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LetrasVivas } from "../global/LetrasVivas";
 import { PalabrasVivas } from "../global/PalabrasVivas";
@@ -181,6 +180,8 @@ interface ComicViewerProps {
    *  (el color de fondo de la disciplina), igual que el botón de continuar que
    *  tiene al lado; si no, la letra oscura no se leería sobre el chip negro. */
   cerrarColor?: string;
+  /** La X con la misma superficie que la píldora de ComicPasoModal (foto, velo y color). */
+  cerrarIgualQuePildora?: { img: string; velo: string; color: string };
   /** Solo se navega con las FLECHAS: sin la X de cerrar, y la flecha de la derecha de la última viñeta sigue siendo una
    *  flecha (no el tick). Va con `alAnterior`, para que la de la izquierda de la primera viñeta también lleve a algún sitio. */
   soloFlechas?: boolean;
@@ -225,6 +226,9 @@ interface ComicViewerProps {
    *  se pasa, manda el de serie del modo. Sirve para oscurecer el fondo sin
    *  tocar el box (ese lo regula `veloOscuro`). */
   veloFondo?: number;
+  /** Desenfoque (px) del FONDO que queda justo detrás de la columna de texto
+   *  (backdrop-filter). Solo un poco (2–4). De serie, nada. Lo usan los cómics de TCM. */
+  blurTexto?: number;
   /** ESCAPARATE: el cuerpo del texto sale difuminado (ilegible) y solo se leen
    *  el antetítulo y el título. Es para las páginas públicas de presentación:
    *  se ve que ahí hay una lectura entera, pero no se regala. Se desactiva la
@@ -386,12 +390,14 @@ export function ComicViewer({
   sinSombra,
   scrollbarColor,
   cerrarColor,
+  cerrarIgualQuePildora,
   textSize,
   flechasEnBox,
   esperarFondo,
   clavesTinta,
   veloOscuro,
   veloFondo,
+  blurTexto,
   textoBorroso,
   luzFoto,
   circular,
@@ -848,8 +854,7 @@ export function ComicViewer({
       {!soloFlechas && (
         <BotonCerrarDisciplina
           onClose={onClose}
-          bg={disciplinaBgColor ?? "#1a1a1a"}
-          txt={cerrarColor ?? txtDeCierre(disciplinaBgColor) ?? FONDO_PAGINA_BEIGE}
+          igualQuePildora={cerrarIgualQuePildora ?? { img: disciplinaBgImage, bg: disciplinaBgColor, color: cerrarColor ?? textColor ?? themeColor }}
           zIndex={12}
         />
       )}
@@ -898,7 +903,7 @@ export function ComicViewer({
           justify="center"
           bg={disciplinaBgColor ?? "rgba(0,0,0,0.92)"}
         >
-          {loader ?? comicLoaderPorColor(themeColor)}
+          {loader ?? comicLoaderPorColor(themeColor, undefined, disciplinaBgColor)}
         </Flex>
       )}
 
@@ -1154,7 +1159,7 @@ export function ComicViewer({
                 align="center"
                 justify="center"
               >
-                {loader ?? comicLoaderPorColor(themeColor)}
+                {loader ?? comicLoaderPorColor(themeColor, undefined, disciplinaBgColor)}
                 <Image
                   src={encodeURI(fotoDe(index) ?? current.src)}
                   alt=""
@@ -1248,7 +1253,7 @@ export function ComicViewer({
                   {/* Mientras la viñeta carga, el loader de la disciplina. */}
                   {!imgLoaded[index] && (
                     <Box position="absolute" inset="0" display="flex" alignItems="center" justifyContent="center">
-                      {loader ?? comicLoaderPorColor(themeColor)}
+                      {loader ?? comicLoaderPorColor(themeColor, undefined, disciplinaBgColor)}
                     </Box>
                   )}
                 </>
@@ -1288,6 +1293,8 @@ export function ComicViewer({
               maxH={{ base: "none", md: "100%" }}
               minH={0}
               display="flex"
+              borderRadius="xl"
+              sx={blurTexto ? { backdropFilter: `blur(${blurTexto}px)`, WebkitBackdropFilter: `blur(${blurTexto}px)` } : undefined}
             >
             <Box
               ref={textScrollRef}

@@ -67,6 +67,8 @@ interface ComicPasoModalProps {
    *  del texto se apoya en `textShadow`.
    *  Lo usan los cómics de Psicología para su botón «Continuar →». */
   botonNitido?: boolean;
+  /** Loader propio de la disciplina (si no, se deduce del color, que en varias disciplinas coincide). */
+  loader?: React.ReactNode;
 }
 
 export function ComicPasoModal({
@@ -84,6 +86,7 @@ export function ComicPasoModal({
   fotoMagica,
   sinBotonSaltar,
   botonNitido,
+  loader,
 }: ComicPasoModalProps) {
   // Imagen de la disciplina para el fondo del botón del siguiente título.
   // Astrología no pasa disciplinaBgImage → usa el fondo estrellado, igual que
@@ -132,6 +135,8 @@ export function ComicPasoModal({
           luzFoto={luzFoto}
           fotoMagica={fotoMagica}
           sinSaltar
+          loader={loader}
+          cerrarIgualQuePildora={sinBotonSaltar ? undefined : { img: imgFondo, velo: veloBtn, color: themeColor }}
         />
 
         {/* Botón del siguiente título («Saltar →») — arriba, a la IZQUIERDA de la

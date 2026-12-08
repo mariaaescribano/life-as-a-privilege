@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 import { useNavigate } from "react-router-dom";
 import {
@@ -129,6 +130,7 @@ export default function MetodoAyurveda() {
             borderRadius="2xl"
             overflow="hidden"
             boxShadow={glowPanel}
+            border={`1px solid ${TEXTO_PAGINA}`}
           >
             <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" />
             <Box position="relative" zIndex={1} px={{ base: 7, md: 12 }} pt={{ base: 6, md: 8 }} pb={{ base: 10, md: 14 }} textAlign="center">

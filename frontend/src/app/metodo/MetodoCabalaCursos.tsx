@@ -5,7 +5,7 @@ import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { BotonCompania } from "../../components/global/BotonCompania";
-import { LifeLoading } from "../../components/global/LifeLoading";
+import { CabalaLoading } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { CursoCardDetalle } from "../../components/aprendizaje/CursoCardDetalle";
 import { CursosGrid } from "../../components/aprendizaje/CursosGrid";
@@ -15,6 +15,7 @@ import { IndiceCabala } from "../../components/metodo/IndiceCabala";
 import { Reveal } from "../../components/global/Reveal";
 import { useCursosData } from "../../data/cursosApi";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
+import { CABALA_SENDEROS } from "../../components/metodo/cabalaSenderos";
 import { useT } from "../../i18n";
 import {
   cabalaBg,
@@ -75,7 +76,7 @@ export default function MetodoCabalaCursos() {
   const fotosListas = usePrecargarImagenes(cursos.map((c) => c.foto));
 
   if (!accesoOk || loading || !fotosListas) {
-    return <LifeLoading variant="private" soloFlor />;
+    return <CabalaLoading />;
   }
 
   return (
@@ -94,7 +95,7 @@ export default function MetodoCabalaCursos() {
               color={cabalaTxt}
               nom={cabalaNom}
               mb={0}
-              prev={{ label: `← ${t("metodo.cabala.paso.final")}`, onClick: () => navigate("/metodo/cabala/final") }}
+              prev={{ label: `← ${CABALA_SENDEROS[CABALA_SENDEROS.length - 1].letra}`, onClick: () => navigate(`/metodo/cabala/sendero/${CABALA_SENDEROS[CABALA_SENDEROS.length - 1].num}`) }}
               // "Ilustraciones" nunca falta en los headers de Cábala. El label
               // va tal cual: el header le pone el icono del marco de foto y en
               // móvil deja solo el icono (mismo tratamiento que Astro/TCM).

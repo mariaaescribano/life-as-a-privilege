@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
@@ -132,7 +133,7 @@ export default function MetodoAyurvedaDoshaCursos() {
 
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
           <Text
-            color="rgba(255,255,255,0.88)"
+            color={TEXTO_PAGINA}
             fontSize={{ base: "lg", md: "xl" }}
             fontStyle="italic"
             textAlign="center"
@@ -178,6 +179,7 @@ export default function MetodoAyurvedaDoshaCursos() {
               borderRadius="2xl"
               overflow="hidden"
               boxShadow={`0 0 20px ${ayurvedaTxt}1a, 0 0 48px ${ayurvedaTxt}10`}
+              border={`1px solid ${TEXTO_PAGINA}`}
             >
               <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
               <Box position="relative" zIndex={1} px={{ base: 6, md: 10 }} py={{ base: 7, md: 9 }} textAlign="center">

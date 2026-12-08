@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -18,22 +17,17 @@ import {
   indiceIlustracionSendero,
 } from "../../components/metodo/cabalaSenderoIlustraciones";
 import { Reveal, RevealStagger, RevealItem } from "../../components/global/Reveal";
-import { useEscala, useSendero, useVinetasSenderos } from "../../components/metodo/cabalaEn";
+import { useSendero, useVinetasSenderos } from "../../components/metodo/cabalaEn";
 import { CABALA_TOTAL_PAGINAS, paginaSendero } from "../../components/metodo/cabalaSefirot";
 import {
   CABALA_SENDEROS,
   senderoPorNum,
   NOMBRE_SEFIRA,
-  puntuacionSendero,
-  senderoCompleto,
-  senderosContenidoCompleto,
-  interpretacionSendero,
   type SenderoContenido,
 } from "../../components/metodo/cabalaSenderos";
-import { API_URL, cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
+import { cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 import { useT } from "../../i18n";
-import { flushSaves } from "../../utils/flushSaves";
 import { Vivo, TituloVivo } from "../../components/metodo/CabalaVivo";
 
 // Sombra OSCURA (casi negra), no del color del fondo: da contraste real al
@@ -91,16 +85,12 @@ export default function MetodoCabalaSendero() {
   // El contenido del sendero en el idioma activo (lo que falte se lee en
   // español). El `num`, la letra y el signo hebreo no se traducen.
   const sendero: SenderoContenido | undefined = useSendero(num ? Number(num) : undefined);
-  const escala = useEscala();
   const vinetasSenderos = useVinetasSenderos();
 
   const [loading, setLoading] = useState(true);
   const [ilusOpen, setIlusOpen] = useState(false);
   // Visor abierto por la FOTO de este sendero (la de su cabecera).
   const [fotoOpen, setFotoOpen] = useState(false);
-  const [answers, setAnswers] = useState<number[]>([]);
-  const dataRef = useRef<any>({});
-
   const { prevNum, nextNum } = useMemo(() => {
     const i = sendero ? CABALA_SENDEROS.findIndex((s) => s.num === sendero.num) : -1;
     return {
@@ -111,7 +101,6 @@ export default function MetodoCabalaSendero() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
-    if (sendero) setAnswers(new Array(sendero.test.length).fill(0));
 
     const userId = localStorage.getItem("userId");
     const token = localStorage.getItem("token");
@@ -122,13 +111,6 @@ export default function MetodoCabalaSendero() {
       try {
         const me = await getUserMe();
         if (!me.data?.cabala_suscrito) { navigate("/metodo/cabala"); return; }
-        try {
-          const res = await axios.get(`${API_URL}/metodo-cabala/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          const prevData = res.data?.data ?? {};
-          dataRef.current = prevData;
-          const saved = prevData?.senderos?.[sendero.num];
-          if (Array.isArray(saved) && saved.length === sendero.test.length) setAnswers(saved.map((n: any) => Number(n) || 0));
-        } catch { /* sin progreso */ }
       } catch {
         navigate("/metodo/cabala");
         return;
@@ -138,53 +120,14 @@ export default function MetodoCabalaSendero() {
     })();
   }, [num, navigate, sendero]);
 
-  const guardar = (idx: number, valor: number) => {
-    if (!sendero) return;
-    const nuevas = [...answers];
-    nuevas[idx] = valor;
-    setAnswers(nuevas);
-    const prev = dataRef.current ?? {};
-    const nextData = { ...prev, senderos: { ...(prev.senderos ?? {}), [sendero.num]: nuevas } };
-    dataRef.current = nextData;
-    const userId = localStorage.getItem("userId");
-    const token = localStorage.getItem("token");
-    if (userId && token) {
-      axios.patch(`${API_URL}/metodo-cabala/${userId}`, { data: nextData }, { headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
-    }
-  };
-
-  /**
-   * Navegar SIEMPRE por aquí, nunca con `navigate` a pelo.
-   *
-   * Cada respuesta del test dispara un PATCH que reescribe el blob `data`
-   * entero. Si se cambia de sendero antes de que ese guardado llegue, la página
-   * siguiente lee datos viejos y su primer guardado revierte la última respuesta
-   * escrita: el test se queda con un 0 y la puerta del Diagnóstico no se abre
-   * aunque la persona lo haya rellenado todo. `flushSaves` espera a que no quede
-   * ningún guardado en vuelo.
-   */
-  const ir = async (ruta: string) => {
-    await flushSaves();
-    navigate(ruta);
-  };
+  // Recorrido abierto: no se guarda ni se pide nada.
+  const ir = (ruta: string) => navigate(ruta);
 
   if (loading || !sendero) {
     return <CabalaLoading />;
   }
 
   const tieneContenido = sendero.une.length > 0 || sendero.test.length > 0;
-  const completo = senderoCompleto(sendero, answers);
-  const total = puntuacionSendero(sendero, answers);
-  const banda = completo ? interpretacionSendero(sendero, total) : null;
-
-  // El botón «Diagnóstico →» del último sendero sólo se habilita cuando LOS 22
-  // senderos están rellenos. Se combina lo ya guardado con lo respondido en vivo
-  // en este sendero.
-  const contenidoSenderos = senderosContenidoCompleto({
-    ...(dataRef.current?.senderos ?? {}),
-    [sendero.num]: answers,
-  });
-
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
       <SiteHeader variant="private" />
@@ -207,8 +150,8 @@ export default function MetodoCabalaSendero() {
                 : { label: `← ${t("metodo.cabala.paso.senderos")}`, onClick: () => void ir("/metodo/cabala/senderos") }}
               extra={{ label: t("metodo.ilustraciones"), onClick: () => setIlusOpen(true)}}
               next={nextNum
-                ? { label: `${senderoPorNum[nextNum]?.letra ?? t("comun.siguiente")} →`, onClick: () => void ir(`/metodo/cabala/sendero/${nextNum}`), disabled: !completo, disabledTooltip: t("metodo.cabala.sendero.completaEste") }
-                : { label: `${t("metodo.cabala.paso.diagnostico")} →`, onClick: () => void ir("/metodo/cabala/senderos/diagnostico"), disabled: !contenidoSenderos, disabledTooltip: t("metodo.cabala.sendero.completaLos22") }}
+                ? { label: `${senderoPorNum[nextNum]?.letra ?? t("comun.siguiente")} →`, onClick: () => ir(`/metodo/cabala/sendero/${nextNum}`) }
+                : { label: `${t("metodo.cabala.paso.cursos")} →`, onClick: () => ir("/metodo/cabala/cursos") }}
             />
           </Reveal>
 
@@ -320,127 +263,6 @@ export default function MetodoCabalaSendero() {
             </Reveal>
           )}
 
-          {/* ── Test ── */}
-          {sendero.test.length > 0 && (
-            <Reveal inView once amount={0.15} direction="up" distance={22} delay={0.1} duration={0.65} w="100%">
-              <Caja>
-                <TituloCaja>{t("metodo.cabala.sendero.test")}</TituloCaja>
-                <Divisor />
-                {sendero.testTitulo && (
-                  <Text color={cabalaTxt} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" lineHeight="1.5" mb={2} style={{ textShadow: INK_SHADOW }}>
-                    <Vivo>{sendero.testTitulo}</Vivo>
-                  </Text>
-                )}
-                {/* Leyenda de la escala (qué significa cada número 1–5) */}
-                <Flex gap={{ base: 2, md: 4 }} mb={5} wrap="wrap">
-                  {escala.map((op) => (
-                    <Text key={op.valor} color={`${cabalaTxt}cc`} fontSize="xs" style={{ textShadow: INK_SHADOW }}>
-                      <Box as="span" fontWeight="800" color={cabalaTxt}>{op.valor}</Box> {op.label}
-                    </Text>
-                  ))}
-                </Flex>
-
-                {/* Cada pregunta a la izquierda y, a la derecha, un box para poner
-                    el número (1–5). */}
-                <RevealStagger inView display="flex" flexDirection="column" gap={{ base: 3.5, md: 4 }}>
-                  {sendero.test.map((preg, qi) => {
-                    const val = answers[qi];
-                    const relleno = val >= 1 && val <= 5;
-                    return (
-                      <RevealItem key={qi}>
-                        <Flex align="center" gap={{ base: 3, md: 5 }}>
-                          <Text flex="1" color={`${cabalaTxt}f0`} fontSize={{ base: "md", md: "lg" }} lineHeight="1.55"
-                                style={{ textShadow: INK_SHADOW }}>
-                            <Box as="span" color={cabalaTxt} fontWeight="700" mr={1.5}>{qi + 1}.</Box>
-                            <Vivo>{preg.texto}</Vivo>
-                          </Text>
-                          <Box
-                            as="input"
-                            // type="text" + filtro de dígitos, NO type="number":
-                            // el input numérico deja teclear «e», «+», «-» o «,»
-                            // y la letra se queda pintada en la caja.
-                            type="text"
-                            inputMode="numeric"
-                            pattern="[0-9]*"
-                            maxLength={1}
-                            aria-label={t("metodo.cabala.sendero.respuestaN", { n: qi + 1 })}
-                            placeholder="—"
-                            value={relleno ? String(val) : ""}
-                            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                              const digitos = e.target.value.replace(/\D/g, "");
-                              if (!digitos) { guardar(qi, 0); return; }
-                              guardar(qi, Math.max(1, Math.min(5, parseInt(digitos, 10))));
-                            }}
-                            flexShrink={0}
-                            w={{ base: "56px", md: "64px" }}
-                            h={{ base: "48px", md: "52px" }}
-                            textAlign="center"
-                            borderRadius="xl"
-                            bg={relleno ? `${cabalaTxt}22` : `${cabalaTxt}10`}
-                            color={cabalaTxt}
-                            border={`1.5px solid ${relleno ? cabalaTxt : `${cabalaTxt}44`}`}
-                            fontSize={{ base: "lg", md: "xl" }}
-                            fontWeight="800"
-                            boxShadow={relleno ? `0 0 14px ${cabalaTxt}66` : "none"}
-                            transition="all 0.14s"
-                            sx={{
-                              caretColor: cabalaTxt,
-                              "::placeholder": { color: `${cabalaTxt}55`, fontWeight: 400 },
-                            }}
-                            _hover={{ borderColor: `${cabalaTxt}88` }}
-                            _focus={{ outline: "none", borderColor: cabalaTxt, boxShadow: `0 0 16px ${cabalaTxt}88` }}
-                          />
-                        </Flex>
-                      </RevealItem>
-                    );
-                  })}
-                </RevealStagger>
-              </Caja>
-            </Reveal>
-          )}
-
-          {/* ── Interpretación ── */}
-          {sendero.interpretaciones.length > 0 && (
-            <Reveal inView once amount={0.15} direction="up" distance={22} delay={0.1} duration={0.65} w="100%">
-              <Caja>
-                <Flex align="baseline" justify="space-between" gap={3} wrap="wrap">
-                  <TituloCaja>{t("metodo.cabala.sendero.interpretacion")}</TituloCaja>
-                  {completo && (
-                    <Text color={cabalaTxt} fontSize="sm" fontWeight="700">{t("metodo.cabala.sendero.tuPuntuacion", { total })}</Text>
-                  )}
-                </Flex>
-                <Divisor />
-                {!completo && (
-                  <Text color={`${cabalaTxt}cc`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" mb={4}
-                        style={{ textShadow: INK_SHADOW }}>
-                    <Vivo>{t("metodo.cabala.sendero.responde5")}</Vivo>
-                  </Text>
-                )}
-                <RevealStagger inView display="flex" flexDirection="column" gap={3}>
-                  {sendero.interpretaciones.map((b, i) => {
-                    const activa = !!banda && banda.min === b.min && banda.max === b.max;
-                    return (
-                      <RevealItem key={i}>
-                      <Box borderRadius="xl" px={{ base: 4, md: 5 }} py={{ base: 3.5, md: 4 }}
-                           bg={activa ? `${cabalaTxt}1e` : `${cabalaTxt}08`}
-                           border={`1px solid ${activa ? cabalaTxt : `${cabalaTxt}22`}`}
-                           boxShadow={activa ? `0 0 18px ${cabalaTxt}55` : "none"}
-                           opacity={completo && !activa ? 0.55 : 1} transition="all 0.2s">
-                        <Flex align="baseline" gap={2} mb={1} wrap="wrap">
-                          <Text color={`${cabalaTxt}88`} fontSize="xs" fontWeight="700" letterSpacing="0.08em">{b.min}–{b.max}</Text>
-                          <Text color={cabalaTxt} fontSize={{ base: "lg", md: "xl" }} fontWeight="700" style={{ textShadow: INK_SHADOW }}>{b.titulo}</Text>
-                        </Flex>
-                        <Text color={`${cabalaTxt}e8`} fontSize={{ base: "md", md: "lg" }} lineHeight="1.7"
-                              style={{ textShadow: INK_SHADOW }}><Vivo>{b.texto}</Vivo></Text>
-                      </Box>
-                      </RevealItem>
-                    );
-                  })}
-                </RevealStagger>
-              </Caja>
-            </Reveal>
-          )}
-
           {/* ── Señales de práctica ── */}
           {sendero.senales.length > 0 && (
             <Reveal inView once amount={0.2} direction="up" distance={20} delay={0.1} duration={0.6} w="100%">
@@ -493,48 +315,31 @@ export default function MetodoCabalaSendero() {
           )}
 
           {/* ── Botón «Siguiente» discreto, al final del todo ── */}
-          {/* En el último sendero, «Ver diagnóstico» sólo se habilita cuando los
-              22 senderos están rellenos (misma puerta que el botón del header). */}
-          {(() => {
-            // No se puede pasar a la siguiente letra sin completar el test de
-            // este sendero; en el último, se exige tener los 22 completos.
-            const bloqueado = nextNum ? !completo : !contenidoSenderos;
-            const tooltip = nextNum
-              ? t("metodo.cabala.sendero.completaEste")
-              : t("metodo.cabala.sendero.completaLos22");
-            return (
-              <Reveal inView once amount={0.2} direction="up" distance={14} delay={0.15} duration={0.6} display="flex" justifyContent="center">
-                <Box as="button"
-                     onClick={bloqueado ? undefined : () => void ir(nextNum ? `/metodo/cabala/sendero/${nextNum}` : "/metodo/cabala/senderos/diagnostico")}
-                     disabled={bloqueado}
-                     title={bloqueado ? tooltip : undefined}
-                     mt={{ base: 2, md: 4 }}
-                     position="relative" overflow="hidden" display="inline-flex" alignItems="center"
-                     // Es el botón que lleva al siguiente sendero: tiene que
-                     // CANTAR sobre el turquesa. Lleva el cielo de Cábala de
-                     // fondo (el mismo de las cajas de la página), contorno
-                     // ámbar entero y halo. Bloqueado va apagado: es una puerta.
-                     px={{ base: 8, md: 10 }} py={{ base: 3, md: 3.5 }} borderRadius="full"
-                     border={`2px solid ${bloqueado ? `${cabalaTxt}33` : cabalaTxt}`}
-                     color={bloqueado ? `${cabalaTxt}55` : cabalaTxt}
-                     opacity={bloqueado ? 0.5 : 1}
-                     fontSize={{ base: "md", md: "lg" }} fontWeight="700" letterSpacing="0.06em"
-                     boxShadow={bloqueado ? "none" : `0 0 18px ${cabalaTxt}55, 0 0 44px ${cabalaTxt}26, 0 6px 22px rgba(0,0,0,0.35)`}
-                     style={bloqueado ? undefined : { textShadow: INK_SHADOW }}
-                     cursor={bloqueado ? "not-allowed" : "pointer"} transition="all 0.18s"
-                     _hover={bloqueado ? undefined : { transform: "translateY(-2px)", boxShadow: `0 0 26px ${cabalaTxt}88, 0 0 60px ${cabalaTxt}3a, 0 8px 26px rgba(0,0,0,0.4)` }}>
-                  {/* Mismo fondo y mismo velo que las cajas (ver `Caja` arriba). */}
-                  <DisciplinaBgLayer nom={cabalaNom} borderRadius="full" />
-                  <Flex position="relative" zIndex={1} align="center" gap={2.5}>
-                    {nextNum ? t("metodo.cabala.sendero.siguiente") : t("metodo.cabala.sendero.verDiagnostico")}
-                    <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="16px" h="16px" fill="currentColor">
-                      <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
-                    </Box>
-                  </Flex>
+          <Reveal inView once amount={0.2} direction="up" distance={14} delay={0.15} duration={0.6} display="flex" justifyContent="center">
+            <Box as="button"
+                 onClick={() => ir(nextNum ? `/metodo/cabala/sendero/${nextNum}` : "/metodo/cabala/cursos")}
+                 mt={{ base: 2, md: 4 }}
+                 position="relative" overflow="hidden" display="inline-flex" alignItems="center"
+                 // Lleva el cielo de Cábala de fondo (el mismo de las cajas de la página),
+                 // contorno ámbar entero y halo.
+                 px={{ base: 8, md: 10 }} py={{ base: 3, md: 3.5 }} borderRadius="full"
+                 border={`2px solid ${cabalaTxt}`}
+                 color={cabalaTxt}
+                 fontSize={{ base: "md", md: "lg" }} fontWeight="700" letterSpacing="0.06em"
+                 boxShadow={`0 0 18px ${cabalaTxt}55, 0 0 44px ${cabalaTxt}26, 0 6px 22px rgba(0,0,0,0.35)`}
+                 style={{ textShadow: INK_SHADOW }}
+                 cursor="pointer" transition="all 0.18s"
+                 _hover={{ transform: "translateY(-2px)", boxShadow: `0 0 26px ${cabalaTxt}88, 0 0 60px ${cabalaTxt}3a, 0 8px 26px rgba(0,0,0,0.4)` }}>
+              {/* Mismo fondo y mismo velo que las cajas (ver `Caja` arriba). */}
+              <DisciplinaBgLayer nom={cabalaNom} borderRadius="full" />
+              <Flex position="relative" zIndex={1} align="center" gap={2.5}>
+                {nextNum ? t("metodo.cabala.sendero.siguiente") : t("metodo.cabala.paso.cursos")}
+                <Box as="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" w="16px" h="16px" fill="currentColor">
+                  <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
                 </Box>
-              </Reveal>
-            );
-          })()}
+              </Flex>
+            </Box>
+          </Reveal>
         </Flex>
       </Flex>
 

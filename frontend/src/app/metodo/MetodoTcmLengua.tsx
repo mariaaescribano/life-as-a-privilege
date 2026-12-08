@@ -14,7 +14,7 @@ import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { Reveal } from "../../components/global/Reveal";
 import { PalabrasVivas } from "../../components/global/PalabrasVivas";
 import { FotoAmpliable } from "../../components/global/FotoAmpliable";
-import { tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
+import { tcmBg, tcmNom, tcmTxt, TCMIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import {
   LENGUA_DIMENSIONES,
@@ -145,7 +145,7 @@ export default function MetodoTcmLengua() {
           </Reveal>
 
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} display="flex" justifyContent="center">
-          <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+          <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                 textAlign="center" maxW="680px">
             <PalabrasVivas texto={t("metodo.tcm.lengua.intro")} retraso={0.2} />
           </Text>
@@ -215,7 +215,7 @@ export default function MetodoTcmLengua() {
           ))}
 
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.5} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
+          <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
                 lineHeight="1.6">
             {t("metodo.tcm.lengua.aviso")}
           </Text>

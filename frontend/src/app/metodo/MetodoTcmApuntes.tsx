@@ -28,7 +28,7 @@ import { libroApuntesTcm } from "../../components/metodo/apuntes/tcmApuntes";
 import { disciplinaBgImg } from "../../components/global/DisciplinaBgLayer";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT } from "../../i18n";
-import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
+import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 import type { DatosTcm } from "../../components/metodo/tcmRecorrido";
 
 const CAJA_GLOW = "none";
@@ -115,13 +115,13 @@ export default function MetodoTcmApuntes() {
           />
           </Reveal>
 
-          {/* Sobre el turquesa: blanco y sin sombra (regla de la casa). */}
+          {/* Sobre el turquesa: chocolate y sin sombra (regla de la casa). */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} display="flex" justifyContent="center">
           <Flex direction="column" align="center" gap={2} maxW="680px">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} lineHeight="1.9" textAlign="center">
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "md", md: "lg" }} lineHeight="1.9" textAlign="center">
               {t("metodo.tcm.apuntes.intro1")}
             </Text>
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.9}
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.9}
                   textAlign="center">
               {t("metodo.tcm.apuntes.intro2")}
             </Text>

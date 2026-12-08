@@ -254,11 +254,8 @@ const MetodoNutricionCursos = lazyConMetodo(() => import("./app/metodo/MetodoNut
 const MetodoCabala = lazyConMetodo(() => import("./app/metodo/MetodoCabala"));
 const MetodoCabalaArbol = lazyConMetodo(() => import("./app/metodo/MetodoCabalaArbol"));
 const MetodoCabalaSefira = lazyConMetodo(() => import("./app/metodo/MetodoCabalaSefira"));
-const MetodoCabalaDiagnostico = lazyConMetodo(() => import("./app/metodo/MetodoCabalaDiagnostico"));
 const MetodoCabalaSenderos = lazyConMetodo(() => import("./app/metodo/MetodoCabalaSenderos"));
 const MetodoCabalaSendero = lazyConMetodo(() => import("./app/metodo/MetodoCabalaSendero"));
-const MetodoCabalaSenderosDiagnostico = lazyConMetodo(() => import("./app/metodo/MetodoCabalaSenderosDiagnostico"));
-const MetodoCabalaFinal = lazyConMetodo(() => import("./app/metodo/MetodoCabalaFinal"));
 // APARCADO · «10 días con tus dimensiones». La página y sus textos siguen en
 // el repo intactos; solo está descolgada del recorrido. Para volver a ponerla:
 // descomentar esto, su <Route> más abajo, su paso en IndiceCabala, la página
@@ -687,10 +684,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/metodo/cabala" element={<PrivateRoute><MetodoCabala /></PrivateRoute>} />
       <Route path="/metodo/cabala/arbol" element={<PrivateRoute><MetodoCabalaArbol /></PrivateRoute>} />
       <Route path="/metodo/cabala/sefira/:key" element={<PrivateRoute><MetodoCabalaSefira /></PrivateRoute>} />
-      <Route path="/metodo/cabala/diagnostico" element={<PrivateRoute><MetodoCabalaDiagnostico /></PrivateRoute>} />
       <Route path="/metodo/cabala/senderos" element={<PrivateRoute><MetodoCabalaSenderos /></PrivateRoute>} />
-      <Route path="/metodo/cabala/senderos/diagnostico" element={<PrivateRoute><MetodoCabalaSenderosDiagnostico /></PrivateRoute>} />
-      <Route path="/metodo/cabala/final" element={<PrivateRoute><MetodoCabalaFinal /></PrivateRoute>} />
       {/* APARCADO · «10 días con tus dimensiones» (ver arriba). */}
       {/* <Route path="/metodo/cabala/dias" element={<PrivateRoute><MetodoCabalaDiezDias /></PrivateRoute>} /> */}
       <Route path="/metodo/cabala/cursos" element={<PrivateRoute><MetodoCabalaCursos /></PrivateRoute>} />

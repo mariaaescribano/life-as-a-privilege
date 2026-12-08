@@ -1,6 +1,7 @@
 // «LÍNEA DE VIDA»: una línea horizontal dividida en puntos, uno por año de vida. Al pulsar un punto se abre
 // un popup con «1990 · 28 años», una separación, una caja para escribir y «Añadir»; debajo, todo lo que se
 // va añadiendo (una lista). «Añadir» suma la línea nueva al texto que ya había de ese año y lo guarda en la BD.
+// Los años se enseñan de cinco en cinco (una página por cada cinco), con flechas abajo para pasarlas.
 // La EDAD (cuántos puntos hay) sale de la fecha de nacimiento de la carta astral, o la fija María en «Datos».
 import React, { useEffect, useState } from "react";
 import axios from "axios";
@@ -14,6 +15,8 @@ import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { glowHeader } from "../../components/metodo/FotoBox";
 import { focoBlanco } from "../../components/global/foco";
 import { LifeLoading } from "../../components/global/LifeLoading";
+import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
+import { FlechaBonita } from "../../components/global/FlechaBonita";
 import {
   API_URL, FONDO_PAGINA_BEIGE as BEIGE, FONDO_PAGINA_TURQUESA as T,
   neuropsicologiaNom, neuropsicologiaBg, neuropsicologiaTxt,
@@ -55,6 +58,7 @@ export default function LineaDeVida() {
   const t = useT();
   const userId = localStorage.getItem("userId") ?? "";
   const [rio, setRio] = useState<Rio | null>(null);
+  const [pagina, setPagina] = useState(0);
   const [abierto, setAbierto] = useState<number | null>(null);
   const [nuevo, setNuevo] = useState("");
   const [guardando, setGuardando] = useState(false);
@@ -70,6 +74,10 @@ export default function LineaDeVida() {
   if (!rio) return <LifeLoading />;
 
   const edad = rio.edad;
+  // Cinco años por página; las flechas de abajo pasan de una a otra.
+  const POR_PAGINA = 5;
+  const paginas = edad === null ? 0 : Math.ceil((edad + 1) / POR_PAGINA);
+  const anios = edad === null ? [] : Array.from({ length: Math.min(POR_PAGINA, edad + 1 - pagina * POR_PAGINA) }, (_, k) => pagina * POR_PAGINA + k);
   const hitoDe = (e: number) => rio.hitos.find((h) => h.edad === e);
   const etiquetaEdad = (e: number) => (e === 0 ? t("lineaVida.anio0") : e === 1 ? t("lineaVida.anio1") : t("lineaVida.anio", { n: e }));
   const tituloDe = (e: number) => (rio.anioNacimiento !== null ? `${rio.anioNacimiento + e} · ${etiquetaEdad(e)}` : etiquetaEdad(e));
@@ -126,47 +134,71 @@ export default function LineaDeVida() {
               {rio.sinTabla ? t("lineaVida.sinTabla") : rio.esMaria ? t("lineaVida.sinCrearMaria") : t("lineaVida.sinCrear")}
             </Text>
           ) : (
-            <Reveal direction="up" distance={22} duration={0.9} delay={0.3}>
-              {/* La línea: un punto por año; relleno si ese año ya tiene algo escrito. Se desliza de lado si no cabe. */}
-              <Box mt={{ base: 14, md: 20 }} overflowX="auto" pb={4}>
-                <Flex minW="max-content" mx="auto" w="fit-content">
-                  {Array.from({ length: edad + 1 }, (_, e) => {
-                    const lleno = lineas(hitoDe(e)?.recuerdo).length > 0;
-                    return (
-                      <Flex key={e} direction="column" align="center" w="68px" flexShrink={0}>
-                        <Box
-                          as="button"
-                          type="button"
-                          onClick={() => abrir(e)}
-                          aria-label={tituloDe(e)}
-                          position="relative"
-                          w="100%"
-                          h="40px"
-                          display="flex"
-                          alignItems="center"
-                          justifyContent="center"
-                          role="group"
-                          _focusVisible={{ outline: `2px solid ${T}`, outlineOffset: "2px", borderRadius: "8px" }}
-                        >
-                          <Box position="absolute" left={e === 0 ? "50%" : 0} right={e === edad ? "50%" : 0} top="50%" h="2px" bg={`${T}99`} />
-                          <Box
-                            position="relative"
-                            w="22px"
-                            h="22px"
-                            borderRadius="full"
-                            border={`2px solid ${T}`}
-                            bg={lleno ? T : BEIGE}
-                            transition="transform 0.25s cubic-bezier(0.22,1,0.36,1)"
-                            _groupHover={{ transform: "scale(1.35)" }}
-                          />
-                        </Box>
-                        <Text mt={2} fontSize="sm" fontWeight={lleno ? "700" : "500"} opacity={lleno ? 1 : 0.75}>
-                          {rio.anioNacimiento !== null ? rio.anioNacimiento + e : e}
-                        </Text>
-                      </Flex>
-                    );
-                  })}
-                </Flex>
+            <Reveal direction="up" distance={22} duration={0.9} delay={0.3} w="100%" maxW="850px" mx="auto">
+              {/* El box de Psicología: cinco años por página y flechas abajo para ir pasándolas. */}
+              <Box position="relative" mt={{ base: 10, md: 14 }} borderRadius="2xl" overflow="hidden"
+                   border={`1px solid ${T}`} color={neuropsicologiaTxt}>
+                <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />
+                <Box position="relative" zIndex={1} px={{ base: 3, md: 8 }} pt={{ base: 9, md: 12 }} pb={{ base: 5, md: 6 }}>
+                  <Reveal key={pagina} direction="up" distance={12} duration={0.45}>
+                    <Flex>
+                      {anios.map((e) => {
+                        const lleno = lineas(hitoDe(e)?.recuerdo).length > 0;
+                        return (
+                          <Flex key={e} direction="column" align="center" flex="1" minW={0}>
+                            <Box
+                              as="button"
+                              type="button"
+                              onClick={() => abrir(e)}
+                              aria-label={tituloDe(e)}
+                              position="relative"
+                              w="100%"
+                              h="48px"
+                              display="flex"
+                              alignItems="center"
+                              justifyContent="center"
+                              role="group"
+                              _focusVisible={{ outline: `2px solid ${T}`, outlineOffset: "2px", borderRadius: "8px" }}
+                            >
+                              <Box position="absolute" left={e === 0 ? "50%" : 0} right={e === edad ? "50%" : 0} top="50%" h="2px" bg={`${T}99`} />
+                              <Box
+                                position="relative"
+                                w="26px"
+                                h="26px"
+                                borderRadius="full"
+                                border={`2px solid ${T}`}
+                                bg={lleno ? T : "transparent"}
+                                transition="transform 0.25s cubic-bezier(0.22,1,0.36,1)"
+                                _groupHover={{ transform: "scale(1.3)" }}
+                              />
+                            </Box>
+                            <Text mt={2} fontSize={{ base: "md", md: "lg" }} fontWeight={lleno ? "700" : "500"}>
+                              {rio.anioNacimiento !== null ? rio.anioNacimiento + e : e}
+                            </Text>
+                            <Text fontSize="sm" fontStyle="italic" opacity={0.8}>{etiquetaEdad(e)}</Text>
+                          </Flex>
+                        );
+                      })}
+                    </Flex>
+                  </Reveal>
+
+                  {/* Flechas abajo: página anterior / siguiente. */}
+                  {paginas > 1 && (
+                    <Flex justify="space-between" align="center" mt={{ base: 7, md: 9 }}>
+                      <Box as="button" type="button" aria-label={t("comun.anterior")} onClick={() => setPagina((p) => Math.max(0, p - 1))}
+                           disabled={pagina === 0} opacity={pagina === 0 ? 0.3 : 1} cursor={pagina === 0 ? "default" : "pointer"}
+                           p={2} borderRadius="full" color={T} _focusVisible={focoBlanco}>
+                        <FlechaBonita dir="prev" size="30px" />
+                      </Box>
+                      <Text fontSize="sm" fontStyle="italic" opacity={0.8}>{pagina + 1} / {paginas}</Text>
+                      <Box as="button" type="button" aria-label={t("comun.siguiente")} onClick={() => setPagina((p) => Math.min(paginas - 1, p + 1))}
+                           disabled={pagina === paginas - 1} opacity={pagina === paginas - 1 ? 0.3 : 1} cursor={pagina === paginas - 1 ? "default" : "pointer"}
+                           p={2} borderRadius="full" color={T} _focusVisible={focoBlanco}>
+                        <FlechaBonita dir="next" size="30px" />
+                      </Box>
+                    </Flex>
+                  )}
+                </Box>
               </Box>
             </Reveal>
           )}

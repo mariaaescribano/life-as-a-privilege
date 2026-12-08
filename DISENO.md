@@ -183,6 +183,9 @@ mismo** que el de la caja.
 ### 5.3 Fotos (la regla más estricta)
 - **NUNCA `filter: blur` en una foto de fondo** (ni en Astrología ni en el ComicViewer ni en
   ningún visor). La calidad manda; lo que se atenúa es solo con un velo encima.
+  **Excepción pedida por María (dic-2026):** en los cómics inmersivos de TCM de Los ciclos
+  (`RelacionModal`, prop `blurTexto={3}` del ComicViewer) la columna del texto lleva un
+  `backdrop-filter: blur(3px)` suave; la foto sigue nítida en el resto.
   **Excepción pedida por María:** las cuatro cajas de `/asesoria` llevan la foto NÍTIDA y, detrás
   de cada frase, un cristal esmerilado (`backdrop-filter: blur(12px)` + blanco al 12 %): es el
   texto el que desenfoca lo que tiene detrás, no la foto entera (`CajaFoto` en `Asesoria.tsx`).
@@ -288,9 +291,9 @@ Una sola pieza para casi todo: **`FotoBox`** (con `TarjetaNutri` como ejemplo de
   del overlay del modal, no de las fotos), `ModalContent` transparente, `motionPreset="none"`.
 - Colores del visor: `themeColor={<disc>Bg}` + `textColor={<disc>Txt}`; la X, «continuar» y
   «Saltar »» con la imagen de la disciplina de fondo, velo y letra `Txt`.
-- **La X de cerrar es LA MISMA en todos los cómics** (dic-2026): `BotonCerrarDisciplina` (acuarela o mármol de la disciplina, borde y X en su `Txt`); si el cómic no es de una disciplina conocida, el mismo botón con color liso. `ComicViewer` ya no tiene el chip oscuro antiguo.
+- **La X de cerrar y la píldora «Destino →» de su izquierda llevan SIEMPRE la misma superficie, y nunca es dorada** (dic-2026): la foto de la disciplina donde estás con un velo de su color (`${bg}b3`, como `ComicPasoModal`), borde y letra/X en el color del cómic. Dentro de los elementos de TCM va con el color del elemento. Una sola fuente: `useSuperficieBoton` (en `BotonCerrarDisciplina.tsx`), que usan `BotonCerrarDisciplina`, `BotonContinuarDisciplina` y `ComicViewer`; lo que no se pasa se saca de la disciplina (por su color o por la ruta).
 - **Borde chocolate** (`FONDO_PAGINA_TURQUESA`, 1,5 px) en headers y cajas de **Psicoeducación, Alimentación e Hinduismo** (solo ellas; Hinduismo con la acuarela amarillo clarito y letra chocolate desde dic-2026): `MetodoStepHeader`, `CaminoVista`, `FotoBox` y `DisciplinaBgLayer borde`.
-- **La X de cerrar es LA MISMA en todos los cómics** (dic-2026): `BotonCerrarDisciplina` (acuarela o mármol de la disciplina, borde y X en su `Txt`); si el cómic no es de una disciplina conocida, el mismo botón con color liso. `ComicViewer` ya no tiene el chip oscuro antiguo.
+- **La X de cerrar y la píldora «Destino →» de su izquierda llevan SIEMPRE la misma superficie, y nunca es dorada** (dic-2026): la foto de la disciplina donde estás con un velo de su color (`${bg}b3`, como `ComicPasoModal`), borde y letra/X en el color del cómic. Dentro de los elementos de TCM va con el color del elemento. Una sola fuente: `useSuperficieBoton` (en `BotonCerrarDisciplina.tsx`), que usan `BotonCerrarDisciplina`, `BotonContinuarDisciplina` y `ComicViewer`; lo que no se pasa se saca de la disciplina (por su color o por la ruta).
 - **Borde chocolate** (`FONDO_PAGINA_TURQUESA`, 1,5 px) en headers y cajas de **Psicoeducación, Alimentación e Hinduismo** (solo ellas; Hinduismo con la acuarela amarillo clarito y letra chocolate desde dic-2026): `MetodoStepHeader`, `CaminoVista`, `FotoBox` y `DisciplinaBgLayer borde`.
 - Cómics de Psicología: sin título (`titulo: ""`), voz «nosotros» para lo general y «tú» para su
   historia, sin marca de género.

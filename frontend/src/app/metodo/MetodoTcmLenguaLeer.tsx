@@ -25,7 +25,7 @@ import { useLenguaSeleccionables, usePatronesLengua } from "../../components/met
 import { useNombresElementos } from "../../components/metodo/tcmElementosEn";
 import { useT } from "../../i18n";
 
-import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { FONDO_PAGINA_TURQUESA, FONDO_PAGINA_BEIGE, TEXTO_PAGINA } from "../../GlobalVariables";
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
 const CAJA_GLOW = "none";
 
@@ -116,7 +116,7 @@ export default function MetodoTcmLenguaLeer() {
           </Reveal>
 
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} display="flex" justifyContent="center">
-          <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+          <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                 textAlign="center" maxW="680px">
             <PalabrasVivas texto={t("metodo.tcm.leer.intro")} retraso={0.2} />
           </Text>
@@ -135,7 +135,7 @@ export default function MetodoTcmLenguaLeer() {
                     textTransform="uppercase" mb={3} style={{ textShadow: INK_SHADOW }}>
                 {t("metodo.tcm.leer.rotulo")}
               </Text>
-              <Text color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
+              <Text color={FONDO_PAGINA_BEIGE} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
                     lineHeight="1.7" maxW="720px" style={{ textShadow: INK_SHADOW }}>
                 <PalabrasVivas texto={t("metodo.tcm.leer.elige")} retraso={0.15} />
               </Text>
@@ -173,7 +173,7 @@ export default function MetodoTcmLenguaLeer() {
           {lenguaCompleta(data.observarte) && <LecturaLengua observarte={data.observarte} />}
 
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.5} display="flex" justifyContent="center">
-          <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center" maxW="680px"
+          <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" textAlign="center" maxW="680px"
                 lineHeight="1.6">
             {t("metodo.tcm.leer.aviso")}
           </Text>
@@ -421,7 +421,7 @@ function LecturaLengua({ observarte }: { observarte: DatosTcm["observarte"] }) {
       {/* Nota final */}
       {!sano && (
         <Reveal inView direction="up" distance={14} duration={0.6} amount={0.4} display="flex" justifyContent="center">
-          <Text color="white" fontSize={{ base: "sm", md: "md" }} fontStyle="italic" lineHeight="1.6" textAlign="center"
+          <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" lineHeight="1.6" textAlign="center"
                 maxW="680px">
             <PalabrasVivas texto={t("metodo.tcm.leer.vuelve")} retraso={0.1} />
           </Text>

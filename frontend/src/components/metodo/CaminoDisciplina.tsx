@@ -142,11 +142,9 @@ function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
       return {
         secciones: [
           {
-            titulo: t("metodo.ayur.elMapa"),
             pasos: aPasos(mapa, dosha ?? "", (p) => (p.n >= 5 && !dosha) || (p.n >= 3 && !dosha && doshaListo)),
           },
           {
-            titulo: dosha ? dosha.charAt(0).toUpperCase() + dosha.slice(1) : "Tu doṣha",
             pasos: aPasos(submapa, dosha ?? "", (p) => !dosha || p.n > ayurPaso.pasoMax),
           },
         ],
@@ -178,7 +176,7 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
     ...s,
     // Todo abierto: la persona entra a donde quiera (sin candados por orden).
     pasos: [
-      ...s.pasos.map((p) => ({ ...p, bloqueado: false, visto: vistas.has(rutaVista(p.ruta)) })),
+      ...s.pasos.map((p) => ({ ...p, bloqueado: false, visto: clave !== "cabala" && vistas.has(rutaVista(p.ruta)) })),
       // Fisiología: «Nuestras células» (el popup) es la última caja del camino.
       ...(clave === "fisiologia" && si === todas.length - 1
         ? [{ n: s.pasos.length + 1, titulo: t("fisioPortada.boton"), ruta: "", bloqueado: false, accion: () => setCelulasAbierto(true) } as PasoCamino]

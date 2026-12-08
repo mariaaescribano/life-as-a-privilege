@@ -79,31 +79,27 @@ export interface SefiraContenido {
 //    1   Cábala (intro)
 //    2   El Árbol de la Vida
 //   3-13 las 11 dimensiones (sefirot) → cada una es `numero + 2`
-//   14   Diagnóstico (Mapa Evolutivo)
-//   15   Los Senderos
-//   16   Diagnóstico de los Senderos
-//   17   Diagnóstico Final
+//   14   Los Senderos
+//  15-36 los 22 senderos (senderos + orden)
+//   (sin tests ni páginas de valoración: el recorrido es abierto y no guarda nada)
 //   (el «Trabajo de 10 días» que iba detrás está APARCADO: ver App.tsx)
 export const CABALA_PAG = {
   intro: 1,
   arbol: 2,
-  diagnostico: 14,
-  senderos: 15,
-  // Los 22 senderos individuales ocupan las páginas 16..37 (senderos + orden):
-  // Aleph = 16, Beth = 17, … Tav = 37.
-  senderosDiag: 38,
-  final: 39,
+  senderos: 14,
+  // Los 22 senderos individuales ocupan las páginas 15..36 (senderos + orden):
+  // Aleph = 15, Beth = 16, … Tav = 36.
   // APARCADO · «10 días con tus dimensiones»: su página sigue en el repo (y por
   // eso este número se queda), pero está descolgada del recorrido, así que NO
   // cuenta para el total de abajo. Ver App.tsx.
-  dias: 40,
+  dias: 37,
 } as const;
 
 // Nº total de páginas del recorrido.
-export const CABALA_TOTAL_PAGINAS = CABALA_PAG.final; // 39
+export const CABALA_TOTAL_PAGINAS = CABALA_PAG.senderos + 22; // 36
 
-// Página real de un sendero individual dentro del recorrido completo (Aleph=16,
-// Beth=17, … Tav=37). `orden` es la posición del sendero (1..22).
+// Página real de un sendero individual dentro del recorrido completo (Aleph=15,
+// Beth=16, … Tav=36). `orden` es la posición del sendero (1..22).
 export const paginaSendero = (orden: number) => CABALA_PAG.senderos + orden;
 
 const KETER: SefiraContenido = {

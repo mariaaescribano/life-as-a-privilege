@@ -6,6 +6,7 @@ import { AppleLoader } from "./AppleLoader";
 import {
   astrologiaTxt, neuropsicologiaTxt, ayurvedaTxt, tcmTxt,
   fisiologiaTxt, nutricionTxt, cabalaTxt, culturaTxt,
+  astrologiaBg, neuropsicologiaBg, ayurvedaBg, tcmBg, fisiologiaBg, nutricionBg, cabalaBg, culturaBg,
   FONDO_PAGINA_TURQUESA,
 } from "../../GlobalVariables";
 
@@ -531,11 +532,22 @@ export function loaderPorClave(key: string, color?: string, size?: any): React.R
 
 const clave = (color?: string) => (color ?? "").trim().toLowerCase();
 
+/** El `<disc>Bg` SÍ es único por disciplina (el `<disc>Txt` no: casi todas comparten beige o
+ *  chocolate). Por eso el cómic mira primero el fondo de la disciplina y solo después la letra:
+ *  si no, un cómic de Fisiología acababa con el spinner de Cultura (la última con ese beige). */
+const CLAVE_POR_BG: Record<string, string> = {
+  [clave(astrologiaBg)]: "astrologia", [clave(neuropsicologiaBg)]: "psicologia",
+  [clave(ayurvedaBg)]: "ayurveda", [clave(tcmBg)]: "tcm", [clave(fisiologiaBg)]: "fisiologia",
+  [clave(nutricionBg)]: "nutricion", [clave(cabalaBg)]: "cabala", [clave(culturaBg)]: "cultura",
+};
+
 /** Loader para el interior de un cómic/ilustración: va sobre la viñeta, así que
  *  cada disciplina se pinta en SU color. Excepción: Astrología en blanco, más
  *  nítida sobre el cielo estrellado oscuro. Si el color no es de ninguna
  *  disciplina, cae en el mandala de la casa. */
-export function comicLoaderPorColor(color?: string, size?: any): React.ReactNode {
+export function comicLoaderPorColor(color?: string, size?: any, bg?: string): React.ReactNode {
+  const porBg = CLAVE_POR_BG[clave(bg)];
+  if (porBg) return loaderPorClave(porBg, porBg === "astrologia" ? "#ffffff" : undefined, size);
   const key = clave(color);
   const pintar = key === clave(astrologiaTxt) ? "#ffffff" : undefined;
   return LOADER_POR_TXT[key]?.(pintar, size) ?? <LifeLoader color={color} size={size} />;

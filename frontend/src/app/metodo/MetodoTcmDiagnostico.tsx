@@ -6,7 +6,7 @@ import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { TcmLoading } from "../../components/metodo/comicLoaders";
+import { TcmLoading, TcmLoader } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { useIlustracionesTcm } from "../../components/metodo/IlustracionesTcm";
 import { BotonCompania } from "../../components/global/BotonCompania";
@@ -36,7 +36,7 @@ import { ResultadoParKe } from "../../components/metodo/ResultadoParKe";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT, type ClaveTexto } from "../../i18n";
 
-import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { FONDO_PAGINA_TURQUESA, TEXTO_PAGINA } from "../../GlobalVariables";
 const INK_SHADOW = `0 1px 3px ${tcmBg}f5, 0 0 8px ${tcmBg}cc`;
 const CAJA_GLOW = "none";
 
@@ -177,7 +177,7 @@ export default function MetodoTcmDiagnostico() {
 
           <Flex direction="column" align="center" gap={2} maxW="660px">
             <Reveal direction="up" distance={20} blur delay={0.12} duration={0.8}>
-            <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+            <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                   textAlign="center">
               {t("metodo.tcm.diag.cita")}
             </Text>
@@ -185,7 +185,7 @@ export default function MetodoTcmDiagnostico() {
             {/* El autor también en blanco: fuera de los boxes no va el color
                 de la disciplina. Llega un instante después de la cita. */}
             <Reveal direction="up" distance={12} delay={0.55} duration={0.65}>
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} fontWeight={600} letterSpacing="0.06em"
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} fontWeight={600} letterSpacing="0.06em"
                   textAlign="center">
               {t("metodo.tcm.diag.citaAutor")}
             </Text>
@@ -246,8 +246,8 @@ export default function MetodoTcmDiagnostico() {
 
           {/* ── BOX 3 y 4 · Relación a relación (popup por cada una) ── */}
           <Reveal inView direction="up" distance={16} duration={0.6} amount={0.4} display="flex" justifyContent="center">
-          <Text color="white" fontStyle="italic" fontSize={{ base: "sm", md: "md" }} lineHeight="1.7"
-                textAlign="center" maxW="660px" mt={1} style={{ textShadow: INK_SHADOW }}>
+          <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "sm", md: "md" }} lineHeight="1.7"
+                textAlign="center" maxW="660px" mt={1}>
             {t("metodo.tcm.diag.repasa")}
           </Text>
           </Reveal>
@@ -275,7 +275,7 @@ export default function MetodoTcmDiagnostico() {
           </Flex>
 
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.5} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="660px"
+          <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center" maxW="660px"
                 lineHeight="1.6">
             {t("metodo.tcm.diag.aviso")}
           </Text>
@@ -312,6 +312,7 @@ export default function MetodoTcmDiagnostico() {
         textColor={tcmTxt}
         disciplinaBgImage="/img/fondos/tcm.webp"
         disciplinaBgColor={tcmBg}
+        loader={<TcmLoader color={tcmTxt} />}
         textShadow={INK_SHADOW}
       />
 

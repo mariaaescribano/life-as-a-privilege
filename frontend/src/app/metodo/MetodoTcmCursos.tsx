@@ -17,7 +17,7 @@ import { useCursosData } from "../../data/cursosApi";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT } from "../../i18n";
 import {
-  tcmBg, tcmNom, tcmNomLink, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+  tcmBg, tcmNom, tcmNomLink, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA, TEXTO_PAGINA } from "../../GlobalVariables";
 
 export default function MetodoTcmCursos() {
   const t = useT();
@@ -84,7 +84,7 @@ export default function MetodoTcmCursos() {
 
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
           <Text
-            color="white"
+            color={TEXTO_PAGINA}
             fontSize={{ base: "md", md: "lg" }}
             fontStyle="italic"
             textAlign="center"

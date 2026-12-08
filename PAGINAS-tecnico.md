@@ -1677,6 +1677,8 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 
 # 5. Cábala, Cultura, Espacio y Aprendizaje
 
+> **CÁBALA, RECORRIDO ABIERTO (dic-2026) — manda sobre lo que ponen las fichas de abajo.** Sin tests, sin autoevaluaciones y sin valoraciones: se han quitado la «Escala de Equilibrio» y la autoevaluación de cada sefirá, el test y la interpretación de cada sendero y las tres páginas de resultados (`/metodo/cabala/diagnostico`, `/metodo/cabala/senderos/diagnostico`, `/metodo/cabala/final`, con su PDF; `MetodoCabalaDiagnostico`, `MetodoCabalaSenderosDiagnostico` y `MetodoCabalaFinal` borradas). Nada se guarda ni se lee de `metodo_cabala` desde las páginas, no hay ningún check/sello de «leído» (ni en el Árbol, ni en el camino, y `SiteHeader` no apunta vistos de Cábala) y todas las páginas están abiertas (los botones siguiente nunca van desactivados). Cadena nueva: Cábala → Árbol → 11 sefirot → Los Senderos → 22 senderos → Cursos. Total: 36 pasos (`CABALA_PAG`, `CABALA_TOTAL_PAGINAS`, `useCabalaIndice`, `CAMINO.cabala.total`). Quedan sin usar (por si se retoman): `cabalaTest*.ts`, `cabalaDiagnostico*.ts`, `generateCabalaPdf.ts` y sus textos i18n.
+
 ## `/metodo/cabala` — Intro de Cábala (Paso 1/39)
 - **Componente:** `MetodoCabala` en `frontend/src/app/metodo/MetodoCabala.tsx`
 - **Acceso:** con sesión (PrivateRoute + puerta de consentimiento de salud). Exige `cabala_suscrito`: GuardiaPagoRecorrido manda a `/home?entrar=cabala`; además la página abre `PagoCabalaModal` si no ha pagado.

@@ -72,6 +72,8 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
     const clave = claveDeRutaMetodo(ruta);
     if (!ruta.toLowerCase().startsWith("/metodo/") || esPuertaDelComic || !clave) return;
     if (esMariaMirando() || !localStorage.getItem("userId")) return;
+    // Cábala es un recorrido abierto: no se marca nada como visto.
+    if (clave === "cabala") return;
 
     let hecho = false;
     let interactuo = false;

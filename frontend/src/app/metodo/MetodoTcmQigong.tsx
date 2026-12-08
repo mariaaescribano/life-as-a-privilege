@@ -11,7 +11,7 @@ import { BotonCompania } from "../../components/global/BotonCompania";
 import { IndiceTcm } from "../../components/metodo/IndiceTcm";
 import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { Reveal, Breathe } from "../../components/global/Reveal";
-import { tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
+import { tcmBg, tcmNom, tcmTxt, TCMIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 import { ELEMENTOS } from "../../components/metodo/tcmRecorrido";
 import { QigongComicModal } from "../../components/metodo/QigongComicModal";
 import {
@@ -90,18 +90,14 @@ export default function MetodoTcmQigong() {
           </Reveal>
 
           {/* Intro bajo el header · sin sombra (va sobre el turquesa limpio) */}
-          <Flex direction="column" gap={3} maxW="700px">
-            {/* Una frase por línea: Qi (氣)… arriba y Gong (功)… debajo (vale
-                para los dos idiomas: se parte por el punto y seguido). Cada
-                una entra con su retraso, como respirando: una, y luego otra. */}
-            {t("metodo.tcm.qigong.intro").split(/(?<=\.)\s+/).map((p, i) => (
-              <Reveal key={i} direction="up" distance={16} blur delay={0.12 + i * 0.4} duration={0.8}>
-              <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
-                    textAlign="center">
-                {p}
-              </Text>
-              </Reveal>
-            ))}
+          {/* Las dos frases juntas, en la misma línea (se parte solo si no cabe). */}
+          <Flex direction="column" maxW="820px">
+            <Reveal direction="up" distance={16} blur delay={0.12} duration={0.8}>
+            <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+                  textAlign="center">
+              {t("metodo.tcm.qigong.intro")}
+            </Text>
+            </Reveal>
           </Flex>
 
           {/* Fuera de aquí: «La cuarta rama de esta medicina», «Las tres
@@ -173,7 +169,7 @@ export default function MetodoTcmQigong() {
 
           {/* ── NOTA FINAL ── */}
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.4} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.7)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
+          <Text color={TEXTO_PAGINA} opacity={0.8} fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
                 lineHeight="1.7">
             {t("metodo.tcm.qigong.nota")}
           </Text>

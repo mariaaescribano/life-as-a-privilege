@@ -3,6 +3,7 @@ import { Modal, ModalContent, ModalOverlay } from "@chakra-ui/react";
 import { ComicViewer, type Vineta } from "./ComicViewer";
 import { disciplinaBgImg } from "../global/DisciplinaBgLayer";
 import { cabalaBg, cabalaNom, cabalaTxt } from "../../GlobalVariables";
+import { CabalaLoader } from "./comicLoaders";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Ilustraciones del Árbol de la Vida, a pantalla completa. Reutiliza el visor
@@ -51,6 +52,7 @@ export function CabalaSefiraIlustracionModal({
         {isOpen && vinetas.length > 0 && (
           <ComicViewer
             vinetas={vinetas}
+            loader={<CabalaLoader color={cabalaTxt} />}
             initialIndex={initialIndex}
             onPageView={onPageView}
             themeColor={cabalaTxt}

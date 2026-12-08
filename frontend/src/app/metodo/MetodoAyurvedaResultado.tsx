@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -123,19 +124,74 @@ export default function MetodoAyurvedaResultado() {
         const res = await axios.get(`${API_URL}/ayurveda/${userId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        if (!res.data) { navigate("/metodo/ayurveda/test"); return; }
-        setResultado(res.data as Resultado);
+        // Sin test hecho no se bloquea nada: se enseña la página con un aviso.
+        if (res.data) setResultado(res.data as Resultado);
       } catch {
-        navigate("/metodo/ayurveda/test");
-        return;
+        /* sin resultado: se enseña el aviso */
       } finally {
         setLoading(false);
       }
     })();
   }, [navigate]);
 
-  if (loading || !resultado) {
+  if (loading) {
     return <AyurvedaLoading />;
+  }
+
+  // Sin el test hecho: la página se puede recorrer igual; solo falta el resultado.
+  if (!resultado) {
+    return (
+      <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
+        <SiteHeader variant="private" />
+        <Box flex="1">
+          <Flex direction="column" alignItems="center" gap={{ base: 4, md: 5 }}
+                px={{ base: 5, md: 10, lg: 16 }} pt={{ base: 8, md: 12 }} pb={{ base: 28, md: 36 }}>
+            <Reveal direction="down" distance={16} duration={0.6} w="100%" display="flex" justifyContent="center">
+            <MetodoStepHeader
+              icon={<AyurvedaIcon size={{ base: "40px", md: "56px" }} />}
+              title={t("metodo.ayur.paso.resultado")}
+              pageLabel="3/4"
+              bgColor={`${ayurvedaBg}dd`}
+              color={ayurvedaTxt}
+              nom={ayurvedaNom}
+              mb={0}
+              prev={{ label: `← ${t("metodo.ayur.paso.test")}`, onClick: () => navigate("/metodo/ayurveda/test") }}
+              extra={ilustracionesBtn}
+              next={{ label: `${t("metodo.ayur.paso.energias")} →`, onClick: () => setComicDoshasOpen(true) }}
+            />
+            </Reveal>
+            <Reveal direction="up" distance={26} scaleFrom={0.98} delay={0.12} duration={0.7} w="100%" display="flex" justifyContent="center">
+            <Box position="relative" overflow="hidden" w="100%" maxW="850px" borderRadius="2xl"
+                 border={`1px solid ${TEXTO_PAGINA}`} textAlign="center">
+              <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
+              <Box position="relative" zIndex={1} px={{ base: 6, md: 12 }} py={{ base: 8, md: 12 }}>
+                <Text color={ayurvedaTxt} fontSize={{ base: "lg", md: "xl" }} lineHeight="1.8">
+                  {t("metodo.ayur.resultadoSinTest")}
+                </Text>
+              </Box>
+            </Box>
+            </Reveal>
+          </Flex>
+        </Box>
+        {ilustracionesModal}
+        <ComicPasoModal
+          isOpen={comicDoshasOpen}
+          onClose={() => setComicDoshasOpen(false)}
+          onContinue={() => navigate("/metodo/ayurveda/tarjetas")}
+          vinetas={doshasVinetas}
+          continueLabel={t("metodo.ayur.paso.doshas")}
+          themeColor={ayurvedaTxt}
+          continueBtnColor={ayurvedaTxt}
+          continueBtnBg={ayurvedaBg}
+          disciplinaBgImage="/img/fondos/hinduismo.webp"
+          disciplinaBgColor={ayurvedaBg}
+          textShadow={`0 0 6px ${ayurvedaBg}, 0 0 14px ${ayurvedaBg}, 0 0 26px ${ayurvedaBg}cc`}
+        />
+        <BotonCompania color={ayurvedaTxt} bgColor={ayurvedaBg} disciplinaNom={ayurvedaNom} llamadaTitulo="Reserva tu llamada" />
+        <IndiceAyurveda />
+        <SiteFooter />
+      </Box>
+    );
   }
 
   const total = preguntasAyurveda.length;
@@ -187,6 +243,7 @@ export default function MetodoAyurvedaResultado() {
             w="100%" maxW="1063px"
             borderRadius="2xl"
             boxShadow={GLOW}
+            border={`1px solid ${TEXTO_PAGINA}`}
             textAlign="center"
             mt={{ base: 0, md: 1 }}
             // La escala solo en ESCRITORIO (1063×0,8 ≈ los 850px del header).
@@ -269,7 +326,7 @@ export default function MetodoAyurvedaResultado() {
           {/* Nota breve, sin consejos todavía (bajo la tarjeta: entra al asomar) */}
           <Reveal inView once amount={0.2} direction="up" distance={22} duration={0.6} w="100%" display="flex" justifyContent="center">
           <Text
-            color="rgba(255,255,255,0.75)"
+            color={TEXTO_PAGINA}
             fontSize={{ base: "sm", md: "md" }}
             fontStyle="italic"
             textAlign="center"

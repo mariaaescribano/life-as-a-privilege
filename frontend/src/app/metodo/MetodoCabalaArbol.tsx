@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -16,12 +15,11 @@ import { CabalaIlustracionesModal } from "../../components/metodo/CabalaIlustrac
 import { CabalaSefiraIlustracionModal } from "../../components/metodo/CabalaSefiraIlustracionModal";
 import { CABALA_TOTAL_PAGINAS, type CabalaPageKey } from "../../components/metodo/cabalaSefirot";
 import {
-  CABALA_ILUSTRACIONES_KEYS,
   CABALA_ILUSTRACIONES_VINETA_KEYS,
 } from "../../components/metodo/cabalaIlustraciones";
 import { useVinetasSefirot } from "../../components/metodo/cabalaEn";
 import { useT } from "../../i18n";
-import { API_URL, cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
+import { cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 
 export default function MetodoCabalaArbol() {
@@ -31,10 +29,8 @@ export default function MetodoCabalaArbol() {
   const vinetasSefirot = useVinetasSefirot();
   const [loading, setLoading] = useState(true);
   const [ilustracionesOpen, setIlustracionesOpen] = useState(false);
-  // Sefirot con su ilustración ya leída, y la que se está viendo en el modal.
-  const [readKeys, setReadKeys] = useState<Set<string>>(new Set());
+  // La sefirá cuya ilustración se está viendo en el modal. Recorrido abierto: no se marca ni se guarda nada.
   const [modalKey, setModalKey] = useState<CabalaPageKey | null>(null);
-  const dataRef = useRef<any>({}); // copia de metodo_cabala.data para mergear al guardar
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -47,13 +43,6 @@ export default function MetodoCabalaArbol() {
         // Acceso solo con Cábala pagada; si no, volvemos a la intro (que abre el pago).
         if (!me.data?.cabala_suscrito) { navigate("/metodo/cabala"); return; }
 
-        // Cargamos qué ilustraciones ha leído ya (para pintar sus sellos).
-        try {
-          const res = await axios.get(`${API_URL}/metodo-cabala/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          dataRef.current = res.data?.data ?? {};
-          const vistas: string[] = Array.isArray(dataRef.current.ilustracionesVistas) ? dataRef.current.ilustracionesVistas : [];
-          setReadKeys(new Set(vistas));
-        } catch { /* sin fila todavía */ }
       } catch {
         navigate("/metodo/cabala");
         return;
@@ -62,26 +51,6 @@ export default function MetodoCabalaArbol() {
       }
     })();
   }, [navigate]);
-
-  // Marca una sefirá como leída (sello) y persiste en metodo_cabala.data.
-  const marcarLeida = useCallback((key: CabalaPageKey) => {
-    setReadKeys((prev) => {
-      if (prev.has(key)) return prev;
-      const next = new Set(prev);
-      next.add(key);
-      const data = { ...dataRef.current, ilustracionesVistas: Array.from(next) };
-      dataRef.current = data;
-      const userId = localStorage.getItem("userId");
-      const token = localStorage.getItem("token");
-      if (userId && token) {
-        axios.patch(`${API_URL}/metodo-cabala/${userId}`, { data }, { headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
-      }
-      return next;
-    });
-  }, []);
-
-  // El recorrido se desbloquea cuando están TODAS leídas.
-  const todasLeidas = CABALA_ILUSTRACIONES_KEYS.every((k) => readKeys.has(k));
 
   if (loading) {
     return <CabalaLoading />;
@@ -109,12 +78,7 @@ export default function MetodoCabalaArbol() {
                 mb={0}
                 prev={{ label: `← ${t("metodo.cabala.paso.intro")}`, onClick: () => navigate("/metodo/cabala") }}
                 extra={{ label: t("metodo.ilustraciones"), onClick: () => setIlustracionesOpen(true)}}
-                next={{
-                  label: "Keter →",
-                  onClick: () => navigate("/metodo/cabala/sefira/kether"),
-                  disabled: !todasLeidas,
-                  disabledTooltip: t("metodo.cabala.arbolDesbloquea"),
-                }}
+                next={{ label: "Keter →", onClick: () => navigate("/metodo/cabala/sefira/kether") }}
               />
             </Box>
           </Reveal>
@@ -140,7 +104,6 @@ export default function MetodoCabalaArbol() {
                 <ArbolDeLaVida
                   suppressInternalModal
                   showDaat
-                  readKeys={readKeys}
                   onDaatClick={() => setModalKey("daat")}
                   onSefiraClick={(s: Sefira) => setModalKey(s.key as CabalaPageKey)}
                 />
@@ -152,14 +115,12 @@ export default function MetodoCabalaArbol() {
 
       <CabalaIlustracionesModal isOpen={ilustracionesOpen} onClose={() => setIlustracionesOpen(false)} />
 
-      {/* Ilustración (cómic) de la sefirá pinchada. Al terminarla, se marca leída
-          (aparece su sello en el Árbol). */}
+      {/* Ilustración (cómic) de la sefirá pinchada. */}
       {modalKey && (
         <CabalaSefiraIlustracionModal
           isOpen={!!modalKey}
           vinetas={vinetasSefirot}
           initialIndex={Math.max(0, CABALA_ILUSTRACIONES_VINETA_KEYS.indexOf(modalKey))}
-          onPageView={(i) => marcarLeida(CABALA_ILUSTRACIONES_VINETA_KEYS[i])}
           onClose={() => setModalKey(null)}
           onComplete={() => setModalKey(null)}
         />

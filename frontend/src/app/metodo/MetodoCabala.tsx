@@ -5,7 +5,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { CabalaLoading } from "../../components/metodo/comicLoaders";
+import { CabalaLoading, CabalaLoader } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { PagoCabalaModal } from "../../components/metodo/PagoCabalaModal";
 import { IntroComicModal } from "../../components/metodo/IntroComicModal";
@@ -178,6 +178,7 @@ export default function MetodoCabala() {
         continueLabel={t("disciplina.cabala")}
         onContinue={intro.close}
         onFinish={intro.finish}
+        loader={<CabalaLoader color={cabalaTxt} />}
         onClose={intro.close}
       />
 
@@ -196,6 +197,7 @@ export default function MetodoCabala() {
         disciplinaBgImage="/img/fondos/cabala.webp"
         disciplinaBgColor={cabalaBg}
         botonNitido
+        loader={<CabalaLoader color={cabalaTxt} />}
       />
 
       <CabalaIlustracionesModal isOpen={ilustracionesOpen} onClose={() => setIlustracionesOpen(false)} />

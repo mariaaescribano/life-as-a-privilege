@@ -5,7 +5,7 @@ import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
-import { TcmLoading } from "../../components/metodo/comicLoaders";
+import { TcmLoading, TcmLoader } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { useIlustracionesTcm } from "../../components/metodo/IlustracionesTcm";
 import { BotonCompania } from "../../components/global/BotonCompania";
@@ -16,7 +16,7 @@ import { TcmComicModal } from "../../components/metodo/QigongComicModal";
 import { CINCO_ANIMALES_VINETAS, HISTORIA_QIGONG_VINETAS } from "../../components/metodo/tcmQigongContenido";
 import { useComic } from "../../i18n/comics";
 import { Reveal, RevealStagger, RevealItem, Pop } from "../../components/global/Reveal";
-import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon } from "../../GlobalVariables";
+import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, TEXTO_PAGINA } from "../../GlobalVariables";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import {
   ELEMENTOS, ORDEN_ELEMENTOS, elementoMasCargado, type DatosTcm, type Elemento,
@@ -179,13 +179,13 @@ export default function MetodoTcmRecetas() {
           {/* La cita entra primero y el autor llega un instante después. */}
           <Flex direction="column" align="center" gap={2} maxW="700px">
             <Reveal direction="up" distance={20} blur delay={0.12} duration={0.75}>
-            <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+            <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                   textAlign="center">
               {t("metodo.tcm.cocina.cita")}
             </Text>
             </Reveal>
             <Reveal direction="up" distance={12} delay={0.5} duration={0.65}>
-            <Text color="white" fontSize={{ base: "sm", md: "md" }} textAlign="center" opacity={0.85}>
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "sm", md: "md" }} textAlign="center" opacity={0.85}>
               {t("metodo.tcm.cocina.citaAutor")} <Box as="span" fontStyle="italic">{t("metodo.tcm.cocina.citaObra")}</Box>
             </Text>
             </Reveal>
@@ -196,7 +196,7 @@ export default function MetodoTcmRecetas() {
               hex-alpha), como el resto de cajas del recorrido: los círculos
               flotando sobre el turquesa quedaban sueltos. */}
           <Reveal direction="up" distance={22} delay={0.2} duration={0.68} w="100%">
-          <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={CAJA_GLOW}>
+          <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden" boxShadow={CAJA_GLOW} border={`1.5px solid ${TEXTO_PAGINA}`}>
             <DisciplinaBgLayer nom={tcmNom} borderRadius="2xl" />
             <Box position="absolute" inset={0} bg={`${tcmBg}66`} />
             <Box position="absolute" inset={0} bg="#00000040" />
@@ -235,7 +235,7 @@ export default function MetodoTcmRecetas() {
               sombra, como el resto del texto sobre el turquesa. */}
           <Reveal key={`principio-${elActivo}`} inView direction="up" distance={12} duration={0.6} amount={0.4}
                   display="flex" justifyContent="center">
-            <Text color="white" fontSize={{ base: "md", md: "lg" }} fontStyle="italic" lineHeight="1.85"
+            <Text color={TEXTO_PAGINA} fontSize={{ base: "md", md: "lg" }} fontStyle="italic" lineHeight="1.85"
                   textAlign="center" maxW="720px">
               {cocina.principio}
             </Text>
@@ -260,7 +260,7 @@ export default function MetodoTcmRecetas() {
 
           {/* ── NOTA FINAL ── */}
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.4} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.7)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
+          <Text color={TEXTO_PAGINA} opacity={0.8} fontSize="xs" fontStyle="italic" textAlign="center" maxW="680px"
                 lineHeight="1.7">
             {cocinaNota} {t("metodo.tcm.cocina.aviso")}
           </Text>
@@ -300,6 +300,7 @@ export default function MetodoTcmRecetas() {
         textColor={tcmTxt}
         disciplinaBgImage="/img/fondos/tcm.webp"
         disciplinaBgColor={tcmBg}
+        loader={<TcmLoader color={tcmTxt} />}
         textShadow={INK_SHADOW}
       />
 
@@ -315,6 +316,7 @@ export default function MetodoTcmRecetas() {
         textColor={tcmTxt}
         disciplinaBgImage="/img/fondos/tcm.webp"
         disciplinaBgColor={tcmBg}
+        loader={<TcmLoader color={tcmTxt} />}
         textShadow={INK_SHADOW}
       />
 
@@ -356,7 +358,7 @@ function GestoDeHoy({ elemento, gestos, estado, onCambiar }: {
     // entrar en cascada, en vez de cambiar de texto de golpe.
     <Reveal key={elemento} direction="up" distance={22} delay={0.26} duration={0.68} w="100%">
       <Box position="relative" w="100%" borderRadius="2xl" overflow="hidden"
-           border={`1.5px solid ${E.color}`}
+           border={`1.5px solid ${TEXTO_PAGINA}`}
            boxShadow={CAJA_GLOW}>
         <FondoElemento elemento={elemento} />
 
@@ -506,7 +508,7 @@ function CoccionBox({ coccion, elemento, numero, onVer }: {
   return (
     <Box as="button" onClick={onVer} textAlign="left" position="relative" w="100%" h="100%"
          display="flex" flexDirection="column" borderRadius="2xl" overflow="hidden" cursor="pointer"
-         fontFamily="'EB Garamond', serif" boxShadow={CAJA_GLOW} transition="all 0.22s ease"
+         fontFamily="'EB Garamond', serif" boxShadow={CAJA_GLOW} border={`1.5px solid ${TEXTO_PAGINA}`} transition="all 0.22s ease"
          role="group"
          _hover={{ transform: "translateY(-4px)" }}
          _active={{ transform: "translateY(-1px)" }}>
@@ -542,7 +544,7 @@ function CoccionBox({ coccion, elemento, numero, onVer }: {
 function Seccion({ children }: { children: React.ReactNode }) {
   return (
     <Reveal inView direction="up" distance={12} duration={0.55} amount={0.5} display="flex" justifyContent="center">
-      <Text color="white" fontSize={{ base: "xl", md: "2xl" }} fontWeight={700} letterSpacing="0.04em"
+      <Text color={TEXTO_PAGINA} fontSize={{ base: "xl", md: "2xl" }} fontWeight={700} letterSpacing="0.04em"
             textAlign="center">
         {children}
       </Text>

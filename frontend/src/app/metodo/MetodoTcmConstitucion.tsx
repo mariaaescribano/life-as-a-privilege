@@ -19,7 +19,7 @@ import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { TestConstitucion } from "../../components/metodo/TestConstitucion";
 import { ConstitucionComicModal } from "../../components/metodo/ConstitucionComicModal";
 import { flushSaves } from "../../utils/flushSaves";
-import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { API_URL, tcmBg, tcmNom, tcmTxt, TCMIcon, FONDO_PAGINA_TURQUESA, TEXTO_PAGINA } from "../../GlobalVariables";
 import {
   ORDEN_ELEMENTOS, type DatosTcm, type Elemento,
 } from "../../components/metodo/tcmRecorrido";
@@ -167,9 +167,9 @@ export default function MetodoTcmConstitucion() {
           />
           </Reveal>
 
-          {/* Sobre el turquesa: blanco y sin sombra (regla de la casa). */}
+          {/* Sobre el turquesa: chocolate y sin sombra (regla de la casa). */}
           <Reveal direction="up" distance={20} delay={0.1} duration={0.65} display="flex" justifyContent="center">
-            <Text color="white" fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
+            <Text color={TEXTO_PAGINA} fontStyle="italic" fontSize={{ base: "md", md: "lg" }} lineHeight="1.8"
                   textAlign="center" maxW="680px">
               {t("metodo.tcm.constitucion.intro")}
             </Text>
@@ -300,7 +300,7 @@ export default function MetodoTcmConstitucion() {
               </Flex>
 
               <Reveal inView direction="up" distance={14} duration={0.6} amount={0.3} display="flex" justifyContent="center">
-                <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center"
+                <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center"
                       maxW="640px" lineHeight="1.6">
                   {t("metodo.tcm.constitucion.aviso")}
                 </Text>
@@ -310,7 +310,7 @@ export default function MetodoTcmConstitucion() {
 
           {/* El paso siguiente solo se abre con el test hecho. */}
           {!completo && (
-            <Text color="white" fontSize="sm" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.7">
+            <Text color={TEXTO_PAGINA} fontSize="sm" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.7">
               {t("metodo.tcm.constitucion.bloqueo")}
             </Text>
           )}

@@ -15,7 +15,7 @@ import { tcmBg, tcmTxt } from "../../GlobalVariables";
 import { ComicViewer } from "./ComicViewer";
 import type { Vineta } from "./ComicViewer";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { comicLoaderPorColor } from "./comicLoaders";
+import { TcmLoader } from "./comicLoaders";
 // Los demás cómics de Medicina China viven cada uno en su paso del recorrido;
 // aquí se reúnen TODOS para poder releerlos sin volver a la página.
 import { VINETAS_ENFERMEDADES } from "./comicEnfermedades";
@@ -402,7 +402,7 @@ export function TCMIlustracionesModal({
             muestra nada salvo el loader de TCM (aparece todo a la vez). */}
         {!fondosListos && (
           <Flex position="relative" zIndex={2} minH="100dvh" align="center" justify="center">
-            {comicLoaderPorColor(tcmTxt)}
+            <TcmLoader color={tcmTxt} />
           </Flex>
         )}
 
@@ -611,6 +611,7 @@ export function TCMIlustracionesModal({
             textColor={tcmTxt}
             disciplinaBgImage="/img/fondos/tcm.webp"
             disciplinaBgColor={tcmBg}
+            loader={<TcmLoader color={tcmTxt} />}
             onClose={onClose}
             onBack={volverAlSelector}
             onComplete={() => {

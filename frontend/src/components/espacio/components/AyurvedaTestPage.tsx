@@ -22,7 +22,9 @@ import { generateDoshaConsejosPdf } from "../../../utils/generateDoshaConsejosPd
 import { useT } from "../../../i18n";
 
 type Dosha = "vata" | "pitta" | "kapha";
-const GLOW = "0 4px 20px rgba(0,0,0,0.22), 0 0 22px rgba(107,196,200,0.8)";
+// Sin sombra ni halo en las cajas (decisión de María): se definen con el borde chocolate.
+const GLOW = "none";
+const BORDE_CAJA = "1px solid #3B2418";
 
 const DOSHA_CONFIG: Record<Dosha, { label: string; color: string; icon: React.ReactNode }> = {
   vata:  { label: "Vata",  color: vataColor,  icon: <VataIcon  size="22px" color={vataColor}  /> },
@@ -161,6 +163,7 @@ export default function AyurvedaTestPage({
               w="100%"
               borderRadius="2xl"
               boxShadow={GLOW}
+              border={BORDE_CAJA}
               textAlign="center"
             >
               <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
@@ -270,6 +273,7 @@ export default function AyurvedaTestPage({
                     borderRadius="2xl"
                     mb={4}
                     boxShadow={GLOW}
+                    border={BORDE_CAJA}
                   >
                     <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
                     <Box position="relative" zIndex={1} px={{ base: 5, md: 8 }} py={{ base: 5, md: 6 }}>
@@ -295,6 +299,7 @@ export default function AyurvedaTestPage({
                     borderRadius="2xl"
                     mb={4}
                     boxShadow={GLOW}
+                    border={BORDE_CAJA}
                   >
                     <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
                     <Box position="relative" zIndex={1} px={{ base: 5, md: 7 }} py={{ base: 5, md: 6 }}>
@@ -323,6 +328,7 @@ export default function AyurvedaTestPage({
                           overflow="hidden"
                           borderRadius="2xl"
                           boxShadow={GLOW}
+                          border={BORDE_CAJA}
                         >
                           <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
                           <Box position="relative" zIndex={1} px={{ base: 5, md: 7 }} py={{ base: 5, md: 6 }}>
@@ -463,6 +469,7 @@ export default function AyurvedaTestPage({
             mt="20px"
             borderRadius="2xl"
             boxShadow={GLOW}
+            border={BORDE_CAJA}
           >
             <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
             <Box position="relative" zIndex={1} px={{ base: 5, md: 8 }} py={{ base: 5, md: 7 }}>
@@ -485,6 +492,7 @@ export default function AyurvedaTestPage({
               w="100%" maxW="850px"
               borderRadius="2xl"
               boxShadow={GLOW}
+              border={BORDE_CAJA}
             >
               <DisciplinaBgLayer nom={ayurvedaNom} borderRadius="2xl" overlay={`${ayurvedaBg}22`} />
               <Box position="relative" zIndex={1} px={{ base: 5, md: 8 }} py={{ base: 5, md: 7 }}>

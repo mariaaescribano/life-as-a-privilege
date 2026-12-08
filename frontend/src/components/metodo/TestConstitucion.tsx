@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import axios from "axios";
-import { API_URL, tcmBg, tcmNom, tcmTxt } from "../../GlobalVariables";
+import { API_URL, tcmBg, tcmNom, tcmTxt, TEXTO_PAGINA } from "../../GlobalVariables";
 import { DisciplinaBgLayer } from "../global/DisciplinaBgLayer";
 import { Reveal } from "../global/Reveal";
 import { focoBlanco } from "../global/foco";
@@ -141,15 +141,15 @@ export function TestConstitucion({
       {/* Cuánto llevas. Se queda a la vista mientras respondes. */}
       <Reveal direction="up" distance={14} delay={0.12} duration={0.6} w="100%" display="flex" justifyContent="center">
         <Box w="100%" maxW="520px">
-          <Box h="6px" w="100%" borderRadius="full" bg="rgba(255,255,255,0.25)" overflow="hidden">
+          <Box h="6px" w="100%" borderRadius="full" bg="rgba(59,36,24,0.18)" overflow="hidden">
             <Box h="100%" borderRadius="full" bg={tcmTxt} transition="width 0.3s ease"
                  w={`${Math.round((hechas / TOTAL_FRASES_CONSTITUCION) * 100)}%`} />
           </Box>
-          {/* Sobre el turquesa: blanco y sin sombra (regla de la casa). */}
-          <Text color="white" fontSize="sm" textAlign="center" mt={1.5} opacity={0.9}>
+          {/* Sobre el turquesa: chocolate y sin sombra (regla de la casa). */}
+          <Text color={TEXTO_PAGINA} fontSize="sm" textAlign="center" mt={1.5} opacity={0.9}>
             {t("metodo.tcm.constitucion.llevas", { hechas, total: TOTAL_FRASES_CONSTITUCION })}
           </Text>
-          <Text color="white" fontSize="xs" fontStyle="italic" textAlign="center" mt={1} opacity={0.8} lineHeight="1.6">
+          <Text color={TEXTO_PAGINA} fontSize="xs" fontStyle="italic" textAlign="center" mt={1} opacity={0.8} lineHeight="1.6">
             {t("metodo.tcm.constitucion.seGuardaSolo")}
           </Text>
         </Box>
@@ -253,7 +253,7 @@ export function TestConstitucion({
       {/* Al terminar: subir al pentágono, que está arriba del todo. */}
       <Flex direction="column" align="center" gap={2}>
         {!completo && (
-          <Text color="white" fontSize="sm" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.7">
+          <Text color={TEXTO_PAGINA} fontSize="sm" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.7">
             {t("metodo.tcm.constitucion.faltan", { faltan: TOTAL_FRASES_CONSTITUCION - hechas })}
           </Text>
         )}

@@ -10,7 +10,7 @@ import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { BotonAviso } from "../../components/metodo/BotonAviso";
-import { TcmLoading } from "../../components/metodo/comicLoaders";
+import { TcmLoading, TcmLoader } from "../../components/metodo/comicLoaders";
 import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { PagoTcmModal } from "../../components/metodo/PagoTcmModal";
 import { useIlustracionesTcm } from "../../components/metodo/IlustracionesTcm";
@@ -194,6 +194,7 @@ export default function MetodoTcm() {
         themeColor={tcmTxt}
         disciplinaBgImage="/img/fondos/tcm.webp"
         disciplinaBgColor={tcmBg}
+        loader={<TcmLoader color={tcmTxt} />}
         onFinish={intro.finish}
         onClose={intro.close}
         // Botón «Medicina China →» con la imagen de la disciplina + velo (como
@@ -216,6 +217,7 @@ export default function MetodoTcm() {
         themeColor={tcmTxt}
         disciplinaBgImage="/img/fondos/tcm.webp"
         disciplinaBgColor={tcmBg}
+        loader={<TcmLoader color={tcmTxt} />}
       />
 
       <IndiceTcm />

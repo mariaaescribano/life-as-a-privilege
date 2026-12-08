@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import axios from "axios";
@@ -87,13 +88,16 @@ export default function MetodoAyurvedaTarjetas() {
         const res = await axios.get(`${API_URL}/ayurveda/${userId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
-        if (!res.data) { navigate("/metodo/ayurveda/test"); return; }
-        const r = res.data as Resultado;
-        setScores({ vata: r.vata_score, pitta: r.pitta_score, kapha: r.kapha_score });
-        if (DOSHAS.includes(r.dosha)) setPrincipal(r.dosha);
+        // Sin test hecho no pasa nada: se ven las tres tarjetas, ninguna destacada.
+        if (res.data) {
+          const r = res.data as Resultado;
+          setScores({ vata: r.vata_score, pitta: r.pitta_score, kapha: r.kapha_score });
+          if (DOSHAS.includes(r.dosha)) setPrincipal(r.dosha);
+        } else {
+          setScores({ vata: 0, pitta: 0, kapha: 0 });
+        }
       } catch {
-        navigate("/metodo/ayurveda/test");
-        return;
+        setScores({ vata: 0, pitta: 0, kapha: 0 });
       } finally {
         setLoading(false);
       }
@@ -139,7 +143,7 @@ export default function MetodoAyurvedaTarjetas() {
           {/* Intro */}
           <Reveal direction="up" distance={20} delay={0.12} duration={0.65} w="100%" display="flex" justifyContent="center">
           <Text
-            color="rgba(255,255,255,0.85)"
+            color={TEXTO_PAGINA}
             fontSize={{ base: "md", md: "lg" }}
             textAlign="center"
             maxW="680px"
@@ -175,7 +179,7 @@ export default function MetodoAyurvedaTarjetas() {
                   overflow="hidden"
                   flex="1"
                   borderRadius="2xl"
-                  border={destacada ? `2px solid ${cfg.color}` : `1px solid ${ayurvedaTxt}26`}
+                  border={destacada ? `2px solid ${TEXTO_PAGINA}` : `1px solid ${TEXTO_PAGINA}`}
                   opacity={destacada ? 1 : 0.78}
                   // Solo GLOW (el halo del color del dosha + un blanco suave),
                   // sin la sombra negra de remate que ensuciaba las tarjetas.

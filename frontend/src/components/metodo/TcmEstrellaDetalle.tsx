@@ -155,10 +155,10 @@ export function TcmEstrellaDetalle({ estados, predominante }: {
                  "@keyframes elemIn": { from: { opacity: 0, transform: "translateY(12px)" }, to: { opacity: 1, transform: "translateY(0)" } },
                  "&::-webkit-scrollbar": { width: "8px" },
                  "&::-webkit-scrollbar-track": { background: "transparent" },
-                 "&::-webkit-scrollbar-thumb": { background: `${E.color}aa`, borderRadius: "8px" },
-                 "&::-webkit-scrollbar-thumb:hover": { background: E.color },
+                 "&::-webkit-scrollbar-thumb": { background: "#F0DCC0cc", borderRadius: "8px" },
+                 "&::-webkit-scrollbar-thumb:hover": { background: "#F0DCC0" },
                  scrollbarWidth: "thin",
-                 scrollbarColor: `${E.color}aa transparent`,
+                 scrollbarColor: "#F0DCC0cc transparent",
                }}
                style={{ animation: "elemIn 0.35s cubic-bezier(0.22,1,0.36,1)" }}>
            <Box pr={{ base: 6, md: 10 }}>

@@ -46,7 +46,7 @@ export interface CaminoDisciplina {
  *   · nutricion           → PASOS de IndiceNutricion
  *   · ayurveda            → ayurvedaMapa() + ayurvedaDoshaIndice()
  *   · tcm                 → TCM_TOTAL (tcmRecorrido.ts)
- *   · cabala              → los PASOS de IndiceCabala (2 + 11 sefirot + 2 + 22 senderos + 2; los «10 días» están aparcados)
+ *   · cabala              → los PASOS de IndiceCabala (2 + 11 sefirot + 1 + 22 senderos; los «10 días» están aparcados)
  *   · cultura             → las Historias de HISTORIAS_CULTURA
  *
  * Si se queda corto no pasa nada grave: el porcentaje se recorta al 100%, nunca
@@ -60,7 +60,7 @@ export const CAMINO: Record<CaminoKey, CaminoDisciplina> = {
   nutricion:  { total: 16, ruta: "/metodo/nutricion" },
   ayurveda:   { total: 15, ruta: "/metodo/ayurveda" },
   tcm:        { total: 12, ruta: "/metodo/tcm" },
-  cabala:     { total: 39, ruta: "/metodo/cabala" },
+  cabala:     { total: 36, ruta: "/metodo/cabala" },
   cultura:    { total: 6,  ruta: "/metodo/cultura", porPiezas: true },
 };
 

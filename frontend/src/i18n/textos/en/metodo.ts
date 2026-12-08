@@ -821,6 +821,7 @@ export const metodo = {
   "metodo.ayur.bienvenido": "Welcome to your nature",
   "metodo.ayur.hasMarcado": "You checked",
   "metodo.ayur.tuDoshaPrincipal": "Your main Doṣha is",
+  "metodo.ayur.resultadoSinTest": "We can't give you your result because you haven't taken the test.",
   "metodo.ayur.resultadoPie":
     "This is your constitution according to the test. In the next steps of The Map we'll uncover what it means for you.",
   "metodo.ayur.tarjetasIntro":

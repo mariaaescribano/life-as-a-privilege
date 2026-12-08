@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -16,12 +15,11 @@ import { CabalaSefiraIlustracionModal } from "../../components/metodo/CabalaSefi
 import { CABALA_SENDEROS } from "../../components/metodo/cabalaSenderos";
 import { CABALA_SENDERO_VINETA_NUMS } from "../../components/metodo/cabalaSenderoIlustraciones";
 import { useVinetasSenderos } from "../../components/metodo/cabalaEn";
-import { CABALA_TOTAL_PAGINAS, CABALA_PAG } from "../../components/metodo/cabalaSefirot";
-import { API_URL, cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
+import { CABALA_TOTAL_PAGINAS, CABALA_PAG, CABALA_SEFIROT_ORDEN, cabalaSefirotMap } from "../../components/metodo/cabalaSefirot";
+import { cabalaBg, cabalaNom, cabalaTxt, CabalaIcon } from "../../GlobalVariables";
 import { CAJA_GLOW } from "../../components/metodo/cabalaGlow";
 import { CabalaIlustracionesModal } from "../../components/metodo/CabalaIlustracionesModal";
 import { useT } from "../../i18n";
-import { flushSaves } from "../../utils/flushSaves";
 import { Vivo } from "../../components/metodo/CabalaVivo";
 
 import { FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
@@ -32,10 +30,9 @@ export default function MetodoCabalaSenderos() {
   const vinetasSenderos = useVinetasSenderos();
   const [loading, setLoading] = useState(true);
   const [ilustracionesOpen, setIlustracionesOpen] = useState(false);
-  // Senderos con su ilustración ya vista, y el que se está viendo en el modal.
-  const [readNums, setReadNums] = useState<Set<number>>(new Set());
+  // El sendero cuya ilustración se está viendo en el modal. Recorrido abierto: no se marca ni se guarda nada.
   const [modalNum, setModalNum] = useState<number | null>(null);
-  const dataRef = useRef<any>({}); // copia de metodo_cabala.data para mergear al guardar
+  const primero = CABALA_SENDEROS[0];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -46,12 +43,6 @@ export default function MetodoCabalaSenderos() {
       try {
         const me = await getUserMe();
         if (!me.data?.cabala_suscrito) { navigate("/metodo/cabala"); return; }
-        try {
-          const res = await axios.get(`${API_URL}/metodo-cabala/${userId}`, { headers: { Authorization: `Bearer ${token}` } });
-          dataRef.current = res.data?.data ?? {};
-          const vistos: any[] = Array.isArray(dataRef.current.senderoIlustracionesVistas) ? dataRef.current.senderoIlustracionesVistas : [];
-          setReadNums(new Set(vistos.map((n) => Number(n))));
-        } catch { /* sin fila todavía */ }
       } catch {
         navigate("/metodo/cabala");
         return;
@@ -60,35 +51,6 @@ export default function MetodoCabalaSenderos() {
       }
     })();
   }, [navigate]);
-
-  // Marca un sendero como visto (badge dorado) y persiste en metodo_cabala.data.
-  const marcarLeido = useCallback((num: number) => {
-    setReadNums((prev) => {
-      if (prev.has(num)) return prev;
-      const next = new Set(prev);
-      next.add(num);
-      const data = { ...dataRef.current, senderoIlustracionesVistas: Array.from(next) };
-      dataRef.current = data;
-      const userId = localStorage.getItem("userId");
-      const token = localStorage.getItem("token");
-      if (userId && token) {
-        axios.patch(`${API_URL}/metodo-cabala/${userId}`, { data }, { headers: { Authorization: `Bearer ${token}` } }).catch(() => {});
-      }
-      return next;
-    });
-  }, []);
-
-  // El recorrido sendero a sendero se desbloquea cuando están TODOS vistos.
-  const todosVistos = CABALA_SENDEROS.every((s) => readNums.has(s.num));
-  const primero = CABALA_SENDEROS[0];
-
-  // Marcar ilustraciones vistas dispara PATCHes que reescriben el blob entero;
-  // se espera a que lleguen antes de cambiar de página para que la siguiente no
-  // lea datos viejos y los revierta al guardar (ver flushSaves).
-  const ir = async (ruta: string) => {
-    await flushSaves();
-    navigate(ruta);
-  };
 
   if (loading) {
     return <CabalaLoading />;
@@ -111,13 +73,11 @@ export default function MetodoCabalaSenderos() {
               color={cabalaTxt}
               nom={cabalaNom}
               mb={0}
-              prev={{ label: `← ${t("metodo.cabala.mapaEvolutivo")}`, onClick: () => void ir("/metodo/cabala/diagnostico") }}
+              prev={{ label: `← ${cabalaSefirotMap[CABALA_SEFIROT_ORDEN[CABALA_SEFIROT_ORDEN.length - 1]].titulo}`, onClick: () => navigate(`/metodo/cabala/sefira/${CABALA_SEFIROT_ORDEN[CABALA_SEFIROT_ORDEN.length - 1]}`) }}
               extra={{ label: t("metodo.ilustraciones"), onClick: () => setIlustracionesOpen(true)}}
               next={{
                 label: `${t("metodo.cabala.senderos.recorrer")} →`,
-                onClick: () => void ir(`/metodo/cabala/sendero/${primero.num}`),
-                disabled: !todosVistos,
-                disabledTooltip: t("metodo.cabala.senderos.desbloquea"),
+                onClick: () => navigate(`/metodo/cabala/sendero/${primero.num}`),
               }}
             />
           </Reveal>
@@ -155,7 +115,6 @@ export default function MetodoCabalaSenderos() {
                   // Árbol llena el box en vez de quedarse pequeño en el centro.
                   maxWidth="620px"
                   variant="senderos"
-                  readSenderos={readNums}
                   onSenderoClick={(s) => setModalNum(s.num)}
                 />
               </Box>
@@ -166,19 +125,16 @@ export default function MetodoCabalaSenderos() {
               Queda bajo el Árbol (bajo el pliegue): entra al hacer scroll. */}
           <Reveal inView once amount={0.2} direction="up" distance={22} delay={0.15} duration={0.8} display="flex" justifyContent="center">
             <Box as="button"
-                 onClick={todosVistos ? () => void ir(`/metodo/cabala/sendero/${primero.num}`) : undefined}
-                 disabled={!todosVistos}
+                 onClick={() => navigate(`/metodo/cabala/sendero/${primero.num}`)}
                  px={8} py={3} borderRadius="full"
-                 bg={todosVistos ? `${cabalaTxt}18` : `${cabalaTxt}0a`}
-                 border={`1.5px solid ${todosVistos ? `${cabalaTxt}66` : `${cabalaTxt}2a`}`}
-                 color={todosVistos ? cabalaTxt : `${cabalaTxt}66`}
+                 bg={`${cabalaTxt}18`}
+                 border={`1.5px solid ${cabalaTxt}66`}
+                 color={cabalaTxt}
                  fontSize={{ base: "md", md: "lg" }} fontWeight="700" letterSpacing="0.04em"
-                 cursor={todosVistos ? "pointer" : "not-allowed"} transition="all 0.18s"
-                 boxShadow={todosVistos ? `0 0 18px ${cabalaTxt}44` : "none"}
-                 _hover={todosVistos ? { bg: `${cabalaTxt}2e`, borderColor: cabalaTxt, transform: "translateY(-2px)" } : undefined}>
-              {todosVistos
-                ? `${t("metodo.cabala.senderos.comenzarPor", { letra: `${primero.letra} (${primero.hebreo})` })} →`
-                : t("metodo.cabala.senderos.descubreTodos")}
+                 cursor="pointer" transition="all 0.18s"
+                 boxShadow={`0 0 18px ${cabalaTxt}44`}
+                 _hover={{ bg: `${cabalaTxt}2e`, borderColor: cabalaTxt, transform: "translateY(-2px)" }}>
+              {`${t("metodo.cabala.senderos.comenzarPor", { letra: `${primero.letra} (${primero.hebreo})` })} →`}
             </Box>
           </Reveal>
         </Flex>
@@ -192,7 +148,6 @@ export default function MetodoCabalaSenderos() {
           isOpen={modalNum !== null}
           vinetas={vinetasSenderos}
           initialIndex={Math.max(0, CABALA_SENDERO_VINETA_NUMS.indexOf(modalNum))}
-          onPageView={(i) => marcarLeido(CABALA_SENDERO_VINETA_NUMS[i])}
           onClose={() => setModalNum(null)}
           onComplete={() => setModalNum(null)}
         />

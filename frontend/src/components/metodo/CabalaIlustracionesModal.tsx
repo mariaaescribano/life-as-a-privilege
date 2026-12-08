@@ -20,7 +20,7 @@ import { CABALA_HISTORIA } from "./comicCabalaHistoria";
 import { CABALA_ILUSTRACIONES_VINETAS } from "./cabalaIlustraciones";
 import { CABALA_SENDERO_VINETAS } from "./cabalaSenderoIlustraciones";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
-import { comicLoaderPorColor } from "./comicLoaders";
+import { CabalaLoader } from "./comicLoaders";
 import { barraVisibleSx } from "../global/barraDeScroll";
 import { keyframes } from "@emotion/react";
 import { LetrasVivas } from "../global/LetrasVivas";
@@ -134,7 +134,7 @@ export function CabalaIlustracionesModal({ isOpen, onClose, onComplete }: Cabala
       >
         {!fondosListos && (
           <Flex position="relative" zIndex={2} minH="100dvh" align="center" justify="center">
-            {comicLoaderPorColor(cabalaTxt)}
+            <CabalaLoader color={cabalaTxt} />
           </Flex>
         )}
 
@@ -320,6 +320,7 @@ export function CabalaIlustracionesModal({ isOpen, onClose, onComplete }: Cabala
           <ComicViewer
             key={capitulo}
             vinetas={vinetas}
+            loader={<CabalaLoader color={cabalaTxt} />}
             themeColor={cabalaTxt}
             textColor={cabalaTxt}
             luzFoto={cabalaTxt}
