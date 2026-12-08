@@ -6,10 +6,10 @@
 --
 -- Cómo se hizo (2026-11-05): las tablas y columnas salen de la base REAL (la descripción que
 -- publica PostgREST), no de memoria; encima van lo que ya está escrito en backend/sql/*.sql y
--- aún no estaba en la base (nota_pagina, camino_visto, suscriptor.nombre,
+-- aún no estaba en la base (nota_pagina, suscriptor.nombre,
 -- user.created_at), los índices, la vista estudio_stats, el RLS y el bucket de imágenes.
 --
--- Tablas (36): user, diario_maria, nota_pagina, diario_sesion, recorrido_progreso, camino_visto,
+-- Tablas (35): user, diario_maria, nota_pagina, diario_sesion, recorrido_progreso,
 -- actividad_recurso, metodo_* (astrologia, psicologia, ayurveda, tcm, fisiologia, nutricion,
 -- cabala), psicologia_des, astrologia, astrologia_arquetipos, ayurveda, ayurveda_respuestas,
 -- tcm, tcm_respuestas, nutricion, cabala, fitoterapia, neuroPsicologia, curso, curso_revisado,
@@ -418,15 +418,6 @@ create table if not exists public.nota_pagina (
   publicada_at  timestamptz,
   updated_at    timestamptz not null default now(),
   primary key (user_id, pagina)
-);
-
-
-create table if not exists public.camino_visto (
-  user_id     text        not null,
-  disciplina  text        not null,
-  ruta        text        not null,
-  created_at  timestamptz not null default now(),
-  primary key (user_id, disciplina, ruta)
 );
 
 -- ── Índices ─────────────────────────────────────────────────────────────

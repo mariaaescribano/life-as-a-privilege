@@ -73,7 +73,7 @@ begin
       ('metodo_psicologia','user_id'), ('psicologia_des','user_id'), ('metodo_astrologia','user_id'),
       ('metodo_ayurveda','user_id'), ('metodo_tcm','user_id'), ('metodo_fisiologia','user_id'),
       ('metodo_nutricion','user_id'), ('metodo_cabala','user_id'), ('notas','user_id'), ('nota_pagina','user_id'),
-      ('diario_sesion','user_id'), ('recorrido_progreso','user_id'), ('camino_visto','user_id'),
+      ('diario_sesion','user_id'), ('recorrido_progreso','user_id'),
       ('actividad_recurso','user_id'), ('astrologia','userId'), ('ayurveda','userId'),
       ('ayurveda_respuestas','user_id'), ('nutricion','userId'), ('tcm','userId'), ('tcm_respuestas','user_id'),
       ('cabala','idUser'), ('fitoterapia','idUser'), ('neuroPsicologia','userid')
