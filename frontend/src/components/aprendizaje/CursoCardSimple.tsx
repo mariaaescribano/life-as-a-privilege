@@ -6,6 +6,7 @@ import { sombraTexto } from "../global/disciplinaSombras";
 import { FlechaBonita } from "../global/FlechaBonita";
 import { recordarOrigenCurso } from "../global/VolverAlMapa";
 import { glowSuave, glowSuaveHover } from "../metodo/FotoBox";
+import { neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/14A7sEfdJbLm9E3gr22VG00";
 
@@ -24,6 +25,8 @@ export function CursoCardSimple({ curso, color, bgColor, nom }: { curso: Curso; 
     } else window.open(STRIPE_PAYMENT_LINK, "_blank");
   };
   const sombra = sombraTexto(nom, bgColor);
+  // Psicología y Alimentación: borde chocolate fino y sin halo, igual que la tarjeta de detalle.
+  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom;
 
   return (
     <Box
@@ -40,9 +43,10 @@ export function CursoCardSimple({ curso, color, bgColor, nom }: { curso: Curso; 
       borderRadius="2xl"
       bg={bgColor}
       cursor="pointer"
-      boxShadow={glowSuave(color)}
+      border={conBordeChoco ? `1px solid ${FONDO_PAGINA_TURQUESA}` : undefined}
+      boxShadow={conBordeChoco ? "none" : glowSuave(color)}
       transition="box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1)"
-      _hover={{ boxShadow: glowSuaveHover(color), transform: "translateY(-4px)" }}
+      _hover={{ boxShadow: conBordeChoco ? "none" : glowSuaveHover(color), transform: "translateY(-4px)" }}
       _focusVisible={{ outline: `2px solid ${color}`, outlineOffset: "3px" }}
     >
       {/* Foto de la disciplina, con el zoom lento al pasar el ratón. */}
