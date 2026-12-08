@@ -36,7 +36,12 @@ export class LineaVidaService {
   /** Edad que sale de la fecha de nacimiento de la carta astral de la persona (null si aún no la ha dado). */
   private async nacimientoDeCarta(userId: string): Promise<{ edad: number; anio: number } | null> {
     const r = await this.db.from('metodo_astrologia').select('fecha_nacimiento').eq('user_id', userId).maybeSingle();
-    const f = (r.data as { fecha_nacimiento?: string | null } | null)?.fecha_nacimiento;
+    let f = (r.data as { fecha_nacimiento?: string | null } | null)?.fecha_nacimiento;
+    if (typeof f !== 'string' || !f) {
+      // Sin carta: la fecha de nacimiento de los datos de la cuenta.
+      const u = await this.db.from('user').select('fecha_nacimiento').eq('id', userId).maybeSingle();
+      f = (u.data as { fecha_nacimiento?: string | null } | null)?.fecha_nacimiento;
+    }
     const m = typeof f === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(f) : null;
     if (!m) return null;
     const hoy = new Date();

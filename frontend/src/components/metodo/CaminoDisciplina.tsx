@@ -80,6 +80,12 @@ const pasosCultura = (t: (k: ClaveTexto) => string): PasoRecorrido[] => [
     titulo: tituloHistoria(k),
     ruta: () => `/metodo/cultura/historia/${k}`,
   } as PasoRecorrido)),
+  // Al final, el taller de apuntes (se llega también desde el header de Historias).
+  {
+    n: Object.keys(HISTORIAS_CULTURA).length + 2,
+    titulo: t("metodo.cultura.paso.apuntes" as ClaveTexto),
+    ruta: () => "/metodo/cultura/apuntes",
+  } as PasoRecorrido,
 ];
 
 function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
