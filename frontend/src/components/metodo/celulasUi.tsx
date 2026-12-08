@@ -40,6 +40,7 @@ export function CelulaCard({ celula, onClick, visto = false }: { celula: Celula;
       // Fondo del área de la foto en oscuro (el Bg de Fisiología) en vez del
       // tinte claro por defecto: así la tarjeta no tiene ese "color claro".
       colorTint={BG}
+      borde={BG}
       // Glow por defecto (`glowSuave`), NO el de la cabecera: el de la cabecera
       // lleva capas blancas de hasta 60px y, con las tarjetas en fila, esos
       // halos se fundían entre sí y pintaban un "box clarito" alrededor de todo

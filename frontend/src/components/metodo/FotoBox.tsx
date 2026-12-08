@@ -52,6 +52,7 @@ export function FotoBox({
   bg,
   onClick,
   visto = false,
+  borde,
   numero,
   emoji,
   colorTint,
@@ -81,6 +82,8 @@ export function FotoBox({
   /** Color base de la disciplina (el <disc>Bg), para el velo del pie. */
   bg: string;
   onClick?: () => void;
+  /** Borde de color (p.ej. el <disc>Txt de Fisiología) para que la tarjeta se recorte del fondo. */
+  borde?: string;
   /** Marca de «ya visto/descubierto»: tick arriba a la derecha. */
   visto?: boolean;
   /** Número de orden (secuencias, p.ej. la ruta del etanol): badge arriba-izq. */
@@ -150,7 +153,7 @@ export function FotoBox({
       borderRadius="2xl"
       cursor="pointer"
       fontFamily="'EB Garamond', serif"
-      border={bordeChoco ? `1.5px solid ${FONDO_PAGINA_TURQUESA}` : marmol ? `1px solid ${tinta}55` : sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
+      border={borde || nom === fisiologiaNom ? `1.5px solid ${borde ?? bg}` : bordeChoco ? `1.5px solid ${FONDO_PAGINA_TURQUESA}` : marmol ? `1px solid ${tinta}55` : sinLineas ? "none" : (visto ? `1px solid ${tinta}aa` : `1px solid ${tinta}33`)}
       boxShadow={glow ?? (visto ? glowSuaveVisto(tinta) : glowSuave(tinta))}
       transition={vivo
         ? "transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s ease, border-color 0.22s ease"

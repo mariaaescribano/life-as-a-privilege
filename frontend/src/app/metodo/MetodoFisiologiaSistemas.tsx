@@ -40,6 +40,7 @@ function SistemaBox({
       bg={fisiologiaBg}
       visto={visto}
       colorTint={`${sistema.color}22`}
+      borde={fisiologiaBg}
       onClick={onClick}
     />
   );
@@ -120,13 +121,13 @@ export default function MetodoFisiologiaSistemas() {
           <MetodoStepHeader
             icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
             title={t("fisiologia.sistemas.titulo")}
-            pageLabel="3/4"
+            pageLabel="9/11"
             compact
             bgColor={`${fisiologiaBg}dd`}
             color={fisiologiaTxt}
             nom={fisiologiaNom}
             mb={0}
-            prev={{ label: `← ${t("fisiologia.lasCelulas.corto")}`, onClick: () => navigate("/metodo/fisiologia/todas-tus-celulas") }}
+            prev={{ label: `← ${t("fisiologia.losOrganos.titulo")}`, onClick: () => navigate("/metodo/fisiologia/todas-tus-celulas") }}
             extra={celulasBtn}
             next={{ label: `${t("fisiologia.organismo.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/organismo") }}
           />

@@ -23,7 +23,7 @@ const ORDEN = ["astrologia", "psicologia", "fisiologia", "nutricion", "ayurveda"
 export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subtitulo?: string }) {
   const nombreDe = useNombreDisciplina();
   const lista = ORDEN.map((k) => presentacionPorKey(k)).filter((d): d is PresentacionDisciplina => !!d);
-  const [disc, setDisc] = useState(0);
+  const [disc, setDisc] = useState(ORDEN.indexOf("psicologia"));
   const [sel, setSel] = useState(0);
   const d = lista[disc];
   if (!d) return null;

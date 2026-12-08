@@ -5,9 +5,9 @@
 // que psicologiaRecorrido / tcmRecorrido. Alimenta el botón «Índice»
 // (IndiceFisiologia) y su bloqueo secuencial.
 //
-// Los pasos van numerados SEGUIDOS (1..12) aunque el recorrido se ande por
+// Los pasos van numerados SEGUIDOS (1..11) aunque el recorrido se ande por
 // niveles (La materia, Desarrollo, La Vida): así el Índice puede desbloquear paso a paso y
-// el camino de /home cuenta una sola vez (ver data/camino.ts: fisiologia = 12).
+// el camino de /home cuenta una sola vez (ver data/camino.ts: fisiologia = 11).
 // El «x/y» del header de cada página sigue contando dentro de su nivel: eso es
 // lo que la usuaria ve mientras anda ese tramo.
 //
@@ -33,13 +33,12 @@ const PASOS: { clave: ClaveTexto; path: string; nivel: string }[] = [
   { nivel: "MATERIA", clave: "fisiologia.moleculas.titulo",      path: "/metodo/fisiologia/moleculas" },
   { nivel: "MATERIA", clave: "fisiologia.macromoleculas.titulo", path: "/metodo/fisiologia/macromoleculas" },
   { nivel: "MATERIA", clave: "fisiologia.estructuras.corto",     path: "/metodo/fisiologia/estructuras" },
-  { nivel: "DESARROLLO", clave: "fisiologia.desarrollo.titulo",  path: "/metodo/fisiologia/desarrollo" },
   { nivel: "DESARROLLO", clave: "fisiologia.celula.titulo",      path: "/metodo/fisiologia/celula" },
-  { nivel: "DESARROLLO", clave: "fisiologia.organos.titulo",     path: "/metodo/fisiologia/organos" },
-  { nivel: "VIDA",    clave: "fisiologia.vida.titulo",           path: "/metodo/fisiologia/vida" },
-  { nivel: "VIDA",    clave: "fisiologia.lasCelulas.corto",      path: "/metodo/fisiologia/todas-tus-celulas" },
-  { nivel: "VIDA",    clave: "fisiologia.cuerpo.titulo",         path: "/metodo/fisiologia/cuerpo" },
-  { nivel: "VIDA",    clave: "fisiologia.organismo.titulo",      path: "/metodo/fisiologia/organismo" },
+  { nivel: "DESARROLLO", clave: "fisioPortada.boton",            path: "/metodo/fisiologia/nuestras-celulas" },
+  { nivel: "DESARROLLO", clave: "fisiologia.losOrganos.titulo",  path: "/metodo/fisiologia/todas-tus-celulas" },
+  { nivel: "DESARROLLO", clave: "fisiologia.sistemas.titulo",    path: "/metodo/fisiologia/sistemas" },
+  { nivel: "DESARROLLO", clave: "fisiologia.organismo.titulo",   path: "/metodo/fisiologia/organismo" },
+  { nivel: "DESARROLLO", clave: "fisiologia.profundiza.titulo",  path: "/metodo/fisiologia/profundiza" },
 ];
 
 export const FISIOLOGIA_TOTAL = PASOS.length;

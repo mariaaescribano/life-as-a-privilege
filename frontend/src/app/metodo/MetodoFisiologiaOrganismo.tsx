@@ -259,16 +259,16 @@ export default function MetodoFisiologiaOrganismo() {
           <MetodoStepHeader
             icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
             title={t("fisiologia.organismo.titulo")}
-            pageLabel="4/4"
+            pageLabel="10/11"
             compact
             maxW="1000px"
             bgColor={`${fisiologiaBg}dd`}
             color={fisiologiaTxt}
             nom={fisiologiaNom}
             mb={0}
-            prev={{ label: `← ${t("fisiologia.cuerpo.titulo")}`, onClick: () => navigate("/metodo/fisiologia/cuerpo") }}
+            prev={{ label: `← ${t("fisiologia.sistemas.titulo")}`, onClick: () => navigate("/metodo/fisiologia/sistemas") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.niveles.titulo")} →`, onClick: () => setComicOpen(true) }}
+            next={{ label: `${t("fisiologia.profundiza.titulo")} →`, onClick: () => setComicOpen(true) }}
           />
           </Reveal>
 
@@ -474,9 +474,9 @@ export default function MetodoFisiologiaOrganismo() {
       <ComicPasoModal
         isOpen={comicOpen}
         onClose={() => setComicOpen(false)}
-        onContinue={() => navigate("/metodo/fisiologia/niveles")}
+        onContinue={() => navigate("/metodo/fisiologia/profundiza")}
         vinetas={reconstruccionVinetas}
-        continueLabel={t("fisiologia.niveles.titulo")}
+        continueLabel={t("fisiologia.profundiza.titulo")}
         themeColor={fisiologiaTxt}
         textColor={fisiologiaTxt}
         disciplinaBgImage="/img/fondos/fisio.webp"

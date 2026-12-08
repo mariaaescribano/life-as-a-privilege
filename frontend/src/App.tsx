@@ -215,7 +215,6 @@ const MetodoTcmQigong = lazyConMetodo(() => import("./app/metodo/MetodoTcmQigong
 const MetodoTcmCursos = lazyConMetodo(() => import("./app/metodo/MetodoTcmCursos"));
 const MetodoTcmApuntes = lazyConMetodo(() => import("./app/metodo/MetodoTcmApuntes"));
 const MetodoFisiologia = lazyConMetodo(() => import("./app/metodo/MetodoFisiologia"));
-const MetodoFisiologiaNiveles = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaNiveles"));
 const MetodoFisiologiaSonrisa = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaSonrisa"));
 const MetodoFisiologiaCursos = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaCursos"));
 const MetodoFisiologiaParticulas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaParticulas"));
@@ -223,9 +222,8 @@ const MetodoFisiologiaAtomos = lazyConMetodo(() => import("./app/metodo/MetodoFi
 const MetodoFisiologiaMoleculas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaMoleculas"));
 const MetodoFisiologiaMacromoleculas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaMacromoleculas"));
 const MetodoFisiologiaEstructuras = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaEstructuras"));
-const MetodoFisiologiaDesarrollo = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaDesarrollo"));
-const MetodoFisiologiaOrganos = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaOrganos"));
 const MetodoFisiologiaVida = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaVida"));
+const MetodoFisiologiaNuestrasCelulas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaNuestrasCelulas"));
 const MetodoFisiologiaCelula = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaCelula"));
 const MetodoFisiologiaTodasCelulas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaTodasCelulas"));
 const MetodoFisiologiaSistemas = lazyConMetodo(() => import("./app/metodo/MetodoFisiologiaSistemas"));
@@ -634,7 +632,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/metodo/tcm/cursos" element={<PrivateRoute><MetodoTcmCursos /></PrivateRoute>} />
       <Route path="/metodo/tcm/apuntes" element={<PrivateRoute><MetodoTcmApuntes /></PrivateRoute>} />
       <Route path="/metodo/fisiologia" element={<PrivateRoute><MetodoFisiologia /></PrivateRoute>} />
-      <Route path="/metodo/fisiologia/niveles" element={<PrivateRoute><MetodoFisiologiaNiveles /></PrivateRoute>} />
+      <Route path="/metodo/fisiologia/niveles" element={<Navigate to="/camino/fisiologia" replace />} />
       <Route path="/metodo/fisiologia/sonrisa" element={<PrivateRoute><MetodoFisiologiaSonrisa /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/cursos" element={<PrivateRoute><MetodoFisiologiaCursos /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/particulas" element={<PrivateRoute><MetodoFisiologiaParticulas /></PrivateRoute>} />
@@ -642,10 +640,11 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/metodo/fisiologia/moleculas" element={<PrivateRoute><MetodoFisiologiaMoleculas /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/macromoleculas" element={<PrivateRoute><MetodoFisiologiaMacromoleculas /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/estructuras" element={<PrivateRoute><MetodoFisiologiaEstructuras /></PrivateRoute>} />
-      <Route path="/metodo/fisiologia/desarrollo" element={<PrivateRoute><MetodoFisiologiaDesarrollo /></PrivateRoute>} />
-      <Route path="/metodo/fisiologia/organos" element={<PrivateRoute><MetodoFisiologiaOrganos /></PrivateRoute>} />
+      <Route path="/metodo/fisiologia/desarrollo" element={<Navigate to="/metodo/fisiologia/celula" replace />} />
+      <Route path="/metodo/fisiologia/organos" element={<Navigate to="/metodo/fisiologia/nuestras-celulas" replace />} />
       <Route path="/metodo/fisiologia/vida" element={<PrivateRoute><MetodoFisiologiaVida /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/celula" element={<PrivateRoute><MetodoFisiologiaCelula /></PrivateRoute>} />
+      <Route path="/metodo/fisiologia/nuestras-celulas" element={<PrivateRoute><MetodoFisiologiaNuestrasCelulas /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/todas-tus-celulas" element={<PrivateRoute><MetodoFisiologiaTodasCelulas /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/cuerpo" element={<PrivateRoute><MetodoFisiologiaCuerpo /></PrivateRoute>} />
       <Route path="/metodo/fisiologia/cuerpo/:key" element={<PrivateRoute><MetodoFisiologiaCuerpoEstacion /></PrivateRoute>} />

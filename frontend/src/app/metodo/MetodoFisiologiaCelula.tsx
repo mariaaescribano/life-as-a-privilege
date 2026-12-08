@@ -1,23 +1,31 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ConstruirFisio from "../../components/metodo/ConstruirFisio";
+import { ComicPasoModal } from "../../components/metodo/ComicPasoModal";
+import { CELULAS_ORGANOS } from "../../components/metodo/comicCelulasOrganos";
+import { useComic } from "../../i18n/comics";
+import { fisiologiaBg, fisiologiaTxt } from "../../GlobalVariables";
 import { useT, TextoRico } from "../../i18n";
 
 const PRE = "/recorrido/fisiologia/pre";
 
 // Nivel 2 · Desarrollo — Célula (paso 2/3, «el juego de las células»): reúne las
 // estructuras en una célula viva. Su cómic de salida («De una célula a un órgano»)
-// se partió: la primera parte abre el nivel (MetodoFisiologiaDesarrollo) y el final
-// es la página de los órganos (MetodoFisiologiaOrganos), a la que lleva el header.
+// se partió: la primera parte (todas las viñetas) sale al pasar a los órganos
+// (la página de órganos con el final se eliminó: ahora sale entero).
 export default function MetodoFisiologiaCelula() {
   const t = useT();
   const navigate = useNavigate();
+  const [comicOpen, setComicOpen] = useState(false);
+  const historia = useComic("fisiologia-celulas-organos", CELULAS_ORGANOS);
+  const vinetas = useMemo(() => historia, [historia]);
 
   return (
+    <>
     <ConstruirFisio
       title={t("fisiologia.celula.titulo")}
-      pageLabel="2/3"
-      prev={{ label: `← ${t("fisiologia.desarrollo.titulo")}`, ruta: "/metodo/fisiologia/desarrollo" }}
+      pageLabel="6/11"
+      prev={{ label: `← ${t("fisiologia.estructuras.corto")}`, ruta: "/metodo/fisiologia/estructuras" }}
       introTitulo=""
       instruccion={t("fisiologia.celula.instruccion")}
       zonaLabel={t("fisiologia.celula.zona")}
@@ -37,10 +45,22 @@ export default function MetodoFisiologiaCelula() {
         <TextoRico>{t("fisiologia.celula.p2")}</TextoRico>,
       ]}
       dataKey="celula_hecho"
-      headerNext={{ label: `${t("fisiologia.organos.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/organos") }}
+      headerNext={{ label: `${t("fisioPortada.boton")} →`, onClick: () => setComicOpen(true) }}
       lockNextUntilComplete
       lockNextTooltip={t("fisiologia.celula.bloqueo")}
       notaPie={t("fisiologia.celula.nota")}
     />
+    <ComicPasoModal
+      isOpen={comicOpen}
+      onClose={() => setComicOpen(false)}
+      onContinue={() => navigate("/metodo/fisiologia/nuestras-celulas")}
+      vinetas={vinetas}
+      continueLabel={t("fisioPortada.boton")}
+      themeColor={fisiologiaTxt}
+      textColor={fisiologiaTxt}
+      disciplinaBgImage="/img/fondos/fisio.webp"
+      disciplinaBgColor={fisiologiaBg}
+    />
+    </>
   );
 }

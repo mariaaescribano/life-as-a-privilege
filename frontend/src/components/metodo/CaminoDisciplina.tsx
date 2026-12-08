@@ -20,7 +20,6 @@ import { CAMINO, type CaminoKey } from "../../data/camino";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
-import { TusCelulasModal } from "./TusCelulasModal";
 import { CaminoVista, type ControlAdmin, type PasoCamino, type SeccionCamino } from "./CaminoVista";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 import { psicologiaIndice } from "./psicologiaRecorrido";
@@ -174,17 +173,11 @@ function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
 export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCargando, mostrar = true }: Props) {
   const navigate = useNavigate();
   const datos = usarDatos(clave, userId);
-  const [celulasAbierto, setCelulasAbierto] = useState(false);
-  const t = useT();
-  const secciones = datos.secciones.map((s, si, todas) => ({
+  const secciones = datos.secciones.map((s) => ({
     ...s,
     // Todo abierto: la persona entra a donde quiera (sin candados por orden).
     pasos: [
       ...s.pasos.map((p) => ({ ...p, bloqueado: false})),
-      // Fisiología: «Nuestras células» (el popup) es la última caja del camino.
-      ...(clave === "fisiologia" && si === todas.length - 1
-        ? [{ n: s.pasos.length + 1, titulo: t("fisioPortada.boton"), ruta: "", bloqueado: false, accion: () => setCelulasAbierto(true) } as PasoCamino]
-        : []),
     ],
   }));
   const disc = disciplinaByKey(ADMIN_KEY[clave]);
@@ -215,7 +208,6 @@ export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCar
       admin={admin}
       onIr={irA}
     />
-    {clave === "fisiologia" && <TusCelulasModal titulo={t("fisioPortada.boton")} isOpen={celulasAbierto} onClose={() => setCelulasAbierto(false)} />}
     </>
   );
 }

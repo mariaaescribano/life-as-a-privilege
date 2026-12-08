@@ -16,7 +16,9 @@ import { useTusCelulas } from "../../components/metodo/TusCelulasModal";
 import { IndiceFisiologia } from "../../components/metodo/IndiceFisiologia";
 import { MarcaLeido } from "../../components/metodo/MarcaLeido";
 import { useT, type ClaveTexto } from "../../i18n";
-import { INK, PanelBox, BotonVolverEstacion, CabeceraEstacion } from "../../components/metodo/FisiologiaEstacion";
+import { INK, PanelBox, CabeceraEstacion } from "../../components/metodo/FisiologiaEstacion";
+import { VolverBajoHeader } from "../../components/metodo/VolverBajoHeader";
+import { focoBlanco } from "../../components/global/foco";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal, RevealStagger, RevealItem } from "../../components/global/Reveal";
 import { PalabrasVivas } from "../../components/global/PalabrasVivas";
@@ -245,10 +247,9 @@ function Estacion({ def, yaFormada, onFormar, onVolver, onSiguiente }: {
 
   return (
     <MBox key={def.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} w="100%">
-      {/* Volver (componente común de las estaciones de Fisiología: el mismo
-          botón que en /metodo/fisiologia/macromoleculas) */}
+      {/* Volver: frase con flecha bajo el header, igual que en Nutrición (VolverBajoHeader). */}
       <Flex mb={4}>
-        <BotonVolverEstacion label={`← ${t("fisiologia.estructuras.volver")}`} onClick={onVolver} />
+        <VolverBajoHeader label={t("fisiologia.estructuras.volver")} onClick={onVolver} />
       </Flex>
 
       <AnimatePresence mode="wait">
@@ -337,7 +338,7 @@ function Estacion({ def, yaFormada, onFormar, onVolver, onSiguiente }: {
               </PanelBox>
 
               {/* Caja 2 · texto. En móvil cae bajo la foto: entra con el scroll. */}
-              <Reveal inView once amount={0.2} direction="up" distance={26} scaleFrom={0.98}
+              <Reveal direction="up" distance={26} scaleFrom={0.98}
                       duration={0.65} flex="1" display="flex">
               <PanelBox w="100%">
                 <Flex direction="column" gap={3.5} h="100%" justify="center" textAlign={{ base: "center", md: "left" }}>
@@ -367,13 +368,9 @@ function Estacion({ def, yaFormada, onFormar, onVolver, onSiguiente }: {
                    _hover={{ bg: "rgba(255,255,255,0.16)", color: "white", borderColor: `${fisiologiaTxt}aa` }}>
                 {t("metodo.volverAHacer")}
               </Box>
-              <Box as="button" onClick={onSiguiente}
-                   display="inline-flex" alignItems="center" gap={2} px={7} py={2} borderRadius="full"
-                   bg={fisiologiaTxt} color={fisiologiaBg}
-                   fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "sm", md: "md" }}
-                   letterSpacing="0.04em" cursor="pointer" transition="all 0.2s"
-                   boxShadow={`0 0 18px ${fisiologiaTxt}66, 0 0 40px ${fisiologiaTxt}33`}
-                   _hover={{ transform: "translateY(-2px)", boxShadow: `0 0 28px ${fisiologiaTxt}88` }}>
+              <Box as="button" type="button" onClick={onSiguiente}
+                   color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontWeight="700"
+                   letterSpacing="0.04em" _hover={{ opacity: 0.8 }} _focusVisible={focoBlanco}>
                 {t("fisiologia.estructuras.siguiente")}
               </Box>
             </Flex>
@@ -473,7 +470,7 @@ export default function MetodoFisiologiaEstructuras() {
   // Al terminar las 4 estructuras se pasa por un cómic-puente y de ahí, a
   // «Crea la célula» (sin volver a la página de Niveles).
   const irSiguiente = () => setComicOpen(true);
-  const comicContinuar = () => { setComicOpen(false); navigate("/metodo/fisiologia/desarrollo"); };
+  const comicContinuar = () => { setComicOpen(false); navigate("/metodo/fisiologia/celula"); };
   const comicCerrar = () => setComicOpen(false);
 
   useEffect(() => {
@@ -554,7 +551,7 @@ export default function MetodoFisiologiaEstructuras() {
           <MetodoStepHeader
             icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
             title={t("fisiologia.estructuras.titulo")}
-            pageLabel="5/5"
+            pageLabel="5/11"
             compact
             bgColor={`${fisiologiaBg}dd`}
             color={fisiologiaTxt}

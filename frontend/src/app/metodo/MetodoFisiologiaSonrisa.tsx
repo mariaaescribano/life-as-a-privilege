@@ -240,7 +240,7 @@ export default function MetodoFisiologiaSonrisa() {
               color={fisiologiaTxt}
               nom={fisiologiaNom}
               mb={0}
-              prev={{ label: `← ${t("fisiologia.niveles.titulo")}`, onClick: () => navigate("/metodo/fisiologia/niveles") }}
+              prev={{ label: `← ${t("comun.volverAlMapa")}`, onClick: () => navigate("/camino/fisiologia") }}
               extra={celulasBtn}
               next={{ label: `${t("metodo.nutri.paso.cursos")} →`, onClick: () => navigate("/metodo/fisiologia/cursos") }}
             />

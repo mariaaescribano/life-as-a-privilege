@@ -28,6 +28,7 @@ export const fisiologia = {
   "fisiologia.lasCelulas.corto": "Las células",
   "fisiologia.tejidos.titulo": "Tejidos",
   "fisiologia.organos.titulo": "Órganos",
+  "fisiologia.losOrganos.titulo": "Los órganos",
   "fisiologia.sistemas.titulo": "Sistemas",
   "fisiologia.organismo.titulo": "El cuerpo",
   "fisiologia.niveles.titulo": "Niveles",

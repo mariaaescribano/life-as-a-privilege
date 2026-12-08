@@ -84,7 +84,7 @@ export default function MetodoFisiologia() {
 
   const comenzar = () => {
     if (!suscrito) { /* pago desactivado */ return; }
-    navigate("/metodo/fisiologia/niveles");
+    navigate("/metodo/fisiologia/particulas");
   };
 
   if (loading) {

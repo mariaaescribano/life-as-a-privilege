@@ -1239,23 +1239,14 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 - **Qué hace:** Bienvenida con dos párrafos sobre la foto de la disciplina. Al entrar abre SIEMPRE el cómic del Origen «según la ciencia» (`IntroComicModal` con `ORIGEN_CIENCIA`), saltable con la X. Botón «Tus células» en el header (popup `TusCelulasModal`).
 - **Datos:** `GET /user/me` (lee `fisiologia_suscrito`). El popup Tus células hace `GET /metodo-fisiologia/:userId` y lee `celulas_vistas`. Nada se guarda.
 - **Desbloqueo:** solo el pago. No pide haber hecho otras disciplinas (orden aconsejado).
-- **Botones / a dónde lleva:** prev «← Medicina China» → `/metodo/tcm/apuntes`; next «Comenzar →» → `/metodo/fisiologia/niveles` (si no ha pagado, abre `PagoFisiologiaModal` → `irAPagoDisciplina("fisiologia")`, Payment Link de Stripe).
+- **Botones / a dónde lleva:** prev «← Medicina China» → `/metodo/tcm/apuntes`; next «Comenzar →» → `/metodo/fisiologia/particulas` (si no ha pagado, abre `PagoFisiologiaModal` → `irAPagoDisciplina("fisiologia")`, Payment Link de Stripe).
 - **Condiciones y casos raros:** si `/user/me` falla → `/home`. El modal de pago propio casi nunca llega a verse porque la guardia global redirige antes (solo si la guardia falla por red).
 - **Tests:** pendiente
 
 ---
 
-## `/metodo/fisiologia/niveles` — Niveles (hub del recorrido)
-- **Componente:** `MetodoFisiologiaNiveles` en `frontend/src/app/metodo/MetodoFisiologiaNiveles.tsx`
-- **Acceso:** con sesión (PrivateRoute) + pago de Fisiología (GuardiaPagoRecorrido; además la página comprueba `fisiologia_suscrito` y si no → `/metodo/fisiologia`).
-- **Qué hace:** Tres tarjetas en fila: Nivel 1 «La materia», Nivel 2 «La vida» y «Profundiza» (avanzado). Las bloqueadas salen con candado y apagadas; las superadas llevan `MarcaLeido`. Pulsar una abierta lleva a su primera página.
-- **Datos:** `GET /user/me`; `GET /metodo-fisiologia/:userId` → lee `estructuras_hecho` y `organismo_hecho`. No guarda.
-- **Desbloqueo:** Materia siempre abierta (→ `/metodo/fisiologia/particulas`, superada con `estructuras_hecho`). Desarrollo (nivel 2, icono de bebé) exige `estructuras_hecho` (→ `/metodo/fisiologia/desarrollo`, superado con `desarrollo_hecho`, que se guarda en `/organos` al pasar a «Las células»). Vida exige `desarrollo_hecho` (o rastro de haber pasado antes: `desarrolloHeredado`) (→ `/metodo/fisiologia/todas-tus-celulas`, superada con `organismo_hecho`). Profundiza exige `estructuras_hecho` + `organismo_hecho` (→ `/metodo/fisiologia/profundiza`).
-- **Botones / a dónde lleva:** prev «← Introducción» → `/metodo/fisiologia`; next «La sonrisa interior →» abre el cómic intercalado «La meditación y el cerebro» (`ComicPasoModal`, `MEDITACION_CEREBRO`) y al continuar → `/metodo/fisiologia/sonrisa`. Botón Tus células.
-- **Condiciones y casos raros:** el next a La sonrisa NO está bloqueado: se puede ir sin hacer ningún nivel. Sin fila en BD → todo bloqueado salvo Nivel 1. No pinta el botón flotante Índice.
-- **Tests:** pendiente
-
----
+## `/metodo/fisiologia/niveles` — ELIMINADA (dic-2026)
+- La página de Niveles ya no existe: la ruta redirige a `/camino/fisiologia`. Todo va en el Mapa; «Profundiza» es la última caja del camino (`CaminoDisciplina.tsx`) y lleva a `/metodo/fisiologia/profundiza`. La Sonrisa interior (`/metodo/fisiologia/sonrisa`) queda sin enlace de entrada.
 
 ## `/metodo/fisiologia/particulas` — Partículas (Paso 1)
 - **Componente:** `MetodoFisiologiaParticulas` en `frontend/src/app/metodo/MetodoFisiologiaParticulas.tsx`
@@ -1263,7 +1254,7 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 - **Qué hace:** Juego de arrastrar: 2 quarks up, 1 down y 3 gluones al núcleo para montar un protón (posiciones fijas en triángulo). Al completarlo sale el resultado con foto del protón por dentro. Header «1/5».
 - **Datos:** `GET /user/me`; `GET /metodo-fisiologia/:userId`; al completar `PATCH /metodo-fisiologia/:userId` con el blob entero + `particulas_hecho: true`.
 - **Desbloqueo:** entrada libre (primer paso). Al terminar pone `particulas_hecho`, que abre el Paso 2.
-- **Botones / a dónde lleva:** prev «← Niveles» → `/metodo/fisiologia/niveles`; next «Átomos →» → `/metodo/fisiologia/atomos`, deshabilitado hasta completar (tooltip). Índice flotante (`IndiceFisiologia`), Tus células.
+- **Botones / a dónde lleva:** prev «← Volver al Mapa» → `/camino/fisiologia`; next «Átomos →» → `/metodo/fisiologia/atomos`, deshabilitado hasta completar (tooltip). Índice flotante (`IndiceFisiologia`), Tus células.
 - **Condiciones y casos raros:** si ya estaba `particulas_hecho`, entra con el protón montado. No espera a que termine el PATCH antes de dejar navegar.
 - **Tests:** pendiente
 
@@ -1325,16 +1316,16 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 - **Desbloqueo:** la página no comprueba `estructuras_hecho` (sí lo hacen la tarjeta de Niveles y el Índice). `celula_hecho` abre el Paso 7.
 - **Botones / a dónde lleva:** prev «← Estructuras» → `/metodo/fisiologia/estructuras`; next «Órganos →» (bloqueado hasta completar) → `/metodo/fisiologia/organos`. La célula es ahora el paso 2/3 del nivel Desarrollo; prev «← Desarrollo». El cómic `CELULAS_ORGANOS` se partió: viñetas 1-5 (con la pregunta delante) abren Desarrollo, 6-7 son la página Órganos.
 
-## `/metodo/fisiologia/desarrollo` — Desarrollo (nivel 2, paso 1/3)
-- Popup inmersivo con 6 vídeos (3+3), abiertos en orden (`VideosDesarrollo.ts`; sin enlace = visto). Visto = `data.desarrollo_videos`. Al acabar: cómic de la pregunta + historia → `/celula`. Vídeo de entrada `celulas` (`VideosMateria.ts`).
+## `/metodo/fisiologia/desarrollo` — ELIMINADA (dic-2026)
+- La ruta redirige a `/metodo/fisiologia/celula`. Flujo nuevo: Estructuras → cómic «La Vida secreta de la célula» → Célula (`/celula`, 1/2) → al pulsar «Órganos →» sale el cómic «De una célula a un órgano» (viñetas 1-5) → Órganos (2/2). Se borraron la página y los seis vídeos de Desarrollo.
 
-## `/metodo/fisiologia/vida` — Tu recorrido (nivel 3, paso 1/4)
+## `/metodo/fisiologia/vida` — Tu recorrido (FUERA del recorrido desde 2026-12-08: el camino ya no se individualiza; ruta viva pero sin enlazar. Camino actual, 11 pasos con «x/11» continuo: 5 de materia → Célula (6) → Nuestras células (7, /nuestras-celulas) → Los órganos (8, /todas-tus-celulas) → Sistemas (9) → Organismo (10; su cómic de cierre lleva a Profundiza) → Profundiza (11); la caja «Nuestras células» del final de /camino/fisiologia se quitó; /organos ELIMINADA, redirige a /nuestras-celulas)
 - Flujo: cómic de entrada (`comicVida.ts`, vacío = se salta) → test de 3 preguntas (`TestVidaModal`, datos en `OrganosVida.ts`) → «Preparando tu recorrido individualizado» (mín. 3,2 s) → figura humana (`FiguraHumana`, SVG) + 3 cajas plegables (Imprescindible · Te puede interesar · No obligatorio…).
 - Datos: `data.vida` = `{ respuestas, ranking }` y `vida_test_hecho` (lo lee `leerVida`, blindado). El ranking es determinista (`rankingVida`).
 - Un órgano: vídeo de María (`OrganosVida.video`, 1ª vez, localStorage) → ficha: `/todas-tus-celulas?organo=<key>` (ORGANOS de esa página) o `/cuerpo/<key>?libre=1` (ojos, orejas, nariz). Intestino aún sin ficha («próximamente»).
 
 ## `/metodo/fisiologia/organos` — Órganos (nivel 2, paso 3/3)
-- Viñetas 6-7 del cómic de células + vídeo `reconstruyen`. Guarda `desarrollo_hecho` al seguir a «Tu recorrido» (`/vida`).
+- Viñetas 6-7 del cómic de células + vídeo `reconstruyen`. Guarda `desarrollo_hecho` al seguir a «Nuestras células» (`/nuestras-celulas`).
 - **Condiciones y casos raros:** con `celula_hecho` ya guardado entra completa.
 - **Tests:** pendiente
 
@@ -1382,7 +1373,7 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 - **Qué hace:** Un espejo con el cuerpo y puntos pulsables por órgano, más chips con los nombres. Los tres pasos de la práctica: mira, respira, agradece. Cada órgano abre `FichaFisioModal` con lo que está haciendo por ti y un botón «Gracias», que lo marca y pasa al siguiente pendiente. Con todos agradecidos sale el cierre.
 - **Datos:** `GET /user/me`; `useLeidos("metodo-fisiologia")`: `GET` + `PATCH /metodo-fisiologia/:userId` con la lista `sonrisa_agradecidos` (fusiona con el blob actual).
 - **Desbloqueo:** ninguno. No bloquea el paso a Cursos.
-- **Botones / a dónde lleva:** prev «← Niveles» → `/metodo/fisiologia/niveles`; next «Cursos →» → `/metodo/fisiologia/cursos`.
+- **Botones / a dónde lleva:** prev «← Volver al Mapa» → `/camino/fisiologia`; next «Cursos →» → `/metodo/fisiologia/cursos`.
 - **Condiciones y casos raros:** se puede dejar a medias y retomar. La página espera a precargar el espejo y las fotos de los órganos.
 - **Tests:** pendiente
 
@@ -1406,7 +1397,7 @@ Qué hace cada página, una por título. Las rutas salen de `frontend/src/App.ts
 - **Qué hace:** Rejilla de 18 temas (cerebro, neurotransmisores, hormonas, menstruación, metabolismo, cetosis, músculo, epigenética, detoxificación, estrés oxidativo, inmunitario, envejecimiento, apoptosis, regeneración, homeostasis, nervio vago, sistema entérico, cáncer). Un tema lleva tick cuando se han leído todas sus fichas. Botón «Volver arriba» al final.
 - **Datos:** `GET /user/me`; `GET /metodo-fisiologia/:userId` → lee `profundiza_leidas` (mapa tema → keys leídas). No guarda.
 - **Desbloqueo:** en Niveles la tarjeta exige `estructuras_hecho` + `organismo_hecho`, pero la página no lo comprueba: por URL directa se entra sin haberlos hecho.
-- **Botones / a dónde lleva:** prev «← Niveles» → `/metodo/fisiologia/niveles`; cada tarjeta → `/metodo/fisiologia/profundiza/:temaKey`. Sin next ni Índice.
+- **Botones / a dónde lleva:** prev «← Volver al Mapa» → `/camino/fisiologia`; cada tarjeta → `/metodo/fisiologia/profundiza/:temaKey`. Sin next ni Índice.
 - **Condiciones y casos raros:** un tema sin fichas nunca sale completo.
 - **Tests:** pendiente
 

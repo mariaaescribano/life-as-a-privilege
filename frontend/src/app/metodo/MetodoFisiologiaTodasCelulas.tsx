@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { LetrasVivas } from "../../components/global/LetrasVivas";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Box, Flex, Image, Text, useBreakpointValue } from "@chakra-ui/react";
-import axios from "axios";
 import { getUserMe } from "../../api/userMe";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
@@ -13,14 +12,13 @@ import { useTusCelulas } from "../../components/metodo/TusCelulasModal";
 import { CelulaCard, CelulaModal, ConsejoModal, type Consejo } from "../../components/metodo/celulasUi";
 import { FotoBox } from "../../components/metodo/FotoBox";
 import { glowHeader } from "../../components/metodo/FotoBox";
-import { MarcaLeido } from "../../components/metodo/MarcaLeido";
 import { IndiceFisiologia } from "../../components/metodo/IndiceFisiologia";
 import { BotonCompania } from "../../components/global/BotonCompania";
 import { Reveal } from "../../components/global/Reveal";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { useT } from "../../i18n";
 import { claveConsejo, useOrganosCelulas } from "../../components/metodo/todasCelulasEn";
-import { API_URL, fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx} from "../../GlobalVariables";
+import { fisiologiaBg, fisiologiaNom, fisiologiaTxt, FisiologiaIcon, noSelectSx, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 import { celulas as CELULAS, type Celula } from "../../hardCoded/espacio/CelulasCuerpoData";
 
 // Glow de TODAS las cajas de la página: exactamente el mismo que pinta la
@@ -33,10 +31,6 @@ const CAJA_GLOW = glowHeader(fisiologiaTxt);
 const pick = (...ids: string[]): Celula[] =>
   ids.map((id) => CELULAS.find((c) => c.id === id)).filter(Boolean) as Celula[];
 
-// Clave en metodo_fisiologia.data donde guardamos las células ya descubiertas.
-const VISTAS_KEY = "celulas_vistas";
-// Clave donde guardamos las curiosidades (consejos) ya leídas, por su titular.
-const CURIOSIDADES_KEY = "curiosidades_leidas";
 
 interface Organo {
   key: string;
@@ -875,10 +869,6 @@ const ORGANOS: Organo[] = [
     ] },
 ];
 
-// Universo de células alcanzables desde la galería (para el contador de progreso).
-const UNIVERSO = Array.from(new Set(ORGANOS.flatMap((o) => o.celulas.map((c) => c.id))));
-const TOTAL_CELULAS = UNIVERSO.length;
-
 // Caja con el fondo y el brillo característicos de Fisiología (chrome reutilizable).
 function FisioBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
   return (
@@ -896,19 +886,12 @@ function FisioBox({ children, ...rest }: React.ComponentProps<typeof Box>) {
 // (y al revés) para que ambas formas de navegar estén sincronizadas.
 function OrganoCard({
   organo,
-  vistas,
   onClick,
 }: {
   organo: Organo;
-  vistas: Set<string>;
   onClick: () => void;
 }) {
-  const t = useT();
   const [imgErr, setImgErr] = useState(false);
-  const total = organo.celulas.length;
-  const hechas = organo.celulas.filter((c) => vistas.has(c.id)).length;
-  const completo = total > 0 && hechas === total;
-  const pct = total ? Math.round((hechas / total) * 100) : 0;
 
   return (
     <Box
@@ -922,7 +905,7 @@ function OrganoCard({
       w="100%"
       h="100%"
       borderRadius="2xl"
-      border="none"
+      border={`1.5px solid ${fisiologiaBg}`}
       cursor="pointer"
       fontFamily="'EB Garamond', serif"
       // Mismo halo que la cabecera (CAJA_GLOW), sin línea de borde ni sombra
@@ -936,9 +919,6 @@ function OrganoCard({
     >
       <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="2xl" />
 
-      {/* Sello de "órgano completo" — la marca común (MarcaLeido). */}
-      {completo && <MarcaLeido tinta={fisiologiaTxt} bg={fisiologiaBg} />}
-
       {/* Foto del órgano a sangre en la parte de arriba (como en Sistemas). */}
       <Box position="relative" zIndex={1} w="100%" aspectRatio={1} overflow="hidden" flexShrink={0}
            bg={`${fisiologiaTxt}14`}>
@@ -951,7 +931,7 @@ function OrganoCard({
       {/* Línea separadora a todo el ancho. */}
       <Box position="relative" zIndex={1} h="1px" bg={`${fisiologiaTxt}33`} flexShrink={0} />
 
-      {/* Pie: nombre + progreso. */}
+      {/* Pie: nombre. */}
       <Flex direction="column" position="relative" zIndex={1} flex="1" gap={{ base: 2, md: 2.5 }}
             px={{ base: 3.5, md: 4 }} py={{ base: 3, md: 3.5 }}>
         <Text color={fisiologiaTxt} fontWeight="700" fontSize={{ base: "md", md: "xl" }} textAlign="center"
@@ -959,21 +939,6 @@ function OrganoCard({
               style={{ textShadow: "0 1px 4px rgba(0,0,0,0.6)" }}>
           {organo.label}
         </Text>
-        <Flex direction="column" gap={2} mt="auto">
-          <Text color={`${fisiologiaTxt}cc`} fontSize={{ base: "2xs", md: "sm" }} fontWeight={700}
-                textAlign="center" letterSpacing="0.04em"
-                style={{ textShadow: "0 1px 3px rgba(0,0,0,0.6)" }}>
-            {total > 0
-              ? t("fisiologia.lasCelulas.tarjeta", { hechas, total })
-              : t("fisiologia.lasCelulas.pronto")}
-          </Text>
-          {total > 0 && (
-            <Box w="100%" h="7px" borderRadius="full" bg="rgba(255,255,255,0.18)" overflow="hidden">
-              <Box h="100%" borderRadius="full" w={`${pct}%`} transition="width 0.5s ease"
-                   bgGradient={`linear(to-r, ${fisiologiaTxt}, #ffffff)`} boxShadow={`0 0 10px ${fisiologiaTxt}`} />
-            </Box>
-          )}
-        </Flex>
       </Flex>
     </Box>
   );
@@ -1059,11 +1024,9 @@ function ConsejoArrow({ dir, onClick }: { dir: "left" | "right"; onClick: () => 
 // en móvil se ve 1 de golpe y se pasa deslizando (scroll-snap).
 function CelulasCarousel({
   celulas,
-  vistas,
   onCelula,
 }: {
   celulas: Celula[];
-  vistas: Set<string>;
   onCelula: (c: Celula) => void;
 }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -1122,7 +1085,7 @@ function CelulasCarousel({
             minW={0}
             scrollSnapAlign="start"
           >
-            <CelulaCard celula={c} visto={vistas.has(c.id)} onClick={() => onCelula(c)} />
+            <CelulaCard celula={c} onClick={() => onCelula(c)} />
           </Box>
         ))}
       </Flex>
@@ -1135,9 +1098,8 @@ function CelulasCarousel({
 // del músculo…). Misma tarjeta que las células —FotoBox, para que la página no
 // tenga dos estilos de box— pero en rejilla, no en carrusel: al ser siete u ocho
 // se leen mejor todas de golpe que pasándolas de una en una.
-function FichasGrid({ fichas, leidos, onFicha }: {
+function FichasGrid({ fichas, onFicha }: {
   fichas: FichaOrgano[];
-  leidos: Set<string>;
   onFicha: (f: FichaOrgano) => void;
 }) {
   const columnas = useBreakpointValue({ base: 2, md: 4 }) ?? 2;
@@ -1157,7 +1119,7 @@ function FichasGrid({ fichas, leidos, onFicha }: {
           tinta={fisiologiaTxt}
           bg={fisiologiaBg}
           colorTint={fisiologiaBg}
-          visto={leidos.has(claveConsejo(f))}
+          borde={fisiologiaBg}
           onClick={() => onFicha(f)}
         />
         </Reveal>
@@ -1171,17 +1133,13 @@ function FichasGrid({ fichas, leidos, onFicha }: {
 // (2) sus células en línea (carrusel), (3) un consejo a la vez.
 function OrganoDetalle({
   organo,
-  vistas,
   onCelula,
   onConsejo,
-  consejosLeidos,
   onBack,
 }: {
   organo: Organo;
-  vistas: Set<string>;
   onCelula: (c: Celula) => void;
   onConsejo: (c: Consejo) => void;
-  consejosLeidos: Set<string>;
   onBack: () => void;
 }) {
   const t = useT();
@@ -1190,13 +1148,9 @@ function OrganoDetalle({
   const [consejoIdx, setConsejoIdx] = useState(0);
   useEffect(() => { setImgErr(false); setConsejoIdx(0); }, [organo.key]);
 
-  const vistasOrgano = organo.celulas.filter((c) => vistas.has(c.id)).length;
-  const organoCompleto = organo.celulas.length > 0 && vistasOrgano === organo.celulas.length;
-
   const consejos = organo.consejos ?? [];
   const idx = consejos.length ? Math.min(consejoIdx, consejos.length - 1) : 0;
   const consejoActual = consejos.length ? consejos[idx] : null;
-  const consejoLeido = !!consejoActual && consejosLeidos.has(claveConsejo(consejoActual));
   const prevConsejo = () => setConsejoIdx((i) => (i - 1 + consejos.length) % consejos.length);
   const nextConsejo = () => setConsejoIdx((i) => (i + 1) % consejos.length);
 
@@ -1204,24 +1158,11 @@ function OrganoDetalle({
     /* Los tres boxes de la ficha se limitan al mismo ancho que la cabecera
        (850px), a diferencia de la cuadrícula de tarjetas, que llega a 1100px. */
     <Flex direction="column" gap={{ base: 5, md: 6 }} w="100%" maxW="850px" mx="auto">
-      {/* 0 · Volver a la galería — fondo con la foto de Fisiología */}
-      <Box as="button" onClick={onBack} alignSelf="flex-start"
-           position="relative" overflow="hidden"
-           display="inline-flex" alignItems="center" gap={2}
-           px={{ base: 4, md: 5 }} py={2} borderRadius="full"
-           border="none"
-           cursor="pointer" transition="all 0.2s"
-           boxShadow={CAJA_GLOW}
-           _hover={{ transform: "translateY(-1px)", boxShadow: `0 0 22px ${fisiologiaTxt}3a, 0 0 52px ${fisiologiaTxt}20` }}>
-        <DisciplinaBgLayer nom={fisiologiaNom} borderRadius="full" overlay={`${fisiologiaBg}66`} />
-        <Box as="svg" position="relative" zIndex={1} xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"
-             w={{ base: "18px", md: "20px" }} h={{ base: "18px", md: "20px" }} fill={fisiologiaTxt}>
-          <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
-        </Box>
-        <Text position="relative" zIndex={1} color={fisiologiaTxt} fontSize={{ base: "sm", md: "md" }} fontWeight={700} letterSpacing="0.04em"
-              style={{ textShadow: `0 1px 4px ${fisiologiaBg}, 0 0 8px ${fisiologiaBg}` }}>
-          {t("comun.volver")}
-        </Text>
+      {/* 0 · Volver a la galería — solo texto, fuera de las cajas */}
+      <Box as="button" onClick={onBack} alignSelf="flex-start" cursor="pointer"
+           color={FONDO_PAGINA_TURQUESA} fontSize={{ base: "md", md: "lg" }} fontWeight={700} letterSpacing="0.04em"
+           transition="opacity 0.2s" _hover={{ opacity: 0.7 }}>
+        ← {t("comun.volver")}
       </Box>
 
       {/* 1 · Foto (izquierda) + título + descripción (derecha) */}
@@ -1256,17 +1197,6 @@ function OrganoDetalle({
                   style={{ textShadow: `0 0 14px ${fisiologiaBg}cc, 0 2px 6px rgba(0,0,0,0.55)` }}>
               <LetrasVivas key={organo.label} texto={organo.label} entrada onda={false} pasoEntrada={0.035} />
             </Text>
-            {organo.celulas.length > 0 && (
-              <Text color={`${fisiologiaTxt}cc`} fontSize={{ base: "xs", md: "sm" }} fontStyle="italic"
-                    style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
-                {organoCompleto
-                  ? t("fisiologia.lasCelulas.organoCompleto")
-                  : t("fisiologia.lasCelulas.progreso", {
-                      hechas: vistasOrgano,
-                      total: organo.celulas.length,
-                    })}
-              </Text>
-            )}
             <Text color={fisiologiaTxt} fontSize={{ base: "sm", md: "md" }} lineHeight="1.7"
                   mt={{ base: 1, md: 2 }} fontStyle={organo.descripcion ? "normal" : "italic"}
                   style={{ textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}>
@@ -1279,7 +1209,7 @@ function OrganoDetalle({
 
       {/* 2 · Células en línea (carrusel, sin caja ni título) */}
       {organo.celulas.length > 0 ? (
-        <CelulasCarousel celulas={organo.celulas} vistas={vistas} onCelula={onCelula} />
+        <CelulasCarousel celulas={organo.celulas} onCelula={onCelula} />
       ) : (
         <Text color={`${fisiologiaTxt}dd`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic"
               textAlign="center" style={{ textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>
@@ -1295,7 +1225,7 @@ function OrganoDetalle({
                 style={{ textShadow: "0 1px 6px rgba(0,0,0,0.55)" }}>
             {organo.fichasTitulo ?? t("fisiologia.lasCelulas.enDetalle")}
           </Text>
-          <FichasGrid fichas={organo.fichas!} leidos={consejosLeidos} onFicha={onConsejo} />
+          <FichasGrid fichas={organo.fichas!} onFicha={onConsejo} />
         </Flex>
       )}
 
@@ -1305,13 +1235,7 @@ function OrganoDetalle({
       <FisioBox>
         <Box px={{ base: 4, md: 6 }} py={{ base: 6, md: 8 }}>
           {consejoActual && (
-            <Flex justify="space-between" align="center" mb={{ base: 2, md: 3 }} minH="20px">
-              {/* Marca de curiosidad ya leída — la misma marca que en las
-                  tarjetas, aquí en el flujo de la fila de arriba. */}
-              {consejoLeido
-                ? <MarcaLeido inline tinta={fisiologiaTxt} bg={fisiologiaBg}
-                              title={t("fisiologia.lasCelulas.leida")} />
-                : <Box />}
+            <Flex justify="flex-end" align="center" mb={{ base: 2, md: 3 }} minH="20px">
               {consejos.length > 1 && (
                 <Text color={`${fisiologiaTxt}bb`} fontSize={{ base: "2xs", md: "xs" }} fontWeight={700} letterSpacing="0.06em">
                   {idx + 1} / {consejos.length}
@@ -1339,9 +1263,7 @@ function OrganoDetalle({
                      letterSpacing="0.04em" cursor="pointer" transition="all 0.2s"
                      boxShadow={`0 0 14px ${fisiologiaTxt}55`}
                      _hover={{ transform: "translateY(-1px)", boxShadow: `0 0 22px ${fisiologiaTxt}88` }}>
-                  {consejoLeido
-                    ? t("fisiologia.lasCelulas.leerDeNuevo")
-                    : t("fisiologia.lasCelulas.leerMas")}
+                  {t("fisiologia.lasCelulas.leerMas")}
                 </Box>
               </Flex>
 
@@ -1383,13 +1305,7 @@ export default function MetodoFisiologiaTodasCelulas() {
   const organo = organos.find((o) => o.key === organoKey) ?? organos[0];
   const [celula, setCelula] = useState<Celula | null>(null);
   const [consejo, setConsejo] = useState<Consejo | null>(null);
-  // Lo abierto ya estaba leído ANTES de abrirlo (aviso «✓ Leída» en el popup).
-  const [celulaYaVista, setCelulaYaVista] = useState(false);
-  const [consejoYaLeido, setConsejoYaLeido] = useState(false);
-  const [vistas, setVistas] = useState<Set<string>>(new Set());
-  const [curiosidadesLeidas, setCuriosidadesLeidas] = useState<Set<string>>(new Set());
   const { extra: celulasBtn, modal: celulasModal } = useTusCelulas();
-  const dataRef = useRef<Record<string, any>>({});
 
   // Abre la ficha de un órgano (pantalla completa). No la mostramos hasta que
   // TODAS sus fotos (la del órgano + la de cada una de sus células) estén
@@ -1427,18 +1343,6 @@ export default function MetodoFisiologiaTodasCelulas() {
         const me = await getUserMe();
         if (!me.data?.fisiologia_suscrito) { navigate("/metodo/fisiologia"); return; }
 
-        // Cargamos las células ya descubiertas para retomar el camino.
-        try {
-          const r = await axios.get(`${API_URL}/metodo-fisiologia/${userId}`, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
-          dataRef.current = r.data?.data ?? {};
-          const guardadas: string[] = dataRef.current?.[VISTAS_KEY] ?? [];
-          if (Array.isArray(guardadas) && guardadas.length) setVistas(new Set(guardadas));
-          const leidas: string[] = dataRef.current?.[CURIOSIDADES_KEY] ?? [];
-          if (Array.isArray(leidas) && leidas.length) setCuriosidadesLeidas(new Set(leidas));
-        } catch { /* sin fila todavía */ }
-
         // No mostramos la página hasta que TODAS las fotos de los órganos estén
         // descargadas, para que la cuadrícula no se rellene de golpe después.
         await precargarImagenes(ORGANOS.map((o) => encodeURI(o.foto)));
@@ -1453,50 +1357,8 @@ export default function MetodoFisiologiaTodasCelulas() {
     })();
   }, [navigate]);
 
-  // Abre la ficha de una célula y la marca como descubierta (se guarda en BD).
-  const verCelula = (c: Celula) => {
-    // Antes de marcarla: si ya venía descubierta, el popup lo dice arriba.
-    setCelulaYaVista(vistas.has(c.id));
-    setCelula(c);
-    if (vistas.has(c.id)) return;
-    const next = new Set(vistas);
-    next.add(c.id);
-    setVistas(next);
-    const userId = localStorage.getItem("userId");
-    const token = localStorage.getItem("token");
-    if (!userId || !token) return;
-    const data = { ...dataRef.current, [VISTAS_KEY]: Array.from(next) };
-    dataRef.current = data;
-    axios.patch(`${API_URL}/metodo-fisiologia/${userId}`, { data }, {
-      headers: { Authorization: `Bearer ${token}` },
-    }).catch(() => { /* se reintenta la próxima vez */ });
-  };
-
-  // Abre una curiosidad y la marca como leída (se guarda en BD). Se usa tanto al
-  // pulsar «Leer más» como al navegar con las flechas dentro del modal.
-  const verConsejo = (c: Consejo) => {
-    // La clave es siempre el titular ESPAÑOL, para que lo leído no se duplique
-    // ni se pierda al cambiar de idioma.
-    const clave = claveConsejo(c);
-    // Antes de marcarla: si ya venía leída, el popup lo dice arriba.
-    setConsejoYaLeido(curiosidadesLeidas.has(clave));
-    setConsejo(c);
-    if (curiosidadesLeidas.has(clave)) return;
-    const next = new Set(curiosidadesLeidas);
-    next.add(clave);
-    setCuriosidadesLeidas(next);
-    const userId = localStorage.getItem("userId");
-    const token = localStorage.getItem("token");
-    if (!userId || !token) return;
-    const data = { ...dataRef.current, [CURIOSIDADES_KEY]: Array.from(next) };
-    dataRef.current = data;
-    axios.patch(`${API_URL}/metodo-fisiologia/${userId}`, { data }, {
-      headers: { Authorization: `Bearer ${token}` },
-    }).catch(() => { /* se reintenta la próxima vez */ });
-  };
-
-  const vistasTotal = UNIVERSO.filter((id) => vistas.has(id)).length;
-  const pct = TOTAL_CELULAS ? Math.round((vistasTotal / TOTAL_CELULAS) * 100) : 0;
+  const verCelula = (c: Celula) => setCelula(c);
+  const verConsejo = (c: Consejo) => setConsejo(c);
 
   if (loading || organoLoading) {
     return <FisiologiaLoading />;
@@ -1512,46 +1374,21 @@ export default function MetodoFisiologiaTodasCelulas() {
           <Reveal direction="down" distance={16} duration={0.6} w="100%" display="flex" justifyContent="center">
             <MetodoStepHeader
               icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
-              title={t("fisiologia.lasCelulas.titulo")}
-              pageLabel="2/4"
+              title={t("fisiologia.losOrganos.titulo")}
+              pageLabel="8/11"
               compact
               bgColor={`${fisiologiaBg}dd`}
               color={fisiologiaTxt}
               nom={fisiologiaNom}
               mb={0}
-              prev={{ label: `← ${t("fisiologia.vida.titulo")}`, onClick: () => navigate("/metodo/fisiologia/vida") }}
+              prev={{ label: `← ${t("fisioPortada.boton")}`, onClick: () => navigate("/metodo/fisiologia/nuestras-celulas") }}
               extra={celulasBtn}
-              next={{ label: `${t("fisiologia.cuerpo.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/cuerpo") }}
+              next={{ label: `${t("fisiologia.sistemas.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/sistemas") }}
             />
           </Reveal>
 
           {vista === "galeria" ? (
             <>
-
-              {/* Barra de progreso global: el usuario siente que recorre un camino que se guarda */}
-              <Reveal direction="up" distance={14} delay={0.12} duration={0.55} w="100%" display="flex" justifyContent="center">
-                <Flex direction="column" align="center" gap={2} w="100%" maxW="440px">
-                  <Flex align="center" justify="space-between" w="100%">
-                    <Text color={fisiologiaTxt} fontSize={{ base: "xs", md: "sm" }} fontWeight={700} letterSpacing="0.06em"
-                          style={{ textShadow: `0 1px 4px ${fisiologiaBg}` }}>
-                      {vistasTotal === TOTAL_CELULAS && TOTAL_CELULAS > 0
-                        ? t("fisiologia.lasCelulas.completo")
-                        : t("fisiologia.lasCelulas.progreso", {
-                            hechas: vistasTotal,
-                            total: TOTAL_CELULAS,
-                          })}
-                    </Text>
-                    <Text color={`${fisiologiaTxt}bb`} fontSize={{ base: "xs", md: "sm" }} fontWeight={700}>
-                      {pct}%
-                    </Text>
-                  </Flex>
-                  <Box w="100%" h="7px" borderRadius="full" bg="rgba(255,255,255,0.18)" overflow="hidden">
-                    <Box h="100%" borderRadius="full" w={`${pct}%`} transition="width 0.5s ease"
-                         bgGradient={`linear(to-r, ${fisiologiaTxt}, #ffffff)`}
-                         boxShadow={`0 0 12px ${fisiologiaTxt}`} />
-                  </Box>
-                </Flex>
-              </Reveal>
 
               {/* ── Cuadrícula de tarjetas de órgano (Pokédex) — cada tarjeta
                   entra AL ASOMAR en pantalla (no al montar): la rejilla mide
@@ -1566,7 +1403,7 @@ export default function MetodoFisiologiaTodasCelulas() {
                 {organos.map((o, i) => (
                   <Reveal key={o.key} inView once amount={0.2} direction="up" distance={22}
                           scaleFrom={0.97} duration={0.6} delay={(i % 3) * 0.07} display="flex">
-                    <OrganoCard organo={o} vistas={vistas} onClick={() => abrirOrgano(o)} />
+                    <OrganoCard organo={o} onClick={() => abrirOrgano(o)} />
                   </Reveal>
                 ))}
               </Box>
@@ -1574,8 +1411,8 @@ export default function MetodoFisiologiaTodasCelulas() {
           ) : (
             /* ── Ficha del órgano a pantalla completa ── */
             <Reveal key={organo.key} direction="up" distance={18} duration={0.5} w="100%">
-              <OrganoDetalle organo={organo} vistas={vistas} onCelula={verCelula}
-                             onConsejo={verConsejo} consejosLeidos={curiosidadesLeidas}
+              <OrganoDetalle organo={organo} onCelula={verCelula}
+                             onConsejo={verConsejo}
                              onBack={volverGaleria} />
             </Reveal>
           )}
@@ -1587,7 +1424,6 @@ export default function MetodoFisiologiaTodasCelulas() {
         <CelulaModal
           celula={celula}
           celulas={organo.celulas}
-          leida={celulaYaVista}
           onSelect={verCelula}
           onClose={() => setCelula(null)}
         />
@@ -1606,7 +1442,6 @@ export default function MetodoFisiologiaTodasCelulas() {
           consejos={organo.fichas?.some((f) => claveConsejo(f) === claveConsejo(consejo))
             ? organo.fichas
             : organo.consejos}
-          leida={consejoYaLeido}
           onSelect={verConsejo}
         />
       )}

@@ -101,12 +101,13 @@ export default function MetodoFisiologiaProfundiza() {
             <MetodoStepHeader
               icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
               title={t("fisiologia.profundiza.titulo")}
+              pageLabel="11/11"
               compact
               bgColor={`${fisiologiaBg}dd`}
               color={fisiologiaTxt}
               nom={fisiologiaNom}
               mb={0}
-              prev={{ label: `← ${t("fisiologia.niveles.titulo")}`, onClick: () => navigate("/metodo/fisiologia/niveles") }}
+              prev={{ label: `← ${t("fisiologia.organismo.titulo")}`, onClick: () => navigate("/metodo/fisiologia/organismo") }}
               extra={celulasBtn}
             />
           </Reveal>

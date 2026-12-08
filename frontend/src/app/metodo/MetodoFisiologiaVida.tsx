@@ -274,7 +274,7 @@ export default function MetodoFisiologiaVida() {
           inicial={vida?.respuestas}
           nombreOrgano={nombre}
           onFinish={terminarTest}
-          onCancelar={() => (vida ? setFase("hub") : navigate("/metodo/fisiologia/niveles"))}
+          onCancelar={() => (vida ? setFase("hub") : navigate("/camino/fisiologia"))}
         />
       )}
 

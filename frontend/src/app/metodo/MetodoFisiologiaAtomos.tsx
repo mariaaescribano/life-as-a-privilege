@@ -336,7 +336,7 @@ export default function MetodoFisiologiaAtomos() {
           <MetodoStepHeader
             icon={<FisiologiaIcon size={{ base: "40px", md: "56px" }} />}
             title={t("fisiologia.atomos.titulo")}
-            pageLabel="2/5"
+            pageLabel="2/11"
             compact
             bgColor={`${fisiologiaBg}dd`}
             color={fisiologiaTxt}
