@@ -268,7 +268,7 @@ const Asesoria = () => {
         </Flex>
 
         {/* ── La plataforma: mármol chocolate, el título entre dos rayas y las fotos ── */}
-        <PlataformaGaleria titulo={t("asesoria.plataforma.titulo")} />
+        <PlataformaGaleria titulo={t("asesoria.plataforma.titulo")} subtitulo={t("asesoria.plataforma.subtitulo")} />
         <Box pb={{ base: 20, md: 28 }} />
         </TrasCabecera>
       </Box>

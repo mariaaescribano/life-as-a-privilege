@@ -25,6 +25,7 @@ export const asesoria = {
   "asesoria.historia.p3": "Comprender **tus patrones** no implica transformarlos inmediatamente, sino empezar a reconocerlos, cuestionarlos y desarrollar nuevas formas de pensar, sentir y actuar, más coherentes con quien deseas ser.",
   "asesoria.historia.p4": "El objetivo es que puedas desarrollar **una comprensión más profunda e integral de ti**, desde la que tomar decisiones más conscientes y construir una vida con mayor coherencia, libertad y sentido.",
   "asesoria.plataforma.titulo": "La plataforma a la que tendrás acceso",
+  "asesoria.plataforma.subtitulo": "Junto con el acompañamiento, tendrás acceso a contenidos exclusivos -científicos y tradicionales- a través de la plataforma.",
   // ── Las cuatro cajas de /asesorias ──
   "asesoria.caja1.titulo": "Astrología · Carta astral",
   "asesoria.caja1.p1": "La carta astral puede utilizarse como una **herramienta simbólica de reflexión**, que permite explorar determinados patrones y arquetipos asociados a tu personalidad y a tu historia.",

@@ -33,6 +33,7 @@ export const asesoria = {
   "asesoria.caja4.p1": "Once we have explored **psychology** and our **relationship with the body**, we may discover that certain **patterns of behaviour** and everyday dynamics are still present and call for a broader view.",
   "asesoria.caja4.p2": "Reflecting on our **values**, questioning our **beliefs** and defining how we truly want to live allows us to review our way of life and build an existence that is more **conscious and coherent** with who we are and who we want to become.",
   "asesoria.plataforma.titulo": "The platform you will have access to",
+  "asesoria.plataforma.subtitulo": "Together with the guidance, you will have access to exclusive content, both scientific and traditional, through the platform.",
   "asesoria.caja1.titulo": "Astrology · Birth chart",
   "asesoria.caja2.titulo": "Self-knowledge",
   "asesoria.caja3.titulo": "Human body",
