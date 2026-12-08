@@ -290,13 +290,12 @@ export default function MetodoCabalaSefira() {
             </Box>
           </Reveal>
 
-          {/* Frase bajo el header — BLANCA y sin sombra: va sobre el turquesa
-              limpio, y ahí el ámbar de Cábala se lee mal (1,5:1 de contraste).
+          {/* Frase bajo el header — chocolate y sin sombra: va sobre el fondo beige limpio.
               El color de la disciplina, solo dentro de las cajas. */}
           {sefira.frase && (
             <Reveal direction="up" distance={14} delay={0.08} duration={0.6} display="flex" justifyContent="center">
               <Text
-                color="white"
+                color={TEXTO_PAGINA}
                 fontSize={{ base: "lg", md: "2xl" }}
                 fontStyle="italic"
                 fontWeight="600"
@@ -317,21 +316,19 @@ export default function MetodoCabalaSefira() {
                     w={{ base: "22px", md: "24px" }}
                     h={{ base: "22px", md: "24px" }}
                     borderRadius="full"
-                    // El asterisco va con la frase, así que también en blanco:
-                    // es parte del texto que cae sobre el turquesa, no una pieza
-                    // de caja.
-                    bg="rgba(255,255,255,0.16)"
-                    border="1.5px solid white"
-                    color="white"
+                    // El asterisco va con la frase, así que también en chocolate:
+                    // es parte del texto que cae sobre el fondo, no una pieza de caja.
+                    bg={`${TEXTO_PAGINA}14`}
+                    border={`1.5px solid ${TEXTO_PAGINA}`}
+                    color={TEXTO_PAGINA}
                     fontSize={{ base: "md", md: "lg" }}
                     fontWeight="800"
                     lineHeight="1"
                     cursor="pointer"
                     transition="all 0.18s"
-                    boxShadow="0 0 10px rgba(255,255,255,0.55)"
                     aria-label={sefira.nota.titulo}
                     sx={{ WebkitTapHighlightColor: "transparent" }}
-                    _hover={{ bg: "white", color: cabalaBg, transform: "scale(1.1)" }}
+                    _hover={{ bg: TEXTO_PAGINA, color: "#F0DCC0", transform: "scale(1.1)" }}
                   >
                     *
                   </Box>
