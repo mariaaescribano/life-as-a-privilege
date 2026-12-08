@@ -1,4 +1,5 @@
 import * as crypto from 'crypto';
+import { webParaCorreos } from '../mail/enlaces-web';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ENLACE DE BAJA de la lista de correo.
@@ -38,7 +39,7 @@ export function firmaBajaValida(email: string, token: string): boolean {
 /** Dirección pública de la WEB (FRONTEND_URL). La página de baja vive en la web, no en el
  *  backend: el dominio del servicio de Render ya no es el que se enseña a la gente. */
 function urlWeb(): string {
-  return (process.env.FRONTEND_URL || 'http://localhost:5173').replace(/\/$/, '');
+  return webParaCorreos(); // va en correos: nunca localhost
 }
 
 /** El enlace que se pega en los correos: la página /baja de la web, con la firma. */

@@ -73,7 +73,7 @@ const TarjetaDisciplina = ({ d }: { d: (typeof DISCIPLINAS_MANDALA)[number] }) =
         {d.name !== astrologiaNom && (
           <Box h="1px" w={{ base: "40px", md: "56px" }} bg={`linear-gradient(to right, transparent, ${d.txt}, transparent)`} />
         )}
-        <Text color={d.txt} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "xl" }} letterSpacing="0.05em" lineHeight="1.15" textAlign="center" noOfLines={1} textShadow={sombra}>
+        <Text color={d.txt} fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "md", md: "xl" }} letterSpacing="0.05em" lineHeight="1.4" pb="0.1em" textAlign="center" noOfLines={1} textShadow={sombra}>
           {nombreDe(d.name)}
         </Text>
       </Flex>

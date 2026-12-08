@@ -314,6 +314,10 @@ Asesorías, ya no existe: todo va por aquí.)
 5. «Enviarme prueba» (solo a su correo) o «Enviar» (pide confirmar). Cada persona recibe su propio correo y a
    María le llega una copia oculta.
 
+## Caja «Astrología» del home (camino especial)
+
+Tercera caja del `/home`, abajo y a todo el ancho, con el mármol azul oscuro de Astrología. Lleva a su propio camino (`/camino/astrologia-cursos`): EMPEZAR (el cómic del Origen) → Historia → Explicaciones → Cursos. Todo abierto; no pasa por la Bienvenida ni por «Tu Carta Astral». En las páginas se marca con `?ruta=cursos`.
+
 ## Tu línea de vida (`/linea-de-vida`)
 
 Página propia de la persona asesorada, a la que lleva la caja «Tu línea de vida» del home. No es el paso «Línea de Vida» de Psicología (ese sigue igual).

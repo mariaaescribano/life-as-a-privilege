@@ -1,10 +1,14 @@
+/** La web de verdad. Un correo con enlaces a localhost no lo puede abrir nadie. */
+export const WEB_PUBLICA_CORREOS = 'https://mariaescribano.onrender.com';
+
 /**
  * La web a la que apuntan los ENLACES de los correos (activación, recuperar contraseña,
- * felicitación, avisos...). Si estás en local pero quieres que el correo lleve a la web
- * real, pon `EMAIL_LINKS_URL=https://...` en el .env; FRONTEND_URL (que sigue siendo
- * localhost para Stripe/CORS) no se toca. Sin esa variable se usa FRONTEND_URL.
+ * felicitación, avisos...). Sale de `EMAIL_LINKS_URL` y, si no está, de `FRONTEND_URL`.
+ * Si lo que sale es localhost (tu .env de programar), NUNCA se usa: el correo lleva a la
+ * web real. Así, aunque estés en local, quien lo recibe puede abrir el enlace.
  */
-export function webParaCorreos(respaldo = 'http://localhost:5173'): string {
-  const url = (process.env.EMAIL_LINKS_URL || process.env.FRONTEND_URL || respaldo).trim();
-  return url.replace(/\/+$/, '');
+export function webParaCorreos(): string {
+  const url = (process.env.EMAIL_LINKS_URL || process.env.FRONTEND_URL || '').trim().replace(/\/+$/, '');
+  if (!url || /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|\/|$)/i.test(url)) return WEB_PUBLICA_CORREOS;
+  return url;
 }

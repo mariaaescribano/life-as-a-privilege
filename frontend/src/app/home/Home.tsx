@@ -4,7 +4,7 @@ import { keyframes } from "@emotion/react";
 import { Reveal } from "../../components/global/Reveal";
 import { LetrasVivas } from "../../components/global/LetrasVivas";
 import { MandalaTinte } from "../../components/global/MandalaTinte";
-import HomeCajas from "./HomeCajas";
+import HomeCajas, { HomeCajaAstrologia } from "./HomeCajas";
 import HomeDisciplinas from "./HomeDisciplinas";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -899,7 +899,13 @@ const Home = () => {
   // la persona ve las dos cajas de HomeCajas y María abre los accesos desde Asesorías.
   const columnaCamino = null;
 
-  const ultimoRecorrido = (() => { try { return localStorage.getItem("ultimoRecorrido"); } catch { return null; } })();
+  // Solo vale si lo dejó ESTA cuenta (una cuenta nueva en el mismo navegador no hereda el «Continuar»).
+  const ultimoRecorrido = (() => {
+    try {
+      const u = localStorage.getItem("userId");
+      return u && localStorage.getItem("ultimoRecorridoUser") === u ? localStorage.getItem("ultimoRecorrido") : null;
+    } catch { return null; }
+  })();
   const contDisc = ultimoRecorrido ? disciplinaDeRuta(ultimoRecorrido) : null;
   const ContIcon = contDisc?.Icon;
   // Título del paso donde se quedó (lo guarda MetodoStepHeader); solo vale si es de esa misma ruta.
@@ -1060,6 +1066,7 @@ ${plano.slice(corte + 1)}`;
             {/* Las dos cajas de la persona; María, mirando su camino, también las ve (y su panel en la columna). */}
             <HomeCajas />
             <HomeDisciplinas />
+            <HomeCajaAstrologia />
 
             {/* <Text
               color="rgba(255,255,255,0.92)"

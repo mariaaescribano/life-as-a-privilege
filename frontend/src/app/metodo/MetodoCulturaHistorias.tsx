@@ -104,7 +104,7 @@ export default function MetodoCulturaHistorias() {
               // A la derecha, el taller de apuntes: de aquí se sale con lo
               // recorrido por escrito. Las Ilustraciones siguen en el header de
               // la portada de Cultura (/metodo/cultura), que es su sitio.
-              next={{ label: t("metodo.cultura.paso.apuntes"), arrow: "next", onClick: () => navigate("/metodo/cultura/apuntes") }}
+              next={{ label: `${t("metodo.cultura.paso.apuntes")} →`, onClick: () => navigate("/metodo/cultura/apuntes") }}
             />
           </Reveal>
 

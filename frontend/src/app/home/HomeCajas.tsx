@@ -10,6 +10,7 @@ import {
 } from "../../GlobalVariables";
 import { rutaCamino, type CaminoKey } from "../../data/camino";
 // import { useNombreDisciplina } from "../../i18n/nombreDisciplina";   // (Fisiología aparcada)
+import { CAMINO_ASTRO_CURSOS } from "../../hooks/useRutaCursosAstro";
 import { useT } from "../../i18n";
 
 /**
@@ -42,7 +43,7 @@ const Caja = ({
   const navigate = useNavigate();
   const dosColumnas = useBreakpointValue({ base: false, md: true });
   // En escritorio la de la izquierda entra desde la izquierda, la de la derecha desde la derecha y la del medio desde abajo.
-  const direction = dosColumnas ? (indice === 0 ? "right" : "left") : "up";
+  const direction = dosColumnas && indice < 2 ? (indice === 0 ? "right" : "left") : "up";
   return (
     <Reveal direction={direction} distance={dosColumnas ? 60 : 26} scaleFrom={0.94} blur duration={1} delay={retraso} display="flex">
       <Flex
@@ -128,5 +129,16 @@ export default function HomeCajas() {
       {/* Fisiología, aparcada por ahora (dic-2026):
       <Caja titulo={nombreDisciplina(fisiologiaNom)} ruta={ir("fisiologia")} retraso={0.6} indice={2} letra={T} marmol="/img/fondos/fisio-marmol-rosa.webp" /> */}
     </Grid>
+  );
+}
+
+/** Astrología, al final de la home (debajo de las ocho disciplinas), a todo el ancho de las cajas de arriba,
+ *  con su camino especial (EMPEZAR → Historia → Explicaciones → Cursos). */
+export function HomeCajaAstrologia() {
+  const t = useT();
+  return (
+    <Box w="100%" maxW="1040px" mx="auto" px={{ base: 0, md: 4 }} mb={{ base: 12, md: 16 }} display="flex" flexDirection="column" fontFamily="'EB Garamond', serif">
+      <Caja titulo={t("disciplina.astrologia")} ruta={CAMINO_ASTRO_CURSOS} retraso={0.2} indice={2} letra={astrologiaTxt} marmol="/img/fondos/astrologia-marmol.webp" />
+    </Box>
   );
 }

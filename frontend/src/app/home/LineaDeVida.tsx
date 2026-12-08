@@ -15,12 +15,14 @@ import { MetodoStepHeader } from "../../components/metodo/MetodoStepHeader";
 import { glowHeader } from "../../components/metodo/FotoBox";
 import { focoBlanco } from "../../components/global/foco";
 import { LifeLoading } from "../../components/global/LifeLoading";
-import { DisciplinaBgLayer } from "../../components/global/DisciplinaBgLayer";
 import { FlechaBonita } from "../../components/global/FlechaBonita";
 import {
   API_URL, FONDO_PAGINA_BEIGE as BEIGE, FONDO_PAGINA_TURQUESA as T,
   neuropsicologiaNom, neuropsicologiaBg, neuropsicologiaTxt,
 } from "../../GlobalVariables";
+
+// El mármol de Autoconocimiento (el de su header y su portada).
+const MARMOL = "/img/fondos/psciologia-marmol.webp";
 import { useT } from "../../i18n";
 
 // El hito conserva los campos antiguos (tipo, tono…) para no pisarlos; aquí solo se usa `recuerdo`, una línea por apunte.
@@ -116,7 +118,7 @@ export default function LineaDeVida() {
       <SiteHeader variant="private" />
       <Flex flex="1" direction="column" align="center" px={{ base: 4, md: 10 }} pt={{ base: 8, md: 12 }} pb={{ base: 10, md: 14 }}>
         <Box w="100%" maxW="1180px">
-          {/* El header de Psicoeducación: su mármol y el título «Línea de Vida». */}
+          {/* El header, con el mármol de Autoconocimiento y el título «Línea de Vida». */}
           <Reveal direction="down" distance={18} duration={0.7} w="100%" maxW="850px" mx="auto">
             <MetodoStepHeader
               icon={null}
@@ -124,7 +126,7 @@ export default function LineaDeVida() {
               nom={neuropsicologiaNom}
               bgColor={`${neuropsicologiaBg}dd`}
               color={neuropsicologiaTxt}
-              fondoFoto="/img/fondos/psciologia-marmol.webp"
+              fondoFoto={MARMOL}
               mb={0}
             />
           </Reveal>
@@ -135,17 +137,19 @@ export default function LineaDeVida() {
             </Text>
           ) : (
             <Reveal direction="up" distance={22} duration={0.9} delay={0.3} w="100%" maxW="850px" mx="auto">
-              {/* El box de Psicología: cinco años por página y flechas abajo para ir pasándolas. */}
+              {/* El box, con el mármol de Autoconocimiento (el mismo del header): cinco años por página y flechas abajo. */}
               <Box position="relative" mt={{ base: 10, md: 14 }} borderRadius="2xl" overflow="hidden"
-                   border={`1px solid ${T}`} color={neuropsicologiaTxt}>
-                <DisciplinaBgLayer nom={neuropsicologiaNom} borderRadius="2xl" />
-                <Box position="relative" zIndex={1} px={{ base: 3, md: 8 }} pt={{ base: 9, md: 12 }} pb={{ base: 5, md: 6 }}>
-                  <Reveal key={pagina} direction="up" distance={12} duration={0.45}>
-                    <Flex>
-                      {anios.map((e) => {
-                        const lleno = lineas(hitoDe(e)?.recuerdo).length > 0;
-                        return (
-                          <Flex key={e} direction="column" align="center" flex="1" minW={0}>
+                   border={`1.5px solid ${T}`} boxShadow={glowHeader(T)} color={T}
+                   bg={neuropsicologiaBg} backgroundImage={`url('${MARMOL}')`} backgroundSize="cover" backgroundPosition="center">
+                <Box position="relative" zIndex={1} px={{ base: 2, md: 8 }} pt={{ base: 10, md: 14 }} pb={{ base: 6, md: 8 }}>
+                  <Flex key={pagina}>
+                    {anios.map((e, i) => {
+                      const lleno = lineas(hitoDe(e)?.recuerdo).length > 0;
+                      const numero = rio.anioNacimiento !== null ? rio.anioNacimiento + e : e;
+                      return (
+                        <Reveal key={e} direction="up" distance={14} duration={0.55} delay={i * 0.09} scaleFrom={0.85}
+                                flex="1" minW={0} display="flex" justifyContent="center">
+                          <Flex direction="column" align="center" w="100%" minW={0}>
                             <Box
                               as="button"
                               type="button"
@@ -153,34 +157,45 @@ export default function LineaDeVida() {
                               aria-label={tituloDe(e)}
                               position="relative"
                               w="100%"
-                              h="48px"
+                              h={{ base: "58px", md: "72px" }}
                               display="flex"
                               alignItems="center"
                               justifyContent="center"
                               role="group"
-                              _focusVisible={{ outline: `2px solid ${T}`, outlineOffset: "2px", borderRadius: "8px" }}
+                              _focusVisible={{ outline: `2px solid ${T}`, outlineOffset: "2px", borderRadius: "12px" }}
                             >
-                              <Box position="absolute" left={e === 0 ? "50%" : 0} right={e === edad ? "50%" : 0} top="50%" h="2px" bg={`${T}99`} />
-                              <Box
+                              {/* El hilo que une los años: fino, y se corta en el primero y en el último. */}
+                              <Box position="absolute" left={e === 0 ? "50%" : 0} right={e === edad ? "50%" : 0} top="50%" h="1.5px" bg={`${T}b3`} />
+                              <Flex
                                 position="relative"
-                                w="26px"
-                                h="26px"
+                                align="center"
+                                justify="center"
+                                w={{ base: "54px", md: "66px" }}
+                                h={{ base: "54px", md: "66px" }}
                                 borderRadius="full"
-                                border={`2px solid ${T}`}
-                                bg={lleno ? T : "transparent"}
-                                transition="transform 0.25s cubic-bezier(0.22,1,0.36,1)"
-                                _groupHover={{ transform: "scale(1.3)" }}
-                              />
+                                border={`1.5px solid ${T}`}
+                                bg={lleno ? T : BEIGE}
+                                color={lleno ? BEIGE : T}
+                                boxShadow={lleno ? glowHeader(T) : "none"}
+                                fontSize={{ base: "md", md: "xl" }}
+                                fontWeight="700"
+                                letterSpacing="0.02em"
+                                lineHeight="1"
+                                sx={{ fontVariantNumeric: "lining-nums" }}
+                                transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease"
+                                _groupHover={{ transform: "scale(1.1)", boxShadow: glowHeader(T) }}
+                              >
+                                {numero}
+                              </Flex>
                             </Box>
-                            <Text mt={2} fontSize={{ base: "md", md: "lg" }} fontWeight={lleno ? "700" : "500"}>
-                              {rio.anioNacimiento !== null ? rio.anioNacimiento + e : e}
+                            <Text mt={2} fontSize={{ base: "sm", md: "md" }} fontStyle="italic" opacity={0.85} textAlign="center" noOfLines={1}>
+                              {etiquetaEdad(e)}
                             </Text>
-                            <Text fontSize="sm" fontStyle="italic" opacity={0.8}>{etiquetaEdad(e)}</Text>
                           </Flex>
-                        );
-                      })}
-                    </Flex>
-                  </Reveal>
+                        </Reveal>
+                      );
+                    })}
+                  </Flex>
 
                   {/* Flechas abajo: página anterior / siguiente. */}
                   {paginas > 1 && (

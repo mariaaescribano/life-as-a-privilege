@@ -31,7 +31,7 @@ export const quienSoy = {
   "quienSoy.linkedin": "Ver carta completa en LinkedIn",
 
   // ── Certificados ───────────────────────────────────────────────────────
-  "quienSoy.certificados": "Mi formación y herramientas para asesorarte",
+  "quienSoy.certificados": "Mi formación y herramientas para acompañarte",
   "quienSoy.verCertificados": "Ver certificados",
   "quienSoy.certif.psicoterapia": "Formación en Psicoterapia",
   "quienSoy.certif.acompanar": "Para acompañarte",

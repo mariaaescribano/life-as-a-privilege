@@ -1391,6 +1391,23 @@ export class UserService {
       await borrar(table, db.from(table).delete().eq(column, id));
     }
 
+    // Pagos del contenido premium: el registro del cobro de Stripe se conserva (obligación
+    // contable) pero SIN datos personales: fuera el id y el email de la cuenta.
+    await borrar('premium_pago', db.from('premium_pago').update({ user_id: null, email: null }).eq('user_id', id));
+    if (user?.email) {
+      await borrar('premium_pago', db.from('premium_pago').update({ user_id: null, email: null }).ilike('email', user.email.trim()));
+    }
+
+    // Participación en el estudio ligada a la cuenta por id (primero sus respuestas).
+    {
+      const { data: porId } = await db.from('estudio_participante').select('id').eq('user_id', id);
+      const ids = (porId ?? []).map((p: { id: string }) => p.id);
+      if (ids.length) {
+        await borrar('estudio_respuesta', db.from('estudio_respuesta').delete().in('participante_id', ids));
+        await borrar('estudio_participante', db.from('estudio_participante').delete().in('id', ids));
+      }
+    }
+
     // Reservas de llamada: se relacionan por email, no por id de usuario.
     if (user?.email) {
       await borrar('bookings', db.from('bookings').delete().eq('email', user.email));

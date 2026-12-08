@@ -14,6 +14,7 @@ import { Reveal } from "../../components/global/Reveal";
 import { useCursosData } from "../../data/cursosApi";
 import { usePrecargarImagenes } from "../../hooks/usePrecargarImagenes";
 import { astrologiaBg, astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { useRutaCursosAstro, conRuta } from "../../hooks/useRutaCursosAstro";
 import { useT } from "../../i18n";
 
 // Contenido del popup «¿Qué es esto?» (botón flotante, encima del de la
@@ -56,6 +57,7 @@ const sinAcentos = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").tri
 export default function MetodoAstrologiaCursos() {
   const t = useT();
   const navigate = useNavigate();
+  const rutaCursos = useRutaCursosAstro();
   const { cursosData, loading } = useCursosData();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -95,9 +97,11 @@ export default function MetodoAstrologiaCursos() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 19, total: 19 }}
+              step={rutaCursos ? undefined : { current: 19, total: 19 }}
               mb={0}
-              prev={{ label: `← ${t("metodo.astro.paso.sintesis")}`, onClick: () => navigate("/metodo/astrologia/sintesis") }}
+              prev={rutaCursos
+                ? { label: `← ${t("metodo.astro.paso.explicacion")}`, onClick: () => navigate(conRuta("/metodo/astrologia/explicacion", true)) }
+                : { label: `← ${t("metodo.astro.paso.sintesis")}`, onClick: () => navigate("/metodo/astrologia/sintesis") }}
             />
           </Reveal>
 
@@ -190,7 +194,7 @@ export default function MetodoAstrologiaCursos() {
 
       <BotonCompania color={astrologiaTxt} bgColor={astrologiaBg} disciplinaNom={astrologiaNom}
                      llamadaTitulo={t("metodo.astro.reservaLlamada")} queEsEsto={QUE_ES_ESTO} />
-      <IndiceAstrologia />
+      {!rutaCursos && <IndiceAstrologia />}
       <SiteFooter />
     </Box>
   );

@@ -120,6 +120,7 @@ create table if not exists public.bookings (
   email text not null,
   tema text,
   created_at timestamptz default now(),
+  aviso_enviado boolean not null default true,
   primary key (id)
 );
 

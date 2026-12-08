@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import * as nodemailer from 'nodemailer';
+import { webParaCorreos } from './enlaces-web';
 import { marcoMarmol, conFirma, TINTA_MARMOL, webParaImagenes } from './marco-marmol';
 
 // Destinatario de las solicitudes de carta astral (lecturas de /metodo/astrologia).
@@ -7,14 +8,8 @@ import { marcoMarmol, conFirma, TINTA_MARMOL, webParaImagenes } from './marco-ma
 // como último recurso si la variable no estuviera configurada.
 const CARTA_ASTRAL_FALLBACK = 'mariaa.escribano.arce@gmail.com';
 
-// La web, para los enlaces de los correos. Lo normal es que venga de
-// FRONTEND_URL; esto es el respaldo por si esa variable faltara.
-//
-// El respaldo es el dominio de VERDAD y no `localhost`, que es lo que había: un
-// correo con enlaces a localhost no lo puede abrir nadie, y el fallo no se ve
-// hasta que a alguien le llega. Al cambiar de dominio, cámbialo aquí también
-// (ver la lista de sitios en index.html).
-const WEB = 'https://mariaescribano.onrender.com';
+// La web de los enlaces de los correos sale de webParaCorreos() (enlaces-web.ts): nunca localhost.
+// Al cambiar de dominio, cámbialo en WEB_PUBLICA_CORREOS (ver la lista de sitios en index.html).
 
 /**
  * La letra de todos los correos.
@@ -314,10 +309,8 @@ export class MailService {
 
   /** La web, para los enlaces de los correos. */
   private get frontendUrl(): string {
-    const url = (process.env.EMAIL_LINKS_URL || process.env.FRONTEND_URL || '').trim();
-    if (url) return url.replace(/\/+$/, '');
-    console.warn(`[MailService] FRONTEND_URL no configurado — los enlaces de los correos van a ${WEB}.`);
-    return WEB;
+    // Nunca localhost: ver webParaCorreos.
+    return webParaCorreos();
   }
 
   /** Dirección donde se guarda copia de lo que se manda (NOTIFY_EMAIL). */

@@ -56,7 +56,11 @@ const SiteHeader = ({ variant }: SiteHeaderProps) => {
     // un paso: ni se recuerda para «Continuar» ni cuenta como página vista.
     const esPuertaDelComic = location.pathname.toLowerCase().replace(/\/+$/, "") === "/metodo/astrologia";
     if (location.pathname.toLowerCase().startsWith("/metodo/") && !esPuertaDelComic) {
-      try { localStorage.setItem("ultimoRecorrido", location.pathname + location.search); } catch { /* noop */ }
+      // Con el id de la cuenta: «Continuar» es de cada persona, no del navegador.
+      try {
+        localStorage.setItem("ultimoRecorrido", location.pathname + location.search);
+        localStorage.setItem("ultimoRecorridoUser", localStorage.getItem("userId") ?? "");
+      } catch { /* noop */ }
     }
   }, [location.pathname, location.search]);
 

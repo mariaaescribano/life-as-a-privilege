@@ -65,7 +65,7 @@ export default function HomeDisciplinas() {
               {/* Su foto de fondo, tal cual (sin velo): la de cada disciplina, o el cielo estrellado en Astrología. */}
               {hasDisciplinaBg(d.name) && <DisciplinaBgLayer nom={d.name} borderRadius="2xl" talCual />}
               <Box position="relative" zIndex={1} display="flex" alignItems="center" justifyContent="center">{d.renderIcon("52px")}</Box>
-              <Text position="relative" zIndex={1} color={d.txt} fontWeight="700" fontSize={{ base: "lg", md: "2xl" }} letterSpacing="0.05em" lineHeight="1.15" textAlign="center" noOfLines={1}>
+              <Text position="relative" zIndex={1} color={d.txt} fontWeight="700" fontSize={{ base: "lg", md: "2xl" }} letterSpacing="0.05em" lineHeight="1.4" pb="0.1em" textAlign="center" noOfLines={1}>
                 {nombreDisciplina(d.name)}
               </Text>
             </Flex>

@@ -120,6 +120,7 @@ const MetodoAstrologia = lazyConMetodo(() => import("./app/metodo/MetodoAstrolog
 // títulos del recorrido (`metodo.*`), por eso lleva el diccionario del recorrido.
 import { CaminoCargando } from "./components/metodo/CaminoCargando";
 const CaminoPagina = lazyConMetodo(() => import("./app/metodo/CaminoPagina"));
+const CaminoAstrologiaCursos = lazyConMetodo(() => import("./app/metodo/CaminoAstrologiaCursos"));
 // (camino reducido, nov-2026) const MetodoAstrologiaCartaAstral = lazyConMetodo(() => import("./app/metodo/MetodoAstrologiaCartaAstral"));
 // (camino reducido, nov-2026) const MetodoAstrologiaPlanetas = lazyConMetodo(() => import("./app/metodo/MetodoAstrologiaPlanetas"));
 // (camino reducido, nov-2026) const MetodoAstrologiaProfundizar = lazyConMetodo(() => import("./app/metodo/MetodoAstrologiaProfundizar"));
@@ -507,6 +508,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
           Ruta corta porque va impresa: /d/cabala, /d/nutricion, … */}
       {/* APARCADO: <Route path="/d/:disciplina" element={<PresentacionDisciplina />} /> */}
       <Route path="/checkoutMetodo" element={<CheckoutMetodo />} />
+      <Route path="/camino/astrologia-cursos" element={<PrivateRoute><Suspense fallback={<CaminoCargando />}><CaminoAstrologiaCursos /></Suspense></PrivateRoute>} />
       <Route path="/camino/:disciplina" element={<PrivateRoute><Suspense fallback={<CaminoCargando />}><CaminoPagina /></Suspense></PrivateRoute>} />
       <Route path="/metodo/astrologia" element={<PrivateRoute><MetodoAstrologia /></PrivateRoute>} />
       {/* «Lo primero de tu carta» vive ahora DENTRO de /metodo/astrologia (una

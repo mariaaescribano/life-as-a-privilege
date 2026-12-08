@@ -288,9 +288,16 @@ function TimelineDesktop({
   const iconSize = { base: "39px", md: "39px", lg: "52px", xl: "56px" };
 
   return (
-    <Flex direction="column" align="center" w="100%" gap={{ base: 6, md: 7 }}>
+    <Flex align="center" w="100%" gap={{ md: 3, lg: 5 }}>
+      {/* Flecha de la izquierda: a un lado de la fila, a la altura de los círculos. */}
+      {totalPaginas > 1 && (
+        <Box flexShrink={0}>
+          <FlechaNav dir="izq" tinta={tinta} bg={bg} disabled={cargando || paginaSeg === 0}
+                     onClick={() => irAPagina(paginaSeg - 1)} />
+        </Box>
+      )}
       {/* Fila de círculos con su línea. py deja hueco para las etiquetas. */}
-      <Box w="100%" position="relative" py={{ md: "96px", lg: "104px" }}>
+      <Box flex="1" minW={0} position="relative" py={{ md: "96px", lg: "104px" }}>
         {/* Mientras llegan las fotos de la tanda siguiente, en el hueco de la
             fila solo está la espera de Cultura: ni los círculos nuevos, ni la
             línea, ni las etiquetas. */}
@@ -413,21 +420,18 @@ function TimelineDesktop({
         )}
       </Box>
 
-      {/* Flechas de paginación, centradas debajo de la línea. Apagadas mientras
-          se cargan las fotos: si no, se podrían encolar tandas. */}
+      {/* Flecha de la derecha. Apagadas las dos mientras se cargan las fotos: si no, se podrían encolar tandas. */}
       {totalPaginas > 1 && (
-        <Flex align="center" justify="center" gap={{ base: 5, md: 6 }}>
-          <FlechaNav dir="izq" tinta={tinta} bg={bg} disabled={cargando || paginaSeg === 0}
-                     onClick={() => irAPagina(paginaSeg - 1)} />
+        <Box flexShrink={0}>
           <FlechaNav dir="der" tinta={tinta} bg={bg} disabled={cargando || paginaSeg >= totalPaginas - 1}
                      onClick={() => irAPagina(paginaSeg + 1)} />
-        </Flex>
+        </Box>
       )}
     </Flex>
   );
 }
 
-// ── Vista MÓVIL: lista vertical (círculo izq + título der) con scroll infinito ─
+// ── Vista MÓVIL: lista vertical en zigzag (foto a la derecha, la de abajo a la izquierda…) con scroll infinito ─
 function TimelineMovil({
   hitos,
   tinta,
@@ -490,14 +494,16 @@ function TimelineMovil({
           // `role="group"`: el filo y el halo del círculo se encienden al pasar
           // el puntero, igual que en la vista de escritorio.
           role="group"
+          // Zigzag: la foto sale por la derecha en la primera, por la izquierda en la de abajo, y así.
+          direction={i % 2 === 0 ? "row-reverse" : "row"}
           align="center"
           gap={4}
           w="100%"
-          textAlign="left"
+          textAlign={i % 2 === 0 ? "right" : "left"}
           borderRadius="2xl"
           p={2.5}
           transition="all 0.2s ease"
-          _hover={{ bg: `${tinta}12`, transform: "translateX(4px)" }}
+          _hover={{ bg: `${tinta}12`, transform: i % 2 === 0 ? "translateX(-4px)" : "translateX(4px)" }}
           _active={{ transform: "scale(0.99)" }}
           style={{ animation: `filaCulturaIn 0.5s ease ${(i % POR_PAGINA) * 0.09}s backwards` }}
         >

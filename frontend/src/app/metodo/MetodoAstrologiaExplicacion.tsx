@@ -16,6 +16,7 @@ import { BotonLeido } from "../../components/metodo/BotonLeido";
 import { esMariaMirando } from "../../api/persona";
 import { esSoloLectura } from "../../api/sesion";
 import { astrologiaBg, astrologiaNom, astrologiaTxt, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { useRutaCursosAstro, conRuta } from "../../hooks/useRutaCursosAstro";
 import { useIdioma, useT } from "../../i18n";
 import type { ClaveTexto } from "../../i18n";
 
@@ -35,6 +36,7 @@ export default function MetodoAstrologiaExplicacion() {
   const t = useT();
   useIdioma();
   const navigate = useNavigate();
+  const rutaCursos = useRutaCursosAstro();
   const secciones = useMemo(() => seccionesAstro(), []);
   const [abierto, setAbierto] = useState<{ sec: SeccionAstro; i: number } | null>(null);
   const { bloqueada, cargado } = useAstrologiaProgreso();
@@ -45,7 +47,7 @@ export default function MetodoAstrologiaExplicacion() {
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, []);
 
   // «Siguiente» cerrado hasta que María abra el paso 4 (ella entra siempre).
-  const siguienteCerrado = !esMariaMirando() && cargado && bloqueada(4);
+  const siguienteCerrado = !rutaCursos && !esMariaMirando() && cargado && bloqueada(4);
 
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg="#F0DCC0" fontFamily="'EB Garamond', serif">
@@ -60,12 +62,12 @@ export default function MetodoAstrologiaExplicacion() {
               bgColor={`${astrologiaBg}dd`}
               color={astrologiaTxt}
               space
-              step={{ current: 3, total: 18 }}
+              step={rutaCursos ? undefined : { current: 3, total: 18 }}
               mb={0}
-              prev={{ label: `← ${t("metodo.astro.paso.historia")}`, onClick: () => navigate("/metodo/astrologia/historia") }}
+              prev={{ label: `← ${t("metodo.astro.paso.historia")}`, onClick: () => navigate(conRuta("/metodo/astrologia/historia", rutaCursos)) }}
               next={{
-                label: `${t("metodo.astro.paso.introduccion")} →`,
-                onClick: () => navigate("/metodo/astrologia/introduccion"),
+                label: `${t(rutaCursos ? "metodo.astro.paso.cursos" : "metodo.astro.paso.introduccion")} →`,
+                onClick: () => navigate(rutaCursos ? conRuta("/metodo/astrologia/cursos", true) : "/metodo/astrologia/introduccion"),
                 disabled: siguienteCerrado,
               }}
             />
@@ -144,7 +146,7 @@ export default function MetodoAstrologiaExplicacion() {
         onComplete={() => setAbierto(null)}
       />
 
-      <IndiceAstrologia />
+      {!rutaCursos && <IndiceAstrologia />}
       <SiteFooter />
     </Box>
   );
