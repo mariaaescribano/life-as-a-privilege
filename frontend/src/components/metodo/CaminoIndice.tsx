@@ -2,8 +2,8 @@
 // EL ÍNDICE de un curso: lo que se ve antes de entrar al cómic inicial.
 //
 // Una sola columna, serena: cada página es una línea con su número, su título
-// y, a la derecha, su estado (candado si aún está cerrada, tick si ya la has
-// visto). Sin fotos, sin cajas, sin flechas ni halos: letra chocolate sobre el
+// y, a la derecha, su estado (candado si aún está cerrada). Sin ticks de «visto»:
+// no se guarda lo que ha visto la persona. Sin fotos, sin cajas, sin flechas ni halos: letra chocolate sobre el
 // fondo de la página y una raya finísima entre línea y línea. Arriba, la
 // casilla EMPEZAR; la barra de avance la pone la página que lo contiene.
 //
@@ -39,12 +39,6 @@ const Candado = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={TINTA} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
     <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-  </svg>
-);
-
-const Tick = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={TINTA} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 );
 
@@ -108,7 +102,7 @@ function Fila({ paso, actual, entraAunCerrado, admin, seccion, onIr, retraso }: 
             {paso.titulo}
           </Text>
           <Flex flexShrink={0} w="20px" justify="center">
-            {cerrado ? <Candado /> : paso.visto ? <Tick /> : null}
+            {cerrado ? <Candado /> : null}
           </Flex>
         </Box>
         {puedeAbrir && (

@@ -15,7 +15,6 @@
 //     «Abrir hasta aquí» en cada caja cerrada. La persona NUNCA ve esto.
 // ─────────────────────────────────────────────────────────────────────────────
 import { glowHeaderDisciplina } from "./MetodoStepHeader";
-import { MarcaLeido } from "./MarcaLeido";
 import React, { useState } from "react";
 import { Box, Flex, Text, useBreakpointValue } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -37,8 +36,6 @@ export interface PasoCamino {
   accion?: () => void;
   /** La casilla inicial (START): no es un paso, solo lleva al primero. */
   inicio?: boolean;
-  /** La persona ya ha pasado por esta página: tick arriba a la derecha. */
-  visto?: boolean;
 }
 
 export interface SeccionCamino {
@@ -278,12 +275,6 @@ function Caja({
       {cerrado && (
         <Box position="absolute" top="12px" {...(numeroEnEsquina ? { left: "12px" } : { right: "12px" })} zIndex={2} style={{ filter: `drop-shadow(0 0 4px ${bg})` }}>
           <Candado color={txt} />
-        </Box>
-      )}
-      {/* Visto: el tick va en el mismo sitio que el candado. */}
-      {!cerrado && paso.visto && !paso.inicio && !paso.accion && (
-        <Box position="absolute" top="10px" {...(numeroEnEsquina ? { left: "10px" } : { right: "10px" })} zIndex={2}>
-          <MarcaLeido tinta={txt} bg={bg} inline transparente />
         </Box>
       )}
     </Box>

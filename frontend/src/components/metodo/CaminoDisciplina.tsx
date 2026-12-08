@@ -16,8 +16,7 @@ import { useNavigate } from "react-router-dom";
 import { useIdioma, useT, type ClaveTexto } from "../../i18n";
 import { API_URL } from "../../GlobalVariables";
 import { disciplinaByKey } from "../../data/adminDisciplinas";
-import { CAMINO, rutaVista, type CaminoKey } from "../../data/camino";
-import { useCaminoVistos } from "../../hooks/useCaminoVistos";
+import { CAMINO, type CaminoKey } from "../../data/camino";
 import { useAstrologiaProgreso } from "../../hooks/useAstrologiaProgreso";
 import { usePasoMax } from "../../hooks/usePasoMax";
 import { flushSaves } from "../../utils/flushSaves";
@@ -169,14 +168,13 @@ function usarDatos(clave: CaminoKey, userId: string | undefined): DatosCamino {
 export default function CaminoDisciplina({ clave, userId, esAdmin = false, onCargando, mostrar = true }: Props) {
   const navigate = useNavigate();
   const datos = usarDatos(clave, userId);
-  const vistas = useCaminoVistos(clave, userId);
   const [celulasAbierto, setCelulasAbierto] = useState(false);
   const t = useT();
   const secciones = datos.secciones.map((s, si, todas) => ({
     ...s,
     // Todo abierto: la persona entra a donde quiera (sin candados por orden).
     pasos: [
-      ...s.pasos.map((p) => ({ ...p, bloqueado: false, visto: clave !== "cabala" && vistas.has(rutaVista(p.ruta)) })),
+      ...s.pasos.map((p) => ({ ...p, bloqueado: false})),
       // Fisiología: «Nuestras células» (el popup) es la última caja del camino.
       ...(clave === "fisiologia" && si === todas.length - 1
         ? [{ n: s.pasos.length + 1, titulo: t("fisioPortada.boton"), ruta: "", bloqueado: false, accion: () => setCelulasAbierto(true) } as PasoCamino]
