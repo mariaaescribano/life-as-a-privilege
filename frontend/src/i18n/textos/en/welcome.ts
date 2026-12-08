@@ -15,14 +15,14 @@ export const welcome = {
   "welcome.modal.iniciarSesion": "Log in →",
 
   // ── Card taglines ──────────────────────────────────────────────────────
-  "welcome.lema.astrologia": "Give your tendencies another meaning.",
-  "welcome.lema.psicologia": "Understand your story and its mark.",
+  "welcome.lema.astrologia": "The manifestation of your essence.",
+  "welcome.lema.psicologia": "Understand your story and its influence.",
   "welcome.lema.hinduismo": "Explore your personal constitution.",
-  "welcome.lema.medicinaChina": "Connect balance and well-being.",
+  "welcome.lema.medicinaChina": "Reconnect with your balance.",
   "welcome.lema.fisiologia": "Understand your body to care for yourself.",
   "welcome.lema.nutricion": "Discover how food becomes your body.",
-  "welcome.lema.cabala": "Explore a system of interpretation.",
-  "welcome.lema.cultura": "Discover how history shaped us.",
+  "welcome.lema.cabala": "The structure of the human soul.",
+  "welcome.lema.cultura": "Value your reality by learning philosophy and history.",
 
   // ── Modal description for each discipline ──────────────────────────────
   "welcome.desc.astrologia":

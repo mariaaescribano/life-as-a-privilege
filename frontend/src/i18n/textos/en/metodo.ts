@@ -411,7 +411,7 @@ export const metodo = {
   "metodo.gate.ayurveda.intro1":
     "Ayurveda teaches that each person is born with a unique constitution — their dosha — and that health is the balance of that nature.",
   "metodo.gate.ayurveda.intro2":
-    "This third stage of The Map is about recognizing your constitution, understanding your imbalances and learning to live in harmony with yourself.",
+    "This third stage of The Map is about recognising your constitution, understanding your imbalances and learning to live in harmony with yourself.",
   "metodo.gate.ayurveda.aviso1":
     "Ayurveda is an ancient body of self-knowledge, not a substitute for medicine.",
   "metodo.gate.ayurveda.aviso2":

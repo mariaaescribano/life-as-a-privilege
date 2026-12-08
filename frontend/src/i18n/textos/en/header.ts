@@ -2,7 +2,7 @@ export const header = {
   "header.marca": "MARÍA ESCRIBANO",
   "header.con": "with",
   "header.mapa": "The Map",
-  "header.asesoria": "Accompaniment",
+  "header.asesoria": "Guidance",
   "header.psicologia": "Self-knowledge",
   "header.cuerpo": "Body",
   "header.filosofia": "Philosophy",
