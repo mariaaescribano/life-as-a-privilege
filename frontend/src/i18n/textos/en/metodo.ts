@@ -1047,7 +1047,6 @@ export const metodo = {
   "metodo.psico.anadir": "+ Add",
   "metodo.psico.hacerCierre": "Do the closing",
   "metodo.psico.estoyMejor": "I feel better",
-  "metodo.psico.narra": "Tell it",
   "metodo.psico.desdeElPrincipio": "Play it again from the start",
   "metodo.psico.progresoAudio": "Audio progress",
   "metodo.psico.volumen": "Volume",

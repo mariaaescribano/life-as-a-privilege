@@ -124,7 +124,7 @@ export default function MetodoPsicologiaHeridasLista() {
             mb={0}
             boxShadow={glowHeader}
             prev={{ label: `← ${t("metodo.psico.paso.heridas")}`, onClick: async () => { await flushSaves(); navigate(`/metodo/psicologia/${exp.id}/huellas-nudos`); } }}
-            next={{ label: `${t("metodo.psico.narra")} →`, onClick: async () => { await flushSaves(); setComicOpen(true); } }}
+            next={{ label: `${t("metodo.psico.tusRelaciones")} →`, onClick: async () => { await flushSaves(); setComicOpen(true); } }}
           />
           </Reveal>
 
@@ -158,7 +158,7 @@ export default function MetodoPsicologiaHeridasLista() {
 
       <AyudaRecorrido pagina="heridas" />
 
-      {/* Cómic «Narrar» — se muestra entre Tus heridas y Narra: ya tiene sus
+      {/* Cómic «Narrar» — se muestra entre Tus heridas y Tus relaciones: ya tiene sus
           heridas con nombre, y aquí se explica por qué contarlas cambia algo
           aunque no cambie los hechos. Al terminarlo (o pulsar «Continuar →»)
           avanza a /relaciones-lista. */}

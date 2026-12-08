@@ -163,7 +163,7 @@ export default function MetodoPsicologiaAce() {
               boxShadow={glowHeader}
               prev={{ label: `← ${t("metodo.psico.paso.problemas")}`, onClick: () => navigate(`/metodo/psicologia/${exp.id}/problema`) }}
               next={{
-                label: `${t("metodo.psico.paso.aceResultado")} →`,
+                label: `${t("metodo.psico.paso.resultadoAce")} →`,
                 onClick: () => setComicOpen(true),
               }}
             />
