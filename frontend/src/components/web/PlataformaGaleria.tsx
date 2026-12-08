@@ -49,21 +49,23 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
           <Flex
             mt={{ base: 8, md: 12 }}
             direction={{ base: "column", md: "row" }}
-            align={{ base: "stretch", md: "flex-start" }}
+            align="stretch"
             gap={{ base: 5, md: 8 }}
           >
             {/* La foto grande: cambia con un fundido al elegir otra (o de disciplina) */}
             <Reveal inView direction="right" distance={30} duration={1} flex={{ base: "none", md: "1.6" }} minW={0}>
               <Box position="relative">
                 <Box position="absolute" inset="-9px" borderRadius="22px" border={`1px solid ${BEIGE}66`} pointerEvents="none" />
-                <Box borderRadius="14px" overflow="hidden" border={`1.5px solid ${BEIGE}`} position="relative" bg={d.bg}>
+                {/* Marco de tamaño fijo: las fotos tienen proporciones distintas y la caja no debe saltar al cambiar. */}
+                <Box borderRadius="14px" overflow="hidden" border={`1.5px solid ${BEIGE}`} position="relative" bg="#2b1407" sx={{ aspectRatio: "16 / 10" }}>
                   {actual ? (
                     <Image
                       key={actual.src}
                       src={actual.src}
                       alt={actual.alt}
                       w="100%"
-                      h="auto"
+                      h="100%"
+                      objectFit="contain"
                       display="block"
                       sx={{
                         "@keyframes platCambia": { from: { opacity: 0, transform: "scale(1.02)" }, to: { opacity: 1, transform: "none" } },
@@ -73,7 +75,7 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
                     />
                   ) : (
                     // Sin fotos todavía: el fondo de la disciplina con su icono.
-                    <Flex key={d.key} position="relative" align="center" justify="center" sx={{ aspectRatio: "4 / 3" }}>
+                    <Flex key={d.key} position="absolute" inset={0} align="center" justify="center">
                       <DisciplinaBgLayer nom={d.nom} borderRadius="14px" />
                       <Box position="relative" zIndex={1} display="flex"><d.Icon size="96px" /></Box>
                     </Flex>
@@ -83,8 +85,25 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
             </Reveal>
 
             {/* Las miniaturas de esa disciplina, ordenadas a la derecha */}
-            <Reveal inView direction="left" distance={30} duration={1} delay={0.15} flex="1" minW={0}>
-              <SimpleGrid columns={{ base: 3, md: 2 }} spacing={{ base: 3, md: 4 }}>
+            {/* En escritorio la columna mide lo mismo que la foto grande y las miniaturas se desplazan dentro. */}
+            <Reveal inView direction="left" distance={30} duration={1} delay={0.15} flex="1" minW={0} position="relative">
+              <SimpleGrid
+                columns={{ base: 3, md: 2 }}
+                spacing={{ base: 3, md: 4 }}
+                alignContent="start"
+                autoRows="max-content"
+                position={{ base: "static", md: "absolute" }}
+                inset={{ md: 0 }}
+                overflowY={{ md: "auto" }}
+                p={{ md: "2px" }}
+                pr={{ md: 3 }}
+                sx={{
+                  scrollbarWidth: "thin",
+                  scrollbarColor: `${BEIGE}66 transparent`,
+                  "&::-webkit-scrollbar": { width: "5px" },
+                  "&::-webkit-scrollbar-thumb": { background: `${BEIGE}66`, borderRadius: "9999px" },
+                }}
+              >
                 {fotos.map((f, i) => {
                   const on = i === sel;
                   return (
@@ -103,7 +122,7 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
                       _hover={{ opacity: 1, transform: "translateY(-2px)" }}
                       _focusVisible={focoBlanco}
                     >
-                      <Image src={f.src} alt="" w="100%" display="block" loading="lazy" />
+                      <Image src={f.src} alt="" w="100%" h="auto" display="block" loading="lazy" sx={{ aspectRatio: "16 / 10" }} objectFit="cover" />
                     </Box>
                   );
                 })}

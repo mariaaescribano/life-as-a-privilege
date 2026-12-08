@@ -116,7 +116,7 @@ export default function LineaDeVida() {
   return (
     <Box minH="100vh" display="flex" flexDirection="column" bg={BEIGE} fontFamily="'EB Garamond', serif" color={T}>
       <SiteHeader variant="private" />
-      <Flex flex="1" direction="column" align="center" px={{ base: 4, md: 10 }} pt={{ base: 8, md: 12 }} pb={{ base: 10, md: 14 }}>
+      <Flex flex="1" direction="column" align="center" px={{ base: 4, md: 10 }} pt={{ base: 8, md: 12 }} pb={{ base: "70vh", md: "85vh" }}>
         <Box w="100%" maxW="1180px">
           {/* El header, con el mármol de Autoconocimiento y el título «Línea de Vida». */}
           <Reveal direction="down" distance={18} duration={0.7} w="100%" maxW="850px" mx="auto">
@@ -174,14 +174,15 @@ export default function LineaDeVida() {
                                 h={{ base: "54px", md: "66px" }}
                                 borderRadius="full"
                                 border={`1.5px solid ${T}`}
-                                bg={lleno ? T : BEIGE}
-                                color={lleno ? BEIGE : T}
+                                // Cristal: transparente con blur (el mármol se adivina detrás). Los años con apuntes, algo más cargados.
+                                bg={lleno ? `${T}2e` : `${BEIGE}1f`}
+                                color={T}
+                                sx={{ backdropFilter: "blur(7px)", WebkitBackdropFilter: "blur(7px)", fontVariantNumeric: "lining-nums" }}
                                 boxShadow={lleno ? glowHeader(T) : "none"}
                                 fontSize={{ base: "md", md: "xl" }}
                                 fontWeight="700"
                                 letterSpacing="0.02em"
                                 lineHeight="1"
-                                sx={{ fontVariantNumeric: "lining-nums" }}
                                 transition="transform 0.3s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s ease"
                                 _groupHover={{ transform: "scale(1.1)", boxShadow: glowHeader(T) }}
                               >
@@ -223,7 +224,8 @@ export default function LineaDeVida() {
 
       <Modal isOpen={abierto !== null} onClose={cerrar} isCentered size="lg" scrollBehavior="inside">
         <ModalOverlay bg="rgba(59,36,24,0.45)" />
-        <ModalContent bg={BEIGE} color={T} border={`1.5px solid ${T}`} borderRadius="3xl" boxShadow={glowHeader(T)} mx={4} fontFamily="'EB Garamond', serif">
+        <ModalContent bg={neuropsicologiaBg} backgroundImage={`url('${MARMOL}')`} backgroundSize="cover" backgroundPosition="center"
+                      color={T} border={`1.5px solid ${T}`} borderRadius="3xl" boxShadow={glowHeader(T)} mx={4} fontFamily="'EB Garamond', serif">
           <ModalHeader fontSize={{ base: "2xl", md: "3xl" }} fontWeight="700" textAlign="center" pt={8} pb={3}>
             {abierto !== null && tituloDe(abierto)}
           </ModalHeader>
@@ -235,13 +237,17 @@ export default function LineaDeVida() {
               onChange={(e) => setNuevo(e.target.value)}
               rows={3}
               placeholder={t("lineaVida.escribe")}
-              bg="transparent"
-              border={`1.5px solid ${T}66`}
+              // Cristal: translúcido con blur sobre el mármol. Borde y foco siempre chocolate (nada de turquesa).
+              bg={`${BEIGE}40`}
+              sx={{ backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
+              border={`1.5px solid ${T}88`}
               borderRadius="2xl"
               fontSize="lg"
               color={T}
               _placeholder={{ color: `${T}99`, fontStyle: "italic" }}
+              _hover={{ borderColor: T }}
               _focus={{ borderColor: T, boxShadow: "none" }}
+              _focusVisible={{ borderColor: T, boxShadow: "none" }}
             />
             <Flex justify="flex-end" mt={3}>
               <Pildora onClick={anadir} disabled={guardando || !nuevo.trim()}>
