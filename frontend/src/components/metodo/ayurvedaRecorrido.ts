@@ -45,30 +45,18 @@ export const AYURVEDA_DOSHA_TOTAL = ayurvedaDoshaIndice().length;
 
 // ─────────────────────────────────────────────────────────────────────────
 // ALCANZABILIDAD · «hasta dónde puede llegar» el usuario dentro del submapa de
-// un dosha. Replica el gate `!guardado` de cada página (el dato ya persistido
-// de su sección, keyed por dosha). Los pasos sin requisito devuelven true.
+// un dosha. Antes replicaba el gate `!guardado` de cada página; desde dic-2026 ya no hay
+// requisitos y todo el submapa es alcanzable.
 //
-// ⚠️ Si cambias el gate del botón «siguiente» de una página, cámbialo aquí.
+// ⚠️ Si vuelves a poner un gate en el botón «siguiente» de una página, ponlo también aquí.
 // ─────────────────────────────────────────────────────────────────────────
 type AyurvedaData = Record<string, any>;
 
-const tieneContenido = (v: unknown): boolean =>
-  typeof v === "string" ? v.trim().length > 0 : Array.isArray(v) ? v.length > 0 : false;
-
 /** Gate para avanzar MÁS ALLÁ del paso `n` (1-based) del submapa del dosha. */
-export function puedeAvanzarAyurveda(data: AyurvedaData, dosha: string, n: number): boolean {
-  const sec = (k: string): AyurvedaData => (data?.[k]?.[dosha] || {});
-  switch (n) {
-    case 1: return tieneContenido(sec("doshaIntro").cambio);            // Naturaleza
-    case 2: return tieneContenido(sec("doshaDescubre").reflexion);      // Descúbrete
-    case 3: return tieneContenido(sec("doshaCuerpo").reflexion);        // Cuerpo
-    case 4: return tieneContenido(sec("doshaDesequilibrio").reflexion); // Equilibrio
-    // Estilo de Vida guarda su reflexión/compromiso bajo la sección doshaCuidarte.
-    case 6: return tieneContenido(sec("doshaCuidarte").reflexion) || tieneContenido(sec("doshaCuidarte").compromiso);
-    case 7: return tieneContenido(sec("doshaDia").bloques);             // Tu día
-    // 5 (Alimentación) y 8 (Tu mapa) no piden nada.
-    default: return true;
-  }
+export function puedeAvanzarAyurveda(_data: AyurvedaData, _dosha: string, _n: number): boolean {
+  // (dic-2026) El camino de cada doṣha se abre cuando la persona quiera: ningún paso pide haber
+  // rellenado ni guardado nada. Se conserva la función para no tocar a quien la llama.
+  return true;
 }
 
 /** Paso máximo ALCANZABLE (1-based) del submapa de un dosha. */

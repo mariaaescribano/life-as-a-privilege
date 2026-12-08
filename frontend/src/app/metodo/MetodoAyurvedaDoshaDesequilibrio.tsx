@@ -82,11 +82,11 @@ function CheckRow({ label, checked, onToggle, color }: { label: string; checked:
       py={{ base: 3, md: 3.5 }}
       borderRadius="xl"
       bg={checked ? `${color}24` : "rgba(255,251,243,0.4)"}
-      border={`1.5px solid ${checked ? color : `${TINTA}2a`}`}
+      border={`1.5px solid ${TINTA}`}
       cursor="pointer"
       transition="all 0.16s"
       sx={{ backdropFilter: "blur(4px)" }}
-      _hover={{ bg: checked ? `${color}30` : "rgba(255,251,243,0.6)", borderColor: `${color}99` }}
+      _hover={{ bg: checked ? `${color}30` : "rgba(255,251,243,0.6)", borderColor: TINTA }}
     >
       <Box
         w="22px" h="22px" flexShrink={0} borderRadius="6px"
@@ -180,11 +180,9 @@ export default function MetodoAyurvedaDoshaDesequilibrio() {
     setGuardado(reflexion.trim().length > 0);
   };
 
-  const irSiguiente = () => {
-    if (!guardado) {
-      reflexionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+  // Se puede seguir sin escribir nada (dic-2026). Si hay algo escrito sin guardar, se guarda antes de pasar.
+  const irSiguiente = async () => {
+    if (reflexion.trim()) await persist(reflexion);
     navigate(`/metodo/ayurveda/dosha/${doshaKey}/cuidarte`);
   };
 
@@ -249,7 +247,7 @@ export default function MetodoAyurvedaDoshaDesequilibrio() {
             mb={0}
             prev={{ label: "← Cuerpo", onClick: () => { void persist(reflexion); navigate(`/metodo/ayurveda/dosha/${doshaKey}/cuerpo`); } }}
             extra={ilustracionesBtn}
-            next={{ label: `${t("metodo.ayur.paso.cuidarte")} →`, onClick: irSiguiente, disabled: !guardado, disabledTooltip: t("metodo.ayur.guardaReflexionCorto") }}
+            next={{ label: `${t("metodo.ayur.paso.cuidarte")} →`, onClick: irSiguiente }}
           />
           </Reveal>
 
@@ -304,7 +302,7 @@ export default function MetodoAyurvedaDoshaDesequilibrio() {
                     py={{ base: 3.5, md: 4 }}
                     borderRadius="xl"
                     bg={activo ? `${meta.color}26` : "rgba(255,251,243,0.35)"}
-                    border={`1.5px solid ${activo ? meta.color : `${TINTA}22`}`}
+                    border={`1.5px solid ${TINTA}`}
                     boxShadow={activo ? `0 0 16px ${meta.color}55` : "none"}
                     opacity={activo ? 1 : 0.7}
                     transition="all 0.2s"
@@ -434,21 +432,16 @@ export default function MetodoAyurvedaDoshaDesequilibrio() {
                 onClick={irSiguiente}
                 mt={1}
                 px={{ base: 10, md: 14 }} py={{ base: 3, md: 3.5 }} borderRadius="full"
-                bg={guardado ? meta.color : `${meta.color}55`} color="#fff"
+                bg={meta.color} color="#fff"
                 fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "xl", md: "xl" }} letterSpacing="0.06em"
-                cursor={guardado ? "pointer" : "not-allowed"} opacity={guardado ? 1 : 0.55}
-                boxShadow={guardado ? `0 0 26px ${meta.color}88` : "none"} transition="all 0.2s"
+                cursor="pointer" opacity={1}
+                boxShadow={`0 0 26px ${meta.color}88`} transition="all 0.2s"
                 style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
                 display="inline-flex" alignItems="center" gap={2.5}
-                _hover={{ transform: "translateY(-2px)", boxShadow: guardado ? `0 0 34px ${meta.color}aa` : `0 0 18px ${meta.color}55` }}
+                _hover={{ transform: "translateY(-2px)", boxShadow: `0 0 34px ${meta.color}aa` }}
               >
                 {`${t("metodo.ayur.paso.cuidarte")} →`}
               </Box>
-              {!guardado && (
-                <Text color={`${TINTA}aa`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic">
-                  {t("metodo.ayur.guardaReflexion")}
-                </Text>
-              )}
             </Flex>
           </Panel>
           </Reveal>

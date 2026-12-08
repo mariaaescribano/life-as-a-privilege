@@ -80,7 +80,7 @@ function Chip({ label, checked, onToggle, color }: { label: string; checked: boo
     <Flex
       as="button" onClick={onToggle} align="center" gap={1.5} px={3} py={1.5} borderRadius="full"
       bg={checked ? color : "rgba(255,251,243,0.6)"}
-      border={`1.5px solid ${checked ? color : `${TINTA}33`}`}
+      border={`1.5px solid ${TINTA}`}
       cursor="pointer" transition="all 0.15s" sx={{ backdropFilter: "blur(4px)" }}
       _hover={{ borderColor: color, transform: "translateY(-1px)" }}
     >
@@ -194,7 +194,7 @@ export default function MetodoAyurvedaDoshaDia() {
     }
   };
 
-  const irRecorrido = () => { if (guardado) navigate(`/metodo/ayurveda/dosha/${doshaKey}/recorrido`); };
+  const irRecorrido = () => { navigate(`/metodo/ayurveda/dosha/${doshaKey}/recorrido`); };
 
   if (loading || !doshaKey) {
     return <AyurvedaLoading />;
@@ -226,7 +226,7 @@ export default function MetodoAyurvedaDoshaDia() {
             mb={0}
             prev={{ label: "← Estilo de vida", onClick: () => navigate(`/metodo/ayurveda/dosha/${doshaKey}/estilo`) }}
             extra={ilustracionesBtn}
-            next={{ label: `${t("metodo.ayur.paso.tuMapa")} →`, onClick: irRecorrido, disabled: !guardado, disabledTooltip: "Guarda tu día para continuar." }}
+            next={{ label: `${t("metodo.ayur.paso.tuMapa")} →`, onClick: irRecorrido }}
           />
           </Reveal>
 
@@ -390,21 +390,16 @@ export default function MetodoAyurvedaDoshaDia() {
               <Box
                 as="button" onClick={irRecorrido} mt={1}
                 px={{ base: 10, md: 14 }} py={{ base: 3, md: 3.5 }} borderRadius="full"
-                bg={guardado ? meta.color : `${meta.color}55`} color="#fff"
+                bg={meta.color} color="#fff"
                 fontFamily="'EB Garamond', serif" fontWeight="700" fontSize={{ base: "xl", md: "xl" }} letterSpacing="0.06em"
-                cursor={guardado ? "pointer" : "not-allowed"} opacity={guardado ? 1 : 0.55}
-                boxShadow={guardado ? `0 0 26px ${meta.color}88` : "none"} transition="all 0.2s"
+                cursor="pointer" opacity={1}
+                boxShadow={`0 0 26px ${meta.color}88`} transition="all 0.2s"
                 style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
                 display="inline-flex" alignItems="center" gap={2.5}
-                _hover={guardado ? { transform: "translateY(-2px)", boxShadow: `0 0 34px ${meta.color}aa` } : {}}
+                _hover={{ transform: "translateY(-2px)", boxShadow: `0 0 34px ${meta.color}aa` }}
               >
                 {`${t("metodo.ayur.paso.tuMapa")} →`}
               </Box>
-              {!guardado && (
-                <Text color={`${TINTA}aa`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic">
-                  {t("metodo.ayurDia.guardaParaSeguir")}
-                </Text>
-              )}
             </Flex>
           </Panel>
           </Reveal>
@@ -436,7 +431,7 @@ export default function MetodoAyurvedaDoshaDia() {
               <Flex gap={3} mb={5} align="center" wrap="wrap">
                 <Input
                   type="time" value={draft.hora} onChange={(e) => setDraft((d) => ({ ...d, hora: e.target.value }))}
-                  w="120px" flexShrink={0} size="md" bg="rgba(255,255,255,0.65)" border={`1px solid ${TINTA}33`}
+                  w="120px" flexShrink={0} size="md" bg="rgba(255,255,255,0.65)" border={`1px solid ${TINTA}`}
                   color={TINTA} borderRadius="lg" fontFamily="'EB Garamond', serif"
                   _focus={{ borderColor: meta.color, boxShadow: `0 0 0 1px ${meta.color}55` }}
                 />
@@ -534,7 +529,7 @@ export default function MetodoAyurvedaDoshaDia() {
         <ModalOverlay bg="rgba(0,0,0,0.82)" sx={{ backdropFilter: "blur(8px)" }} />
         <ModalContent
           bg={`${ayurvedaBg}f2`}
-          border={`1px solid ${TINTA}33`}
+          border={`1px solid ${TINTA}`}
           borderRadius="2xl"
           boxShadow="0 16px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,255,255,0.12)"
           mx={{ base: 4, md: 0 }}

@@ -52,6 +52,7 @@ export function ChakraBox({
       w="100%"
       h="100%"
       borderRadius="2xl"
+      border={`1px solid ${ayurvedaTxt}`}
       cursor="pointer"
       fontFamily="'EB Garamond', serif"
       boxShadow={`${glowHeader(ayurvedaTxt)}, 0 0 22px ${c}22`}

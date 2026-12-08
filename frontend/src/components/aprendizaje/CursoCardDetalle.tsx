@@ -16,7 +16,7 @@ import { DisciplinaBgLayer, hasDisciplinaBg } from "../global/DisciplinaBgLayer"
 import { recordarOrigenCurso } from "../global/VolverAlMapa";
 import { LifeLoader } from "../metodo/comicLoaders";
 import { useIdioma, useT } from "../../i18n";
-import { neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { neuropsicologiaNom, nutricionNom, ayurvedaNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/14A7sEfdJbLm9E3gr22VG00";
 
@@ -88,7 +88,7 @@ export function CursoCardDetalle({
   );
   const tShadow = `0 1px 4px ${bgColor}, 0 0 10px ${bgColor}, 0 0 22px ${bgColor}`;
 
-  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom;
+  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom || nom === ayurvedaNom;
 
   return (
     <Flex

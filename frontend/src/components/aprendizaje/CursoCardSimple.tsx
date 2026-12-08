@@ -6,7 +6,7 @@ import { sombraTexto } from "../global/disciplinaSombras";
 import { FlechaBonita } from "../global/FlechaBonita";
 import { recordarOrigenCurso } from "../global/VolverAlMapa";
 import { glowSuave, glowSuaveHover } from "../metodo/FotoBox";
-import { neuropsicologiaNom, nutricionNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
+import { neuropsicologiaNom, nutricionNom, ayurvedaNom, FONDO_PAGINA_TURQUESA } from "../../GlobalVariables";
 
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/14A7sEfdJbLm9E3gr22VG00";
 
@@ -26,7 +26,7 @@ export function CursoCardSimple({ curso, color, bgColor, nom }: { curso: Curso; 
   };
   const sombra = sombraTexto(nom, bgColor);
   // Psicología y Alimentación: borde chocolate fino y sin halo, igual que la tarjeta de detalle.
-  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom;
+  const conBordeChoco = nom === neuropsicologiaNom || nom === nutricionNom || nom === ayurvedaNom;
 
   return (
     <Box

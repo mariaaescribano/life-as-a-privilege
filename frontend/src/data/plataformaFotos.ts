@@ -59,7 +59,26 @@ export const FOTOS_PLATAFORMA: Record<string, FotoPlataforma[]> = {
     { src: "/img/plataforma/alimentacion/21.webp", alt: "Alimentación 21" },
     { src: "/img/plataforma/alimentacion/22.webp", alt: "Alimentación 22" },
   ],
-  ayurveda: [],
+  // Ayurveda: capturas de su recorrido (el camino, los cómics, el test de los Doshas, los tres Doshas, Prāṇāyāma, los chakras y los cursos).
+  ayurveda: [
+    { src: "/img/plataforma/ayurveda/01.webp", alt: "Ayurveda 1" },
+    { src: "/img/plataforma/ayurveda/02.webp", alt: "Ayurveda 2" },
+    { src: "/img/plataforma/ayurveda/03.webp", alt: "Ayurveda 3" },
+    { src: "/img/plataforma/ayurveda/04.webp", alt: "Ayurveda 4" },
+    { src: "/img/plataforma/ayurveda/05.webp", alt: "Ayurveda 5" },
+    { src: "/img/plataforma/ayurveda/06.webp", alt: "Ayurveda 6" },
+    { src: "/img/plataforma/ayurveda/07.webp", alt: "Ayurveda 7" },
+    { src: "/img/plataforma/ayurveda/08.webp", alt: "Ayurveda 8" },
+    { src: "/img/plataforma/ayurveda/09.webp", alt: "Ayurveda 9" },
+    { src: "/img/plataforma/ayurveda/10.webp", alt: "Ayurveda 10" },
+    { src: "/img/plataforma/ayurveda/11.webp", alt: "Ayurveda 11" },
+    { src: "/img/plataforma/ayurveda/12.webp", alt: "Ayurveda 12" },
+    { src: "/img/plataforma/ayurveda/13.webp", alt: "Ayurveda 13" },
+    { src: "/img/plataforma/ayurveda/14.webp", alt: "Ayurveda 14" },
+    { src: "/img/plataforma/ayurveda/15.webp", alt: "Ayurveda 15" },
+    { src: "/img/plataforma/ayurveda/16.webp", alt: "Ayurveda 16" },
+    { src: "/img/plataforma/ayurveda/17.webp", alt: "Ayurveda 17" },
+  ],
   // Tradición Oriental: capturas de su recorrido (el camino, los cómics, los Cinco Elementos, los ciclos, la lengua, el Taoísmo, la cocina, el Qigong, los cursos y los apuntes).
   medicinachina: [
     { src: "/img/plataforma/tradicion-oriental/01.webp", alt: "Tradición Oriental 1" },

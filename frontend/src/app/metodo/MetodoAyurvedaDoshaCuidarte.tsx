@@ -98,11 +98,11 @@ function CheckRow({ label, checked, onToggle, tono }: { label: string; checked: 
       py={{ base: 2.5, md: 3 }}
       borderRadius="xl"
       bg={checked ? `${tono}24` : "rgba(255,251,243,0.4)"}
-      border={`1.5px solid ${checked ? tono : `${TINTA}2a`}`}
+      border={`1.5px solid ${TINTA}`}
       cursor="pointer"
       transition="all 0.16s"
       sx={{ backdropFilter: "blur(4px)" }}
-      _hover={{ bg: checked ? `${tono}30` : "rgba(255,251,243,0.6)", borderColor: `${tono}99` }}
+      _hover={{ bg: checked ? `${tono}30` : "rgba(255,251,243,0.6)", borderColor: TINTA }}
     >
       <Box
         w="22px" h="22px" flexShrink={0} borderRadius="6px"
@@ -379,7 +379,7 @@ export default function MetodoAyurvedaDoshaCuidarte() {
               {c.diaEjemplo.comidas.map((m, i) => (
                 <RevealItem key={i} direction="up" distance={14} duration={0.45} w="100%">
                 <Box px={{ base: 4, md: 5 }} py={{ base: 3.5, md: 4 }} borderRadius="xl"
-                     bg="rgba(255,251,243,0.4)" border={`1px solid ${meta.color}2a`} sx={{ backdropFilter: "blur(4px)" }}>
+                     bg="rgba(255,251,243,0.4)" border={`1px solid ${TINTA}`} sx={{ backdropFilter: "blur(4px)" }}>
                   <Text color={meta.color} fontWeight="700" fontSize={{ base: "md", md: "lg" }} letterSpacing="0.1em" textTransform="uppercase" mb={1.5}>
                     {m.momento}
                   </Text>

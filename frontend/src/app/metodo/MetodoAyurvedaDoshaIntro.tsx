@@ -76,11 +76,11 @@ function CheckRow({ label, checked, onToggle, color }: { label: string; checked:
       py={{ base: 3, md: 3.5 }}
       borderRadius="xl"
       bg={checked ? `${color}24` : "rgba(255,251,243,0.4)"}
-      border={`1.5px solid ${checked ? color : `${TINTA}2a`}`}
+      border={`1.5px solid ${TINTA}`}
       cursor="pointer"
       transition="all 0.16s"
       sx={{ backdropFilter: "blur(4px)" }}
-      _hover={{ bg: checked ? `${color}30` : "rgba(255,251,243,0.6)", borderColor: `${color}99` }}
+      _hover={{ bg: checked ? `${color}30` : "rgba(255,251,243,0.6)", borderColor: TINTA }}
     >
       <Box
         w="22px" h="22px"
@@ -200,11 +200,9 @@ export default function MetodoAyurvedaDoshaIntro() {
   // página baja hasta la pregunta final como indicación de que la rellenen.
   // Con la respuesta guardada, primero se abre el cómic del dosha y desde él se
   // avanza (o se salta) al siguiente paso.
-  const irSiguiente = () => {
-    if (!guardado) {
-      finalRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+  // Se puede seguir sin escribir nada (dic-2026). Si hay algo escrito sin guardar, se guarda antes.
+  const irSiguiente = async () => {
+    if (cambio.trim()) await persist(cambio);
     setComicOpen(true);
   };
 
@@ -272,8 +270,6 @@ export default function MetodoAyurvedaDoshaIntro() {
             next={{
               label: `${t("metodo.ayur.paso.descubrete")} →`,
               onClick: irSiguiente,
-              disabled: !guardado,
-              disabledTooltip: t("metodo.ayur.guardaRespuestaCorto"),
             }}
           />
           </Reveal>
@@ -363,7 +359,7 @@ export default function MetodoAyurvedaDoshaIntro() {
                     py={{ base: 3.5, md: 4 }}
                     borderRadius="xl"
                     bg={`${meta.color}0e`}
-                    border={`1px solid ${meta.color}33`}
+                    border={`1px solid ${TINTA}`}
                     sx={{ backdropFilter: "blur(4px)" }}
                   >
                     <Flex
@@ -464,30 +460,24 @@ export default function MetodoAyurvedaDoshaIntro() {
                 px={{ base: 10, md: 14 }}
                 py={{ base: 3, md: 3.5 }}
                 borderRadius="full"
-                bg={guardado ? meta.color : `${meta.color}55`}
+                bg={meta.color}
                 color="#fff"
                 fontFamily="'EB Garamond', serif"
                 fontWeight="700"
                 fontSize={{ base: "xl", md: "xl" }}
                 letterSpacing="0.06em"
-                cursor={guardado ? "pointer" : "not-allowed"}
-                opacity={guardado ? 1 : 0.55}
-                boxShadow={guardado ? `0 0 26px ${meta.color}88` : "none"}
+                cursor="pointer"
+                opacity={1}
+                boxShadow={`0 0 26px ${meta.color}88`}
                 transition="all 0.2s"
                 style={{ textShadow: "0 1px 2px rgba(0,0,0,0.3)" }}
                 display="inline-flex"
                 alignItems="center"
                 gap={2.5}
-                _hover={{ transform: "translateY(-2px)", boxShadow: guardado ? `0 0 34px ${meta.color}aa` : `0 0 18px ${meta.color}55` }}
+                _hover={{ transform: "translateY(-2px)", boxShadow: `0 0 34px ${meta.color}aa` }}
               >
                 {`${t("metodo.ayur.paso.descubrete")} →`}
               </Box>
-
-              {!guardado && (
-                <Text color={`${TINTA}aa`} fontSize={{ base: "md", md: "lg" }} fontStyle="italic">
-                  {t("metodo.ayur.guardaRespuesta")}
-                </Text>
-              )}
             </Flex>
           </Panel>
           </Reveal>
