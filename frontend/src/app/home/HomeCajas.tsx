@@ -10,7 +10,6 @@ import {
 } from "../../GlobalVariables";
 import { rutaCamino, type CaminoKey } from "../../data/camino";
 // import { useNombreDisciplina } from "../../i18n/nombreDisciplina";   // (Fisiología aparcada)
-import { CAMINO_ASTRO_CURSOS } from "../../hooks/useRutaCursosAstro";
 import { useT } from "../../i18n";
 
 /**
@@ -129,16 +128,5 @@ export default function HomeCajas() {
       {/* Fisiología, aparcada por ahora (dic-2026):
       <Caja titulo={nombreDisciplina(fisiologiaNom)} ruta={ir("fisiologia")} retraso={0.6} indice={2} letra={T} marmol="/img/fondos/fisio-marmol-rosa.webp" /> */}
     </Grid>
-  );
-}
-
-/** Astrología, al final de la home (debajo de las ocho disciplinas), a todo el ancho de las cajas de arriba,
- *  con su camino especial (EMPEZAR → Historia → Explicaciones → Cursos). */
-export function HomeCajaAstrologia() {
-  const t = useT();
-  return (
-    <Box w="100%" maxW="1040px" mx="auto" px={{ base: 0, md: 4 }} mb={{ base: 12, md: 16 }} display="flex" flexDirection="column" fontFamily="'EB Garamond', serif">
-      <Caja titulo={t("disciplina.astrologia")} ruta={CAMINO_ASTRO_CURSOS} retraso={0.2} indice={2} letra={astrologiaTxt} marmol="/img/fondos/astrologia-marmol.webp" />
-    </Box>
   );
 }

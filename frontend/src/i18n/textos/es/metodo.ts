@@ -352,6 +352,7 @@ export const metodo = {
   "metodo.astro.paso.pdfCorto": "PDF",
   "metodo.astro.paso.llamada": "Llamada",
   "metodo.astro.paso.cursos": "Cursos",
+  "metodo.astro.camino.frase": "La Astrología tiene más de 5000 años, descubre sus fundamentos tradicionales.",
 
   // ── Astrología · arquetipos (el popup de «Luna en Géminis») ────────────
   "metodo.astro.textoNoDisponible": "Texto de {arquetipo} aún no disponible.",

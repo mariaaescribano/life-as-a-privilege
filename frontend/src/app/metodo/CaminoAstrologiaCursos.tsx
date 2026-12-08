@@ -4,7 +4,7 @@
 // (y no el de «Tu carta astral»).
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Box, Flex } from "@chakra-ui/react";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import SiteHeader from "../../components/global/SiteHeader";
 import SiteFooter from "../../components/global/Footer";
 import { Reveal } from "../../components/global/Reveal";
@@ -39,7 +39,12 @@ export default function CaminoAstrologiaCursos() {
             hideCursos
           />
         </Reveal>
-        <Box w="100%" mt={{ base: 10, md: 14 }}>
+        <Reveal direction="up" distance={14} duration={0.8} delay={0.5} w="100%" maxW="850px">
+          <Text mt={{ base: 6, md: 8 }} textAlign="center" color="#005F5F" fontWeight="600" fontSize={{ base: "lg", md: "xl" }} lineHeight="1.4">
+            {t("metodo.astro.camino.frase")}
+          </Text>
+        </Reveal>
+        <Box w="100%" mt={{ base: 8, md: 10 }}>
           <CaminoVista
             nom={astrologiaNom}
             bg={astrologiaBg}

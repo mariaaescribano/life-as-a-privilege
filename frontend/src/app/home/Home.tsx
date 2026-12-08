@@ -4,7 +4,7 @@ import { keyframes } from "@emotion/react";
 import { Reveal } from "../../components/global/Reveal";
 import { LetrasVivas } from "../../components/global/LetrasVivas";
 import { MandalaTinte } from "../../components/global/MandalaTinte";
-import HomeCajas, { HomeCajaAstrologia } from "./HomeCajas";
+import HomeCajas from "./HomeCajas";
 import HomeDisciplinas from "./HomeDisciplinas";
 import { useNavigate } from "react-router-dom";
 import SiteHeader from "../../components/global/SiteHeader";
@@ -1066,7 +1066,6 @@ ${plano.slice(corte + 1)}`;
             {/* Las dos cajas de la persona; María, mirando su camino, también las ve (y su panel en la columna). */}
             <HomeCajas />
             <HomeDisciplinas />
-            <HomeCajaAstrologia />
 
             {/* <Text
               color="rgba(255,255,255,0.92)"

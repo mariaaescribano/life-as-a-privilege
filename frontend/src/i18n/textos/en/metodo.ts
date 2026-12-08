@@ -298,6 +298,7 @@ export const metodo = {
   "metodo.astro.paso.pdfCorto": "PDF",
   "metodo.astro.paso.llamada": "Call",
   "metodo.astro.paso.cursos": "Courses",
+  "metodo.astro.camino.frase": "Astrology is over 5,000 years old: discover its traditional foundations.",
 
   // ── Astrología · arquetipos (el popup de «Luna en Géminis») ────────────
   "metodo.astro.textoNoDisponible": "The text for {arquetipo} isn't available yet.",
