@@ -393,7 +393,7 @@ export default function MetodoFisiologiaParticulas() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.niveles.titulo")}`, onClick: () => navigate("/metodo/fisiologia/niveles") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.atomos.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/atomos"), disabled: !completo, disabledTooltip: t("fisiologia.particulas.bloqueo") }}
+            next={{ label: `${t("fisiologia.atomos.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/atomos") }}
           />
           </Reveal>
 

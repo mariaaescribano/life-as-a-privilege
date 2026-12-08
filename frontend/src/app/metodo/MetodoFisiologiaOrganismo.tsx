@@ -268,8 +268,7 @@ export default function MetodoFisiologiaOrganismo() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.cuerpo.titulo")}`, onClick: () => navigate("/metodo/fisiologia/cuerpo") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.niveles.titulo")} →`, onClick: () => setComicOpen(true),
-                    disabled: !completo, disabledTooltip: t("fisiologia.organismo.bloqueo") }}
+            next={{ label: `${t("fisiologia.niveles.titulo")} →`, onClick: () => setComicOpen(true) }}
           />
           </Reveal>
 

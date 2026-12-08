@@ -457,7 +457,7 @@ export default function MetodoFisiologiaMoleculas() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.atomos.titulo")}`, onClick: () => navigate("/metodo/fisiologia/atomos") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.macromoleculas.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/macromoleculas"), disabled: !terminado, disabledTooltip: t("fisiologia.moleculas.bloqueo") }}
+            next={{ label: `${t("fisiologia.macromoleculas.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/macromoleculas") }}
           />
           </Reveal>
 

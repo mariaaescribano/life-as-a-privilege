@@ -284,10 +284,7 @@ export default function MetodoFisiologiaNiveles() {
           <Flex direction={{ base: "column", md: "row" }} align="stretch"
                 justify="center" gap={{ base: 4, md: 4 }} w="100%" maxW="960px">
             {NIVELES.map((nivel, i) => {
-              const reqs = nivel.requiere
-                ? (Array.isArray(nivel.requiere) ? nivel.requiere : [nivel.requiere])
-                : [];
-              const locked = reqs.some((f) => !flagCumplido(flags, f));
+              const locked = false; // todos los niveles abiertos, siempre
               const done = !!nivel.superado && flagCumplido(flags, nivel.superado);
               return (
                 <Reveal key={nivel.n} inView once amount={0.2} direction="right" distance={44}

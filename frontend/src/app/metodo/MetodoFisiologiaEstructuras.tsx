@@ -562,7 +562,7 @@ export default function MetodoFisiologiaEstructuras() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.macromoleculas.titulo")}`, onClick: () => navigate("/metodo/fisiologia/macromoleculas") }}
             extra={celulasBtn}
-            next={{ label: t("fisiologia.estructuras.crearCelula"), onClick: irSiguiente, disabled: formadas.length < ESTRUCTURAS.length, disabledTooltip: t("fisiologia.estructuras.bloqueo") }}
+            next={{ label: t("fisiologia.estructuras.crearCelula"), onClick: irSiguiente }}
           />
           </Reveal>
 

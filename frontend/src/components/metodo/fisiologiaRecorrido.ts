@@ -15,8 +15,6 @@
 //    aquí para que el Índice siga coincidiendo con lo que se puede hacer.
 // ─────────────────────────────────────────────────────────────────────────
 import { traducir, type ClaveTexto } from "../../i18n";
-import { ESTACIONES, leerCuerpo } from "../../hardCoded/espacio/EstacionesCuerpo";
-import { desarrolloHeredado, desarrolloVideosCompleto } from "../../hardCoded/espacio/VideosDesarrollo";
 import type { PasoRecorrido } from "./psicologiaRecorrido";
 
 /** Un nivel del recorrido (el título del bloque en el Índice y sus pasos). */
@@ -74,26 +72,9 @@ export const fisiologiaIndice = (): PasoRecorrido[] =>
 
 /** Gate para avanzar MÁS ALLÁ del paso `n` (1-based): true = puedes pasar al
  *  siguiente. Los pasos sin requisito devuelven true. */
-export function puedeAvanzarFisiologia(data: any, n: number): boolean {
-  const d = data || {};
-  switch (n) {
-    case 1: return !!d.particulas_hecho;                              // Partículas: átomo montado
-    case 2: return !!d.atomos_hecho;                                  // Átomos: los tres montados
-    case 3: return !!d.moleculas_hecho;                               // Moléculas: todas formadas
-    case 4: return !!d.macromoleculas_hecho;                          // Macromoléculas: las cuatro
-    case 5: return !!d.estructuras_hecho;                             // Estructuras: todas
-    case 6: return desarrolloHeredado(d) || desarrolloVideosCompleto(d);  // Desarrollo: los seis vídeos vistos
-    case 7: return desarrolloHeredado(d) || !!d.celula_hecho;           // La célula: montada
-    case 8: return desarrolloHeredado(d);                             // Órganos: hecho al pasar a «Las células»
-    case 9: return desarrolloHeredado(d) || !!d.vida_test_hecho;       // Tu recorrido: test hecho
-    case 11: {                                                        // Tu cuerpo: todas las estaciones hechas
-      const hechas = new Set(leerCuerpo(d).hechas);
-      return ESTACIONES.every((e) => hechas.has(e.key));
-    }
-    // 10 («Todas tus células») no pide nada para pasar: se puede seguir cuando se
-    // quiera, aunque queden células por abrir.
-    default: return true;                                             // 10, 12 y cualquier otro
-  }
+export function puedeAvanzarFisiologia(_data: any, _n: number): boolean {
+  // Ya no hay requisitos: ninguna página ni ejercicio obliga a terminar el anterior.
+  return true;
 }
 
 /** Paso máximo ALCANZABLE (1-based): el prefijo contiguo de páginas a las que la

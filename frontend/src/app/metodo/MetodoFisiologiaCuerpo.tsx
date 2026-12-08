@@ -146,7 +146,6 @@ export default function MetodoFisiologiaCuerpo() {
   const seguidas = estacionesHechasSeguidas(cuerpo);
   const hasta = seguidas > 0 ? ESTACIONES[seguidas - 1].y : 0;
   const actual = estacionActual(cuerpo);
-  const terminado = nHechas >= total;
 
   // Las partes que más puntúan, de más a menos (solo las que ya piden algo).
   const destacadas = useMemo(
@@ -183,8 +182,6 @@ export default function MetodoFisiologiaCuerpo() {
               next={{
                 label: `${t("fisiologia.organismo.titulo")} →`,
                 onClick: () => ir("/metodo/fisiologia/organismo"),
-                disabled: !terminado,
-                disabledTooltip: t("fisiologia.cuerpo.bloqueo"),
               }}
             />
           </Reveal>

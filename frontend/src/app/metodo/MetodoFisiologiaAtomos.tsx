@@ -230,7 +230,6 @@ export default function MetodoFisiologiaAtomos() {
 
   const def = ATOMOS[idx];
   const esUltimo = idx === ATOMOS.length - 1;
-  const todoHecho = completo && esUltimo;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -345,7 +344,7 @@ export default function MetodoFisiologiaAtomos() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.particulas.titulo")}`, onClick: () => navigate("/metodo/fisiologia/particulas") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.moleculas.titulo")} →`, onClick: continuar, disabled: !todoHecho, disabledTooltip: t("fisiologia.atomos.bloqueo") }}
+            next={{ label: `${t("fisiologia.moleculas.titulo")} →`, onClick: continuar }}
           />
           </Reveal>
 

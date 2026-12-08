@@ -41,9 +41,8 @@ export function leerVistosDesarrollo(data: any): string[] {
 export const videoDesarrolloVisto = (v: VideoDesarrollo, vistos: string[]) =>
   !hayVideoDesarrollo(v) || vistos.includes(v.key);
 
-/** Un vídeo se puede abrir si todos los anteriores están vistos. */
-export const videoDesarrolloAbierto = (i: number, vistos: string[]) =>
-  VIDEOS_DESARROLLO.slice(0, i).every((v) => videoDesarrolloVisto(v, vistos));
+/** Todos los vídeos están abiertos: se puede ver cualquiera, en el orden que se quiera. */
+export const videoDesarrolloAbierto = (_i: number, _vistos: string[]) => true;
 
 export const desarrolloVideosCompleto = (data: any) => {
   const vistos = leerVistosDesarrollo(data);

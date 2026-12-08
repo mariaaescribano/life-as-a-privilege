@@ -75,7 +75,6 @@ export default function MetodoFisiologiaDesarrollo() {
     [historia, t],
   );
 
-  const completo = VIDEOS_DESARROLLO.every((v) => videoDesarrolloVisto(v, vistos));
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -164,7 +163,6 @@ export default function MetodoFisiologiaDesarrollo() {
               next={{
                 label: `${t("fisiologia.celula.titulo")} →`,
                 onClick: () => setComicOpen(true),
-                disabled: !completo,
               }}
             />
           </Reveal>
@@ -226,7 +224,6 @@ export default function MetodoFisiologiaDesarrollo() {
             nom={fisiologiaNom}
             color={fisiologiaTxt}
             bg={fisiologiaBg}
-            disabled={!completo}
             title={t("fisiologia.desarrollo.pregunta")}
           />
         </Flex>

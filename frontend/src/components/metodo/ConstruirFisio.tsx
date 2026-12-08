@@ -277,8 +277,6 @@ export default function ConstruirFisio(props: ConstruirFisioProps) {
                 if (props.headerNext!.onClick) props.headerNext!.onClick();
                 else navigate(props.headerNext!.ruta!);
               },
-              disabled: props.lockNextUntilComplete ? !completo : false,
-              disabledTooltip: props.lockNextTooltip ?? t("fisiologia.construir.bloqueo"),
             } : undefined}
           />
           </Reveal>

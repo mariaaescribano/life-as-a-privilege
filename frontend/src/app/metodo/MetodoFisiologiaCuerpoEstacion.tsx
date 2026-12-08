@@ -173,8 +173,6 @@ export default function MetodoFisiologiaCuerpoEstacion() {
               next={{
                 label: `${etiquetaSiguiente} →`,
                 onClick: irSiguiente,
-                disabled: !hecha,
-                disabledTooltip: t("fisiologia.cuerpo.test.faltan"),
               }}
             />
           </Reveal>

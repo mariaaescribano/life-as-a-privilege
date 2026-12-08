@@ -207,10 +207,9 @@ export function estacionActual(c: CuerpoGuardado): Estacion | null {
 }
 
 /** ¿Se puede entrar en esta estación? Solo si la anterior ya está hecha. */
-export function estacionAbierta(c: CuerpoGuardado, key: string): boolean {
-  const i = ESTACIONES.findIndex((e) => e.key === key);
-  if (i < 0) return false;
-  return i === 0 || c.hechas.includes(ESTACIONES[i - 1].key);
+export function estacionAbierta(_c: CuerpoGuardado, key: string): boolean {
+  // Todas las estaciones están abiertas: se puede entrar en cualquiera, en el orden que se quiera.
+  return ESTACIONES.some((e) => e.key === key);
 }
 
 /** Cuántas estaciones consecutivas, desde la primera, están hechas. */

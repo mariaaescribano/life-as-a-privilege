@@ -128,9 +128,7 @@ export default function MetodoFisiologiaSistemas() {
             mb={0}
             prev={{ label: `← ${t("fisiologia.lasCelulas.corto")}`, onClick: () => navigate("/metodo/fisiologia/todas-tus-celulas") }}
             extra={celulasBtn}
-            next={{ label: `${t("fisiologia.organismo.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/organismo"),
-                    disabled: vistos.size < SISTEMAS.length,
-                    disabledTooltip: t("fisiologia.sistemas.bloqueo") }}
+            next={{ label: `${t("fisiologia.organismo.titulo")} →`, onClick: () => navigate("/metodo/fisiologia/organismo") }}
           />
           </Reveal>
 
