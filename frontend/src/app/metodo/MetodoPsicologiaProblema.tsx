@@ -96,7 +96,6 @@ export default function MetodoPsicologiaProblema() {
   };
 
   const irAAce = async () => {
-    if (problema.trim().length === 0) return; // no se avanza a ACE sin escribir nada
     await guardarSiCambio();
     await flushSaves();
     navigate(`/metodo/psicologia/${exp!.id}/ace`);
@@ -128,7 +127,6 @@ export default function MetodoPsicologiaProblema() {
               next={{
                 label: `${t("metodo.psico.paso.ace")} →`,
                 onClick: irAAce,
-                // No se puede avanzar a ACE sin haber escrito algo en el box.
               }}
             />
           </Reveal>
