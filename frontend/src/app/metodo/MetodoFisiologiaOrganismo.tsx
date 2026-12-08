@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { LetrasVivas } from "../../components/global/LetrasVivas";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
@@ -280,9 +281,8 @@ export default function MetodoFisiologiaOrganismo() {
                 {frase ? (
                   <MBox key={frase} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.5 }} textAlign="center">
-                    <Text color="white" fontSize={{ base: "lg", md: "2xl" }} fontWeight="700" fontStyle="italic"
-                          lineHeight="1.4" maxW="760px"
-                          style={{ textShadow: `0 1px 10px rgba(0,0,0,0.6), 0 0 22px ${fisiologiaTxt}66` }}>
+                    <Text color={TEXTO_PAGINA} fontSize={{ base: "lg", md: "2xl" }} fontWeight="700" fontStyle="italic"
+                          lineHeight="1.4" maxW="760px">
                       «{frase}»
                     </Text>
                   </MBox>

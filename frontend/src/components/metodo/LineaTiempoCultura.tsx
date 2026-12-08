@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { Box, Flex, Image, Text } from "@chakra-ui/react";
 import { CulturaLoader } from "./comicLoaders";
 import { precargarImagenes } from "../../hooks/usePrecargarImagenes";
@@ -41,7 +42,7 @@ const fotosDe = (hitos: TimelineHito[]): Array<string | null> =>
 function EsperaCultura({ minH }: { minH?: Record<string, string> | string }) {
   return (
     <Flex w="100%" minH={minH} align="center" justify="center" py={minH ? 0 : 6}>
-      <CulturaLoader color="#ffffff" />
+      <CulturaLoader color={TEXTO_PAGINA} />
     </Flex>
   );
 }
@@ -149,9 +150,9 @@ function CirculoVisual({
 // que van en BLANCO con glow blanco: la sombra oscura ensuciaba, y el menta del
 // acento apenas contrasta con el turquesa. Al pasar el puntero por su círculo
 // (role="group") el glow se enciende y el texto se levanta un pelo.
-const GLOW_TEXTO = "0 0 10px rgba(255,255,255,0.45), 0 0 22px rgba(255,255,255,0.22)";
-const GLOW_TEXTO_HOVER = "0 0 14px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.45)";
-const GLOW_ANIO = "0 0 8px rgba(255,255,255,0.3)";
+const GLOW_TEXTO = "none"; // fuera de las cajas: sin sombra ni halo
+const GLOW_TEXTO_HOVER = "none";
+const GLOW_ANIO = "none";
 
 // Etiqueta (título + año) de un círculo en la vista de ESCRITORIO: va fuera del
 // círculo, alternando arriba/abajo de la línea para que respire. Entra un rato
@@ -176,7 +177,7 @@ function Etiqueta({ hito, arriba, delay }: { hito: TimelineHito; arriba: boolean
         }}
       >
         <Text
-          color="white"
+          color={TEXTO_PAGINA}
           fontSize={{ md: "sm", lg: "md" }}
           fontWeight="700"
           lineHeight="1.25"
@@ -189,7 +190,7 @@ function Etiqueta({ hito, arriba, delay }: { hito: TimelineHito; arriba: boolean
         </Text>
         {hito.anio && (
           <Text
-            color="rgba(255,255,255,0.85)"
+            color={TEXTO_PAGINA} opacity={0.85}
             fontSize={{ md: "xs", lg: "sm" }}
             fontStyle="italic"
             letterSpacing="0.04em"
@@ -513,14 +514,14 @@ function TimelineMovil({
                            size={{ base: "137px" }} iconSize={{ base: "48px" }} lazy />
           </Box>
           <Box flex="1" minW={0}>
-            <Text color="white" fontSize="md" fontWeight="700" lineHeight="1.3"
+            <Text color={TEXTO_PAGINA} fontSize="md" fontWeight="700" lineHeight="1.3"
                   letterSpacing="0.02em" textShadow={GLOW_TEXTO}
                   transition="text-shadow 0.3s ease"
                   _groupHover={{ textShadow: GLOW_TEXTO_HOVER }}>
               {hito.titulo}
             </Text>
             {hito.anio && (
-              <Text color="rgba(255,255,255,0.85)" fontSize="sm" fontStyle="italic" mt={0.5}
+              <Text color={TEXTO_PAGINA} opacity={0.85} fontSize="sm" fontStyle="italic" mt={0.5}
                     textShadow={GLOW_ANIO}>
                 {hito.anio}
               </Text>

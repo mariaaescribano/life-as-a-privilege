@@ -136,17 +136,17 @@ export default function MetodoCulturaHistoriaEra() {
               color={culturaTxt}
               nom={culturaNom}
               mb={0}
-              prev={{ label: `← ${t("metodo.cultura.paso.historia")}`, onClick: () => navigate(volverHistoria) }}
-              // Avanzar/retroceder entre eras sin volver al índice. En la última
-              // era el botón se queda deshabilitado (con su explicación) para que
-              // no baile la fila de botones de una era a otra.
-              extra={eraAnterior
-                ? { label: eraAnterior.titulo, arrow: "prev", onClick: () => irAEra(eraAnterior.key) }
-                : { label: t("metodo.cultura.era.anterior"), arrow: "prev", onClick: () => {}, disabled: true,
+              // Una era a cada lado del círculo central (que lleva al camino de Cultura):
+              // «← Edad Antigua» a la izquierda y «Edad Moderna →» a la derecha. En la
+              // primera/última era el botón se queda deshabilitado (con su explicación)
+              // para que no baile la fila de una era a otra.
+              prev={eraAnterior
+                ? { label: `← ${eraAnterior.titulo}`, onClick: () => irAEra(eraAnterior.key) }
+                : { label: `← ${t("metodo.cultura.era.anterior")}`, onClick: () => {}, disabled: true,
                     disabledTooltip: t("metodo.cultura.era.esPrimera") }}
               next={eraSiguiente
-                ? { label: eraSiguiente.titulo, arrow: "next", onClick: () => irAEra(eraSiguiente.key) }
-                : { label: t("metodo.cultura.era.siguiente"), arrow: "next", onClick: () => {}, disabled: true,
+                ? { label: `${eraSiguiente.titulo} →`, onClick: () => irAEra(eraSiguiente.key) }
+                : { label: `${t("metodo.cultura.era.siguiente")} →`, onClick: () => {}, disabled: true,
                     disabledTooltip: t("metodo.cultura.era.esUltima") }}
             />
           </Reveal>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -337,7 +338,7 @@ export default function MetodoTcmElementos() {
 
           {/* La nota queda bajo la estrella (bajo el pliegue en móvil): entra al asomar. */}
           <Reveal inView once amount={0.2} direction="up" distance={14} delay={0.1} duration={0.6} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.8">
+          <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center" maxW="560px" lineHeight="1.8">
             {t("metodo.tcm.elementos.orden")}
           </Text>
           </Reveal>

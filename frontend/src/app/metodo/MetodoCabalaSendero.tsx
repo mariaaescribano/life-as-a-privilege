@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate, useParams } from "react-router-dom";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex, Text } from "@chakra-ui/react";
@@ -207,7 +208,7 @@ export default function MetodoCabalaSendero() {
           </Reveal>
 
           {!tieneContenido && (
-            <Text color="rgba(255,255,255,0.85)" fontStyle="italic" textAlign="center" style={{ textShadow: INK_SHADOW }}>
+            <Text color={TEXTO_PAGINA} fontStyle="italic" textAlign="center">
               {t("metodo.cabala.sefira.contenidoPronto")}
             </Text>
           )}
@@ -245,8 +246,8 @@ export default function MetodoCabalaSendero() {
           {/* ── Pregunta de reflexión ── */}
           {sendero.pregunta && (
             <Reveal inView once amount={0.2} direction="up" distance={16} delay={0.1} duration={0.6} display="flex" justifyContent="center">
-              <Text color="white" fontSize={{ base: "lg", md: "2xl" }} fontStyle="italic" fontWeight="600"
-                    textAlign="center" maxW="640px" lineHeight="1.5" style={{ textShadow: INK_SHADOW }}>
+              <Text color={TEXTO_PAGINA} fontSize={{ base: "lg", md: "2xl" }} fontStyle="italic" fontWeight="600"
+                    textAlign="center" maxW="640px" lineHeight="1.5">
                 <Vivo>{sendero.pregunta}</Vivo>
               </Text>
             </Reveal>
@@ -306,9 +307,8 @@ export default function MetodoCabalaSendero() {
           {/* ── Frase de integración: directamente sobre el fondo (turquesa), sin box ── */}
           {sendero.integracion && (
             <Reveal inView once amount={0.2} direction="up" distance={18} delay={0.1} duration={0.7} w="100%" display="flex" justifyContent="center">
-              <Text color="white" fontSize={{ base: "xl", md: "2xl" }} fontStyle="italic" fontWeight="600" textAlign="center"
-                    maxW="680px" lineHeight="1.7" px={{ base: 2, md: 0 }} mt={{ base: 2, md: 4 }}
-                    style={{ textShadow: INK_SHADOW }}>
+              <Text color={TEXTO_PAGINA} fontSize={{ base: "xl", md: "2xl" }} fontStyle="italic" fontWeight="600" textAlign="center"
+                    maxW="680px" lineHeight="1.7" px={{ base: 2, md: 0 }} mt={{ base: 2, md: 4 }}>
                 “<Vivo>{sendero.integracion}</Vivo>”
               </Text>
             </Reveal>

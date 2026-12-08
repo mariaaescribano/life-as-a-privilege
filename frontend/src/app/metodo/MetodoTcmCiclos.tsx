@@ -190,7 +190,7 @@ export default function MetodoTcmCiclos() {
           </Flex>
 
           <Reveal inView direction="up" distance={14} duration={0.6} amount={0.3} display="flex" justifyContent="center">
-          <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="640px"
+          <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center" maxW="640px"
                 lineHeight="1.6">
             {t("metodo.tcm.ciclos.nota")}
           </Text>

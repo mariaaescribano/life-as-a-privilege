@@ -15,6 +15,7 @@
 // Datos: metodo_nutricion.data.prediabetes (ver `PrediabetesData`).
 // ═════════════════════════════════════════════════════════════════════════
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useT } from "../../i18n";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Input, SimpleGrid, Text } from "@chakra-ui/react";
@@ -422,7 +423,7 @@ export default function MetodoNutricionPrediabetes() {
           </RevealStagger>
 
           {guardando && (
-            <Text color="rgba(255,255,255,0.7)" fontSize="xs" fontStyle="italic">{t("comun.guardando")}</Text>
+            <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic">{t("comun.guardando")}</Text>
           )}
 
           {/* ── RESULTADO ── */}
@@ -522,7 +523,7 @@ export default function MetodoNutricionPrediabetes() {
 
           {/* Aviso honesto. */}
           <Reveal inView direction="up" distance={14} delay={0.05} duration={0.6} w="100%" display="flex" justifyContent="center">
-            <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center"
+            <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center"
                   maxW="660px" lineHeight="1.6">
               {PREDIABETES_ESPERANZA.aviso}
             </Text>

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { TextoRico, useT } from "../../i18n";
 import { useNavigate } from "react-router-dom";
 import { Box, Flex, Input, SimpleGrid, Text, useBreakpointValue } from "@chakra-ui/react";
@@ -676,7 +677,7 @@ export default function MetodoNutricionDia() {
 
               {/* Nota educativa */}
               <Reveal inView direction="up" distance={14} delay={0.05} duration={0.6} w="100%" display="flex" justifyContent="center">
-                <Text color="rgba(255,255,255,0.6)" fontSize="xs" fontStyle="italic" textAlign="center" maxW="760px" lineHeight="1.7">
+                <Text color={TEXTO_PAGINA} opacity={0.75} fontSize="xs" fontStyle="italic" textAlign="center" maxW="760px" lineHeight="1.7">
                   {t("metodo.dia.manoBascula")}
                 </Text>
               </Reveal>

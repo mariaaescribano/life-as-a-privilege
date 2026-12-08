@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { TEXTO_PAGINA } from "../../GlobalVariables";
 import { useNavigate, useParams } from "react-router-dom";
 import { getUserMe } from "../../api/userMe";
 import { Box, Flex, Text } from "@chakra-ui/react";
@@ -340,8 +341,8 @@ export default function MetodoCabalaSefira() {
           )}
 
           {!tieneContenido && (
-            /* Fuera de caja: blanco y sin sombra, como la frase de arriba. */
-            <Text color="white" fontStyle="italic" textAlign="center">
+            /* Fuera de caja: chocolate y sin sombra. */
+            <Text color={TEXTO_PAGINA} fontStyle="italic" textAlign="center">
               {t("metodo.cabala.sefira.contenidoPronto")}
             </Text>
           )}
