@@ -15,10 +15,10 @@ import TextoRico from "../global/TextoRico";
 /**
  * «El conocimiento que tendrás disponible» (/asesoria, bajo el botón de reservar): la banda de mármol chocolate
  * (letra beige) con el título entre dos rayas, una frase debajo y, después, una foto GRANDE a la izquierda y varias
- * en miniatura a la derecha. Abajo, las ocho disciplinas (icono, fondo y nombre): al pulsar una, las fotos pasan a
+ * en miniatura a la derecha. Abajo, las cuatro disciplinas (icono, fondo y nombre): al pulsar una, las fotos pasan a
  * ser las de esa disciplina. Las fotos viven en `data/plataformaFotos.ts`.
  */
-const ORDEN = ["astrologia", "psicologia", "fisiologia", "nutricion", "ayurveda", "medicinachina", "cultura", "cabala"];
+const ORDEN = ["psicologia", "fisiologia", "nutricion", "cultura"];
 
 export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subtitulo?: string }) {
   const nombreDe = useNombreDisciplina();
@@ -130,7 +130,7 @@ export function PlataformaGaleria({ titulo, subtitulo }: { titulo: string; subti
             </Reveal>
           </Flex>
 
-          {/* Las ocho disciplinas: icono, fondo y nombre. Se pulsan para cambiar las fotos. */}
+          {/* Las cuatro disciplinas: icono, fondo y nombre. Se pulsan para cambiar las fotos. */}
           <Box role="tablist" mt={{ base: 8, md: 12 }} display="grid" gridTemplateColumns={{ base: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }} gap={{ base: 3, md: 5 }}>
             {lista.map((p, i) => {
               const activo = i === disc;
