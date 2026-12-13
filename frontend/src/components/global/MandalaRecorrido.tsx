@@ -99,7 +99,6 @@ const disciplinas: Disciplina[] = [
     ],
     link: "/espacio/questions/" + neuropsicologiaNom,
     enabled: true,
-    video: "/videos/psicologiavideo.mp4",
     renderIcon: (size) => <NeuropsicologiaIcon size={{ base: size, md: size }} />,
   },
   {
@@ -110,7 +109,6 @@ const disciplinas: Disciplina[] = [
     capturas: [],
     link: "/espacio/questions/" + fisiologiaNom,
     enabled: false,
-    video: "/videos/fisiovideo.mp4",
     renderIcon: (size) => <FisiologiaIcon size={size} />,
   },
   {
@@ -121,7 +119,6 @@ const disciplinas: Disciplina[] = [
     capturas: [],
     link: "/espacio/questions/" + nutricionNomLink,
     enabled: false,
-    video: "/videos/nutrivideo.mp4",
     renderIcon: (size) => <NutricionIcon size={{ base: size, md: size }} />,
   },
   {
@@ -132,7 +129,6 @@ const disciplinas: Disciplina[] = [
     capturas: [],
     link: "/aprendizaje/cursos/" + culturaNomLink,
     enabled: false,
-    video: "/videos/culturavideo.mp4",
     renderIcon: (size) => <CulturaIcon size={{ base: size, md: size }} />,
   },
   {
@@ -143,7 +139,6 @@ const disciplinas: Disciplina[] = [
     capturas: [],
     link: "/espacio/questions/" + tcmNomLink,
     enabled: false,
-    video: "/videos/tcmvideo.mp4",
     renderIcon: (size) => <TCMIcon size={{ base: size, md: size }} />,
   },
   {
@@ -174,7 +169,6 @@ const disciplinas: Disciplina[] = [
     ],
     link: "/espacio/questions/" + astrologiaNom,
     enabled: true,
-    video: "/videos/astrovideo.mp4",
     renderIcon: (size) => <AstrologiaIcon size={size} />,
   },
   {
@@ -185,7 +179,6 @@ const disciplinas: Disciplina[] = [
     capturas: [],
     link: "/espacio/questions/" + cabalaNom,
     enabled: false,
-    video: "/videos/cabalavideo.mp4",
     renderIcon: (size) => <CabalaIcon size={size} />,
   },
   {
@@ -220,7 +213,6 @@ const disciplinas: Disciplina[] = [
     ],
     link: "/espacio/questions/" + ayurvedaNomLink,
     enabled: true,
-    video: "/videos/ayurvedavideo.mp4",
     renderIcon: (size) => <AyurvedaIcon size={{ base: size, md: size }} />,
   },
 ];

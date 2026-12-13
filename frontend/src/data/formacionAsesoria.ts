@@ -21,6 +21,7 @@ export const FORMACION_PSICOLOGIA: FormacionItem[] = [
 ];
 
 export const FORMACION_FISIOLOGIA: FormacionItem[] = [
+  { titulo: "Medical Neuroscience", entidad: "Duke University", img: "e7" },
   { titulo: "Anatomy", entidad: "University of Michigan", img: "e1" },
   { titulo: "Human Anatomy & Physiology I", entidad: "Rice University", img: "e2" },
   { titulo: "Immunology: The Immune System and its Failures", entidad: "Imperial College London", img: "e0" },

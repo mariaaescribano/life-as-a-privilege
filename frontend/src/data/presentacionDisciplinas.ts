@@ -88,7 +88,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Primera disciplina",
     resumenPago:
       "Empieza el mapa con tu carta natal: descubre tus puntos clave, tus dones y tus conflictos. Encuentra dónde nacieron tus patrones, para qué y por qué los mantienes, y cuál es tu propósito.",
-    video: "/videos/astrovideo.mp4",
+    video: "",
   },
   psicologia: {
     key: "psicologia",
@@ -108,7 +108,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Segunda disciplina",
     resumenPago:
       "Continúa el Mapa con Autoconocimiento: reconstruye tu historia y comprende cómo se fue construyendo tu mente, recorriendo tus huellas, tus miedos y tus heridas para habitarte con más libertad y coherencia.",
-    video: "/videos/psicologiavideo.mp4",
+    video: "",
     alias: ["neuropsicologia"],
   },
   ayurveda: {
@@ -130,7 +130,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Tercera disciplina",
     resumenPago:
       "Continúa el Mapa con el Ayurveda: descubre tu Doṣha —tu constitución— y la naturaleza que te define, y aprende a comer, moverte y descansar en equilibrio con lo que de verdad eres.",
-    video: "/videos/ayurvedavideo.mp4",
+    video: "",
     alias: ["hinduismo"],
   },
   tcm: {
@@ -151,7 +151,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Cuarta disciplina",
     resumenPago:
       "Continúa el Mapa con la Tradición Oriental: descubre cómo los Cinco Elementos y sus ciclos te habitan, y lee las señales de tu cuerpo —hasta en tu lengua— para volver al equilibrio entre todo lo que nos forma, que es a lo que llamamos salud.",
-    video: "/videos/tcmvideo.mp4",
+    video: "",
     alias: ["tcm"],
   },
   fisiologia: {
@@ -172,7 +172,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Quinta disciplina",
     resumenPago:
       "Continúa el Mapa con el Cuerpo Humano: viaja desde las partículas que te forman hasta el milagro de ser un cuerpo vivo, conoce tus células y tus sistemas y redescúbrete como el ser complejo y fascinante que eres.",
-    video: "/videos/fisiovideo.mp4",
+    video: "",
   },
   nutricion: {
     key: "nutricion",
@@ -192,7 +192,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Sexta disciplina",
     resumenPago:
       "Continúa el Mapa con la Alimentación: descubre qué hay más allá de lo que comes cada día y nútrete con lo que de verdad te reconstruye. Recuerda cómo no destruirte con los alimentos.",
-    video: "/videos/nutrivideo.mp4",
+    video: "",
   },
   cabala: {
     key: "cabala",
@@ -212,7 +212,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Séptima disciplina",
     resumenPago:
       "Adéntrate en la Cábala y recorre el Árbol de la Vida: descubre las diez sefirot que te habitan, los 22 senderos de la consciencia y aprende a reconocer en ti esas fuerzas para vivir desde tu esencia.",
-    video: "/videos/cabalavideo.mp4",
+    video: "",
   },
   cultura: {
     key: "cultura",
@@ -232,7 +232,7 @@ const base: Record<string, PresentacionDisciplina> = {
     ordinal: "Octava disciplina",
     resumenPago:
       "Cierra El Mapa recorriendo la Historia de la Filosofía, la Medicina, la Religión y la cultura general: recuerda de dónde venimos para entender dónde estamos y poder crear un futuro más bonito.",
-    video: "/videos/culturavideo.mp4",
+    video: "",
     // La web la llama Filosofía: su portada pública vive en /disciplina/filosofia (la clave interna sigue siendo «cultura»).
     alias: ["filosofia"],
   },
