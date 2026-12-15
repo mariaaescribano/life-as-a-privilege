@@ -3651,24 +3651,33 @@ export function getTextoCasaOriginal(planetaKey: string, casa: number): string |
 }
 
 /**
- * De dónde salen los overrides: la fila PÚBLICA de la BD (editada desde
- * /admin/astrologia-textos, caja de la derecha), que manda sobre todo el conjunto —
- * incluidas las celdas que se hayan borrado ahí. Mientras no haya llegado (o no haya
- * nada publicado), ninguno: salen los originales.
+ * De dónde salen los textos públicos, celda a celda: primero el código del proyecto
+ * (astrologiaTextos.publicos.ts) y, si esa celda no está ahí, la fila PÚBLICA de la BD
+ * (editada desde /admin/astrologia-textos). Si no está en ninguno, el original.
  *
  * Ojo: quien pinte el texto de forma síncrona tiene que llamar a
  * useOverridesRemotos() para volver a renderizar cuando lleguen.
  */
 function fuenteOverrides() {
-  // Solo lo PÚBLICO (lo que María publica). Lo escrito en privado nunca llega al usuario: mientras
-  // no haya nada publicado, salen los textos originales del proyecto.
-  // Sin respuesta de la BD (o sin fila), la copia commiteada en el proyecto: así lo que María ha publicado
-  // también viaja con el código y no se pierde si la BD falla.
-  return overridesRemotos() ?? ARQUETIPOS_PUBLICOS_RESPALDO;
+  return ARQUETIPOS_PUBLICOS_RESPALDO;
 }
-/** La traducción automática al inglés de lo público: la de la BD o, si no responde, la del proyecto. */
+/** La traducción automática al inglés de lo público: la del proyecto. */
 function fuenteOverridesEn() {
-  return overridesRemotosEn() ?? ARQUETIPOS_PUBLICOS_EN;
+  return ARQUETIPOS_PUBLICOS_EN;
+}
+
+type Faceta = "signo" | "casa";
+const valido = (t: unknown): t is string => typeof t === "string" && t.trim() !== "";
+
+/**
+ * Una celda de lo público: primero lo que está en el CÓDIGO del proyecto (lo que María va
+ * escribiendo ahí manda siempre) y, solo si esa celda no está en el código, lo de la BD.
+ */
+function celdaPublica(faceta: Faceta, cuerpo: string, valor: string, en: boolean): string | null {
+  const codigo = (en ? fuenteOverridesEn() : fuenteOverrides())[faceta]?.[cuerpo]?.[valor];
+  if (valido(codigo)) return codigo;
+  const bd = (en ? overridesRemotosEn() : overridesRemotos())?.[faceta]?.[cuerpo]?.[valor];
+  return valido(bd) ? bd : null;
 }
 
 /**
@@ -3688,24 +3697,24 @@ function fuenteOverridesEn() {
  */
 export function getTextoSigno(planetaKey: string, signo: string): string | null {
   if (getIdioma() === "en") {
-    const auto = fuenteOverridesEn().signo?.[planetaKey]?.[signo];
-    if (typeof auto === "string" && auto.trim() !== "") return auto;
+    const auto = celdaPublica("signo", planetaKey, signo, true);
+    if (auto) return auto;
     const en = TEXTOS_SIGNO_EN[planetaKey as CuerpoKey]?.[signo];
     if (typeof en === "string" && en.trim() !== "") return en;
   }
-  const ov = fuenteOverrides().signo?.[planetaKey]?.[signo];
-  if (typeof ov === "string" && ov.trim() !== "") return ov;
+  const ov = celdaPublica("signo", planetaKey, signo, false);
+  if (ov) return ov;
   return getTextoSignoOriginal(planetaKey, signo);
 }
 
 export function getTextoCasa(planetaKey: string, casa: number): string | null {
   if (getIdioma() === "en") {
-    const auto = fuenteOverridesEn().casa?.[planetaKey]?.[String(casa)];
-    if (typeof auto === "string" && auto.trim() !== "") return auto;
+    const auto = celdaPublica("casa", planetaKey, String(casa), true);
+    if (auto) return auto;
     const en = TEXTOS_CASA_EN[planetaKey as CuerpoKey]?.[casa];
     if (typeof en === "string" && en.trim() !== "") return en;
   }
-  const ov = fuenteOverrides().casa?.[planetaKey]?.[String(casa)];
-  if (typeof ov === "string" && ov.trim() !== "") return ov;
+  const ov = celdaPublica("casa", planetaKey, String(casa), false);
+  if (ov) return ov;
   return getTextoCasaOriginal(planetaKey, casa);
 }
