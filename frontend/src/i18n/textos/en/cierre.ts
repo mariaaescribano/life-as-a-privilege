@@ -99,6 +99,8 @@ export const cierre = {
   "cierre.gracias.3": "Remember that you don't have to reach your limit to ask for help.",
   "cierre.gracias.4": "Would you like to keep taking small steps to look after yourself?",
   "cierre.gracias.si": "Yes",
+  "cierre.gracias.rehacer": "Retake the test",
+  "cierre.gracias.instagram": "Psychological tips",
 
   "cierre.error.titulo": "We couldn't save them yet",
   "cierre.error.texto": "Your answers are still on this device and are not lost. Check your connection and try again.",
@@ -110,6 +112,7 @@ export const cierre = {
   "cierre.pdf.sub": "How you were at the end of 2026",
   "cierre.pdf.intro": "Here is a summary of your answers so you can come back to it later and see how your well-being has evolved.",
   "cierre.pdf.respuesta": "Your answer:",
+  "cierre.pdf.notas": "Notes",
   "cierre.pdf.panel.titulo": "Keep it and come back in 2027",
   "cierre.pdf.panel.texto": "Take this moment of reflection again and notice what has changed, what you have achieved and what new challenges or needs you have.",
   "cierre.pdf.cta.titulo": "Would you like psychological support?",

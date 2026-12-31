@@ -110,6 +110,8 @@ export const cierre = {
   "cierre.gracias.3": "Recuerda que no necesitas llegar al límite para pedir ayuda.",
   "cierre.gracias.4": "¿Quieres seguir dando pequeños pasos para cuidar de ti?",
   "cierre.gracias.si": "Sí",
+  "cierre.gracias.rehacer": "Rehacer el test",
+  "cierre.gracias.instagram": "Consejos psicológicos",
 
   // ── Guardado ──
   "cierre.error.titulo": "No hemos podido guardarlas todavía",
@@ -123,6 +125,7 @@ export const cierre = {
   "cierre.pdf.sub": "Así estabas al final de 2026",
   "cierre.pdf.intro": "Aquí tienes un resumen de tus respuestas para que puedas volver a él más adelante y ver cómo ha evolucionado tu bienestar.",
   "cierre.pdf.respuesta": "Tu respuesta:",
+  "cierre.pdf.notas": "Notas",
   "cierre.pdf.panel.titulo": "Guárdalo y vuelve en 2027",
   "cierre.pdf.panel.texto": "Dedícate de nuevo este momento de reflexión y observa qué ha cambiado, qué has avanzado y qué nuevos retos o necesidades tienes.",
   "cierre.pdf.cta.titulo": "¿Te gustaría contar con acompañamiento psicológico?",

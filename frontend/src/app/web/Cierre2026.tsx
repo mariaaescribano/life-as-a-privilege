@@ -229,6 +229,21 @@ export default function Cierre2026() {
     setFase(ok ? "gracias" : "error");
   }, [marcarCompleto, sincronizar]);
 
+  /**
+   * «Rehacer el test»: vuelve al principio con todo en blanco. Estrena un id NUEVO a propósito: así la
+   * primera tanda de respuestas se queda como estaba en el servidor y no se sobrescribe con la nueva.
+   */
+  const rehacer = () => {
+    window.clearTimeout(temporizador.current);
+    datos.current = { id: nuevoId(), respuestas: {}, contacto: "", completo: false, acabado: false, version: 0, enviada: 0 };
+    persistir();
+    setRespuestas({});
+    setContacto("");
+    setErrorPdf(false);
+    setIdx(0);
+    setFase("intro");
+  };
+
   // ── Navegación ───────────────────────────────────────────────────────
   const siguiente = () => {
     if (idx >= total - 1) {
@@ -266,6 +281,20 @@ export default function Cierre2026() {
         intro: tx("cierre.pdf.intro"),
         etiquetaRespuesta: tx("cierre.pdf.respuesta"),
         bloques,
+        detalle: BLOQUES_CIERRE.map((n, i) => ({
+          titulo: tx(`cierre.bloque.${n}`),
+          icono: i,
+          preguntas: PREGUNTAS_CIERRE
+            .map((p, k) => ({ p, num: k + 1 }))
+            .filter(({ p }) => p.bloque === n)
+            .map(({ p, num }) => ({
+              num,
+              texto: tx(`cierre.p.${p.id}.q`),
+              opciones: p.opciones.map((o) => tx(`cierre.p.${p.id}.o.${o}`)),
+              elegida: typeof respuestas[p.id] === "string" ? p.opciones.indexOf(respuestas[p.id] as string) : -1,
+            })),
+        })),
+        notas: tx("cierre.pdf.notas"),
         panel: { titulo: tx("cierre.pdf.panel.titulo"), texto: tx("cierre.pdf.panel.texto") },
         cta: { titulo: tx("cierre.pdf.cta.titulo"), texto: tx("cierre.pdf.cta.texto") },
         instagram: { texto: tx("cierre.pdf.instagram"), url: INSTAGRAM_URL },
@@ -328,6 +357,48 @@ export default function Cierre2026() {
       {o.flecha === "prev" && <FlechaBonita dir="prev" size="20px" />}
       {texto}
       {o.flecha === "next" && <FlechaBonita dir="next" size="20px" />}
+    </Box>
+  );
+
+  const iconoInstagram = (
+    <Box as="svg" viewBox="0 0 24 24" w="20px" h="20px" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" flexShrink={0}>
+      <rect x="3" y="3" width="18" height="18" rx="5.5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+    </Box>
+  );
+
+  /** El enlace a tu Instagram (se abre en pestaña nueva: la persona no pierde esta página). */
+  const enlaceInstagram = (grande: boolean) => (
+    <Box
+      as="a"
+      href={INSTAGRAM_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      display="inline-flex"
+      alignItems="center"
+      justifyContent="center"
+      gap={2}
+      px={grande ? { base: 5, md: 7 } : 3}
+      py={grande ? { base: "8px", md: "10px" } : "4px"}
+      borderRadius="full"
+      border={grande ? `1.5px solid ${TINTA}` : "none"}
+      color={TINTA}
+      fontFamily="'EB Garamond', serif"
+      fontStyle="italic"
+      fontWeight={grande ? "600" : "500"}
+      fontSize={grande ? { base: "md", md: "lg" } : "md"}
+      letterSpacing="0.05em"
+      textDecoration={grande ? "none" : "underline"}
+      textUnderlineOffset="4px"
+      boxShadow={grande ? HALO : undefined}
+      transition="all 0.18s ease"
+      _hover={{ bg: `${TINTA}14`, transform: grande ? "translateY(-2px)" : undefined, textDecoration: grande ? "none" : "underline" }}
+      _active={{ transform: "scale(0.96)" }}
+      _focusVisible={FOCO}
+    >
+      {iconoInstagram}
+      {tx("cierre.gracias.instagram")}
     </Box>
   );
 
@@ -537,7 +608,11 @@ export default function Cierre2026() {
               </>,
               "700px",
             )}
-            {pildora(tx("cierre.gracias.si"), () => navigate("/"), { relleno: true, flecha: "next" })}
+            <Flex gap={3} wrap="wrap" justify="center">
+              {pildora(tx("cierre.gracias.rehacer"), rehacer)}
+              {pildora(tx("cierre.gracias.si"), () => navigate("/"), { relleno: true, flecha: "next" })}
+            </Flex>
+            {enlaceInstagram(true)}
           </Reveal>
         )}
 
@@ -559,6 +634,13 @@ export default function Cierre2026() {
           </Reveal>
         )}
       </Flex>
+
+      {/* Pie: solo tras «Acabar» (antes no nos presentamos). Otra vez el enlace a Instagram. */}
+      {fase === "gracias" && (
+        <Flex as="footer" justify="center" pb={{ base: 6, md: 8 }}>
+          {enlaceInstagram(false)}
+        </Flex>
+      )}
     </Box>
   );
 }

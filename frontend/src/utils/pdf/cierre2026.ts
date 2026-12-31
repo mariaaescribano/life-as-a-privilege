@@ -22,6 +22,23 @@ export interface CierrePdfBloque {
   respuestas: string[];
 }
 
+export interface CierrePdfPregunta {
+  /** Número de la pregunta en el cuestionario (1–10). */
+  num: number;
+  texto: string;
+  opciones: string[];
+  /** Índice de la opción que eligió la persona; -1 si la dejó sin contestar. */
+  elegida: number;
+}
+
+export interface CierrePdfDetalle {
+  /** «Cómo te sientes». */
+  titulo: string;
+  /** 0–4: el icono del bloque (el mismo de la primera página). */
+  icono: number;
+  preguntas: CierrePdfPregunta[];
+}
+
 export interface CierrePdfOpts {
   titulo: string;
   subtitulo: string;
@@ -29,6 +46,10 @@ export interface CierrePdfOpts {
   /** «Tu respuesta:». */
   etiquetaRespuesta: string;
   bloques: CierrePdfBloque[];
+  /** Todas las preguntas con todas sus opciones y la elegida rodeada (páginas 2 en adelante). */
+  detalle: CierrePdfDetalle[];
+  /** Rótulo de la hoja de notas final. */
+  notas: string;
   panel: { titulo: string; texto: string };
   cta: { titulo: string; texto: string };
   instagram: { texto: string; url: string };
@@ -285,6 +306,122 @@ export function generarCierrePdf(o: CierrePdfOpts): { blob: Blob; nombre: string
 
   fuente("italic", 10);
   centrado(o.pie, W / 2, yBot + 13 + 9, 150, 4.6);
+
+  // ═══════════════════════════════════════════════════════════════════════
+  // PÁGINAS 2 EN ADELANTE — cada pregunta con TODAS sus opciones y la elegida rodeada.
+  // Pensadas para guardarlas y volver a ellas el año que viene: se ve de un vistazo qué eligió y qué
+  // opciones tenía, y se pueden comparar con una nueva vez que se haga el cuestionario.
+  // ═══════════════════════════════════════════════════════════════════════
+  const XIZQ = M + 3;                // centro del marcador de 2026
+  const XTXT = M + 11;               // inicio del texto de las opciones
+  const ANCHO_TXT = W - M - 3 - XTXT; // el texto llega hasta el margen derecho
+  const LIMITE = H - 22;
+  let pagina = 1;
+
+  const cabeceraDetalle = () => {
+    doc.addPage();
+    pagina++;
+    doc.addImage(papel(), "JPEG", 0, 0, W, H, "papel", "FAST");
+    // Cabecera: el título de la hoja.
+    fuente("italic", 9.5, SUAVE);
+    doc.text(`${o.titulo} · ${o.subtitulo}`, M, 14);
+    doc.setDrawColor(...CIRCULO);
+    doc.setLineWidth(0.3);
+    doc.line(M, 18, W - M, 18);
+    // Número de página, abajo a la derecha.
+    fuente("normal", 9, SUAVE);
+    doc.text(String(pagina), W - M, H - 12, { align: "right" });
+    y = 30;
+  };
+
+  const reservar = (alto: number) => {
+    if (y + alto > LIMITE) cabeceraDetalle();
+  };
+
+  /** Mide una pregunta (su texto y las líneas de cada opción) sin pintar nada. */
+  const medir = (p: CierrePdfPregunta) => {
+    fuente("bold", 12.2);
+    const lp = doc.splitTextToSize(`${p.num}. ${p.texto}`, W - M * 2) as string[];
+    fuente("normal", 11);
+    const ops = p.opciones.map((t) => doc.splitTextToSize(t, ANCHO_TXT) as string[]);
+    const alto = lp.length * 5.6 + 3 + ops.reduce((a, l) => a + l.length * 4.9 + 4.2, 0) + 6;
+    return { lp, ops, alto };
+  };
+
+  cabeceraDetalle();
+
+  for (const bloque of o.detalle) {
+    if (bloque.preguntas.length === 0) continue;
+    // El rótulo del bloque nunca se queda solo al pie de una página: va con su primera pregunta.
+    reservar(14 + medir(bloque.preguntas[0]).alto);
+
+    // Rótulo del bloque: icono en su círculo + nombre + filete.
+    doc.setFillColor(...CIRCULO);
+    doc.circle(M + 5, y + 1.2, 5.2, "F");
+    doc.setDrawColor(...TINTA);
+    doc.setLineWidth(0.35);
+    (ICONOS_BLOQUE[bloque.icono] ?? iconoEstrella)(doc, M + 5, y + 1.2, 2.5);
+    fuente("bold", 15);
+    doc.text(bloque.titulo, M + 13, y + 3.2);
+    doc.setDrawColor(...CIRCULO);
+    doc.setLineWidth(0.3);
+    doc.line(M + 15 + doc.getTextWidth(bloque.titulo), y + 2.4, W - M, y + 2.4);
+    y += 13;
+
+    for (const p of bloque.preguntas) {
+      const m = medir(p);
+      reservar(m.alto);
+
+      fuente("bold", 12.2);
+      m.lp.forEach((l) => { doc.text(l, M, y); y += 5.6; });
+      y += 3;
+
+      p.opciones.forEach((_, i) => {
+        const lineas = m.ops[i];
+        const alto = lineas.length * 4.9;
+        const elegida = i === p.elegida;
+
+        if (elegida) {
+          // La opción que eligió: rodeada, con un fondo suave, y su marcador relleno.
+          doc.setFillColor(...ARENA);
+          conAlfa(doc, 0.55, () => doc.roundedRect(XTXT - 3, y - 4.3, ANCHO_TXT + 6, alto + 3.4, 2.8, 2.8, "F"));
+          doc.setDrawColor(...TINTA);
+          doc.setLineWidth(0.55);
+          doc.roundedRect(XTXT - 3, y - 4.3, ANCHO_TXT + 6, alto + 3.4, 2.8, 2.8, "S");
+        }
+
+        // Marcador de 2026 (izquierda): relleno si es la elegida, vacío si no.
+        doc.setLineWidth(0.4);
+        if (elegida) {
+          doc.setFillColor(...TINTA);
+          doc.circle(XIZQ, y - 1.2, 1.7, "F");
+        } else {
+          doc.setDrawColor(...SUAVE);
+          doc.circle(XIZQ, y - 1.2, 1.7, "S");
+        }
+        fuente(elegida ? "bold" : "normal", 11, elegida ? TINTA : SUAVE);
+        lineas.forEach((l, k) => doc.text(l, XTXT, y + k * 4.9));
+        y += alto + 4.2;
+      });
+      y += 4;
+    }
+    y += 3;
+  }
+
+  // ── Hoja de notas: renglones para escribir el año que viene ──
+  if (o.notas) {
+    reservar(60);
+    doc.setDrawColor(...TINTA);
+    doc.setLineWidth(0.3);
+    doc.line(M, y, M + 14, y);
+    fuente("italic", 17);
+    doc.text(o.notas, M, y + 9);
+    y += 20;
+    doc.setDrawColor(202, 176, 148); // un punto más oscuro que el filete de los bloques: tiene que verse para escribir encima
+    doc.setLineWidth(0.35);
+    for (let ry = y; ry < LIMITE; ry += 10) doc.line(M, ry, W - M, ry);
+  }
+
 
   return { blob: doc.output("blob"), nombre: o.archivo };
 }
