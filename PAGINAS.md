@@ -330,3 +330,17 @@ Página propia de la persona asesorada, a la que lleva la caja «Tu línea de vi
 ## Cursos: todo abierto (dic-2026)
 
 Al pulsar una disciplina se llega primero a su menú (`/camino/<disciplina>`): una cajita por página, con el tick de lo ya visto y, bajo el header, una frase épica de bienvenida a la disciplina (sin barra de avance ni porcentaje). No hay candados por orden: todas las cajitas están abiertas y la persona entra a donde y cuando quiera. María ya no abre pasos. Se mantienen los candados que dependen de un dato (p. ej. Ayurveda necesita el resultado del test del doṣha).
+
+## Cuestionario «¿Cómo estás de verdad?» (`/cierre-2026`)
+
+Página pública y anónima para gente que no nos conoce: sin header, sin footer, sin enlaces, sin cuenta. Fondo beige, letra y botones marrón chocolate, cajas en crema casi blanco para que sobresalgan.
+
+1. **Caja de antes de empezar:** «Cuestionario: ¿Cómo estás de verdad?», «Duración aproximada:» con «2-3 minutos» resaltado en un rectángulo redondeado, dos párrafos de invitación y «10 preguntas · Respuestas privadas según la política de privacidad de la plataforma». Botón «Empezar».
+2. **10 preguntas en 5 bloques** (Cómo te sientes · Cómo te cuidas · Cómo estás viviendo · Cómo te relacionas · Qué necesitas ahora), una por pantalla **sin scroll**, todas de elegir una opción. **Ninguna es obligatoria:** si no se contesta, el botón dice «Saltar».
+3. **Última pantalla:** presentación «¡Hola! Soy María», la caja de texto para dejar correo, teléfono (con prefijo) o Instagram (opcional) y dos botones: **«Descargar en pdf mis respuestas»** (la persona no sale de la página; además la descarga manda las respuestas al servidor sin que lo note) y **«Acabar»**.
+4. **Tras «Acabar»:** «Gracias por dedicarte estos minutos…» y la pregunta «¿Quieres seguir dando pequeños pasos para cuidar de ti?» con el botón «Sí», que lleva a la portada (`/`).
+5. **PDF «Tu resumen personal»** (una página, «Así estabas al final de 2026»): sus respuestas por bloque con iconos, el cuadro «Guárdalo y vuelve en 2027» (para que sepa que puede volver a compararse) y la invitación al acompañamiento con botones de Instagram y WhatsApp.
+6. Si vuelve desde el mismo dispositivo: si ya pulsó «Acabar», ve el «Gracias»; si solo llegó al final, vuelve a la última pantalla con su contacto ya escrito.
+7. **María lo ve en `/admin/cierre`:** cuántas personas y cuántas terminaron, quién ha dejado contacto (con botón para bajarlos en un `.txt`), resumen por pregunta y CSV. **Además le llega un correo** cuando alguien termina y deja su contacto.
+
+Textos: `i18n/textos/{es,en}/cierre.ts`. Los de la intro, las preguntas, la presentación, el «Gracias» y el PDF son de María; son provisionales los avisos de guardado/error, el texto de ayuda de la caja de contacto y «Atrás / Siguiente / Saltar».

@@ -18,6 +18,7 @@ const SITIOS = [
   { clave: "header.arquetipos",   ruta: "/admin/astrologia-textos" },
   { clave: "header.lecturas",     ruta: "/admin/lecturas" },
   { clave: "header.suscriptores", ruta: "/admin/suscriptores" },
+  { clave: "header.cierre",       ruta: "/admin/cierre" },
   // { clave: "header.premium",      ruta: "/admin/premium" }, // Premium (admin) aparcado
   { clave: "header.informes",     ruta: "/admin/informes" },
   { clave: "header.correos",      ruta: "/admin/correos" },

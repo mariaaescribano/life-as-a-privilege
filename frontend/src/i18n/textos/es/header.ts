@@ -30,6 +30,7 @@ export const header = {
   "header.usuarios": "Usuarios",
   /** Solo en el menú de administración. */
   "header.arquetipos": "Arquetipos",
+  "header.cierre": "Cierre de año",
   "header.suscriptores": "Suscriptores",
   "header.lecturas": "Lecturas",
   "header.programas": "Programas",

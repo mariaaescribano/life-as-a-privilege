@@ -92,6 +92,8 @@ const Asesoria = lazy(() => import("./app/web/Asesoria"));
 // const PremiumEspacio = lazy(() => import("./app/web/PremiumEspacio"));
 // const PremiumRegistro = lazy(() => import("./app/web/PremiumRegistro"));
 const BajaLista = lazy(() => import("./app/web/BajaLista"));
+const Cierre2026 = lazy(() => import("./app/web/Cierre2026"));
+const AdminCierre = lazy(() => import("./app/admin/AdminCierre"));
 // const PremiumAvisos = lazy(() => import("./app/web/PremiumAvisos"));
 // const PremiumContenido = lazy(() => import("./app/web/PremiumContenido"));
 // Premium (admin): apartado aparcado, el panel sigue en el repo. Para revivirlo: descomentar esto, la ruta y el menú.
@@ -458,6 +460,8 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       <Route path="/astrologia/carta-gratis" element={<CartaGratis />} />
       <Route path="/asesoria" element={<Asesoria />} />
       <Route path="/baja" element={<BajaLista />} />
+      {/* Test de cierre de año: público, anónimo, sin header ni footer. */}
+      <Route path="/cierre-2026" element={<Cierre2026 />} />
       {/* Premium (público) APARCADO: rutas comentadas, el código sigue en el repo.
           <Route path="/premium" element={<Premium />} />
           Home del contenido premium: dos puertas, Podcasts y Reels.
@@ -557,6 +561,7 @@ export default function App({ antigua = false }: { antigua?: boolean } = {})
       {/* <Route path="/admin/videos" element={<AdminRoute><AdminVideos /></AdminRoute>} /> */}
       {/* Antes de /admin/:disciplina, que si no se lo tragaría como disciplina. */}
       <Route path="/admin/suscriptores" element={<AdminRoute><AdminSuscriptores /></AdminRoute>} />
+      <Route path="/admin/cierre" element={<AdminRoute><AdminCierre /></AdminRoute>} />
       <Route path="/admin/lecturas" element={<AdminRoute><AdminLecturas /></AdminRoute>} />
       {/* Subir podcasts y reels (desde el móvil) del contenido premium. APARCADO (ver el import arriba). */}
       {/* <Route path="/admin/premium" element={<AdminRoute><AdminPremium /></AdminRoute>} /> */}

@@ -22,6 +22,7 @@ export const header = {
   "header.cursos": "Courses",
   "header.usuarios": "Users",
   "header.arquetipos": "Archetypes",
+  "header.cierre": "Year-end test",
   "header.suscriptores": "Subscribers",
   "header.lecturas": "Readings",
   "header.programas": "Programs",

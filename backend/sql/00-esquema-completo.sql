@@ -310,6 +310,18 @@ create table if not exists public.recorrido_progreso (
   primary key (user_id, disciplina)
 );
 
+create table if not exists public.cierre_respuesta (
+  id uuid not null,
+  respuestas jsonb default '{}'::jsonb not null,
+  completo boolean default false not null,
+  contacto text,
+  contacto_avisado text,
+  idioma text,
+  created_at timestamptz default now() not null,
+  updated_at timestamptz default now() not null,
+  primary key (id)
+);
+
 create table if not exists public.suscriptor (
   id uuid default gen_random_uuid() not null,
   email text not null,

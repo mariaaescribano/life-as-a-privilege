@@ -23,6 +23,7 @@ import { CabalaModule } from './cabala/cabala.module';
 import { NutricionModule } from './nutricion/nutricion.module';
 import { AyurvedaModule } from './ayurveda/ayurveda.module';
 import { SubscribeModule } from './subscribe/subscribe.module';
+import { CierreModule } from './cierre/cierre.module';
 import { OpinionModule } from './opinion/opinion.module';
 import { MailModule } from './mail/mail.module';
 import { MetodoAstrologiaModule } from './metodoAstrologia/metodoAstrologia.module';
@@ -77,6 +78,7 @@ export const uploadFolder = join(process.cwd(), 'img');
     NutricionModule,
     AyurvedaModule,
     SubscribeModule,
+    CierreModule,
     OpinionModule,
     MailModule,
     MetodoAstrologiaModule,

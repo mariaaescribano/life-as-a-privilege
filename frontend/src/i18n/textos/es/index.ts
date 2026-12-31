@@ -1,6 +1,7 @@
 import { aprendizaje } from "./aprendizaje";
 import { asesoria } from "./asesoria";
 import { auth } from "./auth";
+import { cierre } from "./cierre";
 import { comun } from "./comun";
 import { contacto } from "./contacto";
 import { diario } from "./diario";
@@ -47,6 +48,7 @@ const TEXTOS_BASE = {
   ...aprendizaje,
   ...asesoria,
   ...auth,
+  ...cierre,
   ...comun,
   ...contacto,
   ...diario,

@@ -26,6 +26,7 @@ function bloqueado(): boolean {
   if (typeof window === "undefined") return true;
   if (localStorage.getItem("userId")) return true; // usuario registrado
   if (window.location.pathname.startsWith("/metodo")) return true; // dentro del mapa/recorrido
+  if (window.location.pathname.startsWith("/cierre-2026")) return true; // test anónimo: nada que interrumpa
   return false;
 }
 

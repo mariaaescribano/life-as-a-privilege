@@ -87,6 +87,9 @@ export default function TituloPestana() {
       }
     };
 
+    // El test anónimo de cierre de año no lleva nuestro nombre: solo su título.
+    if (pathname.startsWith("/cierre-2026")) { document.title = t("cierre.tituloPestana"); return; }
+
     const r = recurso();
     document.title = r ? `${r} · ${MARCA}` : MARCA;
 
